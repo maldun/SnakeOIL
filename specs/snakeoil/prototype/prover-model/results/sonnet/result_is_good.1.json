@@ -1,0 +1,12 @@
+{
+ "task": "result_is_good",
+ "seed": 1,
+ "log": [
+  {
+   "round": 1,
+   "verdict": "PROVED",
+   "seconds": 17,
+   "info": "2431 tokens, ['claude-sonnet-5-6']"
+  }
+ ]
+}

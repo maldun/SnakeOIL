@@ -1,0 +1,30 @@
+from snakeoil import Part, Requirement, attribute, requirement
+
+
+class Clock(Part):
+    elapsed: attribute[float]
+    ringing: attribute[bool]
+
+
+@requirement(id="X1")
+class SameName(Requirement):
+    c = 3.0
+
+    def constraint(self, c: Clock) -> bool:
+        return c.elapsed < self.c
+
+
+@requirement(id="X2")
+class Operand(Requirement):
+    label = "a clock"
+    count = 3
+    strict = True
+
+    def constraint(self, c: Clock) -> bool:
+        assert (c.elapsed if c.ringing else 0.0) < 10.0 and self.strict
+        return True
+
+
+@requirement(id="X3")
+class Retyped(Operand):
+    count = 4.5

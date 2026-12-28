@@ -19,6 +19,7 @@ HEADER = (
 MARK = '@requirement(id="R-1")\n'
 BODY = "    subject = Lamp\n    constraint = lambda lamp: lamp.level > 0\n"
 RANGE = MARK + "class InRange:\n" + BODY
+FUNCTION = "def in_range(lamp: Lamp) -> bool:\n    return lamp.level > 0\n"
 
 
 def read(body: str) -> tuple[list[Problem], str]:
@@ -55,12 +56,11 @@ def one_error(body: str, snippet: str, *words: str) -> None:
             "constraint2",
             "constraint2",
         ),
-        ("    priority = 3\n", "priority = 3", "priority"),
         ("    constrant = lambda lamp: lamp.level < 9\n", "constrant", "constrant"),
         ("\n    class Extra(Part):\n        pass\n", "class Extra", "Extra"),
         ("    import os\n", "import os", "os"),
     ],
-    ids=["method", "second lambda", "assignment", "misspelled", "class", "import"],
+    ids=["method", "second lambda", "misspelled", "class", "import"],
 )
 def test_tc_rqr_032_another_member_is_an_error(
     member: str, snippet: str, word: str
@@ -71,6 +71,17 @@ def test_tc_rqr_032_another_member_is_an_error(
     """
     # Given a requirement class with another member / When read / Then one error
     one_error(RANGE + member, snippet, "InRange", word)
+
+
+@pytest.mark.req("REQ-RQR-030")
+@pytest.mark.req("REQ-RQR-056")
+def test_tc_rqr_032_an_assignment_that_is_no_constant_is_an_error() -> None:
+    """TC-RQR-032: an assignment is a value (A-67); one without a result is reported.
+
+    Example: `x = len("a")` is one error at that line, naming x (A-71).
+    """
+    # Given an assignment that is no constant / When read / Then one error
+    one_error(RANGE + '    x = len("a")\n', 'x = len("a")', "x")
 
 
 @pytest.mark.req("REQ-RQR-030")
@@ -143,6 +154,47 @@ def test_tc_rqr_033_the_attribute_form_alone_is_no_problem() -> None:
 
     # Then there is no error
     assert [p for p in problems if p.kind == "error"] == []
+
+
+@pytest.mark.req("REQ-RQR-031")
+@pytest.mark.parametrize(
+    "extra", ["unsafe", "private", "abstract", 'requirement(id="R-2")']
+)
+def test_tc_rqr_033_an_extra_decorator_on_a_function(extra: str) -> None:
+    """TC-RQR-033: a requirement function has its requirement decorator only (A-75).
+
+    Example: `@unsafe` below `@requirement`.
+    """
+    # Given a requirement function with a second decorator / When read / Then one error
+    name = extra.split("(")[0]
+    one_error(MARK + f"@{extra}\n" + FUNCTION, f"@{extra}", "in_range", name)
+
+
+@pytest.mark.req("REQ-RQR-031")
+@pytest.mark.req("REQ-RQR-034")
+def test_tc_rqr_033_the_requirement_decorator_alone_on_a_function() -> None:
+    """TC-RQR-033, TC-RQR-036: counter case.
+
+    Example: `@requirement(id="R-1")` on `in_range`.
+    """
+    # Given a requirement function with its decorator only / When read
+    problems, _ = read(MARK + FUNCTION)
+
+    # Then there is no problem
+    assert problems == []
+
+
+@pytest.mark.req("REQ-RQR-034")
+@pytest.mark.parametrize(
+    "marked", ["class InRange:\n" + BODY, FUNCTION], ids=["class", "function"]
+)
+def test_tc_rqr_036_an_extra_argument_is_an_error(marked: str) -> None:
+    """TC-RQR-036: the requirement decorator takes `id` only (function: A-75).
+
+    Example: `@requirement(id="R-1", foo=1)`.
+    """
+    # Given a decorator with a second argument / When read / Then one error
+    one_error('@requirement(id="R-1", foo=1)\n' + marked, "foo=1", "foo")
 
 
 @pytest.mark.req("REQ-RQR-032")

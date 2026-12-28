@@ -26,7 +26,7 @@ package Spec_snakeoil_nodes_N_2_reader_nodes_N_2_1_structure_reader {
         //| | Order | Group | What it covers | Requirements |
         //| |---|---|---|---|
         //| | 1 | Reading | Structure elements read from the syntax tree | REQ-SRD-001, REQ-SRD-002, REQ-SRD-003, REQ-SRD-004, REQ-SRD-005, REQ-SRD-006, REQ-SRD-007, REQ-SRD-008, REQ-SRD-014, REQ-SRD-015, REQ-SRD-016, REQ-SRD-017, REQ-SRD-018, REQ-SRD-019 |
-        //| | 2 | Problems | Problems found while reading | REQ-SRD-009, REQ-SRD-010, REQ-SRD-011, REQ-SRD-012, REQ-SRD-013, REQ-SRD-020, REQ-SRD-021, REQ-SRD-022, REQ-SRD-023, REQ-SRD-024, REQ-SRD-025, REQ-SRD-026, REQ-SRD-027, REQ-SRD-028, REQ-SRD-108 |
+        //| | 2 | Problems | Problems found while reading | REQ-SRD-009, REQ-SRD-010, REQ-SRD-011, REQ-SRD-012, REQ-SRD-013, REQ-SRD-020, REQ-SRD-021, REQ-SRD-022, REQ-SRD-023, REQ-SRD-024, REQ-SRD-025, REQ-SRD-026, REQ-SRD-027, REQ-SRD-028, REQ-SRD-108, REQ-SRD-127 |
         //| | 3 | Action reading | Action elements read from the syntax tree | REQ-SRD-029, REQ-SRD-030, REQ-SRD-031, REQ-SRD-032, REQ-SRD-033, REQ-SRD-034, REQ-SRD-035 |
         //| | 4 | Action problems | Problems found while reading actions | REQ-SRD-036, REQ-SRD-037, REQ-SRD-038, REQ-SRD-039, REQ-SRD-040, REQ-SRD-041 |
         //| | 5 | Structure form reading | Structure forms read from the syntax tree (slice 7) | REQ-SRD-059, REQ-SRD-060, REQ-SRD-061, REQ-SRD-062, REQ-SRD-063, REQ-SRD-065, REQ-SRD-067, REQ-SRD-069 |
@@ -36,6 +36,9 @@ package Spec_snakeoil_nodes_N_2_reader_nodes_N_2_1_structure_reader {
         //| | 9 | Derivation form reading | Derivation forms read from the syntax tree (slice 9) | REQ-SRD-095, REQ-SRD-097, REQ-SRD-099, REQ-SRD-101, REQ-SRD-102, REQ-SRD-104 |
         //| | 10 | Derivation form problems | Problems found while reading derivation forms (slice 9) | REQ-SRD-096, REQ-SRD-098, REQ-SRD-100, REQ-SRD-103, REQ-SRD-105, REQ-SRD-106, REQ-SRD-107, REQ-SRD-126 |
         //| | 11 | Lost construct problems | Constructs of structure classes that would be lost | REQ-SRD-109, REQ-SRD-110, REQ-SRD-111, REQ-SRD-119, REQ-SRD-120, REQ-SRD-121 |
+        //| | 12 | Demand structure | Helper functions and version classes. Suggestion: discuss – a new warning on existing models | REQ-SRD-128, REQ-SRD-129, REQ-SRD-130 |
+        //| | 13 | Connection reading | Reading bind, bound values and member ends | REQ-SRD-131, REQ-SRD-132, REQ-SRD-133, REQ-SRD-134 |
+        //| | 14 | Relation reading | Reading asserted relations and formulas | REQ-SRD-135, REQ-SRD-136, REQ-SRD-137 |
         //|
         //| ## Requirements
         //|
@@ -384,7 +387,7 @@ package Spec_snakeoil_nodes_N_2_reader_nodes_N_2_1_structure_reader {
         dependency 'REQ-SRD-019:Parent:REQ-RDR-011' from 'REQ-SRD-019' to 'REQ-RDR-011';
         dependency 'REQ-SRD-019:Verified by:TC-SRD-019' from 'REQ-SRD-019' to 'TC-SRD-019';
         requirement def <'REQ-SRD-020'> ReqSrd020 {
-            doc /* If an end of connect is not a port of a nested part that is a direct member of the same part class and comes before the connect assignment, then the StructureReader shall report an error naming the end and its line. */
+            doc /* If an end of connect is not a port of a nested part or of a single part member that is declared in the same part class before the connect assignment, then the StructureReader shall report an error naming the end and its line. */
             attribute '@Title' = "Unknown interface end";
             attribute 'Level' = "low";
             attribute 'Subject' = "StructureReader"; // joined
@@ -397,7 +400,7 @@ package Spec_snakeoil_nodes_N_2_reader_nodes_N_2_1_structure_reader {
             attribute 'Acceptance criterion' = "the scenario of the check passes with the stated values";
             attribute 'Verified by' = "TC-SRD-020, TC-SRD-023";
             attribute 'Status' = "Approved";
-            attribute 'History' = "slice 4 draft, 2026-11-19; A-11 approved 2026-11-25 (maldun), wording follows the implemented behavior; Approved in batch in Emacs on 2026-11-27";
+            attribute 'History' = "slice 4 draft, 2026-11-19; A-11 approved 2026-11-25 (maldun), wording follows the implemented behavior; Approved in batch in Emacs on 2026-11-27; A-79 (approved by maldun in chat 2026-12-25): a port of a part member is an end";
         }
         dependency 'REQ-SRD-020:Parent:REQ-RDR-006' from 'REQ-SRD-020' to 'REQ-RDR-006';
         dependency 'REQ-SRD-020:Verified by:TC-SRD-020' from 'REQ-SRD-020' to 'TC-SRD-020';
@@ -517,14 +520,14 @@ package Spec_snakeoil_nodes_N_2_reader_nodes_N_2_1_structure_reader {
             attribute 'Subject' = "StructureReader"; // joined
             attribute 'Group' = "Problems";
             attribute 'Text' = "@doc";
-            attribute 'Rationale' = "Owner decision 2026-11-24. Function definitions stay silent, because a function may hold a class that the requirement reader reports itself (TC-RQR-022). Example: `y = 5` and `print(\"hi\")`. Nothing is executed (REQ-SRD-001).";
+            attribute 'Rationale' = "Owner decision 2026-11-24. A function that takes nothing of the model is warned about unless it is marked (REQ-DGN-020); the others are REQ-SRD-127. Example: `y = 5` and `print(\"hi\")`. Nothing is executed (REQ-SRD-001).";
             attribute 'Parent' = "REQ-RDR-006";
             attribute 'Priority' = "Must";
             attribute 'Verification method' = "Test";
             attribute 'Acceptance criterion' = "the scenario of the check passes with the stated values";
             attribute 'Verified by' = "TC-SRD-028";
             attribute 'Status' = "Approved";
-            attribute 'History' = "A-11 approved 2026-11-25 (maldun); Approved in batch in Emacs on 2026-11-27";
+            attribute 'History' = "A-11 approved 2026-11-25 (maldun); Approved in batch in Emacs on 2026-11-27; A-66 rationale changed 2026-12-22; 2026-12-23 changed by amendment A-67 (signed by maldun)";
         }
         dependency 'REQ-SRD-027:Parent:REQ-RDR-006' from 'REQ-SRD-027' to 'REQ-RDR-006';
         dependency 'REQ-SRD-027:Verified by:TC-SRD-028' from 'REQ-SRD-027' to 'TC-SRD-028';
@@ -1122,7 +1125,7 @@ package Spec_snakeoil_nodes_N_2_reader_nodes_N_2_1_structure_reader {
             attribute 'Subject' = "StructureReader"; // joined
             attribute 'Group' = "Package form problems";
             attribute 'Text' = "@doc";
-            attribute 'Rationale' = "Same rule as REQ-SRD-061 for abstract. A definition class is a part, attribute or port definition class; a nested part class is a part usage, no definition; one class has one visibility (A-20, F-3).";
+            attribute 'Rationale' = "Same rule as REQ-SRD-061 for abstract. A definition class is a part, attribute or port definition class; a nested part class is a part usage, no definition; one class has one visibility (A-20, F-3). `private` and `public` on a requirement function are reported by the RequirementReader (REQ-RQR-031), not a second time here.";
             attribute 'Parent' = "REQ-RDR-015";
             attribute 'Priority' = "Must";
             attribute 'Verification method' = "Test";
@@ -1130,7 +1133,7 @@ package Spec_snakeoil_nodes_N_2_reader_nodes_N_2_1_structure_reader {
             attribute 'Frozen' = "G-MVP";
             attribute 'Verified by' = "TC-SRD-077, TC-SRD-089";
             attribute 'Status' = "Approved";
-            attribute 'History' = "slice 8 draft, 2026-11-29; A-20 (proposed 2026-11-30, findings of the slice 8 verification): nested part class, both marks; Approved in batch in Emacs on 2026-12-20";
+            attribute 'History' = "slice 8 draft, 2026-11-29; A-20 (proposed 2026-11-30, findings of the slice 8 verification): nested part class, both marks; Approved in batch in Emacs on 2026-12-20; 2026-12-24 changed by amendment A-75 (signed by maldun)";
         }
         dependency 'REQ-SRD-077:Parent:REQ-RDR-015' from 'REQ-SRD-077' to 'REQ-RDR-015';
         dependency 'REQ-SRD-077:Verified by:TC-SRD-077' from 'REQ-SRD-077' to 'TC-SRD-077';
@@ -1177,7 +1180,7 @@ package Spec_snakeoil_nodes_N_2_reader_nodes_N_2_1_structure_reader {
         dependency 'REQ-SRD-079:Verified by:TC-SRD-088' from 'REQ-SRD-079' to 'TC-SRD-088';
         dependency 'REQ-SRD-079:Verified by:TC-SRD-098' from 'REQ-SRD-079' to 'TC-SRD-098';
         requirement def <'REQ-SRD-080'> ReqSrd080 {
-            doc /* The StructureReader shall read the docstring of the module and of each element class (definition, unit type, nested part, action, nested action, state machine, state) as its documentation, with the source indentation removed. */
+            doc /* The StructureReader shall read the docstring of the module and of each element class (definition, unit type, nested part, action, nested action, state machine, state) and of each relation as its documentation, with the source indentation removed. */
             attribute '@Title' = "Docstring reading";
             attribute 'Level' = "low";
             attribute 'Subject' = "StructureReader"; // joined
@@ -1189,13 +1192,14 @@ package Spec_snakeoil_nodes_N_2_reader_nodes_N_2_1_structure_reader {
             attribute 'Verification method' = "Test";
             attribute 'Acceptance criterion' = "the scenario of the check passes with the stated values";
             attribute 'Frozen' = "G-MVP";
-            attribute 'Verified by' = "TC-SRD-080, TC-SRD-099";
+            attribute 'Verified by' = "TC-SRD-080, TC-SRD-099, TC-CON-040";
             attribute 'Status' = "Approved";
-            attribute 'History' = "slice 8 draft, 2026-11-29; widened by A-21 (proposed 2026-11-30), draft; Approved in batch in Emacs on 2026-12-20";
+            attribute 'History' = "slice 8 draft, 2026-11-29; widened by A-21 (proposed 2026-11-30), draft; Approved in batch in Emacs on 2026-12-20; text changed by A-89";
         }
         dependency 'REQ-SRD-080:Parent:REQ-RDR-015' from 'REQ-SRD-080' to 'REQ-RDR-015';
         dependency 'REQ-SRD-080:Verified by:TC-SRD-080' from 'REQ-SRD-080' to 'TC-SRD-080';
         dependency 'REQ-SRD-080:Verified by:TC-SRD-099' from 'REQ-SRD-080' to 'TC-SRD-099';
+        dependency 'REQ-SRD-080:Verified by:TC-CON-040' from 'REQ-SRD-080' to 'TC-CON-040';
         requirement def <'REQ-SRD-081'> ReqSrd081 {
             doc /* The StructureReader shall keep the lines of a documentation text in their order. */
             attribute '@Title' = "Order of documentation lines";
@@ -1425,13 +1429,13 @@ package Spec_snakeoil_nodes_N_2_reader_nodes_N_2_1_structure_reader {
         dependency 'REQ-SRD-092:Parent:REQ-RDR-015' from 'REQ-SRD-092' to 'REQ-RDR-015';
         dependency 'REQ-SRD-092:Verified by:TC-SRD-090' from 'REQ-SRD-092' to 'TC-SRD-090';
         requirement def <'REQ-SRD-093'> ReqSrd093 {
-            doc /* If a model imports a module other than snakeoil, snakeoil.lib modules, typing and __future__, or imports relatively, then the StructureReader shall report a warning with the module and the line. */
+            doc /* If a model imports a module of Python itself without a dot in its name, other than typing and `__future__`, then the StructureReader shall report a warning with the module and the line. */
             attribute '@Title' = "Foreign import";
             attribute 'Level' = "low";
             attribute 'Subject' = "StructureReader"; // joined
             attribute 'Group' = "Package form problems";
             attribute 'Text' = "@doc";
-            attribute 'Rationale' = "Decision E8: `import os` and `from . import x` were ignored without a message; nothing is executed (REQ-SRD-001), so another module cannot add to the model. Example: `import os`.";
+            attribute 'Rationale' = "Decision E8: `import os` and `from . import x` were ignored without a message; nothing is executed (REQ-SRD-001), so another module cannot add to the model. Relative imports and modules that are no part of Python: REQ-IMP-014 and REQ-IMP-008 (A-90). Dotted modules: REQ-IMP-026 (A-91). Example: `import os`.";
             attribute 'Parent' = "REQ-RDR-015";
             attribute 'Priority' = "Must";
             attribute 'Verification method' = "Test";
@@ -1857,6 +1861,204 @@ package Spec_snakeoil_nodes_N_2_reader_nodes_N_2_1_structure_reader {
         }
         dependency 'REQ-SRD-126:Parent:REQ-RDR-016' from 'REQ-SRD-126' to 'REQ-RDR-016';
         dependency 'REQ-SRD-126:Verified by:TC-SRD-133' from 'REQ-SRD-126' to 'TC-SRD-133';
+        requirement def <'REQ-SRD-127'> ReqSrd127 {
+            doc /* If a function at the top level of a file without the `requirement` decorator has a parameter whose type names a part class or a state machine of that file, then the StructureReader shall report an error at the line of the function, naming the function and saying that example runs are not supported yet. */
+            attribute '@Title' = "Example run";
+            attribute 'Level' = "low";
+            attribute 'Subject' = "StructureReader"; // joined
+            attribute 'Group' = "Problems";
+            attribute 'Text' = "@doc";
+            attribute 'Rationale' = "NFR-3, found with the alarm clock of G-BEHAVIOR.SELF: such a function was dropped with exit code 0 and no message. One error for each function, also for `async def`. A function without such a type cannot be told from a helper and gets the warning of REQ-DGN-020 unless marked. A function with the `requirement` decorator is a requirement (REQ-SYN-043). Temporary: G-BEHAVIOR.RUNS replaces it when runs get a meaning. Example: `def one_use(use: Usage) -> None:` with `class Usage(StateMachine)`.";
+            attribute 'Parent' = "REQ-RDR-006";
+            attribute 'Priority' = "Must";
+            attribute 'Verification method' = "Test";
+            attribute 'Acceptance criterion' = "the scenario of the check passes with the stated values";
+            attribute 'Verified by' = "TC-SRD-134";
+            attribute 'Status' = "Approved";
+            attribute 'History' = "A-66 proposed 2026-12-22; Approved confirmed in Emacs on 2026-12-22; 2026-12-23 changed by amendment A-67 (signed by maldun)";
+        }
+        dependency 'REQ-SRD-127:Parent:REQ-RDR-006' from 'REQ-SRD-127' to 'REQ-RDR-006';
+        dependency 'REQ-SRD-127:Verified by:TC-SRD-134' from 'REQ-SRD-127' to 'TC-SRD-134';
+        requirement def <'REQ-SRD-131'> ReqSrd131 {
+            doc /* The StructureReader shall read a bind statement as a binding with its two resolved ends and its line. */
+            attribute '@Title' = "Read bind";
+            attribute 'Level' = "low";
+            attribute 'Subject' = "StructureReader"; // joined
+            attribute 'Group' = "Connection reading";
+            attribute 'Text' = "@doc";
+            attribute 'Rationale' = "An end is a member name with a feature name, or an own port.";
+            attribute 'Parent' = "REQ-SYN-065";
+            attribute 'Priority' = "Must";
+            attribute 'Verification method' = "Test";
+            attribute 'Acceptance criterion' = "the scenario of the check passes with the stated values";
+            attribute 'Verified by' = "TC-CON-011";
+            attribute 'Status' = "Approved";
+            attribute 'History' = "draft of 2026-12-25, Plan of G-CONNECT.VALUE; Approved in batch in Emacs on 2026-12-25";
+        }
+        dependency 'REQ-SRD-131:Parent:REQ-SYN-065' from 'REQ-SRD-131' to 'REQ-SYN-065';
+        dependency 'REQ-SRD-131:Verified by:TC-CON-011' from 'REQ-SRD-131' to 'TC-CON-011';
+        requirement def <'REQ-SRD-132'> ReqSrd132 {
+            doc /* The StructureReader shall read an attribute value that names a value of a part member as the bound end of that attribute. */
+            attribute '@Title' = "Read a bound value";
+            attribute 'Level' = "low";
+            attribute 'Subject' = "StructureReader"; // joined
+            attribute 'Group' = "Connection reading";
+            attribute 'Text' = "@doc";
+            attribute 'Rationale' = "Literal defaults stay as they are.";
+            attribute 'Parent' = "REQ-SYN-066";
+            attribute 'Priority' = "Must";
+            attribute 'Verification method' = "Test";
+            attribute 'Acceptance criterion' = "the scenario of the check passes with the stated values";
+            attribute 'Verified by' = "TC-CON-012";
+            attribute 'Status' = "Approved";
+            attribute 'History' = "draft of 2026-12-25, Plan of G-CONNECT.VALUE; Approved in batch in Emacs on 2026-12-25";
+        }
+        dependency 'REQ-SRD-132:Parent:REQ-SYN-066' from 'REQ-SRD-132' to 'REQ-SYN-066';
+        dependency 'REQ-SRD-132:Verified by:TC-CON-012' from 'REQ-SRD-132' to 'TC-CON-012';
+        requirement def <'REQ-SRD-133'> ReqSrd133 {
+            doc /* The StructureReader shall resolve an end against the members declared before it in the same part class and give the member name; the feature named after the dot may be inherited or imported; of several inherited members with that name it is the one Python finds. */
+            attribute '@Title' = "Resolve ends";
+            attribute 'Level' = "low";
+            attribute 'Subject' = "StructureReader"; // joined
+            attribute 'Group' = "Connection reading";
+            attribute 'Text' = "@doc";
+            attribute 'Rationale' = "One rule for bind, declared values and connect. An inherited part member is no end, because Python's class body cannot see its name. Inherited features follow the rules of the general types.";
+            attribute 'Parent' = "REQ-SYN-067";
+            attribute 'Priority' = "Must";
+            attribute 'Verification method' = "Test";
+            attribute 'Acceptance criterion' = "the scenario of the check passes with the stated values";
+            attribute 'Verified by' = "TC-CON-003, TC-CON-030";
+            attribute 'Binding' = "fixed";
+            attribute 'Status' = "Approved";
+            attribute 'History' = "draft of 2026-12-25, Plan of G-CONNECT.VALUE; Approved in batch in Emacs on 2026-12-25; text changed by A-83; text changed by A-87";
+        }
+        dependency 'REQ-SRD-133:Parent:REQ-SYN-067' from 'REQ-SRD-133' to 'REQ-SYN-067';
+        dependency 'REQ-SRD-133:Verified by:TC-CON-003' from 'REQ-SRD-133' to 'TC-CON-003';
+        dependency 'REQ-SRD-133:Verified by:TC-CON-030' from 'REQ-SRD-133' to 'TC-CON-030';
+        requirement def <'REQ-SRD-134'> ReqSrd134 {
+            doc /* If both ends of a bind are the same, then the StructureReader shall read the binding and report a warning naming it and its line. */
+            attribute '@Title' = "Bind of an end with itself";
+            attribute 'Level' = "low";
+            attribute 'Subject' = "StructureReader"; // joined
+            attribute 'Group' = "Connection reading";
+            attribute 'Text' = "@doc";
+            attribute 'Rationale' = "As for connect (REQ-SRD-025).";
+            attribute 'Parent' = "REQ-SYN-065";
+            attribute 'Priority' = "Must";
+            attribute 'Verification method' = "Test";
+            attribute 'Acceptance criterion' = "the scenario of the check passes with the stated values";
+            attribute 'Verified by' = "TC-CON-024";
+            attribute 'Binding' = "fixed";
+            attribute 'Status' = "Approved";
+            attribute 'History' = "draft of 2026-12-25, Plan of G-CONNECT.VALUE; Approved in batch in Emacs on 2026-12-25";
+        }
+        dependency 'REQ-SRD-134:Parent:REQ-SYN-065' from 'REQ-SRD-134' to 'REQ-SYN-065';
+        dependency 'REQ-SRD-134:Verified by:TC-CON-024' from 'REQ-SRD-134' to 'TC-CON-024';
+        requirement def <'REQ-SRD-128'> ReqSrd128 {
+            doc /* The StructureReader shall leave out a function decorated with `unsafe` that takes no part and no state machine, with a warning naming the function and its line as unsafe. */
+            attribute '@Title' = "Unsafe function";
+            attribute 'Level' = "low";
+            attribute 'Subject' = "StructureReader"; // joined
+            attribute 'Group' = "Demand structure";
+            attribute 'Text' = "@doc";
+            attribute 'Rationale' = "SYN-062 as amended by A-72. Also `snakeoil.unsafe`. The message says that unsafe code is still in the model.";
+            attribute 'Parent' = "REQ-RDR-018";
+            attribute 'Priority' = "Must";
+            attribute 'Verification method' = "Test";
+            attribute 'Acceptance criterion' = "the scenario of the check passes with the stated values";
+            attribute 'Status' = "Approved";
+            attribute 'History' = "2026-12-23 drafted by the agent in Plan of G-BEHAVIOR.DEMAND; approved by maldun in chat on 2026-12-23 (`review-log.md`), status set with A-75";
+        }
+        dependency 'REQ-SRD-128:Parent:REQ-RDR-018' from 'REQ-SRD-128' to 'REQ-RDR-018';
+        requirement def <'REQ-SRD-129'> ReqSrd129 {
+            doc /* If a top-level function that takes no part and no state machine has neither a `requirement` nor an `unsafe` decorator, then the StructureReader shall report a warning naming the function and its line. */
+            attribute '@Title' = "Function without a mark";
+            attribute 'Level' = "low";
+            attribute 'Subject' = "StructureReader"; // joined
+            attribute 'Group' = "Demand structure";
+            attribute 'Text' = "@doc";
+            attribute 'Rationale' = "DGN-020. The message says that the function is left out. Also `async def`, and other decorators do not count as a mark.";
+            attribute 'Parent' = "REQ-RDR-018";
+            attribute 'Priority' = "Must";
+            attribute 'Verification method' = "Test";
+            attribute 'Acceptance criterion' = "the scenario of the check passes with the stated values";
+            attribute 'Status' = "Approved";
+            attribute 'History' = "2026-12-23 drafted by the agent in Plan of G-BEHAVIOR.DEMAND; approved by maldun in chat on 2026-12-23 (`review-log.md`), status set with A-75";
+        }
+        dependency 'REQ-SRD-129:Parent:REQ-RDR-018' from 'REQ-SRD-129' to 'REQ-RDR-018';
+        requirement def <'REQ-SRD-130'> ReqSrd130 {
+            doc /* The StructureReader shall leave a class derived from a requirement class to the RequirementReader without reporting a problem. */
+            attribute '@Title' = "Version class left to the requirement reader";
+            attribute 'Level' = "low";
+            attribute 'Subject' = "StructureReader"; // joined
+            attribute 'Group' = "Demand structure";
+            attribute 'Text' = "@doc";
+            attribute 'Rationale' = "Today `class Short(Long)` is an unsupported base class. Also without a decorator: the requirement reader reports that (REQ-RQR-051).";
+            attribute 'Parent' = "REQ-RDR-017";
+            attribute 'Priority' = "Must";
+            attribute 'Verification method' = "Test";
+            attribute 'Acceptance criterion' = "the scenario of the check passes with the stated values";
+            attribute 'Status' = "Approved";
+            attribute 'History' = "2026-12-23 drafted by the agent in Plan of G-BEHAVIOR.DEMAND; approved by maldun in chat on 2026-12-23 (`review-log.md`), status set with A-75";
+        }
+        dependency 'REQ-SRD-130:Parent:REQ-RDR-017' from 'REQ-SRD-130' to 'REQ-RDR-017';
+        requirement def <'REQ-SRD-135'> ReqSrd135 {
+            doc /* The StructureReader shall read an asserted relation as a member of the part with its optional name, its formula and its line, in the order of the source. */
+            attribute '@Title' = "Read a relation";
+            attribute 'Level' = "low";
+            attribute 'Subject' = "StructureReader"; // joined
+            attribute 'Group' = "Relation reading";
+            attribute 'Text' = "@doc";
+            attribute 'Rationale' = "IF-002 v12.";
+            attribute 'Parent' = "REQ-SYN-076";
+            attribute 'Priority' = "Must";
+            attribute 'Verification method' = "Test";
+            attribute 'Acceptance criterion' = "the scenario of the check passes with the stated values";
+            attribute 'Verified by' = "TC-CON-031";
+            attribute 'Binding' = "fixed";
+            attribute 'Status' = "Approved";
+            attribute 'History' = "new by A-88, 2026-12-27; Approved in batch in Emacs on 2026-12-27";
+        }
+        dependency 'REQ-SRD-135:Parent:REQ-SYN-076' from 'REQ-SRD-135' to 'REQ-SYN-076';
+        dependency 'REQ-SRD-135:Verified by:TC-CON-031' from 'REQ-SRD-135' to 'TC-CON-031';
+        requirement def <'REQ-SRD-136'> ReqSrd136 {
+            doc /* The StructureReader shall read the value `Expression(...)` of an attribute as the formula of that attribute. */
+            attribute '@Title' = "Read a formula";
+            attribute 'Level' = "low";
+            attribute 'Subject' = "StructureReader"; // joined
+            attribute 'Group' = "Relation reading";
+            attribute 'Text' = "@doc";
+            attribute 'Rationale' = "IF-002 v12.";
+            attribute 'Parent' = "REQ-SYN-078";
+            attribute 'Priority' = "Must";
+            attribute 'Verification method' = "Test";
+            attribute 'Acceptance criterion' = "the scenario of the check passes with the stated values";
+            attribute 'Verified by' = "TC-CON-031";
+            attribute 'Binding' = "fixed";
+            attribute 'Status' = "Approved";
+            attribute 'History' = "new by A-88, 2026-12-27; Approved in batch in Emacs on 2026-12-27";
+        }
+        dependency 'REQ-SRD-136:Parent:REQ-SYN-078' from 'REQ-SRD-136' to 'REQ-SYN-078';
+        dependency 'REQ-SRD-136:Verified by:TC-CON-031' from 'REQ-SRD-136' to 'TC-CON-031';
+        requirement def <'REQ-SRD-137'> ReqSrd137 {
+            doc /* The StructureReader shall resolve each path in a formula from the part itself through the members that a part has or inherits, the member being the one that Python finds. */
+            attribute '@Title' = "Members in a formula";
+            attribute 'Level' = "low";
+            attribute 'Subject' = "StructureReader"; // joined
+            attribute 'Group' = "Relation reading";
+            attribute 'Text' = "@doc";
+            attribute 'Rationale' = "The rule of A-87.";
+            attribute 'Parent' = "REQ-SYN-076";
+            attribute 'Priority' = "Must";
+            attribute 'Verification method' = "Test";
+            attribute 'Acceptance criterion' = "the scenario of the check passes with the stated values";
+            attribute 'Verified by' = "TC-CON-032";
+            attribute 'Binding' = "fixed";
+            attribute 'Status' = "Approved";
+            attribute 'History' = "new by A-88, 2026-12-27; Approved in batch in Emacs on 2026-12-27";
+        }
+        dependency 'REQ-SRD-137:Parent:REQ-SYN-076' from 'REQ-SRD-137' to 'REQ-SYN-076';
+        dependency 'REQ-SRD-137:Verified by:TC-CON-032' from 'REQ-SRD-137' to 'TC-CON-032';
         //| ## Assumptions
         //|
         //| none
@@ -1971,5 +2173,9 @@ package Spec_snakeoil_nodes_N_2_reader_nodes_N_2_1_structure_reader {
         //| | REQ-SRD-110 | low | REQ-RDR-006 | StructureReader | – | – | TC-SRD-115 | Draft |
         //| | REQ-SRD-111 | low | REQ-RDR-006 | StructureReader | – | – | TC-SRD-116 | Draft |
         //| | REQ-SRD-126 | low | REQ-RDR-016 | StructureReader | – | – | TC-SRD-133 | Draft |
+        //| | REQ-SRD-127 | low | REQ-RDR-006 | StructureReader | – | – | TC-SRD-134 | Draft |
+        //| | REQ-SRD-128 | low | REQ-RDR-018 | StructureReader | – | – | – | Approved |
+        //| | REQ-SRD-129 | low | REQ-RDR-018 | StructureReader | – | – | – | Approved |
+        //| | REQ-SRD-130 | low | REQ-RDR-017 | StructureReader | – | – | – | Approved |
     }
 }

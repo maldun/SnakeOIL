@@ -1,0 +1,25 @@
+== error_shrinks
+  intro a x y ⟨ha, hx, hxa⟩
+  have hy : 2 * x * y = x * x + a := by simp only [y, next_guess]; grind
+  have key : (y*y - a) * (4*(x*x)) = (x*x - a)*(x*x - a) := by grind
+  have hxx : 0 < x * x := Rat.mul_pos hx hx
+  have h1 : (x*x - a)*(x*x - a) ≤ (x*x - a)*(x*x) := Rat.mul_le_mul_of_nonneg_left (by grind) (by grind)
+  have h2 : (y*y - a) * (4*(x*x)) ≤ ((x*x - a)/4) * (4*(x*x)) := by grind
+  exact Rat.le_of_mul_le_mul_right h2 (by grind)
+== stays_above
+  intro a x y ⟨ha, hx⟩
+  have hy : 2 * x * y = x * x + a := by simp only [y, next_guess]; grind
+  have hxx : 0 < x * x := Rat.mul_pos hx hx
+  have hi : 0 < x⁻¹ := Rat.inv_pos.mpr hx
+  have key : y*y - a = ((x*x - a)*x⁻¹/2)*((x*x - a)*x⁻¹/2) := by grind
+  constructor
+  · have : 0 < a * x⁻¹ := Rat.mul_pos ha hi
+    simp only [y, next_guess, Rat.div_def]; grind
+  · have sq : ∀ t : Rat, 0 ≤ t * t := by
+      intro t
+      rcases (Rat.le_total : 0 ≤ t ∨ t ≤ 0) with h | h
+      · exact Rat.mul_nonneg h h
+      · have := Rat.mul_nonneg (a := -t) (b := -t) (by grind) (by grind)
+        grind
+    have := sq ((x*x - a)*x⁻¹/2)
+    grind

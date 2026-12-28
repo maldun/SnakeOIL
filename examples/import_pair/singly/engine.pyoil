@@ -1,0 +1,21 @@
+# SPDX-License-Identifier: MPL-2.0
+"""An engine that other models can use."""
+
+from snakeoil import Part, attribute
+
+
+class Kilowatt(float):
+    """Power in kilowatts."""
+
+
+class Cylinder(Part):
+    """One cylinder of the engine."""
+
+    bore: attribute[float]
+
+
+class Engine(Part):
+    """Turns fuel into motion."""
+
+    power: attribute[Kilowatt]
+    first: Cylinder

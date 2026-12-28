@@ -188,3 +188,5 @@
 ## Joint amendments
 | ID | Requirement | Agreed by | Date |
 |---|---|---|---|
+| A-90 | REQ-SRD-093 (relative imports leave it; G-IMPORT.PAIR) | maldun | 2026-12-27 |
+| A-91 | REQ-SRD-093 (dotted modules leave it; G-IMPORT.PAIR) | maldun | 2026-12-27 |

@@ -1,0 +1,85 @@
+"""A goods lift in a warehouse."""
+
+from typing import Literal
+
+from snakeoil import (
+    Many, Part, Ref, State, StateMachine,
+    attribute, implies, on_entry, requirement, transition,
+)
+
+
+class Door(Part):
+    """Closes a floor."""
+
+    closed: attribute[bool]
+
+
+class Guard(Part):
+    """The person who watches the lift."""
+
+
+class Cabin(Part):
+    """Carries the goods, at most 500 kg."""
+
+    load: attribute[float] = 0.0
+    limit: attribute[float] = 800.0
+    speed: attribute[float]
+
+
+class Lift(Part):
+    """Moves goods between the floors."""
+
+    cabin: Cabin
+    doors: Many[Door, Literal[3], Literal[5]]
+    guard: Ref[Guard]
+    called: attribute[bool]
+    stuck: attribute[bool]
+
+
+def check_weight(load: float) -> bool:
+    """The lift refuses to move when it is too heavy."""
+    return load < 700.0
+
+
+class Travel(StateMachine):
+    """When the lift moves."""
+
+    subject = Lift
+
+    class Resting(State):
+        initial = True
+
+    class Moving(State):
+        """The lift is on its way."""
+
+        @on_entry
+        @staticmethod
+        def ring_bell(lift: Lift) -> None: ...
+
+    class Blocked(State):
+        """The lift hangs between two floors."""
+
+    @transition(Resting, Moving, trigger=lambda lift: lift.called)
+    @staticmethod
+    def depart(lift: Lift) -> bool:
+        return lift.cabin.load <= lift.cabin.limit
+
+    @transition(Moving, Blocked)
+    @staticmethod
+    def jam(lift: Lift) -> bool:
+        return lift.stuck
+
+
+@requirement(id="LIFT-1")
+class SlowWhenHeavy:
+    """A heavy cabin moves slowly."""
+
+    subject = Lift
+    constraint = lambda lift: implies(lift.cabin.load > 400.0, lift.cabin.speed <= 0.5)
+
+
+@requirement(id="LIFT-2")
+class SafeForPeople:
+    """Nobody can get hurt."""
+
+    subject = Lift

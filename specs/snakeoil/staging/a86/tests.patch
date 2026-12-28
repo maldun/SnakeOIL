@@ -1,0 +1,154 @@
+diff --git a/tests/acceptance/reference/test_connect_omg.py b/tests/acceptance/reference/test_connect_omg.py
+index 39f5609..c2f7dc2 100644
+--- a/tests/acceptance/reference/test_connect_omg.py
++++ b/tests/acceptance/reference/test_connect_omg.py
+@@ -9,7 +9,7 @@ import tomllib
+ from pathlib import Path
+ 
+ import pytest
+-from tests.helpers.connect_models import clean
++from tests.helpers.connect_models import line_of, problems, translate
+ 
+ ROOT = Path(__file__).resolve().parents[3]
+ ORIGINAL = (
+@@ -25,6 +25,15 @@ ENDS = [
+     ("transmission.shaftPort_a", "rearAxleAssembly.shaftPort_d"),
+ ]
+ 
++# The two interfaces of the model: the statement, its ends and their port definitions.
++WARNED = [
++    (
++        "engine_to_transmission = connect(",
++        (*ENDS[0], "DrivePwrPort", "ClutchPort"),
++    ),
++    ("driveshaft = connect(", (*ENDS[1], "ShaftPort_a", "ShaftPort_d")),
++]
++
+ # The parts and ports the four statements need, under the names of the original.
+ MODEL = """\
+ from snakeoil import Conjugate, Out, Part, Port, PortDef, bind, connect
+@@ -90,6 +99,7 @@ def original() -> str:
+ 
+ @pytest.mark.req("REQ-STR-044")
+ @pytest.mark.req("REQ-SYN-072")
++@pytest.mark.req("REQ-DGN-044")
+ def test_tc_con_025_the_statements_of_the_omg_example(tmp_path: Path) -> None:
+     """TC-CON-025: the two binds and the two interface ends are as in the original.
+ 
+@@ -102,10 +112,22 @@ def test_tc_con_025_the_statements_of_the_omg_example(tmp_path: Path) -> None:
+     assert [e for e in ENDS if f"connect {e[0]} to {e[1]}" not in text] == []
+ 
+     # When the model with the same parts and ports is translated
+-    result = clean(tmp_path, MODEL)
++    result = translate(tmp_path, MODEL)
+ 
+     # Then both binds are as in the original and both interfaces join the same ends
+-    written = [line.strip() for line in result.splitlines()]
++    assert result.text is not None, result.err
++    written = [line.strip() for line in result.text.splitlines()]
+     assert [s for s in written if s.startswith("bind ")] == list(reversed(BINDS))
+-    joined = re.findall(r"interface \w+ connect (\S+) to (\S+?);", result)
++    joined = re.findall(r"interface \w+ connect (\S+) to (\S+?);", result.text)
+     assert joined == ENDS
++
++    # And exit code 0 and exactly two warnings, one for each interface, naming its
++    # two definitions
++    assert result.code == 0, result.err
++    found = problems(result.err)
++    assert [(line, kind) for line, kind, _ in found] == [
++        (line_of(MODEL, statement), "warning") for statement, _ in WARNED
++    ]
++    for (_, _, message), (_, names) in zip(found, WARNED, strict=True):
++        for name in names:
++            assert re.search(rf"\b{re.escape(name)}\b", message), message
+diff --git a/tests/acceptance/translate/test_connect_problems.py b/tests/acceptance/translate/test_connect_problems.py
+index 36e39c8..8bb968f 100644
+--- a/tests/acceptance/translate/test_connect_problems.py
++++ b/tests/acceptance/translate/test_connect_problems.py
+@@ -518,3 +518,86 @@ def test_tc_con_027_two_different_direct_ports(tmp_path: Path, other: str) -> No
+         "a.r",
+         other,
+     )
++
++
++CONNECT = "link = connect(left.socket, right.socket)"
++
++
++def connected(left: str, right: str) -> str:
++    """`Box` connecting `left.socket: left` with `right.socket: right`.
++
++    Both `P` and `Q` are port definitions with one `Port[Out, float]`.
++    """
++    return (
++        HEADER
++        + PORT_P
++        + "class Q(PortDef):\n    signal: Port[Out, float]\n\n\n"
++        + f"class Left(Part):\n    socket: {left}\n\n\n"
++        + f"class Right(Part):\n    socket: {right}\n\n\n"
++        + "class Box(Part):\n    left: Left = Left()\n    right: Right = Right()\n"
++        + f"    {CONNECT}\n"
++    )
++
++
++@pytest.mark.req("REQ-DGN-043")
++@pytest.mark.parametrize(
++    "port", ["P", "Conjugate[P]"], ids=["neither conjugated", "both conjugated"]
++)
++def test_tc_con_028_two_ports_of_the_same_direction(tmp_path: Path, port: str) -> None:
++    """TC-CON-028: two ports of one definition and one direction are not connected.
++
++    Example: `connect(left.socket, right.socket)` with two ports `P`.
++    """
++    # Given two ports of the definition `P`, both or none conjugated; the good form
++    # has one of each
++    # When it is translated
++    # Then exit code 1, no output, and one error at that line naming both ends
++    check_fault(
++        tmp_path,
++        connected("P", "Conjugate[P]"),
++        connected(port, port),
++        CONNECT,
++        "left.socket",
++        "right.socket",
++    )
++
++
++@pytest.mark.req("REQ-DGN-043")
++def test_tc_con_028_one_conjugated_port(tmp_path: Path) -> None:
++    """TC-CON-028: a port and a conjugated port of one definition are connected.
++
++    Example: `connect(left.socket, right.socket)` with `P` and `Conjugate[P]`.
++    """
++    # Given two ports of the definition `P`, exactly one of them conjugated
++    # When it is translated
++    # Then exit code 0 and no message
++    clean(tmp_path, connected("P", "Conjugate[P]"))
++
++
++@pytest.mark.req("REQ-DGN-044")
++@pytest.mark.parametrize(
++    "other", ["Q", "Conjugate[Q]"], ids=["not conjugated", "conjugated"]
++)
++def test_tc_con_029_ports_of_different_definitions(tmp_path: Path, other: str) -> None:
++    """TC-CON-029: ports of two definitions are connected with one warning.
++
++    Example: `connect(left.socket, right.socket)` with `P` and `Q`.
++    """
++    # Given a port of the definition `P` and a port of the definition `Q`
++    source = connected("P", other)
++
++    # When it is translated
++    result = translate(tmp_path, source)
++
++    # Then exit code 0, the interface, and one warning at that line naming both
++    # ends, `P` and `Q`
++    assert result.code == 0, result.err
++    ((line, kind, message),) = problems(result.err)
++    assert (line, kind) == (line_of(source, CONNECT), "warning")
++    assert "left.socket" in message
++    assert "right.socket" in message
++    assert re.search(r"\bP\b", message)
++    assert re.search(r"\bQ\b", message)
++    assert result.text is not None
++    joined = re.findall(r"interface \w+ connect (\S+) to (\S+?);", result.text)
++    assert joined == [("left.socket", "right.socket")]

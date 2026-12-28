@@ -1,0 +1,18 @@
+{
+ "task": "one_step_shrinks",
+ "seed": 1,
+ "log": [
+  {
+   "round": 1,
+   "verdict": "does not compile: type mismatch\n  hx2_pos\nhas type\n  x * x > 0 : Prop\nbut is expected to have type\n  x ^ 2 > 0 : Prop\n  at the line: have hx2_pos' : x^2 > 0 := hx2_pos",
+   "seconds": 56,
+   "info": "3121 tokens, ended by stop, its format"
+  },
+  {
+   "round": 2,
+   "verdict": "PROVED",
+   "seconds": 132,
+   "info": "3754 tokens, ended by stop, its format"
+  }
+ ]
+}

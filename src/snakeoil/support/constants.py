@@ -180,9 +180,37 @@ PRODUCT: Final = 8
 UNARY: Final = 9
 ATOM: Final = 10
 
+# the level of each operator of a comparison, a boolean or an arithmetic operation
+OPERATOR_LEVELS: Final = MappingProxyType(
+    {
+        "or": OR,
+        "and": AND,
+        "==": EQUALITY,
+        "!=": EQUALITY,
+        "<": ORDER,
+        "<=": ORDER,
+        ">=": ORDER,
+        ">": ORDER,
+        "+": SUM,
+        "-": SUM,
+        "*": PRODUCT,
+        "/": PRODUCT,
+    }
+)
+
 LIBRARY_PACKAGES: Final = MappingProxyType(
     {
         "isq": "ISQ",
         "scalar_values": "ScalarValues",
     }
 )
+
+# a plain model made by the overlay is `<module>.pure.pyoil`
+PURE: Final = ".pure"
+
+# the head of a plain model made by the overlay, and its fingerprints (rules 5 and 6)
+HEADER_START: Final = "# Made by the SnakeOIL overlay from "
+INPUT_LINE: Final = "# overlay-input: "  # then fingerprint and name of one file read
+BODY_LINE: Final = "# overlay-body: "  # then the fingerprint of what follows
+LISTING: Final = "."  # the name under which the folder's own list of files is noted
+DIGEST_LENGTH: Final = 32

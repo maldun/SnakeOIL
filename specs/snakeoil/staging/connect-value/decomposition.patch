@@ -1,0 +1,10 @@
+--- a/specs/snakeoil/decomposition.yaml	2026-12-25 17:38:56.522441272 +0100
++++ b/specs/snakeoil/decomposition.yaml	2026-12-25 17:38:56.525416995 +0100
+@@ -97,6 +97,7 @@
+     - src/snakeoil/reader/actions.py
+     - src/snakeoil/reader/packages.py
+     - src/snakeoil/reader/derivations.py
++    - src/snakeoil/reader/connections.py
+     folder: specs/snakeoil/nodes/N-2-reader/nodes/N-2.1-structure-reader
+     status: Planned
+     children: []

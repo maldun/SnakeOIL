@@ -76,6 +76,164 @@ SnakeOIL is a translator from a Python-like model language (`.pyoil` files) to S
 - Status: Approved
 - History: Approved in batch in Emacs on 2026-12-20
 
+### HR-005 – Forms for equal and related values
+- Kind: design
+- Parent: FR-1, FR-3
+- Text: The language shall state equal and related values with `bind(a, b)`, with a value at an attribute declaration, and with `assert_constraint(formula)`.
+- Rationale: Decided by maldun (2026-12-24, 2026-12-25). `bind` takes two values or two ports. One formula per `assert_constraint`, written as a lambda or in the longer form of G-BEHAVIOR.DEMAND; it is planned after DEMAND is merged (maldun, 2026-12-25). An own port that is handed on to nothing is not reported (maldun, 2026-12-25).
+- Status: Approved
+- History: Approved in batch in Emacs on 2026-12-25
+
+### HR-006 – How an end is named
+- Kind: rule
+- Parent: FR-3
+- Text: The translator shall accept as an end a member of a part (`motor.speed`), an own port by its name, or the class (`Motor.speed`) if exactly one member has that class.
+- Rationale: Question 1 of G-CONNECT (2026-12-25). The same rule for `bind` and for `connect` to a port of a reused part.
+- Status: Approved
+- History: Approved in batch in Emacs on 2026-12-25
+
+### HR-007 – A member named in a connection has a value
+- Kind: rule
+- Parent: FR-1
+- Text: The core shall require a value of its own class for every member or own port that a connecting form names by its member name.
+- Rationale: Decided by maldun (2026-12-25, question 10 of G-CONNECT): `motor: Motor = Motor()`, likewise `reader: Conjugate[SnakeOILPort] = SnakeOILPort()`. Without it ruff, pyright and ty report the name as undefined (tried 2026-12-25; with it ruff, mypy --strict, pyright and ty report nothing). Run as ordinary Python, the language library must also give the object the named attribute. The class form needs no value. The overlay is to add a missing value by itself; that belongs to G-OVERLAY.
+- Status: Approved
+- History: Approved in batch in Emacs on 2026-12-25
+
+### HR-008 – Faults in connections stop the run
+- Kind: rule
+- Parent: FR-13, NFR-3
+- Text: The translator shall stop, naming file, line and name, for an end that does not exist, ends whose types do not fit, an ambiguous class, a port handed on to the opposite direction, and a missing value.
+- Rationale: Question 3 of G-CONNECT and OC-4 of G-CONNECT.VALUE. The pilot accepts several of these (tried 2026-12-24 and 2026-12-25), so the translator checks them.
+- Status: Approved
+- History: Approved in batch in Emacs on 2026-12-25
+
+### HR-009 – Measure: the result of the connecting forms
+- Kind: measure
+- Parent: FR-2, FR-3
+- Text: Each connecting form of an example model shall appear in the result as the expected SysML v2 statement, accepted by the reference tooling.
+- Rationale: Golden files say what the meaning is; the pilot says that it is valid SysML.
+- Method: One example model per form (variant 1, variant 2, `bind` between ports, `connect` to a port of a reused part; variant 3 after DEMAND); translate, compare with the golden file, run the pilot.
+- Metric: Every model equal to its golden file; pilot reports 0 errors and 0 warnings.
+- Reference: Pinned pilot release 2026-09.1; examples in the repository.
+- Status: Approved
+- History: Approved in batch in Emacs on 2026-12-25
+
+### HR-010 – Measure: faults in connections
+- Kind: measure
+- Parent: FR-13, NFR-3
+- Text: Each fault of HR-008 shall stop the run with a message that names its place.
+- Rationale: One faulty model per fault makes the list checkable.
+- Method: One faulty model per fault of HR-008, translated by the command.
+- Metric: All of them: exit code not 0, the message names file, line and name, 0 output files.
+- Reference: Python 3.12; fixtures in the tests.
+- Status: Approved
+- History: Approved in batch in Emacs on 2026-12-25
+
+### HR-011 – Measure: ordinary tools
+- Kind: measure
+- Parent: FR-1, FR-24
+- Text: The example models with the connecting forms shall pass the ordinary tools and run as ordinary programs.
+- Rationale: OC-5 of G-CONNECT.VALUE, without an exception (question 10).
+- Method: The models of HR-009, each run by Python and checked by ruff, mypy --strict, pyright and ty.
+- Metric: 0 findings of the four checkers and no exception when run.
+- Reference: Versions of `requirements-dev.lock`; the project's `ruff.toml`.
+- Status: Approved
+- History: Approved in batch in Emacs on 2026-12-25
+
+### HR-012 – Measure: statements of the public examples
+- Kind: measure
+- Parent: FR-10
+- Text: The chosen statements of two OMG examples, written in the language, shall state the same as the originals.
+- Rationale: An excerpt is enough (maldun, 2026-12-25); the whole files need forms outside this goal.
+- Method: The asserted relation and the declared value of `Derivation Constraints`, and the `bind` and `connect` lines of `2a-Parts Interconnection`, written in the language and compared with the originals statement by statement.
+- Metric: 0 differences in the chosen statements.
+- Reference: `third_party/omg-examples`, release 2026-09.1, fetched, not committed.
+- Status: Approved
+- History: Approved in batch in Emacs on 2026-12-25
+
+### HR-013 – Form of an import between model files
+- Kind: design
+- Parent: FR-14
+- Text: The language shall take definitions of another model file with `from <module> import <name>`, where the module is the file name without its ending.
+- Rationale: Python's own form (tried in round 04). Part classes, attribute definitions, port definitions and unit types can be imported; other kinds are refused until a later goal (R-15). `import *`, `as`, dotted and relative imports are wanted and come with later goals (maldun, 2026-12-27); until then they are an error that says so (OQ-7, OQ-17). Names through a module belong to G-OVERLAY.PLAIN.
+- Status: Approved
+- History: Approved in batch in Emacs on 2026-12-27
+
+### HR-014 – One result per file, with visible origin
+- Kind: design
+- Parent: FR-14
+- Text: The translator shall write one SysML v2 package per model file and shall name an imported definition by a private import from the package of its file.
+- Rationale: The origin stays visible and nothing is copied. With `-o` the results of the imported files go beside the named one (agreed by maldun, 2026-12-22).
+- Status: Approved
+- History: Approved in batch in Emacs on 2026-12-27
+
+### HR-015 – Where imported files are found
+- Kind: rule
+- Parent: FR-17
+- Text: The translator shall look for an imported model file only in the folder of the translated file.
+- Rationale: Search folders come with G-IMPORT.PACKAGES.
+- Status: Approved
+- History: Approved in batch in Emacs on 2026-12-27
+
+### HR-016 – Faults of imports stop the run
+- Kind: rule
+- Parent: FR-19
+- Text: The translator shall stop, naming file, line, reason and the chain of importing files, for a missing file, a missing name, a cycle, and a file name that is no module name.
+- Rationale: The messages of round 04 were read one by one by maldun. An import of a module of Python itself (`import os`) stays a warning (REQ-SRD-093, TC-SYN-002) until G-OVERLAY.PLAIN (maldun, 2026-12-27).
+- Status: Approved
+- History: Approved in batch in Emacs on 2026-12-27
+
+### HR-017 – A name means what its own file means
+- Kind: rule
+- Parent: FR-14
+- Text: The translator shall look up every definition together with the file it comes from.
+- Rationale: FB-01: `redefines` still compares bare names, so with two classes of the same name a wrong model is accepted and a valid one refused.
+- Status: Approved
+- History: Approved in batch in Emacs on 2026-12-27
+
+### HR-018 – Reference check of files that belong together
+- Kind: dependency
+- Parent: FR-14
+- Text: The reference-check part shall check files that import each other in one session of the pilot implementation, every file after those it imports.
+- Rationale: R-14: the pilot rejects the car alone and accepts both in this order (round 04).
+- Depends on: DEP-5, DEP-6
+- Status: Approved
+- History: Approved in batch in Emacs on 2026-12-27
+
+### HR-019 – Measure: the pair of files
+- Kind: measure
+- Parent: FR-14
+- Text: The engine and car example, and an example with definitions of the same name in two files, shall give the expected results.
+- Rationale: Golden files say what the meaning is; the pilot says that it is valid SysML.
+- Method: Translate each example, compare every result with its golden file, check the results together with the pilot.
+- Metric: Every result equal to its golden file; the pilot reports 0 errors.
+- Reference: Pinned pilot release 2026-09.1; examples in the repository.
+- Status: Approved
+- History: Approved in batch in Emacs on 2026-12-27
+
+### HR-020 – Measure: faults of imports
+- Kind: measure
+- Parent: FR-17, FR-19
+- Text: Each fault of HR-016, and an engine that lies in another folder, shall stop the run with a message that names its place.
+- Rationale: One faulty set per fault makes the list checkable.
+- Method: One faulty set of files per fault, also one step further down the chain, translated by the command. The file in the other folder is no valid Python, so reading it would show.
+- Metric: All of them: exit code not 0; the message names file, line, reason and chain; 0 output files.
+- Reference: Python 3.12; fixtures in the tests.
+- Status: Approved
+- History: Approved in batch in Emacs on 2026-12-27
+
+### HR-021 – Measure: same results everywhere
+- Kind: measure
+- Parent: NFR-8
+- Text: The results of the example pair shall not depend on the folder or the machine.
+- Rationale: Two folders are cheap to check always. A second machine was not tried in round 04.
+- Method: Translate copies of the pair in two folders with different names, and once in the development container; compare the files.
+- Metric: 0 bytes differ.
+- Reference: Host and development container, Python 3.12.
+- Status: Approved
+- History: Approved in batch in Emacs on 2026-12-27
+
 No hard performance bound: owner decision 2026-11-16. Translation time is detailed in the node requirements of the reader and writer.
 
 ## 4. Split proposal

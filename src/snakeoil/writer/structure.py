@@ -18,8 +18,10 @@ from snakeoil.model import (
     ActionDef,
     ActionMember,
     ActionUsage,
+    AssertConstraint,
     AttributeDef,
     AttributeType,
+    Binding,
     Interface,
     Member,
     NestedAction,
@@ -38,6 +40,7 @@ from snakeoil.model import (
     UsageContext,
 )
 from snakeoil.support.names import literal, quote, written
+from snakeoil.support.rendering import render
 from snakeoil.support.writer_constants import IMPORT_LINE, INDENT, SCALAR_TYPES
 from snakeoil.writer.actions import (
     action_block,
@@ -112,9 +115,9 @@ def port_definition(owner: str, port: PortDecl | SignaturePort) -> list[str]:
 
 
 def member_name(member: Member) -> str:
-    if isinstance(member, Perform):
-        return ""  # a perform has no name
-    return member.name
+    if isinstance(member, Perform | Binding):
+        return ""  # a perform and a binding have no name
+    return member.name or ""  # nor has a relation that is not named
 
 
 def attribute_definition(definition: AttributeType) -> list[str]:
@@ -168,11 +171,37 @@ def _interface_lines(member: Interface, pad: str, name: str) -> list[str]:
     ]
 
 
+def _binding_line(binding: Binding, pad: str) -> str:
+    """`bind a = b;` with quoted names (REQ-SWR-068)."""
+    first, second = (
+        ".".join(quote(name) for name in end if name is not None)
+        for end in binding.ends
+    )
+    return f"{pad}bind {first} = {second};"
+
+
+def _relation_lines(relation: AssertConstraint, pad: str) -> list[str]:
+    """`assert constraint name { formula }`, on several lines with a documentation.
+
+    Requirements: REQ-SWR-070, REQ-SWR-049.
+    """
+    name = "" if relation.name is None else f"{quote(relation.name)} "
+    head, formula = f"{pad}assert constraint {name}{{", render(relation.formula, "")
+    if not relation.doc:
+        return [f"{head} {formula} }}"]
+    inside = pad + INDENT
+    return [head, *doc_block(relation.doc, inside), f"{inside}{formula}", f"{pad}}}"]
+
+
 def member_lines(owner: str, member: Member, depth: int = 2) -> list[str]:
     """The lines of one member; nested parts recurse one step deeper."""
     if isinstance(member, Perform):
         return perform_lines(member, INDENT * depth)
     pad = INDENT * depth
+    if isinstance(member, Binding):
+        return [_binding_line(member, pad)]
+    if isinstance(member, AssertConstraint):
+        return _relation_lines(member, pad)
     name = quote(member.name)
     if isinstance(member, NestedPart):
         return _nested_part_lines(owner, member, pad, depth)
@@ -189,11 +218,19 @@ def _usage_text(name: str, member: PortUsage | AttributeDef | PartUsage) -> str:
         tilde = "~" if member.conjugated else ""
         return f"port {name} : {tilde}{quote(member.type)}"
     if isinstance(member, AttributeDef):
-        text = f"attribute {name} : {sysml_type(member.type)}"
-        if member.default is not None:
-            text += f" = {literal(member.default)}"
-        return text
+        return f"attribute {name} : {sysml_type(member.type)}{_value_text(member)}"
     return part_usage(name, member)
+
+
+def _value_text(attribute: AttributeDef) -> str:
+    """` = ...` of an attribute with a default, a bound end or a formula."""
+    if attribute.formula is not None:
+        return f" = {render(attribute.formula, '')}"  # REQ-SWR-071
+    if attribute.bound is not None:
+        return f" = {'.'.join(quote(name) for name in attribute.bound)}"
+    if attribute.default is not None:
+        return f" = {literal(attribute.default)}"
+    return ""
 
 
 def multiplicity(usage: PartUsage) -> str:
@@ -251,7 +288,7 @@ class _Collisions:
         problem = Problem(self.file, line, 1, names[1], "error", message)
         self.diagnostics.report(problem)
 
-    def find(self) -> None:
+    def find(self, requirements: RequirementModel | None) -> None:
         """Check package definitions, members of each part and features of ports."""
         ports = [
             (port_definition_name(owner, m), f"{owner}.{m.name}", m.line)
@@ -262,7 +299,7 @@ class _Collisions:
             for c in self.model.contexts
             for owner, m in generated_ports(c.name, part_members(c))
         ]
-        self.within(
+        package = (
             [(u.name, u.name, u.line) for u in self.model.unit_types]
             + [(a.name, a.name, a.line) for a in self.model.attribute_types]
             + [(d.name, d.name, d.line) for d in self.model.port_defs]
@@ -272,9 +309,10 @@ class _Collisions:
             + [(m.name, m.name, m.line) for m in self.model.state_machines]
             + [(a.name, a.name, a.line) for a in self.model.aliases]
             + self.derivation_names()
-            + ports,
-            "the package",
+            + ports
         )
+        self.within(package, "the package")
+        self.requirement_names(package, requirements)
         for definition in self.model.port_defs:
             self.within(
                 [
@@ -356,7 +394,7 @@ class _Collisions:
             [
                 (member_name(m), source_label(owner, m), m.line)
                 for m in members
-                if not isinstance(m, Perform)
+                if not isinstance(m, Perform | Binding) and m.name is not None
             ],
             where,
         )
@@ -395,6 +433,24 @@ class _Collisions:
         problem = Problem(self.file, member.line, 1, member.name, "error", message)
         self.diagnostics.report(problem)
 
+    def requirement_names(
+        self,
+        package: list[tuple[str, str, int]],
+        requirements: RequirementModel | None,
+    ) -> None:
+        """Requirement definitions against each other and the other definitions.
+
+        The error names the line of the later one, whichever kind it is.
+        """
+        taken = {sysml_name: (name, line) for sysml_name, name, line in package}
+        for requirement in requirements.requirements if requirements else []:
+            here = (requirement.name, requirement.line)
+            other = taken.setdefault(requirement.name, here)
+            if other is not here:
+                first, second = sorted((other, here), key=lambda item: item[1])
+                names = (first[0], second[0])
+                self.error(second[1], names, "the package", requirement.name)
+
     def within(self, items: list[tuple[str, str, int]], where: str) -> None:
         first: dict[str, tuple[str, int]] = {}
         for sysml_name, source_name, line in items:
@@ -413,6 +469,8 @@ def _action_member_name(member: ActionMember) -> str:
 def source_label(owner: str, member: Member) -> str:
     """How a member is named in a collision message; interfaces say so."""
     suffix = " (interface)" if isinstance(member, Interface) else ""
+    if isinstance(member, Binding):
+        return f"{owner}.bind"
     name = "perform" if isinstance(member, Perform) else member.name
     return f"{owner}.{name}{suffix}"
 
@@ -420,7 +478,7 @@ def source_label(owner: str, member: Member) -> str:
 def check_reserved(members: list[Member], diagnostics: Diagnostics, file: str) -> None:
     """Warn for member names the SysML libraries use, also in nested parts (REQ-SWR-012)."""
     for member in members:
-        if not isinstance(member, Perform):
+        if not isinstance(member, Perform | Binding) and member.name is not None:
             diagnostics.check_name(member.name, file, member.line, 1)
         if isinstance(member, NestedPart):
             check_reserved(member.members, diagnostics, file)
@@ -590,7 +648,7 @@ def write_structure(
     name problems are reported with; without it the module name plus `.pyoil`.
     """
     file = file or f"{model.module}.pyoil"
-    _Collisions(model, diagnostics, file).find()
+    _Collisions(model, diagnostics, file).find(requirements)
     report_hidden(model, _SPELLING, diagnostics, file)
     placed = placed_definitions(model, fragments, diagnostics, file)
     placed += placed_others(model, fragments, requirements, diagnostics, file)

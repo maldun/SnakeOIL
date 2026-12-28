@@ -1,0 +1,33 @@
+"""The button in the form maldun wants (2026-12-27).
+
+It runs in Python and mypy accepts it. It does not translate yet: neither the core nor
+the overlay knows `__init__`, a requirement as a method, or a part made with values.
+What translates today is in `button.pyoil`, the reasons are in
+`user-interface-notes.md`.
+"""
+
+from snakeoil import Part, attribute, requirement
+
+# --- ui_elements.pyoil -------------------------------------------------------------
+
+
+class Button(Part):
+    """A button that knows its own limits."""
+
+    x: attribute[int]
+    lower_x: attribute[int]
+    upper_x: attribute[int]
+
+    def __init__(self, lower_x: int = 312, upper_x: int = 328) -> None:
+        self.lower_x = lower_x
+        self.upper_x = upper_x
+
+    @requirement(id="BTN-1")
+    def place_x(self) -> bool:
+        """The button is within its limits."""
+        return self.lower_x <= self.x <= self.upper_x
+
+
+# --- ui.pyoil: from ui_elements import Button ----------------------------------------
+
+save = Button(lower_x=100, upper_x=116)

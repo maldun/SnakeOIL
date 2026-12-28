@@ -137,7 +137,7 @@
 | TC-RQR-026 | REQ-RQR-026 | unit | 1 | two requirement decorators on one class are an error | as in the scenario | exact (stage 1) |
 | TC-RQR-027 | REQ-RQR-027 | unit | 1 | an extra decorator or async on the constraint function is an error | as in the scenario | exact (stage 1) |
 | TC-RQR-028 | REQ-RQR-028 | unit | 1 | problems of requirement classes come in line order, nested classes included | as in the scenario | exact (stage 1) |
-| TC-RQR-029 | REQ-RQR-029 | unit | 1 | a decorator in an unknown requirement form is an error | as in the scenario | exact (stage 1) |
+| TC-RQR-029 | REQ-RQR-029 | unit | 1 | a decorator in an unknown requirement form, on a class or a function, is an error | as in the scenario | exact (stage 1) |
 | TC-RQR-030 | REQ-RQR-017 | unit | 1 | every class with a requirement decorator reserves its id | as in the scenario | exact (stage 1) |
 | TC-RQR-031 | REQ-RQR-001, REQ-RQR-026 | unit | 1 | the attribute form is a requirement decorator and counts for REQ-RQR-026 | as in the scenario | exact (stage 1) |
 | TC-RQT-001 | REQ-RQT-001 | component | 1 | the example gives three requirement definitions with id and name | as in the scenario | exact (stage 1) |
@@ -185,7 +185,7 @@
 | TC-SRD-025 | REQ-SRD-024 | unit | 1 | `a, b = connect(...)` and `snakeoil.connect(...)` in a part | one error each; the second names connect | exact (stage 1) |
 | TC-SRD-026 | REQ-SRD-025 | unit | 1 | `echo = connect(A.p, A.p)` | one warning at the line; the interface is written | exact (stage 1) |
 | TC-SRD-027 | REQ-SRD-026 | unit | 1 | `x = connect(...)` at the top level | one error naming x | exact (stage 1) |
-| TC-SRD-028 | REQ-SRD-027 | unit | 1 | `y = 5`, `print("hi")` and a function at the top level | warnings for the first two, none for the function | exact (stage 1) |
+| TC-SRD-028 | REQ-SRD-027 | unit | 1 | `y = 5`, `print("hi")` and a function without a mark at the top level | a warning for each of the three | exact (stage 1) |
 | TC-SRD-029 | REQ-SRD-028 | unit | 1 | `a: Port[Out, float] = 1.0` in a port definition | one error naming a | exact (stage 1) |
 | TC-SRD-030 | REQ-SRD-029, REQ-SRD-030 | unit | 1 | a module-level `class IlluminateRegion(Action)` with the nested classes `SendOnOffCmd(Action)` and `ProduceDirectedLight(Action)` | one action definition with two nested action usages sendOnOffCmd and produceDirectedLight, in source order | exact (stage 1) |
 | TC-SRD-031 | REQ-SRD-031 | unit | 1 | nested actions with `on_off_cmd: Param[Out, OnOffCmd]`, `on_off_cmd: In` and `light: Param[Out, Light]` | three parameters: out typed OnOffCmd, in untyped, out typed Light | exact (stage 1) |
@@ -326,7 +326,7 @@
 | TC-SRD-094 | REQ-SRD-078 | unit | 1 | an alias whose target is an alias | two aliases, no problem | exact (stage 1) |
 | TC-SRD-095 | REQ-SRD-089 | unit | 1 | a late string in a part and a second module string | two warnings with the lines | exact (stage 1) |
 | TC-SRD-096 | REQ-SRD-090 | unit | 1 | two docs about one alias | one warning, the later text kept | exact (stage 1) |
-| TC-SRD-097 | REQ-SRD-093 | unit | 1 | imports of `__future__`, typing, os and a relative import | two warnings (os, relative) | exact (stage 1) |
+| TC-SRD-097 | REQ-SRD-093 | unit | 1 | imports of `__future__`, typing and os | one warning (os) | exact (stage 1) |
 | TC-SRD-098 | REQ-SRD-079 | unit | 1 | an alias target with two dots | one error naming Bad | exact (stage 1) |
 | TC-SRD-099 | REQ-SRD-080 | unit | 1 | docstrings on a unit type, nested part, action, nested action, state machine and state | each is the documentation of its element; a state without one has none | exact (stage 1) |
 | TC-WRT-010 | REQ-WRT-010 | component | 1 | the structure models of training 01 (built by hand as stand-ins for the reader) | each text equals the golden text of TC-TRN-008 byte for byte | exact (stage 1) |
@@ -401,11 +401,12 @@
 | TC-SRD-131 | REQ-SRD-101 | unit | 1 | a class with nested parts, ports, performs, a typed member and a connect with perform, once marked usage and once not | the context members equal the members of the part class; no problem | exact (stage 1) |
 | TC-SRD-132 | REQ-SRD-101 | unit | 1 | a context with a satisfy, a nested part and a reference in this order | three members in source order; no problem | exact (stage 1) |
 | TC-SRD-133 | REQ-SRD-126 | unit | 1 | a nested part and a satisfy of one name, and a typed member beside a reference of its name | one error each, naming the name | exact (stage 1) |
-| TC-RQR-032 | REQ-RQR-030 | unit | 1 | requirement classes with, one each: a second static method `upper`, `constraint2 = lambda ...`, `priority = 3`, the misspelled `constrant = lambda ...`, `constraint: object = ...`, `class Extra(Part)`, `import os`; counter cases: docstring with `pass` and `...`; a nested requirement class | one error each at the line of the statement, naming the class and the statement; no error for the first counter case; exactly one error for the nested requirement class | exact (stage 1) |
-| TC-RQR-033 | REQ-RQR-031 | unit | 1 | a requirement class marked `@final`; counter case: the form `@snakeoil.requirement` alone | one error at the line of `@final` naming class and `final`; no error for the counter case | exact (stage 1) |
+| TC-SRD-134 | REQ-SRD-127 | unit | 1 | six top-level functions that take a state machine or a part (also `async`, the type as text, keyword-only, two at once); three helpers without such a parameter | one error naming the function at its line for each of the six; only the no-mark warning for the helpers | exact (stage 1) |
+| TC-RQR-032 | REQ-RQR-030 | unit | 1 | requirement classes with, one each: a second static method `upper`, `constraint2 = lambda ...`, `x = len("a")`, the misspelled `constrant = lambda ...`, `constraint: object = ...`, `class Extra(Part)`, `import os`; counter cases: docstring with `pass` and `...`; a nested requirement class | one error each at the line of the statement, naming the class and the statement (for `x = len("a")` the error names the value `x`, as REQ-RQR-056 asks); no error for the first counter case; exactly one error for the nested requirement class | exact (stage 1) |
+| TC-RQR-033 | REQ-RQR-031 | unit | 1 | a requirement class marked `@final`; a requirement function that also has `@unsafe`, `@private`, `@abstract` or a second `@requirement`; counter cases: the form `@snakeoil.requirement` alone, and a function with its requirement decorator only | one error each at the line of the extra decorator, naming the class or function and the decorator; no error for the counter cases | exact (stage 1) |
 | TC-RQR-034 | REQ-RQR-032 | unit | 1 | a requirement class with `metaclass=type` | one error at the line of the class naming it and `metaclass` | exact (stage 1) |
 | TC-RQR-035 | REQ-RQR-033 | unit | 1 | a requirement class with a string after its constraint | one warning at the line of the string and no error | exact (stage 1) |
-| TC-RQR-036 | REQ-RQR-034 | unit | 1 | `@requirement(id='X', note='y')` | one error naming the argument `note` | exact (stage 1) |
+| TC-RQR-036 | REQ-RQR-034 | unit | 1 | `@requirement(id='X', note='y')` on a class, and `@requirement(id='X', foo=1)` on a function | one error each, naming the argument `note` or `foo` | exact (stage 1) |
 | TC-RQR-037 | REQ-RQR-035 | unit | 1 | `def constraint` with a default, with `-> int`, with `-> None`, with a parameter annotated `int` | one error each, naming the method | exact (stage 1) |
 | TC-TRN-011 | REQ-SRD-112, REQ-SRD-113, REQ-RQR-030 | component | 1 | a model with a requirement class that has a second static method, a state inside a state and a machine method without `@transition` | exit code 1, nothing written, one error for each of the three with file and line | exact (stage 1) |
 | TC-TRN-012 | REQ-STR-041 | component | 1 | the model of TC-SRD-131 as a file | exit code 0, nothing reported, `part context {` with `part user {` inside, no `part def Context` | exact (stage 1) |
@@ -498,6 +499,153 @@
 | TC-INT-013 | IF-002, IF-003 | integration | 1 | N-3 step 1: real structure writer: the structure stand-in of the thermostat | the text equals the expected file of the thermostat structure | exact (stage 1) |
 | TC-INT-014 | IF-006, IF-008 | integration | 1 | N-3 step 2: real requirement writer: the requirement stand-in and its structure model | the requirement definitions come after the part definitions, as the blocks of the requirement writer, and each requirement prose gives a warning | exact (stage 1) |
 | TC-INT-015 | IF-007, IF-008, REQ-WRT-003 | integration | 3 | N-3 step 3: real behavior writer: the Snake structure model with the behavior stand-in's machines | the text equals the expected file of the Snake model; the pilot accepts it | verdict (stage 1 and 3) |
+| TC-CON-001 | REQ-SYN-065, REQ-LIB-041 | end-to-end | 1 | the drive: `Motor` with `speed: attribute[float]`, `Gearbox` with `input_speed: attribute[float]`, `Bound` with `motor: Motor = Motor()`, `gearbox: Gearbox = Gearbox()` and `bind(motor.speed, gearbox.input_speed)` | exit code 0 and no message; `Bound` holds one binding of the two speeds | exact (stage 1) |
+| TC-CON-002 | REQ-SYN-066 | end-to-end | 1 | the drive, and `Shown` with `motor: Motor = Motor()` and `shown_speed: attribute[float] = motor.speed` | exit code 0 and no message; `shown_speed` is an attribute that equals `motor.speed` | exact (stage 1) |
+| TC-CON-003 | REQ-SYN-067, REQ-SRD-133 | component | 1 | a part with `motor: Motor = Motor()` before the `bind`; variants: the member declared after the statement, a `Ref[Motor]` member, a `Many[Motor]` member, and `speed` inherited from a general type of `Motor` | the member before the statement and the inherited `speed` give an end with the member name; the three other variants give one error each, naming the end and its line | exact (stage 1) |
+| TC-CON-004 | REQ-SYN-068 | end-to-end | 1 | the drive with one `motor: Motor` without a value and `bind(Motor.speed, gearbox.input_speed)` | exit code 0 and no message; the binding names `motor` | exact (stage 1) |
+| TC-CON-005 | REQ-SYN-069 | end-to-end | 1 | `Box` with `reader: Conjugate[P] = P()`, `inner: Inner = Inner()` with `pipe: Conjugate[P]`, and `bind(reader, inner.pipe)`; a variant with `connect(reader, inner.pipe)`; a variant with `bind(own_speed, motor.speed)` for an own attribute | the first gives `bind reader = inner.pipe;`; the two variants end with exit code 1 and an error naming the end | exact (stage 1) |
+| TC-CON-006 | REQ-SYN-070 | end-to-end | 1 | two models that differ only in `motor: Motor = Motor()` and `motor: Motor`, with no connection | the two results are the same, without a message | exact (stage 1) |
+| TC-CON-007 | REQ-SYN-071 | end-to-end | 1 | two models that differ only in `reader: Conjugate[P] = P()` and `reader: Conjugate[P]` (also a port without `Conjugate`), with no connection | the two results are the same, without a message | exact (stage 1) |
+| TC-CON-008 | REQ-SYN-072 | end-to-end | 1 | `VerificationSkill` defined on its own with port `reader`, used twice as `verifier: VerificationSkill = VerificationSkill()` and `second: ...`; nested part `ExploreSkill` with port `out_code`; `check = connect(ExploreSkill.out_code, verifier.reader)` | exit code 0; the result holds `interface check connect ExploreSkill.out_code to verifier.reader;` and no connection to `second` | exact (stage 1) |
+| TC-CON-009 | REQ-SYN-073, REQ-LIB-042 | unit | 1 | the models of TC-CON-001, 002, 005 and 008 | no exception | exact (stage 1) |
+| TC-CON-010 | REQ-SYN-074 | component | 2 | the models of TC-CON-001, 002, 005 and 008 | no finding | exact (stage 2) |
+| TC-CON-011 | REQ-STR-044, REQ-SRD-131, REQ-SWR-068 | end-to-end | 1 | the drive of TC-CON-001, with a second `bind` of two ports after the first | `part def Bound` holds `bind motor.speed = gearbox.input_speed;` and then the second `bind`, in source order, names as written | exact (stage 1) |
+| TC-CON-012 | REQ-STR-045, REQ-SRD-132, REQ-SWR-069 | end-to-end | 1 | the model of TC-CON-002 | `part def Shown` holds `attribute shown_speed : Real = motor.speed;` | exact (stage 1) |
+| TC-CON-013 | REQ-STR-046 | end-to-end | 1 | `bind(Motor.speed, Gearbox.input_speed)`, `shown_speed: attribute[float] = Motor.speed` and `connect(ExploreSkill.out_code, VerificationSkill.reader)`, each class held by one member | the result names `motor.speed`, `gearbox.input_speed` and `verifier.reader`; `ExploreSkill`, a nested part, keeps its name | exact (stage 1) |
+| TC-CON-014 | REQ-DGN-031 | end-to-end | 1 | the drive with `bind(motor.sped, gearbox.input_speed)`; variants with `engine.speed`, an unknown own port, and a value `= motor.sped` | the run ends with exit code 1, writes no output, and reports one error naming the end and its line | exact (stage 1) |
+| TC-CON-015 | REQ-DGN-032 | end-to-end | 1 | `left: Motor = Motor()`, `right: Motor = Motor()` and `bind(Motor.speed, gearbox.input_speed)` | the run ends with exit code 1, writes no output, and reports one error at that line naming `left` and `right` | exact (stage 1) |
+| TC-CON-016 | REQ-DGN-033 | end-to-end | 1 | `motor: Motor` without a value, named by `bind(motor.speed, ...)`; variants: named by a declared value and by `connect` | the run ends with exit code 1, writes no output, and reports one error at the line of the use that contains `motor: Motor = Motor()` | exact (stage 1) |
+| TC-CON-017 | REQ-DGN-034 | end-to-end | 1 | `reader: Conjugate[P]` without a value and `bind(reader, inner.pipe)` | the run ends with exit code 1, writes no output, and reports one error at that line that contains `reader: Conjugate[P] = P()` | exact (stage 1) |
+| TC-CON-018 | REQ-DGN-035 | end-to-end | 1 | bindings and declared values of: `str` with `float`; two unit types `Speed(float)` and `Mass(float)`; `int` with `float` bound; `Speed` with `float` bound; an `int` value into `float`; a `float` value into `int` | for `str`/`float`, `Speed`/`Mass` and `float` into `int` the run ends with exit code 1, writes no output, and reports one error naming both types | exact (stage 1) |
+| TC-CON-019 | REQ-DGN-036 | end-to-end | 1 | ports of the definitions `P` and `Q`, both with one `Port[Out, float]`, joined by `bind` | the run ends with exit code 1, writes no output, and reports one error at that line naming `P` and `Q` | exact (stage 1) |
+| TC-CON-020 | REQ-DGN-037 | end-to-end | 1 | `reader: Conjugate[P] = P()` bound to `inner.pipe: P`; the reverse conjugation as a second case | the run ends with exit code 1, writes no output, and reports one error at that line naming `reader` and `inner.pipe` | exact (stage 1) |
+| TC-CON-021 | REQ-DGN-038 | end-to-end | 1 | `bind(motor.speed, inner.pipe)`, and the reverse order | the run ends with exit code 1, writes no output, and reports one error at that line naming both ends | exact (stage 1) |
+| TC-CON-022 | REQ-DGN-039 | end-to-end | 1 | `x = bind(a, b)`; `bind(a)`; `bind(a, b, c)`; a `bind` at the top level of the file | the run ends with exit code 1, writes no output, and reports one error naming the statement and its line | exact (stage 1) |
+| TC-CON-023 | REQ-DGN-040 | end-to-end | 1 | `motor: Motor = Gearbox()`; `motor: Motor = Motor(x=Gearbox())`; `p: P = Q()` | the run ends with exit code 1, writes no output, and reports one error at the line of the member naming it | exact (stage 1) |
+| TC-CON-024 | REQ-SRD-134 | end-to-end | 1 | `bind(motor.speed, motor.speed)` | exit code 0, one warning naming the end and its line, and the binding is in the result | exact (stage 1) |
+| TC-CON-025 | REQ-STR-044, REQ-SYN-072, REQ-DGN-044 | end-to-end | 1 | the statements of `validation/02-Parts Interconnection/2a-Parts Interconnection.sysml` (release 2026-09.1) that this goal can write: `bind fuelCmdPort = engine.fuelCmdPort;`, `bind shaftPort_d = differential.shaftPort_d;`, and the ends `engine.drivePwrPort to transmission.clutchPort` and `transmission.shaftPort_a to rearAxleAssembly.shaftPort_d`; a model with the parts and ports these need, under the names of the original | both `bind` lines stand in the result as in the original, and both `interface` lines join the same two ends in the same order; the run ends with exit code 0 and reports exactly two warnings, one for each interface, naming its two definitions | 0 differences (stage 1) |
+| TC-CON-026 | REQ-DGN-042 | end-to-end | 1 | `own: Port[In, float]` and `bind(own, inner.pipe)`; the same with an own `@port` method | the run ends with exit code 1, writes no output, and reports one error at that line that names `own` and `PortDef` | exact (stage 1) |
+| TC-CON-027 | REQ-DGN-036 | end-to-end | 1 | `A` with `r: Port[In, float]`, `q: Port[In, float]`, `s: Port[Out, str]`, members `a` and `b` of `A`; `bind(a.r, b.r)`, `bind(a.r, b.q)`, `bind(a.r, b.s)` | the first: exit code 0 and no message; the two others: exit code 1, no output, one error naming both ends | exact (stage 1) |
+| TC-CON-028 | REQ-DGN-043 | end-to-end | 1 | a definition `P`; parts with ports `P` and `Conjugate[P]`; `connect` of two ports `P`, of two ports `Conjugate[P]`, and of one of each, each in a model of its own | the first two: exit code 1, no output, one error at that line naming both ends; the third: exit code 0 and no message | exact (stage 1) |
+| TC-CON-029 | REQ-DGN-044 | end-to-end | 1 | definitions `P` and `Q`; `connect` of a port `P` and a port `Q`, and of a port `P` and a port `Conjugate[Q]` | each: exit code 0, the interface is written, one warning at that line naming both ends, `P` and `Q` | exact (stage 1) |
+| TC-CON-030 | REQ-SRD-133 | end-to-end | 1 | `K` with an attribute `x`, `L` with a port `x`, and a `connect` of `a.x` with a fitting port; one model with `class A(K, L)`, one with `class A(L, K)` | the first: exit code 1, no output, an error at the line of the `connect` naming `a.x`; the second: exit code 0, the interface is written, only the warning of REQ-DGN-045 | exact (stage 1) |
+| TC-CON-031 | REQ-SYN-076, REQ-SYN-077, REQ-SYN-078, REQ-LIB-043, REQ-SRD-135, REQ-SRD-136, REQ-SWR-070, REQ-SWR-071 | end-to-end | 1 | the example of A-88: a formula at a declaration, a named and an unnamed relation, and a method under `@assert_constraint`; it is translated, run in Python and read by the four tools | the four statements in source order, exit code 0, no message and no report | exact (stage 1) |
+| TC-CON-032 | REQ-SRD-137 | end-to-end | 1 | a relation and a formula over members of a general class and of an inherited part; it is translated | exit code 0 and both statements written | exact (stage 1) |
+| TC-CON-033 | REQ-DGN-046 | end-to-end | 1 | one model each with an unknown member, a path that ends at a part, and a path through a port; each is translated | one error at that line naming the member, and no output | exact (stage 1) |
+| TC-CON-034 | REQ-DGN-047 | end-to-end | 1 | one model that compares a text with a number, and one that declares a `float` from a text; each is translated | one error at that line naming both, and no output | exact (stage 1) |
+| TC-CON-035 | REQ-DGN-048 | end-to-end | 1 | an attribute `total` whose formula names `total`; it is translated | one error at that line naming `total` | exact (stage 1) |
+| TC-CON-036 | REQ-DGN-049 | end-to-end | 1 | one model each: at module level, in a requirement, two arguments, no lambda, `Expression` as an argument of `bind`; each is translated | one error at that line, and no output | exact (stage 1) |
+| TC-CON-037 | REQ-DGN-050 | end-to-end | 1 | building code that calls `assert_constraint`, and building code that calls `Expression`; the overlay runs | it stops at that line naming the call, and writes no file | exact (stage 1) |
+| TC-CON-038 | REQ-STR-047 | end-to-end | 4 | `vehicle1` and `vehicle2` of `Derivation Constraints`, found in the fetched file, and the same written in the language; the model is translated and the pilot checks the result | both statements as in the original with `Real` for `MassValue`; the pilot reports no error and no warning | exact (stage 4) |
+| TC-CON-039 | REQ-DGN-047 | end-to-end | 1 | one model each with a number as relation, a text as relation, a text plus a number, a number as condition, branches of two kinds, and `always` in an `Expression`, each beside the model without the fault; each is translated | one error at the line of the relation or the attribute and no output; the model without the fault translates without a message | exact (stage 1) |
+| TC-CON-040 | REQ-SRD-080, REQ-SWR-049 | end-to-end | 4 | a method under `@assert_constraint` with a docstring; it is translated and the pilot checks the result | the `doc` inside the constraint before the formula, no message; the pilot reports no error and no warning | exact (stage 4) |
+| TC-DGN-051 | REQ-DGN-051 | end-to-end | 1 | a relation that is `True`, one that is `False`, and an `assert False` in the longer form; each is translated | the first: one error naming the relation and no output; the others: exit code 0 and one warning naming it | exact (stage 1) |
+
+## Test cases of G-BEHAVIOR.DEMAND
+
+All models use `class Clock(Part)` with `elapsed: attribute[float]`, `limit: attribute[float]` and `ringing: attribute[bool]` unless they say otherwise. Status: Approved.
+
+| Test ID | Verifies | Level | Setup / inputs | Expected result | Limit / tolerance |
+|---|---|---|---|---|---|
+| TC-SYN-043 | REQ-SYN-043 | component | `@requirement(id="R1") def positive(c: Clock) -> bool: return c.limit > 0.0` | exit 0 and `requirement def <'R1'> positive` with `subject c : Clock;` and one `require constraint` holding `c.limit > 0.0` | exact (stage 1) |
+| TC-SYN-044 | REQ-SYN-044 | component | a requirement class with `def constraint(self, c: Clock) -> bool: return c.limit > 0.0` and no `subject` | `subject c : Clock;` and the block `c.limit > 0.0` | exact (stage 1) |
+| TC-SYN-045 | REQ-SYN-045 | component | a requirement class with `longest = 60.0` whose constraint returns `c.elapsed <= self.longest` | `attribute longest : Real default = 60.0;` and the block `c.elapsed <= longest` | exact (stage 1) |
+| TC-SYN-046 | REQ-SYN-046 | component | class `Long` (id R1, `longest = 60.0`) and `class Short(Long)` (id R2, `longest = 5.0`) | `requirement def <'R2'> Short :> Long` with `attribute :>> longest default = 5.0;` | exact (stage 1) |
+| TC-SYN-047 | REQ-SYN-047 | component | a constraint with `assert c.limit > 0.0` and then `return True` | one `require constraint` holding `c.limit > 0.0` | exact (stage 1) |
+| TC-SYN-048 | REQ-SYN-048 | component | a constraint `return c.elapsed < c.limit if c.ringing else c.elapsed >= 0.0` | the block `if c.ringing ? c.elapsed < c.limit else c.elapsed >= 0.0` | exact (stage 1) |
+| TC-SYN-049 | REQ-SYN-049 | component | a constraint with `late: bool = c.elapsed > c.limit` and then `assert not late` | the block `not (c.elapsed > c.limit)` | exact (stage 1) |
+| TC-SYN-050 | REQ-SYN-050 | component | the same condition once as `p` and once as `always(p)` | the two blocks are equal | exact (stage 1) |
+| TC-SYN-075 | REQ-SYN-075 | component | a class `G` with `mass: attribute[float]` and a class `A(G)`; one model with a constraint `a.mass < 1.0`, one with a guard that returns `a.mass < 1.0`, and one with a constraint on `a.weight`, which no class declares | the first two: exit code 0, the constraint holds `a.mass < 1.0`, the guard the same condition on the subject reference of the machine; the third: exit code 1, no output, one error at that line naming `weight` | exact (stage 1) |
+| TC-SYN-061 | REQ-SYN-061 | component | a requirement function `limit_is_positive` with the docstring `The limit is above zero.` | the definition has the name `limit_is_positive` and `doc /* The limit is above zero. */` | exact (stage 1) |
+| TC-SYN-062 | REQ-SYN-062 | component | a top-level function `third` decorated with `unsafe` next to a part and a requirement | one warning naming `third` and its line, saying unsafe code remains | exact (stage 1) |
+| TC-SYN-063 | REQ-SYN-063 | component | values `one_day: float = 24 * 60 * 60` and `strict = 1 < 2 and not False` | `default = 86400.0` with type `Real` and `default = true` with type `Boolean` | exact (stage 1) |
+| TC-RQT-006 | REQ-RQT-006 | component | a constraint with `assert c.limit > 0.0`, `assert c.elapsed >= 0.0` and `return True` | two `require constraint` blocks, in source order, one condition each | exact (stage 1) |
+| TC-RQT-007 | REQ-RQT-007 | component | `assert c.elapsed >= 0.0 if c.limit > 0.0 else c.ringing` | the block `if c.limit > 0.0 ? c.elapsed >= 0.0 else c.ringing` | exact (stage 1) |
+| TC-RQT-008 | REQ-RQT-008 | component | `Long` with `longest = 60.0`, `Short(Long)` with `longest = 5.0` and a new `pause = 2.0` | `Short :> Long` with `attribute :>> longest default = 5.0;` and `attribute pause : Real default = 2.0;` | exact (stage 4) |
+| TC-DGN-008 | REQ-DGN-008 | component | requirement class `NoEnding` whose constraint ends with an `assert` | one error naming `NoEnding` and the line of the constraint function | exact (stage 1) |
+| TC-DGN-009 | REQ-DGN-009 | component | a constraint with a `for` loop, and one that assigns the local name `late` twice | one error each, naming the statement and its line | exact (stage 1) |
+| TC-DGN-010 | REQ-DGN-010 | component | a constraint that is only `return True`, and one with `assert (c.ringing, c.ringing)` | one error each, naming the line | exact (stage 1) |
+| TC-DGN-011 | REQ-DGN-011 | component | `subject = Clock` and a constraint parameter annotated `Lamp`; `subject = Lamp` in a version of a requirement on `Clock`; counter case: `subject = Clock` in that version | one error each for the first two, naming `Clock` and `Lamp`; no problem for the counter case | exact (stage 1) |
+| TC-DGN-012 | REQ-DGN-012 | component | a value `longest` and a constraint using `self.longets` | one error naming `longets` and its line | exact (stage 1) |
+| TC-DGN-017 | REQ-DGN-017 | component | `return c.limit > 0.0 if c.ringing else False`, and `return c.limit > 0.0`; a written False beside an error of the same requirement, and beside an error of another one | a warning naming the first requirement and its line, none for the second; the error alone in the first case, the warning and the error in the second | exact (stage 1) |
+| TC-DGN-018 | REQ-DGN-018 | component | `class Short(Long)` without a `requirement` decorator | one error naming `Short` | exact (stage 1) |
+| TC-DGN-019 | REQ-DGN-019 | component | a version that defines `constraint` | one error naming the class and the line | exact (stage 1) |
+| TC-DGN-020 | REQ-DGN-020 | component | a top-level function `half` without a mark | one warning naming `half` and its line, saying it is left out | exact (stage 1) |
+| TC-DGN-021 | REQ-DGN-021 | component | `assert c.limit > 0.0, "limit"` | one error naming the line | exact (stage 1) |
+| TC-DGN-022 | REQ-DGN-022 | component | each of the values `base * 2`, `math.sqrt(2.0)`, `2 ** 10`, `1 / 0`, `-True`, `1 or 2` and `not 5` | one error each, naming the value and its line | exact (stage 1) |
+| TC-DGN-023 | REQ-DGN-023 | component | a value `c = 3.0` in a requirement whose constraint takes `c: Clock`, and in a version of it | one error each, naming `c` and the line | exact (stage 1) |
+| TC-DGN-024 | REQ-DGN-024 | component | a base with `count = 3` and `longest = 60.0`; a version with `count = 4.5`, one with `count = True`, one with `longest = 5` | an error naming `count` and its line for the first two | exact (stage 1) |
+| TC-DGN-025 | REQ-DGN-025 | component | `x = 1.0` and `x = 2.0` in one requirement, and the same in a version | one error each, naming `x` and the line of the second one | exact (stage 1) |
+| TC-DGN-026 | REQ-DGN-026 | component | a base with `longest = 60.0`; a version with `longets = 5.0`, and one with `longest = 5.0`; a new value beside an error in the same version, and beside an error of another requirement | one warning naming `longets` and its line, none for `longest`; the error alone in the first case, the warning and the error in the second | exact (stage 1) |
+| TC-DGN-027 | REQ-DGN-027 | component | `class Short(Long, Second)`, with `Second` another requirement, `class Short(Long, Part)` and `class Short(Long, Undefined)` | one error each, naming `Short` and the further base | exact (stage 1) |
+| TC-DGN-028 | REQ-DGN-028 | component | a local name `late` that nothing reads: in a constraint method, before a single return, in a requirement function, and one that reads another local name; counter cases: `late` asserted, as the condition of an `if`, read through another name, returned, and inside `always(...)` | one warning naming `late` and its line; no message for the counter cases | exact (stage 1) |
+| TC-DGN-029 | REQ-DGN-029 | component | local names that each use the one before twice, 14 of them, in a constraint method and in a requirement function; 60 of them; asserts with 10001 parts; a lambda with 12 nested chained comparisons; counter cases: 13 such names (8193 parts) and asserts with exactly 10000 parts | one error at the constraint naming the requirement, the limit 10000, `--max-parts` and `limits`, and nothing is written; no message for the counter cases | exact (stage 1) |
+| TC-TRN-019 | REQ-TRN-009 | component | a constraint of 16385 parts; the limits 16385 and 16384 as option, in the file, and both together; the same constraint in an imported file, with the limit raised in one of the two files | written with 16385, with 16384 an error naming it; the option goes before the file; only the limit of the file with the constraint counts | exact (stage 1) |
+| TC-TRN-020 | REQ-TRN-010, REQ-TRN-011 | component | 400 local names that each add 1 to the one before; the recursion limit 20000 as option, in the file, and against 1000 in the other; the 400 names and a sum of 1000 terms in an imported file, and the names in a named file that imports another; a sum of 1000 terms with the recursion limit 20000 in the same file | without a limit exit code 2 and a message naming the file, the limit, the option and `limits`; with 20000 it is written with its 399 additions; the option goes before the file; the message names the file with the names; for the imported one also the named file as the place for `limits`; the sum is written without a message | exact (stage 1) |
+| TC-TRN-021 | REQ-TRN-012 | component | a sum of 200000 terms, and a number with 200000 signs; counter cases: 201 nested parentheses and 100 levels of indentation | exit code 2 and a message that names the file and the parser of Python, but no option; the counter cases are syntax errors with a line, exit code 1 | exact (stage 1) |
+| TC-TRN-022 | REQ-TRN-013 | component | each option without a value and with a value that is no whole number, `--max-parts 0`, `--recursion-limit 999`, and `--max-parts` twice; counter case: `--max-parts 3 --recursion-limit 1000` for a constraint of 3 parts; 2147483647 and 2147483648 for both options | exit code 2 and the usage with both options; the counter case is written; 2147483647 is accepted, 2147483648 gives the usage | exact (stage 1) |
+| TC-SYN-064 | REQ-SYN-064 | component | a model with `so.limits(...)` below its imports: each setting alone, both, and the imported name `limits` | no message, and the same result as without the call | exact (stage 1) |
+| TC-DGN-030 | REQ-DGN-030 | component | a call of `limits` a second time and below a definition; without an argument, without a keyword, with an unknown keyword, 0 parts, recursion 999, a bool, a float and an expression; a setting twice; a value of 2147483648; counter cases: a call that sets 1 part inside an `if`, in an assignment, in a function, in a part and in a constraint | one error at the line of the call that names `limits` and what is wrong with it, and nothing is written; for these too one error at the line of the call; a counter case gives the one message of its place, none of `limits`, and no limit | exact (stage 1) |
+| TC-DGN-041 | REQ-DGN-041 | component | a requirement function, with and without code that builds a part; a method `constraint` with a value, and a version of it; counter cases: a class with a lambda, and a requirement function in an imported file | one error that names the class or function and its line, exit code 1, and no file; the counter cases are written | exact (stage 1) |
+| TC-DGN-045 | REQ-DGN-045 | component | classes `K` and `L`, each with an attribute `x`; `class A(K, L)`; and the same model with `x` also declared in `A` | both: exit code 0; the first: exactly one warning, at the line of `class A`, naming `A`, `x`, `K` and `L`; the second: no message | exact (stage 1) |
+| TC-LIB-040 | REQ-LIB-040 | component | calls with each setting and with both; `max_part=20000`, `recursion="5000"` and `20000` without a keyword | no complaint about the first three; an error at the line of each of the others | exact (stage 1) |
+| TC-IFC-009 | IF-006 | contract | a model with a requirement of two asserts (one `always`), a value, and a version of it | `conditions` holds two `Condition` in source order with their `always` and line, `values` one `RequirementValue`, and `base` the name of the base | exact (stage 1) |
+| TC-RQR-055 | REQ-RQR-055 | unit | requirement functions with two parameters, with a default, with `-> int`, and with a type parameter `[T]` | one error each, naming the function | exact (stage 1) |
+| TC-RQR-057 | REQ-RQR-057 | unit | `longest: float = 60`, and `longest = 5` in a version of it | both values are the float 60.0 and 5.0 | exact (stage 1) |
+| TC-WRT-015 | REQ-WRT-015 | component | a model with two conditions, a conditional inside `not`, values and a version of a version | the pilot accepts the result | exact (stage 4) |
+| TC-RQW-024 | REQ-RQW-024 | unit | a requirement with the value `portions = 1` | one error naming `portions` | exact (stage 1) |
+| TC-LIB-038 | REQ-LIB-038 | component | a model file using the forms of SYN-043 to SYN-046 | neither reports a finding | exact (stage 2) |
+| TC-LIB-039 | REQ-LIB-039 | component | a requirement function and a method that use `c.limt` for `c.limit` | it reports `limt` at both lines | exact (stage 2) |
+
+## Test cases of G-IMPORT.PAIR
+
+| Test ID | Verifies | Level | Stage | Setup / inputs | Expected result | Limit / tolerance |
+|---|---|---|---|---|---|---|
+| TC-IMP-001 | REQ-IMP-001 | end-to-end | 1 | `engine.pyoil` with the class `Engine`, `car.pyoil` with `from engine import Engine` and `motor: Engine` in `Car`; `car.pyoil` is translated | exit code 0 and `part motor : Engine;` in the result of the car | exact (stage 1) |
+| TC-IMP-002 | REQ-IMP-002 | end-to-end | 1 | `parts.pyoil` with a part class, an attribute definition, a port definition and a unit type, and a model that imports and uses each; the model is translated | exit code 0, no message, and each use is in the result | exact (stage 1) |
+| TC-IMP-003 | REQ-IMP-003 | end-to-end | 1 | a model that imports `Engine` and `Kilowatt` from `engine`; it is translated | the result has exactly one line `private import engine::Engine;` and one line `private import engine::Kilowatt;` | exact (stage 1) |
+| TC-IMP-004 | REQ-IMP-004 | end-to-end | 1 | the example pair (`examples/import_pair/singly`); `car.pyoil` is translated with `-o` | `part def Engine` is in `engine.sysml` once and in `car.sysml` not at all | exact (stage 1) |
+| TC-IMP-005 | REQ-IMP-005 | end-to-end | 1 | `car` imports `gearbox`, `gearbox` imports `engine`; the folder `out` holds an old `engine.sysml`; `car.pyoil` is translated with `-o out/vehicle.sysml` | `out` holds `vehicle.sysml`, `gearbox.sysml` and a new `engine.sysml`, and nothing else | exact (stage 1) |
+| TC-IMP-006 | REQ-IMP-006 | end-to-end | 1 | the example pair (`examples/import_pair/singly`); `car.pyoil` is translated without `-o` | the standard output holds only `package car`, the error output has a note naming `engine.pyoil`, and no file is written | exact (stage 1) |
+| TC-IMP-007 | REQ-IMP-007 | end-to-end | 1 | `car.pyoil` imports `engine`; the only `engine.pyoil` lies in the folder `elsewhere` below it and is no valid Python; the command runs once in the folder of the car and once in `elsewhere`; `car.pyoil` is translated | both runs report that `engine.pyoil` was not found, and none reports a syntax error | exact (stage 1) |
+| TC-IMP-008 | REQ-IMP-008 | end-to-end | 1 | `car.pyoil` with `from engine import Engine` in line 3 and no `engine.pyoil`; the same model with `import os` instead; each is translated | the first: exit code 1 and an error at line 3 naming `engine.pyoil`; the second: exit code 0 and a warning naming `os` | exact (stage 1) |
+| TC-IMP-009 | REQ-IMP-009 | end-to-end | 1 | `engine.pyoil` with `Engine`, a class `Valve` inside it and an action `Start`; one model each that imports `Motor`, `Valve` and `Start`; each is translated | one error at the line of the import naming the module and the name; the message for `Motor` lists `Engine`, the one for `Valve` names the class `Engine`, the one for `Start` says that this kind cannot be imported | exact (stage 1) |
+| TC-IMP-010 | REQ-IMP-010 | end-to-end | 1 | a cycle of `car` and `engine`; a cycle of three files; a file that imports itself; each is translated | exit code 1, and one error names every file of the cycle with the line of its import | exact (stage 1) |
+| TC-IMP-011 | REQ-IMP-011 | end-to-end | 1 | one model with `from my-engine import Engine` beside a file `my-engine.pyoil`, one with `from class import Engine`; each is translated | an error at that line naming `my-engine` or `class`, and the allowed characters | exact (stage 1) |
+| TC-IMP-012 | REQ-IMP-012 | end-to-end | 1 | `cars.pyoil` and `boats.pyoil`, both with a class `Engine`; one model imports `Engine` from both, another imports it twice from `cars`; each is translated | the first: exit code 1 and an error at the second import naming `Engine`, `cars` and `boats`; the second: exit code 0 | exact (stage 1) |
+| TC-IMP-013 | REQ-IMP-013 | end-to-end | 1 | `from engine import Engine`, and in one model `engine = Engine()`, in another `class engine(Part)`, in a third a requirement function `engine`, in a fourth a requirement with the id `engine`; each is translated | an error at the line of the usage, the class or the requirement naming `engine` | exact (stage 1) |
+| TC-IMP-014 | REQ-IMP-014 | end-to-end | 1 | one model each with `from engine import *`, `from engine import Engine as E`, `from parts.engine import Engine` and `from .engine import Engine`; each is translated | exit code 1 and an error at that line with the words `not supported yet` | exact (stage 1) |
+| TC-IMP-015 | REQ-IMP-015 | end-to-end | 1 | `car` imports `gearbox` in line 2, `gearbox` imports `engine` in line 4; `engine.pyoil` has in one set a missing import and in the other an attribute of an unknown type; `car.pyoil` is translated | the error names `engine.pyoil` and its line, and the messages name `gearbox.pyoil` line 4 and `car.pyoil` line 2 | exact (stage 1) |
+| TC-IMP-016 | REQ-IMP-016 | end-to-end | 1 | a correct `engine.pyoil` with a faulty `car.pyoil`; a correct `car.pyoil` with a faulty `engine.pyoil`; the output folder holds an old `car.sysml`; each is translated with `-o` | exit code 1, no new file, and the old `car.sysml` is unchanged | exact (stage 1) |
+| TC-IMP-017 | REQ-IMP-017 | end-to-end | 1 | `from engine import Engine`, and a class `Engine` in the same file, once above and once below its use; the same import with a requirement function `Engine`, and with a requirement with the id `Engine`; each is translated | one error at the line of the class or the requirement naming `Engine` and `engine` | exact (stage 1) |
+| TC-IMP-018 | REQ-IMP-018 | end-to-end | 1 | the three files of FB-01: `X` derives from `B` of `right`, whose `Base` has no `eng`; `redefines(Base.eng)` names the `Base` of `left`; `top.pyoil` is translated | exit code 1 and an error at the line of `eng` naming it, no output | exact (stage 1) |
+| TC-IMP-019 | REQ-IMP-019 | end-to-end | 1 | `left` with `Root` (member `eng`) and a class `Mid`; `right` with another `Mid(Root)` and `B(Mid)`; `top` imports `Root`, `Mid` and `B` and has `redefines(Root.eng)` in `X(B)`; `top.pyoil` is translated | exit code 0 and `redefines eng` in `X` | exact (stage 1) |
+| TC-IMP-020 | REQ-IMP-020 | end-to-end | 1 | `cars` with `Engine` (`power`) and `Car`, `boats` with `Engine` (`mass`) and `Boat`; models with `c.engine.power` and with `c.engine.mass`, each in a constraint and in a guard, each with both orders of the imports; each is translated | `power`: exit code 0 and the path in the result; `mass`: exit code 1 and an error at its line naming `mass` | exact (stage 1) |
+| TC-IMP-021 | REQ-IMP-021 | end-to-end | 1 | `car` imports `gearbox` and `engine`, `gearbox` imports `engine`; the speeds of the engine and of the gearbox have the unit type `Rpm` of `engine`, and the car binds them; `car.pyoil` is translated with `-o` | exit code 0, no message about types, and one `engine.sysml` | exact (stage 1) |
+| TC-IMP-022 | REQ-IMP-022 | end-to-end | 1 | copies of the example pair in `a` and in `other place`; both are translated, once from inside the folder and once with the full path | all results of the same name are equal byte for byte | exact (stage 1) |
+| TC-IMP-023 | REQ-IMP-023 | component | 1 | the three results of `car`, `gearbox` and `engine`, given in every order; a stand-in for the pilot that records its input; they are checked together | one session, and every file comes after those it imports | exact (stage 1) |
+| TC-IMP-024 | REQ-IMP-024 | component | 1 | a stand-in for the pilot that accepts `engine.sysml` and rejects `car.sysml`; both are checked together | one line `ACCEPTED` for `engine.sysml` and one `REJECTED` for `car.sysml`, and the exit code of a rejected file | exact (stage 1) |
+| TC-IMP-025 | REQ-IMP-022 | end-to-end | 4 | the example pair; it is translated on the host and in the development container | all results are equal byte for byte | exact (stage 4) |
+| TC-IMP-026 | REQ-IMP-003, REQ-IMP-019, REQ-IMP-023 | end-to-end | 4 | the example pair and the three files of TC-IMP-019, each with a golden file written by hand; they are translated and checked together by the pilot | every result equals its golden file, and the pilot accepts each file without an error; `car.sysml` checked alone is rejected | exact (stage 4) |
+| TC-IMP-027 | REQ-IMP-025 | end-to-end | 1 | `cars.pyoil` with `Engine` and `Car`; one model each that has only `from cars import Car` and uses `Engine` as the parameter of a requirement function, as the subject of a requirement class, as the subject of a state machine, as the type of a member and as a base class; the same five models with `from cars import Car, Engine`; each is translated | the first five: exit code 1, one error at the line of the use naming `Engine`, no output; the other five: exit code 0; a model with only `from cars import Car` and the path `c.engine.power` is translated without an error | exact (stage 1) |
+| TC-IMP-028 | REQ-IMP-026 | end-to-end | 1 | one model each with `import os.path` and `from collections.abc import Sequence` in line 3; each is translated | exit code 1, one error at line 3 naming the module and the overlay, no result file | exact (stage 1) |
+
+## Checks that change with G-BEHAVIOR.DEMAND
+
+Existing tests that expect the behavior from before the amendments. The protected ones change only through a staged change that maldun installs.
+
+| Check | File | Protected | New expectation | Amendment |
+|---|---|---|---|---|
+| TC-SRD-028 | `test_read_structure_a23.py` | yes | the unmarked function gets the warning of REQ-SRD-129 | A-67 |
+| TC-SRD-134 (3 cases) | `test_example_runs_a66.py` | yes | a helper without a mark gets the warning; nothing else changes | A-67, A-72 |
+| TC-RQR-004 | `test_read_requirements.py` | yes | the second model is one with a `for` loop: a local name before the return is now read | A-67 |
+| TC-RQR-015 (conditional) | `test_read_requirements.py` | yes | the case `conditional` leaves the list of unsupported expressions | A-67 |
+| TC-RQR-032 (assignment) | `test_read_requirements_a24.py` | yes | an assignment in the class is a value; the case uses `x = len("a")`, which is no constant | A-67, A-71 |
+| TC-RQR-022 | `test_requirement_a06.py` | yes | the warning for the helper function of the model is expected; the model stays as it is | A-72 |
+| TC-RQR-028 | `test_requirement_a07.py` | yes | as TC-RQR-022 | A-72 |
+| TC-RQR-030 | `test_requirement_a09.py` | yes | as TC-RQR-022 | A-72 |
+| TC-DGN-023 (counter case) | `test_translate_demand_problems.py` | yes | the version gives `d = 4.0`, a value of its base; the new value `e = 3.0` would get the warning of REQ-DGN-026 | A-75 |
+| test_f6_other_top_level_statements_give_a_warning | `tests/unit/test_f6_decisions_slice4.py` | no | the unmarked function adds one warning | A-67 |
 
 ## Edge inputs
 | Rule (REQ) | Edge or pair | Test ID | Expected result |
@@ -532,6 +680,8 @@ none in slice 1 (no performance bound; HR decision).
 | VAL-004 | The list of SysML keywords that must be quoted (123 words rejected by pilot 2026-09.1) is complete for the models people write; further words are added when found | Owner reviews pilot rejections of real models | Stefan Reiterer | descriptive |
 | VAL-001 | The owner can run `./dev check <file>`-style checks on a SysML file and trusts the verdict | Owner runs the pilot on two own SysML files and compares with the pilot's GUI | Stefan Reiterer | descriptive |
 | VAL-002 | The OMG ports (the Flashlight and the six further examples) and the Snake model say the same as the OMG originals or the intended model, and the pilot accepts them | Owner's review of the nine ports (M-A of `manual-tests.md`, A-49), the graph comparison `tools/model_graph.py` and the acceptance checks of the ports | Stefan Reiterer | descriptive |
+| VAL-005 | A person can state in a model of their own that values are equal or that a part hands its port on, and the result says what they meant | maldun writes a model that is not one of the examples: a reused closed part used twice, equal values, a shown value, a port handed on and a `connect` to one of the two; reads the SysML and judges each statement; then makes two mistakes on purpose and judges whether each message is enough to correct them without reading the documentation | maldun | descriptive |
+| VAL-006 | A person can split a model of their own into two files, and the results say where each definition comes from | maldun writes two files that are not one of the examples, one using a part and a value type of the other; translates them, reads both results and has the pilot check them together; changes a definition in the imported file and translates again; then makes two mistakes on purpose (a wrong name, a missing file) and judges whether each message is enough to correct them without reading the documentation | maldun | descriptive |
 
 ## Scenarios
 
@@ -1137,7 +1287,7 @@ none in slice 1 (no performance bound; HR decision).
 ### TC-RQR-004 – A static method with one parameter and one return is the constraint
 - Verifies: REQ-RQR-004
 - Given: a function constraint with a docstring and one return
-- And: one with a local variable before the return
+- And: one with a `for` loop before the return
 - When: both are read
 - Then: the first gives the comparison with parameter t
 - And: the second is reported as unsupported
@@ -1252,6 +1402,7 @@ none in slice 1 (no performance bound; HR decision).
 - Given: a requirement class inside a function and another inside a part class, each at line 23
 - When: they are read
 - Then: each error names its class at line 23 and says the class must be at the top level, and no requirement is in the model
+- And: a helper function of the model gives the warning that it has no mark, and nothing else
 
 ### TC-RQR-023 – A subject not written as subject = Part is an error that shows the form
 - Verifies: REQ-RQR-023
@@ -1288,18 +1439,20 @@ none in slice 1 (no performance bound; HR decision).
 - Given: a requirement without id at line 22, a requirement class in a function at line 29 and another requirement without id at line 35
 - When: they are read
 - Then: the three errors come in the order of lines 22, 29 and 35
+- And: a helper function of the model gives the warning that it has no mark, and nothing else
 
 ### TC-RQR-029 – A decorator in an unknown requirement form is an error
 - Verifies: REQ-RQR-029
-- Given: `@sn.requirement(id="R1")`, `@sn.requirement` and `@a.b.requirement(id="R1")` on class X (class line 22)
+- Given: `@sn.requirement(id="R1")`, `@sn.requirement` and `@a.b.requirement(id="R1")` on class X (class line 22), and `@x.requirement(id="R1")` on function `low` (function line 22)
 - When: each is read
-- Then: each gives one error naming X at line 22 that says unknown form and shows `@requirement` and `@snakeoil.requirement`, and no requirement is in the model
+- Then: each gives one error naming X or `low` at line 22 that says unknown form and shows `@requirement` and `@snakeoil.requirement`, and no requirement is in the model
 
 ### TC-RQR-030 – Every class with a requirement decorator reserves its id
 - Verifies: REQ-RQR-017
 - Given: id R2 on a class with two decorators (line 23), id R3 on a class in a function (line 36), id R4 on a class with an unknown form (line 46), each repeated by a later top-level class
 - When: they are read
 - Then: the repeats at lines 29, 41 and 51 are errors that name lines 23, 36 and 46
+- And: a helper function of the model gives the warning that it has no mark, and nothing else
 
 ### TC-RQR-031 – The attribute form is a requirement decorator
 - Verifies: REQ-RQR-001, REQ-RQR-026
@@ -1630,7 +1783,7 @@ none in slice 1 (no performance bound; HR decision).
 - Verifies: REQ-SRD-027
 - Given: a file with a docstring, two imports, `y = 5` at line 4, `print("hi")` at line 5 and a function at line 6
 - When: it is read
-- Then: two warnings, at lines 4 and 5, and none for the docstring, the imports and the function
+- Then: three warnings, at lines 4, 5 and 6, the third saying the function has no mark, and none for the docstring and the imports
 
 ### TC-SRD-029 – Default on a port definition feature
 - Verifies: REQ-SRD-028
@@ -2654,10 +2807,10 @@ package Snake {
 
 ### TC-SRD-097 – Foreign import
 - Verifies: REQ-SRD-093
-- Note: amendment A-20 (findings of the slice 8 verification)
-- Given: `from __future__ import annotations`, `from typing import Literal`, `import os` and `from . import helper`
+- Note: amendment A-20 (findings of the slice 8 verification); A-90: without the relative import
+- Given: `from __future__ import annotations`, `from typing import Literal` and `import os`
 - When: it is read
-- Then: two warnings, at `import os` naming os and at the relative import, and no error
+- Then: one warning, at `import os` naming os, and no error
 
 ### TC-SRD-098 – Dotted alias target
 - Verifies: REQ-SRD-079
@@ -3352,15 +3505,16 @@ package Snake {
 
 ### TC-RQR-032 – Another member in a requirement class is an error
 - Verifies: REQ-RQR-030
-- Given: requirement classes with, one each: a second static method `upper`, `constraint2 = lambda ...`, `priority = 3`, the misspelled `constrant = lambda ...`, `constraint: object = ...`, `class Extra(Part)`, `import os`; counter cases: docstring with `pass` and `...`; a nested requirement class
+- Given: requirement classes with, one each: a second static method `upper`, `constraint2 = lambda ...`, `x = len("a")`, the misspelled `constrant = lambda ...`, `constraint: object = ...`, `class Extra(Part)`, `import os`; counter cases: docstring with `pass` and `...`; a nested requirement class
 - When: the structure and the requirements are read
-- Then: one error each at the line of the statement, naming the class and the statement; no error for the first counter case; exactly one error for the nested requirement class
+- Then: one error each at the line of the statement, naming the class and the statement (for `x = len("a")` the error names the value `x`, as REQ-RQR-056 asks); no error for the first counter case; exactly one error for the nested requirement class
+- And: the annotated `constraint` gives only one error (the warning that the requirement has no constraint may stand beside it)
 
-### TC-RQR-033 – An extra decorator on a requirement class is an error
+### TC-RQR-033 – An extra decorator on a requirement is an error
 - Verifies: REQ-RQR-031
-- Given: a requirement class marked `@final`; counter case: the form `@snakeoil.requirement` alone
+- Given: a requirement class marked `@final`; a requirement function that also has `@unsafe`, `@private`, `@abstract` or a second `@requirement`; counter cases: the form `@snakeoil.requirement` alone, and a function with its requirement decorator only
 - When: each is read
-- Then: one error at the line of `@final` naming class and `final`; no error for the counter case
+- Then: one error each at the line of the extra decorator, naming the class or function and the decorator; no error for the counter cases
 
 ### TC-RQR-034 – A class keyword on a requirement class is an error
 - Verifies: REQ-RQR-032
@@ -3376,9 +3530,9 @@ package Snake {
 
 ### TC-RQR-036 – An extra argument of a requirement decorator is an error
 - Verifies: REQ-RQR-034
-- Given: a requirement class decorated `@requirement(id='X', note='y')`
+- Given: a requirement class decorated `@requirement(id='X', note='y')`, and a requirement function decorated `@requirement(id='X', foo=1)`
 - When: it is read
-- Then: one error naming the argument `note`
+- Then: one error each, naming the argument `note` or `foo`
 
 ### TC-RQR-037 – A wrong form of a constraint method is an error
 - Verifies: REQ-RQR-035
@@ -3451,6 +3605,13 @@ package Snake {
 - Given: a nested part and a satisfy of one name, and a typed member beside a reference of its name
 - When: it is read
 - Then: one error each, naming the name
+
+### TC-SRD-134 – An example run is an error
+- Verifies: REQ-SRD-127
+- Given: a model with a part and a state machine, and a top-level function that takes one of them as a parameter
+- When: it is read
+- Then: one error names the function at its line
+- And: a function without a type, with a type outside the model, or with a class of the model only as its result gives no error, only the warning that it has no mark
 
 ### TC-SWR-069 – A context is written like a part definition
 - Verifies: REQ-SWR-063
@@ -3687,3 +3848,760 @@ package Snake {
 - When: the pilot resolves them and the graphs are compared with the model
 - Then: no difference for either copy
 - And: the names that differ between matching elements are listed
+
+### TC-CON-001 – A bind statement
+- Verifies: REQ-SYN-065, REQ-LIB-041
+- Given: the drive: `Motor` with `speed: attribute[float]`, `Gearbox` with `input_speed: attribute[float]`, `Bound` with `motor: Motor = Motor()`, `gearbox: Gearbox = Gearbox()` and `bind(motor.speed, gearbox.input_speed)`
+- When: it is translated
+- Then: exit code 0 and no message; `Bound` holds one binding of the two speeds
+
+### TC-CON-002 – A value declared from a value
+- Verifies: REQ-SYN-066
+- Given: the drive, and `Shown` with `motor: Motor = Motor()` and `shown_speed: attribute[float] = motor.speed`
+- When: it is translated
+- Then: exit code 0 and no message; `shown_speed` is an attribute that equals `motor.speed`
+
+### TC-CON-003 – An end named by the member
+- Verifies: REQ-SYN-067, REQ-SRD-133
+- Given: a part with `motor: Motor = Motor()` before the `bind`; variants: the member declared after the statement, a `Ref[Motor]` member, a `Many[Motor]` member, and `speed` inherited from a general type of `Motor`
+- When: each is read
+- Then: the member before the statement and the inherited `speed` give an end with the member name; the three other variants give one error each, naming the end and its line
+
+### TC-CON-004 – An end named by the class
+- Verifies: REQ-SYN-068
+- Given: the drive with one `motor: Motor` without a value and `bind(Motor.speed, gearbox.input_speed)`
+- When: it is translated
+- Then: exit code 0 and no message; the binding names `motor`
+
+### TC-CON-005 – An own port as an end
+- Verifies: REQ-SYN-069
+- Given: `Box` with `reader: Conjugate[P] = P()`, `inner: Inner = Inner()` with `pipe: Conjugate[P]`, and `bind(reader, inner.pipe)`; a variant with `connect(reader, inner.pipe)`; a variant with `bind(own_speed, motor.speed)` for an own attribute
+- When: each is translated
+- Then: the first gives `bind reader = inner.pipe;`; the two variants end with exit code 1 and an error naming the end
+
+### TC-CON-006 – A value on a part member
+- Verifies: REQ-SYN-070
+- Given: two models that differ only in `motor: Motor = Motor()` and `motor: Motor`, with no connection
+- When: both are translated
+- Then: the two results are the same, without a message
+
+### TC-CON-007 – A value on an own port
+- Verifies: REQ-SYN-071
+- Given: two models that differ only in `reader: Conjugate[P] = P()` and `reader: Conjugate[P]` (also a port without `Conjugate`), with no connection
+- When: both are translated
+- Then: the two results are the same, without a message
+
+### TC-CON-008 – Connect through a part member
+- Verifies: REQ-SYN-072
+- Given: `VerificationSkill` defined on its own with port `reader`, used twice as `verifier: VerificationSkill = VerificationSkill()` and `second: ...`; nested part `ExploreSkill` with port `out_code`; `check = connect(ExploreSkill.out_code, verifier.reader)`
+- When: it is translated
+- Then: exit code 0; the result holds `interface check connect ExploreSkill.out_code to verifier.reader;` and no connection to `second`
+
+### TC-CON-009 – The forms run as Python
+- Verifies: REQ-SYN-073, REQ-LIB-042
+- Given: the models of TC-CON-001, 002, 005 and 008
+- When: each is run by Python
+- Then: no exception
+- And: `Motor().speed` gives a placeholder that keeps that instance and the name `speed`; `Motor().nothing` raises AttributeError
+
+### TC-CON-010 – The forms pass the checkers
+- Verifies: REQ-SYN-074
+- Given: the models of TC-CON-001, 002, 005 and 008
+- When: ruff, `mypy --strict`, pyright and ty check them
+- Then: no finding
+
+### TC-CON-011 – A binding in the result
+- Verifies: REQ-STR-044, REQ-SRD-131, REQ-SWR-068
+- Given: the drive of TC-CON-001, with a second `bind` of two ports after the first
+- When: it is translated
+- Then: `part def Bound` holds `bind motor.speed = gearbox.input_speed;` and then the second `bind`, in source order, names as written
+- And: the pilot accepts the result with 0 errors and 0 warnings (stage 3)
+
+### TC-CON-012 – A bound attribute in the result
+- Verifies: REQ-STR-045, REQ-SRD-132, REQ-SWR-069
+- Given: the model of TC-CON-002
+- When: it is translated
+- Then: `part def Shown` holds `attribute shown_speed : Real = motor.speed;`
+- And: the pilot accepts the result with 0 errors and 0 warnings (stage 3)
+
+### TC-CON-013 – An end given by class is written by the member
+- Verifies: REQ-STR-046
+- Given: `bind(Motor.speed, Gearbox.input_speed)`, `shown_speed: attribute[float] = Motor.speed` and `connect(ExploreSkill.out_code, VerificationSkill.reader)`, each class held by one member
+- When: it is translated
+- Then: the result names `motor.speed`, `gearbox.input_speed` and `verifier.reader`; `ExploreSkill`, a nested part, keeps its name
+
+### TC-CON-014 – An end that does not exist
+- Verifies: REQ-DGN-031
+- Given: the drive with `bind(motor.sped, gearbox.input_speed)`; variants with `engine.speed`, an unknown own port, and a value `= motor.sped`
+- When: each is translated
+- Then: the run ends with exit code 1, writes no output, and reports one error naming the end and its line
+
+### TC-CON-015 – A class held by two members
+- Verifies: REQ-DGN-032
+- Given: `left: Motor = Motor()`, `right: Motor = Motor()` and `bind(Motor.speed, gearbox.input_speed)`
+- When: it is translated
+- Then: the run ends with exit code 1, writes no output, and reports one error at that line naming `left` and `right`
+
+### TC-CON-016 – A part member without a value
+- Verifies: REQ-DGN-033
+- Given: `motor: Motor` without a value, named by `bind(motor.speed, ...)`; variants: named by a declared value and by `connect`
+- When: each is translated
+- Then: the run ends with exit code 1, writes no output, and reports one error at the line of the use that contains `motor: Motor = Motor()`
+
+### TC-CON-017 – An own port without a value
+- Verifies: REQ-DGN-034
+- Given: `reader: Conjugate[P]` without a value and `bind(reader, inner.pipe)`
+- When: it is translated
+- Then: the run ends with exit code 1, writes no output, and reports one error at that line that contains `reader: Conjugate[P] = P()`
+
+### TC-CON-018 – Value types that do not fit
+- Verifies: REQ-DGN-035
+- Given: bindings and declared values of: `str` with `float`; two unit types `Speed(float)` and `Mass(float)`; `int` with `float` bound; `Speed` with `float` bound; an `int` value into `float`; a `float` value into `int`
+- When: each is translated
+- Then: for `str`/`float`, `Speed`/`Mass` and `float` into `int` the run ends with exit code 1, writes no output, and reports one error naming both types
+- And: the three other cases end with exit code 0 and no message
+
+### TC-CON-019 – Port definitions that are unrelated
+- Verifies: REQ-DGN-036
+- Given: ports of the definitions `P` and `Q`, both with one `Port[Out, float]`, joined by `bind`
+- When: it is translated
+- Then: the run ends with exit code 1, writes no output, and reports one error at that line naming `P` and `Q`
+
+### TC-CON-020 – Opposite directions
+- Verifies: REQ-DGN-037
+- Given: `reader: Conjugate[P] = P()` bound to `inner.pipe: P`; the reverse conjugation as a second case
+- When: each is translated
+- Then: the run ends with exit code 1, writes no output, and reports one error at that line naming `reader` and `inner.pipe`
+
+### TC-CON-021 – A value bound to a port
+- Verifies: REQ-DGN-038
+- Given: `bind(motor.speed, inner.pipe)`, and the reverse order
+- When: each is translated
+- Then: the run ends with exit code 1, writes no output, and reports one error at that line naming both ends
+
+### TC-CON-022 – A malformed bind
+- Verifies: REQ-DGN-039
+- Given: `x = bind(a, b)`; `bind(a)`; `bind(a, b, c)`; a `bind` at the top level of the file
+- When: each is translated
+- Then: the run ends with exit code 1, writes no output, and reports one error naming the statement and its line
+
+### TC-CON-023 – A wrong value of a member
+- Verifies: REQ-DGN-040
+- Given: `motor: Motor = Gearbox()`; `motor: Motor = Motor(x=Gearbox())`; `p: P = Q()`
+- When: each is translated
+- Then: the run ends with exit code 1, writes no output, and reports one error at the line of the member naming it
+- And: `subsets("name")` and `redefines(Class.member)` as values stay without an error
+
+### TC-CON-024 – A binding of an end with itself
+- Verifies: REQ-SRD-134
+- Given: `bind(motor.speed, motor.speed)`
+- When: it is translated
+- Then: exit code 0, one warning naming the end and its line, and the binding is in the result
+
+### TC-CON-025 – Statements of the OMG example
+- Verifies: REQ-STR-044, REQ-SYN-072, REQ-DGN-044
+- Given: the statements of `validation/02-Parts Interconnection/2a-Parts Interconnection.sysml` (release 2026-09.1) that this goal can write: `bind fuelCmdPort = engine.fuelCmdPort;`, `bind shaftPort_d = differential.shaftPort_d;`, and the ends `engine.drivePwrPort to transmission.clutchPort` and `transmission.shaftPort_a to rearAxleAssembly.shaftPort_d`; a model with the parts and ports these need, under the names of the original
+- When: it is translated
+- Then: both `bind` lines stand in the result as in the original, and both `interface` lines join the same two ends in the same order; the run ends with exit code 0 and reports exactly two warnings, one for each interface, naming its two definitions
+- And: each of the four statements is found in the fetched original; the names of the interfaces and their definitions are not compared, and the statements of `Derivation Constraints` are not covered (formulas, see HR-012)
+
+### TC-CON-026 – An own port without a definition
+- Verifies: REQ-DGN-042
+- Given: `own: Port[In, float]` and `bind(own, inner.pipe)`; the same with an own `@port` method
+- When: each is translated
+- Then: the run ends with exit code 1, writes no output, and reports one error at that line that names `own` and `PortDef`
+
+### TC-CON-027 – Direct ports of parts inside
+- Verifies: REQ-DGN-036
+- Given: a class `A` with `r: Port[In, float]`, `q: Port[In, float]` and `s: Port[Out, str]`, and two members `a` and `b` of `A`
+- When: `bind(a.r, b.r)`, `bind(a.r, b.q)` and `bind(a.r, b.s)` are translated, each in a model of its own
+- Then: the first ends with exit code 0 and no message; the two others end with exit code 1, write no output, and report one error naming both ends
+
+### TC-CON-028 – Two ports of the same direction
+- Verifies: REQ-DGN-043
+- Given: a definition `P`; parts with ports `P` and `Conjugate[P]`; three models: `connect` of two ports `P`, of two ports `Conjugate[P]`, and of one of each
+- When: each is translated
+- Then: the first two end with exit code 1, write no output, and report one error at that line naming both ends; the third ends with exit code 0 and no message
+
+### TC-CON-029 – Ports of different definitions
+- Verifies: REQ-DGN-044
+- Given: definitions `P` and `Q`; `connect` of a port `P` and a port `Q`, and of a port `P` and a port `Conjugate[Q]`
+- When: each is translated
+- Then: each ends with exit code 0, holds the interface, and reports one warning at that line naming both ends, `P` and `Q`
+
+### TC-CON-030 – The inherited member Python finds
+- Verifies: REQ-SRD-133
+- Given: `K` with an attribute `x`, `L` with a port `x`, and a `connect` of `a.x` with a fitting port; one model with `class A(K, L)`, one with `class A(L, K)`
+- When: each is translated
+- Then: the first ends with exit code 1, writes no output, and reports an error at the line of the `connect` naming `a.x`; the second ends with exit code 0, holds the interface, and reports only the warning of REQ-DGN-045
+
+### TC-CON-031 – Relations and a formula
+- Verifies: REQ-SYN-076, REQ-SYN-077, REQ-SYN-078, REQ-LIB-043, REQ-SRD-135, REQ-SRD-136, REQ-SWR-070, REQ-SWR-071
+- Given: the example of A-88: a formula at a declaration, a named and an unnamed relation, and a method under `@assert_constraint`
+- When: it is translated, run in Python and read by the four tools
+- Then: the four statements in source order, exit code 0, no message and no report
+
+### TC-CON-032 – Members of general classes
+- Verifies: REQ-SRD-137
+- Given: a relation and a formula over members of a general class and of an inherited part
+- When: it is translated
+- Then: exit code 0 and both statements written
+
+### TC-CON-033 – A wrong member in a formula
+- Verifies: REQ-DGN-046
+- Given: one model each with an unknown member, a path that ends at a part, and a path through a port
+- When: each is translated
+- Then: one error at that line naming the member, and no output
+
+### TC-CON-034 – Types that do not fit
+- Verifies: REQ-DGN-047
+- Given: one model that compares a text with a number, and one that declares a `float` from a text
+- When: each is translated
+- Then: one error at that line naming both, and no output
+
+### TC-CON-035 – A value from itself
+- Verifies: REQ-DGN-048
+- Given: an attribute `total` whose formula names `total`
+- When: it is translated
+- Then: one error at that line naming `total`
+
+### TC-CON-036 – Another place or shape
+- Verifies: REQ-DGN-049
+- Given: one model each: at module level, in a requirement, two arguments, no lambda, `Expression` as an argument of `bind`
+- When: each is translated
+- Then: one error at that line, and no output
+
+### TC-CON-037 – The overlay stops
+- Verifies: REQ-DGN-050
+- Given: building code that calls `assert_constraint`, and building code that calls `Expression`
+- When: the overlay runs
+- Then: it stops at that line naming the call, and writes no file
+
+### TC-CON-038 – The statements of the OMG example
+- Verifies: REQ-STR-047
+- Given: `vehicle1` and `vehicle2` of `Derivation Constraints`, found in the fetched file, and the same written in the language
+- When: the model is translated and the pilot checks the result
+- Then: both statements as in the original with `Real` for `MassValue`; the pilot reports no error and no warning
+
+### TC-CON-039 – Kinds that do not fit
+- Verifies: REQ-DGN-047
+- Given: one model each with a number as relation, a text as relation, a text plus a number, a number as condition, branches of two kinds, and `always` in an `Expression`, each beside the model without the fault
+- When: each is translated
+- Then: one error at the line of the relation or the attribute and no output; the model without the fault translates without a message
+
+### TC-CON-040 – The docstring of a relation
+- Verifies: REQ-SRD-080, REQ-SWR-049
+- Given: a method under `@assert_constraint` with a docstring
+- When: it is translated and the pilot checks the result
+- Then: the `doc` inside the constraint before the formula, no message; the pilot reports no error and no warning
+
+### TC-DGN-051 – Relations that say nothing
+- Verifies: REQ-DGN-051
+- Given: a relation that is `True`, one that is `False`, and an `assert False` in the longer form
+- When: each is translated
+- Then: the first: one error naming the relation and no output; the others: exit code 0 and one warning naming it
+
+### TC-SYN-043 – Requirement as a function
+- Verifies: REQ-SYN-043
+- Given: `@requirement(id="R1") def positive(c: Clock) -> bool: return c.limit > 0.0`
+- When: it is translated
+- Then: exit 0 and `requirement def <'R1'> positive` with `subject c : Clock;` and one `require constraint` holding `c.limit > 0.0`
+
+### TC-SYN-044 – Constraint method with self
+- Verifies: REQ-SYN-044
+- Given: a requirement class with `def constraint(self, c: Clock) -> bool: return c.limit > 0.0` and no `subject`
+- When: it is translated
+- Then: `subject c : Clock;` and the block `c.limit > 0.0`
+
+### TC-SYN-045 – Values of a requirement
+- Verifies: REQ-SYN-045
+- Given: a requirement class with `longest = 60.0` whose constraint returns `c.elapsed <= self.longest`
+- When: it is translated
+- Then: `attribute longest : Real default = 60.0;` and the block `c.elapsed <= longest`
+
+### TC-SYN-046 – Version of a requirement
+- Verifies: REQ-SYN-046
+- Given: class `Long` (id R1, `longest = 60.0`) and `class Short(Long)` (id R2, `longest = 5.0`)
+- When: it is translated
+- Then: `requirement def <'R2'> Short :> Long` with `attribute :>> longest default = 5.0;`
+- And: it writes no subject and no `require constraint`
+
+### TC-SYN-047 – Assert as a demand
+- Verifies: REQ-SYN-047
+- Given: a constraint with `assert c.limit > 0.0` and then `return True`
+- When: it is translated
+- Then: one `require constraint` holding `c.limit > 0.0`
+- And: with `assert` under `if c.ringing` and another under `else`, the first holds where `c.ringing` and the second where `not c.ringing`
+
+### TC-SYN-048 – Conditional expression
+- Verifies: REQ-SYN-048
+- Given: a constraint `return c.elapsed < c.limit if c.ringing else c.elapsed >= 0.0`
+- When: it is translated
+- Then: the block `if c.ringing ? c.elapsed < c.limit else c.elapsed >= 0.0`
+
+### TC-SYN-049 – Named values in a constraint function
+- Verifies: REQ-SYN-049
+- Given: a constraint with `late: bool = c.elapsed > c.limit` and then `assert not late`
+- When: it is translated
+- Then: the block `not (c.elapsed > c.limit)`
+- And: the name `late` is not in the result
+
+### TC-SYN-050 – Always is understood
+- Verifies: REQ-SYN-050
+- Given: the same condition once as `p` and once as `always(p)`
+- When: it is translated
+- Then: the two blocks are equal
+- And: only the second has `// always` above it
+
+### TC-SYN-075 – Inherited members in constraints and guards
+- Verifies: REQ-SYN-075
+- Given: a class `G` with `mass: attribute[float]` and a class `A(G)`; one model with a constraint `a.mass < 1.0`, one with a guard that returns `a.mass < 1.0`, and one with a constraint on `a.weight`, which no class declares
+- When: each is translated
+- Then: the first two end with exit code 0; the constraint holds `a.mass < 1.0`, the guard the same condition on the subject reference of the machine; the third ends with exit code 1, writes no output, and reports one error at that line naming `weight`
+
+### TC-SYN-061 – Name and prose of a requirement function
+- Verifies: REQ-SYN-061
+- Given: a requirement function `limit_is_positive` with the docstring `The limit is above zero.`
+- When: it is translated
+- Then: the definition has the name `limit_is_positive` and `doc /* The limit is above zero. */`
+- And: a warning says the prose is not verified
+
+### TC-SYN-062 – Unsafe mark
+- Verifies: REQ-SYN-062
+- Given: a top-level function `third` decorated with `unsafe` next to a part and a requirement
+- When: it is translated
+- Then: one warning naming `third` and its line, saying unsafe code remains
+- And: `third` is not in the result, and the exit code is 0
+- And: calling `third(3.0)` in Python returns what the body returns
+
+### TC-SYN-063 – Constant expression as a value
+- Verifies: REQ-SYN-063
+- Given: values `one_day: float = 24 * 60 * 60` and `strict = 1 < 2 and not False`
+- When: it is translated
+- Then: `default = 86400.0` with type `Real` and `default = true` with type `Boolean`
+
+### TC-RQT-006 – One constraint for each assert
+- Verifies: REQ-RQT-006
+- Given: a constraint with `assert c.limit > 0.0`, `assert c.elapsed >= 0.0` and `return True`
+- When: it is translated
+- Then: two `require constraint` blocks, in source order, one condition each
+- And: a condition marked `always` has `// always` directly above its own block
+
+### TC-RQT-007 – Conditional expression in SysML
+- Verifies: REQ-RQT-007
+- Given: `assert c.elapsed >= 0.0 if c.limit > 0.0 else c.ringing`
+- When: it is translated
+- Then: the block `if c.limit > 0.0 ? c.elapsed >= 0.0 else c.ringing`
+- And: a conditional that is an operand of another operator, as under `not`, is in parentheses
+
+### TC-RQT-008 – Values and versions in SysML
+- Verifies: REQ-RQT-008
+- Given: `Long` with `longest = 60.0`, `Short(Long)` with `longest = 5.0` and a new `pause = 2.0`
+- When: it is translated
+- Then: `Short :> Long` with `attribute :>> longest default = 5.0;` and `attribute pause : Real default = 2.0;`
+- And: the pilot accepts the result
+
+### TC-DGN-008 – Missing return True
+- Verifies: REQ-DGN-008
+- Given: requirement class `NoEnding` whose constraint ends with an `assert`
+- When: it is translated
+- Then: one error naming `NoEnding` and the line of the constraint function
+- And: exit code 1 and nothing is written
+
+### TC-DGN-009 – Other statement in a constraint function
+- Verifies: REQ-DGN-009
+- Given: a constraint with a `for` loop, and one that assigns the local name `late` twice
+- When: it is translated
+- Then: one error each, naming the statement and its line
+- And: nothing is written
+
+### TC-DGN-010 – Constraint that demands nothing
+- Verifies: REQ-DGN-010
+- Given: a constraint that is only `return True`, and one with `assert (c.ringing, c.ringing)`
+- When: it is translated
+- Then: one error each, naming the line
+- And: nothing is written
+
+### TC-DGN-011 – Two different subjects
+- Verifies: REQ-DGN-011
+- Given: `subject = Clock` and a constraint parameter annotated `Lamp`; `subject = Lamp` in a version of a requirement on `Clock`; counter case: `subject = Clock` in that version
+- When: it is translated
+- Then: one error each for the first two, naming `Clock` and `Lamp`; no problem for the counter case
+- And: nothing is written after an error
+
+### TC-DGN-012 – Unknown value of a requirement
+- Verifies: REQ-DGN-012
+- Given: a value `longest` and a constraint using `self.longets`
+- When: it is translated
+- Then: one error naming `longets` and its line
+- And: nothing is written
+
+### TC-DGN-017 – Requirement that can be False by its text
+- Verifies: REQ-DGN-017
+- Given: `return c.limit > 0.0 if c.ringing else False`, and `return c.limit > 0.0`; a written False beside an error of the same requirement, and beside an error of another one
+- When: it is translated
+- Then: a warning naming the first requirement and its line, none for the second
+- And: the exit code is 0
+- And: the error alone in the first case, the warning and the error in the second
+
+### TC-DGN-018 – Version without an id
+- Verifies: REQ-DGN-018
+- Given: `class Short(Long)` without a `requirement` decorator
+- When: it is translated
+- Then: one error naming `Short`
+- And: nothing is written
+
+### TC-DGN-019 – Version with a constraint of its own
+- Verifies: REQ-DGN-019
+- Given: a version that defines `constraint`
+- When: it is translated
+- Then: one error naming the class and the line
+- And: nothing is written
+
+### TC-DGN-020 – Function without a mark
+- Verifies: REQ-DGN-020
+- Given: a top-level function `half` without a mark
+- When: it is translated
+- Then: one warning naming `half` and its line, saying it is left out
+- And: the exit code is 0
+
+### TC-DGN-021 – Assert with a message
+- Verifies: REQ-DGN-021
+- Given: `assert c.limit > 0.0, "limit"`
+- When: it is translated
+- Then: one error naming the line
+- And: nothing is written
+
+### TC-DGN-022 – Value that is not constant
+- Verifies: REQ-DGN-022
+- Given: each of the values `base * 2`, `math.sqrt(2.0)`, `2 ** 10`, `1 / 0`, `-True`, `1 or 2` and `not 5`
+- When: it is translated
+- Then: one error each, naming the value and its line
+- And: nothing is written
+
+### TC-DGN-023 – Value named like the parameter
+- Verifies: REQ-DGN-023
+- Given: a value `c = 3.0` in a requirement whose constraint takes `c: Clock`, and in a version of it
+- When: it is translated
+- Then: one error each, naming `c` and the line
+- And: nothing is written
+
+### TC-DGN-024 – Value of another type in a version
+- Verifies: REQ-DGN-024
+- Given: a base with `count = 3` and `longest = 60.0`; a version with `count = 4.5`, one with `count = True`, one with `longest = 5`
+- When: it is translated
+- Then: an error naming `count` and its line for the first two
+- And: the third is accepted and writes `default = 5.0`
+
+### TC-DGN-025 – Value given twice
+- Verifies: REQ-DGN-025
+- Given: `x = 1.0` and `x = 2.0` in one requirement, and the same in a version
+- When: it is translated
+- Then: one error each, naming `x` and the line of the second one
+- And: nothing is written
+
+### TC-DGN-026 – New value in a version
+- Verifies: REQ-DGN-026
+- Given: a base with `longest = 60.0`; a version with `longets = 5.0`, and one with `longest = 5.0`; a new value beside an error in the same version, and beside an error of another requirement
+- When: it is translated
+- Then: one warning naming `longets` and its line, none for `longest`
+- And: the exit code is 0 and the result is written
+- And: the error alone in the first case, the warning and the error in the second
+
+### TC-DGN-027 – Version with a further base
+- Verifies: REQ-DGN-027
+- Given: `class Short(Long, Second)`, with `Second` another requirement, `class Short(Long, Part)` and `class Short(Long, Undefined)`
+- When: it is translated
+- Then: one error each, naming `Short` and the further base
+- And: nothing is written
+
+### TC-DGN-028 – Local name that is not used
+- Verifies: REQ-DGN-028
+- Given: a local name `late` that nothing reads: in a constraint method, before a single return, in a requirement function, and one that reads another local name; counter cases: `late` asserted, as the condition of an `if`, read through another name, returned, and inside `always(...)`
+- When: it is translated
+- Then: one warning naming `late` and its line; no message for the counter cases
+- And: the exit code is 0 and the result is written
+
+### TC-DGN-029 – Constraint that is too large
+- Verifies: REQ-DGN-029
+- Given: local names that each use the one before twice, 14 of them, in a constraint method and in a requirement function; 60 of them; asserts with 10001 parts; a lambda with 12 nested chained comparisons; counter cases: 13 such names (8193 parts) and asserts with exactly 10000 parts
+- When: it is translated
+- Then: one error at the constraint naming the requirement, the limit 10000, `--max-parts` and `limits`, and nothing is written; no message for the counter cases
+- And: the case with 60 names ends within 20 s
+
+### TC-TRN-019 – Part limit as an option
+- Verifies: REQ-TRN-009
+- Given: a constraint of 16385 parts; the limits 16385 and 16384 as option, in the file, and both together; the same constraint in an imported file, with the limit raised in one of the two files
+- When: it is translated
+- Then: written with 16385, with 16384 an error naming it; the option goes before the file; only the limit of the file with the constraint counts
+
+### TC-TRN-020 – Recursion limit
+- Verifies: REQ-TRN-010, REQ-TRN-011
+- Given: 400 local names that each add 1 to the one before; the recursion limit 20000 as option, in the file, and against 1000 in the other; the 400 names and a sum of 1000 terms in an imported file, and the names in a named file that imports another; a sum of 1000 terms with the recursion limit 20000 in the same file
+- When: it is translated
+- Then: without a limit exit code 2 and a message naming the file, the limit, the option and `limits`; with 20000 it is written with its 399 additions; the option goes before the file
+- And: after the call Python has its old recursion limit
+- And: the message names the file with the names; for the imported one also the named file as the place for `limits`
+- And: the sum is written without a message
+
+### TC-TRN-021 – Limit of the parser
+- Verifies: REQ-TRN-012
+- Given: a sum of 200000 terms, and a number with 200000 signs; counter cases: 201 nested parentheses and 100 levels of indentation
+- When: each is translated with `--recursion-limit 20000`
+- Then: exit code 2 and a message that names the file and the parser of Python, but no option
+- And: the counter cases are syntax errors with a line, exit code 1
+
+### TC-TRN-022 – Bad limit
+- Verifies: REQ-TRN-013
+- Given: each option without a value and with a value that is no whole number, `--max-parts 0`, `--recursion-limit 999`, and `--max-parts` twice; counter case: `--max-parts 3 --recursion-limit 1000` for a constraint of 3 parts; 2147483647 and 2147483648 for both options
+- When: a valid model is translated
+- Then: exit code 2 and the usage with both options; the counter case is written
+- And: 2147483647 is accepted, 2147483648 gives the usage
+
+### TC-SYN-064 – Limits in the file
+- Verifies: REQ-SYN-064
+- Given: a model with `so.limits(...)` below its imports: each setting alone, both, and the imported name `limits`
+- When: it is translated
+- Then: no message, and the same result as without the call
+
+### TC-DGN-030 – Wrong call of limits
+- Verifies: REQ-DGN-030
+- Given: a call of `limits` a second time and below a definition; without an argument, without a keyword, with an unknown keyword, 0 parts, recursion 999, a bool, a float and an expression; a setting twice; a value of 2147483648; counter cases: a call that sets 1 part inside an `if`, in an assignment, in a function, in a part and in a constraint
+- When: each is translated
+- Then: one error at the line of the call that names `limits` and what is wrong with it, and nothing is written
+- And: for these too one error at the line of the call
+- And: a counter case gives the one message of its place, none of `limits`, and no limit
+
+### TC-DGN-041 – Requirement that the overlay cannot write
+- Verifies: REQ-DGN-041
+- Given: a requirement function, with and without code that builds a part; a method `constraint` with a value, and a version of it; counter cases: a class with a lambda, and a requirement function in an imported file
+- When: the overlay makes the plain model
+- Then: one error that names the class or function and its line, exit code 1, and no file; the counter cases are written
+
+### TC-DGN-045 – One name from two general types
+- Verifies: REQ-DGN-045
+- Given: classes `K` and `L`, each with an attribute `x`; `class A(K, L)`; and the same model with `x` also declared in `A`
+- When: each is translated
+- Then: both end with exit code 0; the first reports exactly one warning, at the line of `class A`, naming `A`, `x`, `K` and `L`; the second reports no message
+
+### TC-LIB-040 – Limits in the library
+- Verifies: REQ-LIB-040
+- Given: calls with each setting and with both; `max_part=20000`, `recursion="5000"` and `20000` without a keyword
+- When: strict mypy checks them
+- Then: no complaint about the first three; an error at the line of each of the others
+- And: Python runs the call without an error
+
+### TC-IFC-009 – Requirement model interface
+- Verifies: IF-006
+- Given: a model with a requirement of two asserts (one `always`), a value, and a version of it
+- When: the real requirement reader reads it
+- Then: `conditions` holds two `Condition` in source order with their `always` and line, `values` one `RequirementValue`, and `base` the name of the base
+- And: a requirement of the old form has empty `conditions` and `values` and `base` None
+
+### TC-RQR-055 – Form of a requirement function
+- Verifies: REQ-RQR-055
+- Given: requirement functions with two parameters, with a default, with `-> int`, and with a type parameter `[T]`
+- When: they are read
+- Then: one error each, naming the function
+
+### TC-RQR-057 – Float values
+- Verifies: REQ-RQR-057
+- Given: `longest: float = 60`, and `longest = 5` in a version of it
+- When: they are read
+- Then: both values are the float 60.0 and 5.0
+
+### TC-WRT-015 – Demand forms in SysML
+- Verifies: REQ-WRT-015
+- Given: a model with two conditions, a conditional inside `not`, values and a version of a version
+- When: it is translated
+- Then: the pilot accepts the result
+
+### TC-RQW-024 – Value name of the library
+- Verifies: REQ-RQW-024
+- Given: a requirement with the value `portions = 1`
+- When: it is written
+- Then: one error naming `portions`
+
+### TC-LIB-038 – Demand forms pass the checks
+- Verifies: REQ-LIB-038
+- Given: a model file using the forms of SYN-043 to SYN-046
+- When: strict mypy and ruff check it
+- Then: neither reports a finding
+- And: `requirement` and `unsafe` return the function they mark
+
+### TC-LIB-039 – Misspelt name found by the type check
+- Verifies: REQ-LIB-039
+- Given: a requirement function and a method that use `c.limt` for `c.limit`
+- When: strict mypy checks the file
+- Then: it reports `limt` at both lines
+
+### TC-IMP-001 – Import by name
+- Verifies: REQ-IMP-001
+- Given: `engine.pyoil` with the class `Engine`, `car.pyoil` with `from engine import Engine` and `motor: Engine` in `Car`
+- When: `car.pyoil` is translated
+- Then: exit code 0 and `part motor : Engine;` in the result of the car
+
+### TC-IMP-002 – The four kinds
+- Verifies: REQ-IMP-002
+- Given: `parts.pyoil` with a part class, an attribute definition, a port definition and a unit type, and a model that imports and uses each
+- When: the model is translated
+- Then: exit code 0, no message, and each use is in the result
+
+### TC-IMP-003 – The origin is visible
+- Verifies: REQ-IMP-003
+- Given: a model that imports `Engine` and `Kilowatt` from `engine`
+- When: it is translated
+- Then: the result has exactly one line `private import engine::Engine;` and one line `private import engine::Kilowatt;`
+
+### TC-IMP-004 – No copies
+- Verifies: REQ-IMP-004
+- Given: the example pair (`examples/import_pair/singly`)
+- When: `car.pyoil` is translated with `-o`
+- Then: `part def Engine` is in `engine.sysml` once and in `car.sysml` not at all
+
+### TC-IMP-005 – Results of all files
+- Verifies: REQ-IMP-005
+- Given: `car` imports `gearbox`, `gearbox` imports `engine`; the folder `out` holds an old `engine.sysml`
+- When: `car.pyoil` is translated with `-o out/vehicle.sysml`
+- Then: `out` holds `vehicle.sysml`, `gearbox.sysml` and a new `engine.sysml`, and nothing else
+
+### TC-IMP-006 – Without an output file
+- Verifies: REQ-IMP-006
+- Given: the example pair (`examples/import_pair/singly`)
+- When: `car.pyoil` is translated without `-o`
+- Then: the standard output holds only `package car`, the error output has a note naming `engine.pyoil`, and no file is written
+
+### TC-IMP-007 – Only the folder of the model
+- Verifies: REQ-IMP-007
+- Given: `car.pyoil` imports `engine`; the only `engine.pyoil` lies in the folder `elsewhere` below it and is no valid Python; the command runs once in the folder of the car and once in `elsewhere`
+- When: `car.pyoil` is translated
+- Then: both runs report that `engine.pyoil` was not found, and none reports a syntax error
+
+### TC-IMP-008 – Missing file
+- Verifies: REQ-IMP-008
+- Given: `car.pyoil` with `from engine import Engine` in line 3 and no `engine.pyoil`; the same model with `import os` instead
+- When: each is translated
+- Then: the first: exit code 1 and an error at line 3 naming `engine.pyoil`; the second: exit code 0 and a warning naming `os`
+
+### TC-IMP-009 – Missing name
+- Verifies: REQ-IMP-009
+- Given: `engine.pyoil` with `Engine`, a class `Valve` inside it and an action `Start`; one model each that imports `Motor`, `Valve` and `Start`
+- When: each is translated
+- Then: one error at the line of the import naming the module and the name
+- And: the message for `Motor` lists `Engine`, the one for `Valve` names the class `Engine`, the one for `Start` says that this kind cannot be imported
+
+### TC-IMP-010 – Cycles
+- Verifies: REQ-IMP-010
+- Given: a cycle of `car` and `engine`; a cycle of three files; a file that imports itself
+- When: each is translated
+- Then: exit code 1, and one error names every file of the cycle with the line of its import
+
+### TC-IMP-011 – No module name
+- Verifies: REQ-IMP-011
+- Given: one model with `from my-engine import Engine` beside a file `my-engine.pyoil`, one with `from class import Engine`
+- When: each is translated
+- Then: an error at that line naming `my-engine` or `class`, and the allowed characters
+
+### TC-IMP-012 – One name from two modules
+- Verifies: REQ-IMP-012
+- Given: `cars.pyoil` and `boats.pyoil`, both with a class `Engine`; one model imports `Engine` from both, another imports it twice from `cars`
+- When: each is translated
+- Then: the first: exit code 1 and an error at the second import naming `Engine`, `cars` and `boats`; the second: exit code 0
+
+### TC-IMP-013 – Name of a module used again
+- Verifies: REQ-IMP-013
+- Given: `from engine import Engine`, and in one model `engine = Engine()`, in another `class engine(Part)`, in a third a requirement function `engine`, in a fourth a requirement with the id `engine`
+- When: each is translated
+- Then: an error at the line of the usage, the class or the requirement naming `engine`
+
+### TC-IMP-014 – Forms that come later
+- Verifies: REQ-IMP-014
+- Given: one model each with `from engine import *`, `from engine import Engine as E`, `from parts.engine import Engine` and `from .engine import Engine`
+- When: each is translated
+- Then: exit code 1 and an error at that line with the words `not supported yet`
+
+### TC-IMP-015 – The chain
+- Verifies: REQ-IMP-015
+- Given: `car` imports `gearbox` in line 2, `gearbox` imports `engine` in line 4; `engine.pyoil` has in one set a missing import and in the other an attribute of an unknown type
+- When: `car.pyoil` is translated
+- Then: the error names `engine.pyoil` and its line, and the messages name `gearbox.pyoil` line 4 and `car.pyoil` line 2
+
+### TC-IMP-016 – Nothing is written
+- Verifies: REQ-IMP-016
+- Given: a correct `engine.pyoil` with a faulty `car.pyoil`; a correct `car.pyoil` with a faulty `engine.pyoil`; the output folder holds an old `car.sysml`
+- When: each is translated with `-o`
+- Then: exit code 1, no new file, and the old `car.sysml` is unchanged
+
+### TC-IMP-017 – Own class beside an import
+- Verifies: REQ-IMP-017
+- Given: `from engine import Engine`, and a class `Engine` in the same file, once above and once below its use; the same import with a requirement function `Engine`, and with a requirement with the id `Engine`
+- When: each is translated
+- Then: one error at the line of the class or the requirement naming `Engine` and `engine`
+
+### TC-IMP-018 – Wrong redefinition
+- Verifies: REQ-IMP-018
+- Given: the three files of FB-01: `X` derives from `B` of `right`, whose `Base` has no `eng`; `redefines(Base.eng)` names the `Base` of `left`
+- When: `top.pyoil` is translated
+- Then: exit code 1 and an error at the line of `eng` naming it, no output
+
+### TC-IMP-019 – Valid redefinition
+- Verifies: REQ-IMP-019
+- Given: `left` with `Root` (member `eng`) and a class `Mid`; `right` with another `Mid(Root)` and `B(Mid)`; `top` imports `Root`, `Mid` and `B` and has `redefines(Root.eng)` in `X(B)`
+- When: `top.pyoil` is translated
+- Then: exit code 0 and `redefines eng` in `X`
+
+### TC-IMP-020 – Paths through parts
+- Verifies: REQ-IMP-020
+- Given: `cars` with `Engine` (`power`) and `Car`, `boats` with `Engine` (`mass`) and `Boat`; models with `c.engine.power` and with `c.engine.mass`, each in a constraint and in a guard, each with both orders of the imports
+- When: each is translated
+- Then: `power`: exit code 0 and the path in the result; `mass`: exit code 1 and an error at its line naming `mass`
+
+### TC-IMP-021 – A file imported twice
+- Verifies: REQ-IMP-021
+- Given: `car` imports `gearbox` and `engine`, `gearbox` imports `engine`; the speeds of the engine and of the gearbox have the unit type `Rpm` of `engine`, and the car binds them
+- When: `car.pyoil` is translated with `-o`
+- Then: exit code 0, no message about types, and one `engine.sysml`
+
+### TC-IMP-022 – Two folders
+- Verifies: REQ-IMP-022
+- Given: copies of the example pair in `a` and in `other place`
+- When: both are translated, once from inside the folder and once with the full path
+- Then: all results of the same name are equal byte for byte
+
+### TC-IMP-023 – Order of the check
+- Verifies: REQ-IMP-023
+- Given: the three results of `car`, `gearbox` and `engine`, given in every order; a stand-in for the pilot that records its input
+- When: they are checked together
+- Then: one session, and every file comes after those it imports
+
+### TC-IMP-024 – A verdict for each file
+- Verifies: REQ-IMP-024
+- Given: a stand-in for the pilot that accepts `engine.sysml` and rejects `car.sysml`
+- When: both are checked together
+- Then: one line `ACCEPTED` for `engine.sysml` and one `REJECTED` for `car.sysml`, and the exit code of a rejected file
+
+### TC-IMP-025 – Host and container
+- Verifies: REQ-IMP-022
+- Given: the example pair
+- When: it is translated on the host and in the development container
+- Then: all results are equal byte for byte
+
+### TC-IMP-026 – The real pilot
+- Verifies: REQ-IMP-003, REQ-IMP-019, REQ-IMP-023
+- Given: the example pair and the three files of TC-IMP-019, each with a golden file written by hand
+- When: they are translated and checked together by the pilot
+- Then: every result equals its golden file, and the pilot accepts each file without an error
+- And: `car.sysml` checked alone is rejected
+
+### TC-IMP-027 – A name that is not imported
+- Verifies: REQ-IMP-025
+- Given: `cars.pyoil` with `Engine` and `Car`; one model each that has only `from cars import Car` and uses `Engine` as the parameter of a requirement function, as the subject of a requirement class, as the subject of a state machine, as the type of a member and as a base class; the same five models with `from cars import Car, Engine`
+- When: each is translated
+- Then: the first five: exit code 1, one error at the line of the use naming `Engine`, no output; the other five: exit code 0
+- And: a model with only `from cars import Car` and the path `c.engine.power` is translated without an error
+
+### TC-IMP-028 – Dotted module of Python
+- Verifies: REQ-IMP-026
+- Given: one model each with `import os.path` and `from collections.abc import Sequence`, in line 3
+- When: each is translated
+- Then: exit code 1, one error at line 3 that names the module and the overlay, and no result file

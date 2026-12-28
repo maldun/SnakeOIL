@@ -9,6 +9,21 @@ First compiler: models written in the Python dialect (`.pyio`) translate into Sy
 Licence: MPL-2.0 (before the first release the repository was under LGPL-3.0-or-later).
 
 ### Added
+- Guide: splitting a model into files (`docs/imports.md`).
+- A requirement with the name or id of an imported definition, or the id of an imported module, is an error. Before, it was translated and the pilot rejected the result.
+- An error that is found while an imported file is written also says which files import it; so does the message that an imported file is nested too deeply.
+- A dotted module of Python (`import os.path`) is refused with a hint that it needs the overlay, which runs it (A-91).
+- `redefines(Class.member)` means the class of that file, not one of the same name in another file: a wrong model is refused and a valid one translates (FB-01).
+- A definition of another file has to be imported to be named: as a subject, as the parameter of a requirement, in `Ref[...]` and `Many[...]`. Before, a file that was only reached through an import was enough.
+- `from engine import *`, `from engine import Engine as E`, dotted and relative imports of model files are refused with "not supported yet" and what to write instead.
+- A relation or a formula inside a method or a function is an error, and the overlay follows a renaming of `assert_constraint`, `Expression` or `bind` inside building code.
+- Checks of relations and formulas (A-89): a relation and a condition are truth values, arithmetic takes numbers, a value has the kind of its attribute; a relation that is always true is an error, one that can never hold a warning; `always` in a declared value is refused; the docstring of a relation is written as `doc`. A member named like a feature of a constraint (`result`, `that`, ...) is refused in a relation.
+- Related values: `assert_constraint` (a lambda or a method with `self`) asserts a relation, `Expression(lambda g: ...)` gives an attribute its value by a formula (A-88). Example `examples/relations.pyoil`.
+- Connecting values and ports in a part class: `bind(first, second)` for two values or two ports, a value declared from a value of a part (`x: attribute[float] = motor.speed`), an own port handed on to a part inside, and `connect` to a port of a part defined on its own (`connect(A.p, member.port)`). Wrong ends, missing values, types that do not fit and opposite directions are errors. Example `examples/irrigation.pyoil`.
+- `bind` and declared values compare type and port definitions by the file they are in, not by name; a port written `Port[...]` or `@port` fits only the same port of the same class and cannot be an own end; a `subsets` or `redefines` member named as an end is an error; the overlay stops at a `bind` in building code instead of dropping it.
+- `connect` checks its two ports: two different ports of one definition that are both or neither conjugated are an error; ports of different definitions give a warning and the interface is written.
+- Constraints and guards see the members a part inherits. Everywhere a member is named, the one Python finds is taken, whatever its kind; a class that inherits one name from two unrelated classes gets a warning (A-87).
+- With several general classes (a diamond), the value or port that `bind`, `connect` or a declared value names is the one Python finds.
 - `python -m snakeoil translate`: reads a model without executing it and writes SysML v2 text; problems are reported with file, line, column and name.
 - Structure: parts, attributes, ports, unit types, attribute and port definitions, typed and conjugated ports, nested parts, interfaces.
 - Requirements with prose (documentation, with a warning that it is not verified) and a constraint subset.

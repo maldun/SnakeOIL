@@ -1,0 +1,33 @@
+--- a/specs/snakeoil/nodes/N-2-reader/nodes/N-2.1-structure-reader/requirements.md
++++ b/specs/snakeoil/nodes/N-2-reader/nodes/N-2.1-structure-reader/requirements.md
+@@ -1376,8 +1376,8 @@
+ ### REQ-SRD-133 – Resolve ends
+ - Level: low   Subject: StructureReader
+ - Group: Connection reading
+-- Text: The StructureReader shall resolve an end against the members declared before it, including inherited and imported ones, and give the member name.
+-- Rationale: One rule for bind, declared values and connect. Inherited members follow the rules of the general types.
++- Text: The StructureReader shall resolve an end against the members declared before it in the same part class and give the member name; the feature named after the dot may be inherited or imported.
++- Rationale: One rule for bind, declared values and connect. An inherited part member is no end, because Python's class body cannot see its name. Inherited features follow the rules of the general types.
+ - Parent: REQ-SYN-067
+ - Priority: Must
+ - Verification method: Test
+@@ -1385,7 +1385,7 @@
+ - Verified by: TC-CON-003
+ - Binding: fixed
+ - Status: Approved
+-- History: draft of 2026-12-25, Plan of G-CONNECT.VALUE; Approved in batch in Emacs on 2026-12-25
++- History: draft of 2026-12-25, Plan of G-CONNECT.VALUE; Approved in batch in Emacs on 2026-12-25; text changed by A-83
+ 
+ ### REQ-SRD-134 – Bind of an end with itself
+ - Level: low   Subject: StructureReader
+--- a/specs/snakeoil/binding-map.md
++++ b/specs/snakeoil/binding-map.md
+@@ -47,7 +47,7 @@
+ | To decide | Proposal | Question |
+ |---|---|---|
+ | REQ-LIB-042 | open → **fixed** | The red test asks the placeholder of `motor.speed` for `.instance` and `.name`, names I chose. Keep them fixed, or shall the test ask only that the model runs and an unknown name raises? |
+-| REQ-SRD-133 | open → **fixed** | An end may be an inherited member (REQ-SYN-067 says "declared earlier in the same part class"). Imported members are in the text and have no check; a unit test comes in T-65. |
++| REQ-SRD-133 | open → **fixed** | The feature of an end may be inherited; the part member itself is declared earlier in the same part class (REQ-SYN-067; A-83). Imported features have a unit test (T-65). |
+ | REQ-SRD-134 | candidate fixed → **fixed** | Only this requirement asks for the warning on `bind(a, a)`. |
+ 
+ Share fixed: 3 of the 8 low-level requirements of this goal (38 %, above the 30 % warning: they sit where a person sees them). The 23 requirements of the root node are all fixed.

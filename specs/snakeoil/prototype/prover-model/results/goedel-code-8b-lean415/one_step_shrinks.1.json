@@ -1,0 +1,24 @@
+{
+ "task": "one_step_shrinks",
+ "seed": 1,
+ "log": [
+  {
+   "round": 1,
+   "verdict": "does not compile: invalid 'calc' step, left-hand side is\n  x * x + 2 * a + a * (a / x) / x - 4 * a : \u211a\nbut is expected to be\n  x * x + 2 * a + a * (a / x) / x + -(4 * a) + a : \u211a\n  at the line: x * x + 2 * a + a * (a / x) / x - 4 * a\ninvalid 'calc' step, right-hand side is\n  x * x - a : \u211a\nbut is expected to be\n  x * x : \u211a\n  at the line: _   \u2264 x * x - a := by\ninvalid field 'trans_le'', the environment does not contain 'LE.le.trans_le''\n  mul_le_mul_of_nonneg_left this ?m.31588\nhas type\n  4 * (x * x + 2 * a + a * (a / x) / x - 4 * a) \u2264 4 * (x * x - a)\n  at the line: exact (mul_le_mul_of_nonneg_left this (by norm_num : (0:\u211a) \u2264 4)).trans_le' (by ring)\ninvalid field 'trans_le'', the environment does not contain 'Eq.trans_le''\n  mul_le_mul_of_nonneg_left this ?m.31588\nhas type\n  (4 * (x * x - a)).blt (4 * (x * x + 2 * a + a * (a / x) / x - 4 * a)) = false\n  at the line: exact (mul_le_mul_of_nonneg_left this (by norm_num : (0:\u211a) \u2264 4)).trans_le' (by ring)\ntype mismatch, term\n  mul_le_mul_of_nonneg_left h2 (le_of_lt hx_sq_pos)\nafter simplification has type\n  x * (x * (a * (a * x\u207b\u00b9))) \u2264 x * (x * (a * x)) : Prop\nbut is expected to have type\n  a * (a * (x\u207b\u00b9 * x\u207b\u00b9)) \u2264 a : Prop\n  at the line: simpa [mul_assoc, div_eq_mul_inv] using (mul_le_mul_of_nonneg_left h2 (le_of_lt hx_sq_pos))",
+   "seconds": 24,
+   "info": "1216 tokens, ended by stop, its format"
+  },
+  {
+   "round": 2,
+   "verdict": "does not compile: type mismatch, term\n  mul_le_mul_of_nonneg_left h2 (le_of_lt hx)\nafter simplification has type\n  x * (a * (a * x\u207b\u00b9)) \u2264 x * (a * x) : Prop\nbut is expected to have type\n  a * (a * (x\u207b\u00b9 * x\u207b\u00b9)) \u2264 a : Prop\n  at the line: simpa [div_eq_mul_inv, mul_assoc] using (mul_le_mul_of_nonneg_left h2 (le_of_lt hx))\napplication type mismatch\n  mul_le_mul_of_nonneg_left this\nargument\n  this\nhas type\n  x * x + 2 * a + a * (a / x) / x - 4 * a \u2264 x * x - a : Prop\nbut is expected to have type\n  (x * x + 2 * a + a * (a / x) / x) / 4 - a \u2264 (x * x - a) / 4 : Prop\n  at the line: exact mul_le_mul_of_nonneg_left this (by norm_num : (0:\u211a) \u2264 4)",
+   "seconds": 16,
+   "info": "769 tokens, ended by stop, its format"
+  },
+  {
+   "round": 3,
+   "verdict": "does not compile: type mismatch, term\n  mul_le_mul_of_nonneg_left h2 (le_of_lt hx)\nafter simplification has type\n  x * (a * (a * x\u207b\u00b9)) \u2264 x * (a * x) : Prop\nbut is expected to have type\n  a * (a * (x\u207b\u00b9 * x\u207b\u00b9)) \u2264 a : Prop\n  at the line: simpa [div_eq_mul_inv, mul_assoc] using (mul_le_mul_of_nonneg_left h2 (le_of_lt hx))\napplication type mismatch\n  mul_le_mul_of_nonneg_left this\nargument\n  this\nhas type\n  x * x + 2 * a + a * (a / x) / x - 4 * a \u2264 x * x - a : Prop\nbut is expected to have type\n  (x * x + 2 * a + a * (a / x) / x) / 4 - a \u2264 (x * x - a) / 4 : Prop\n  at the line: mul_le_mul_of_nonneg_left this (by norm_num : (0:\u211a) \u2264 4)\ntype mismatch, term\n  h4\nafter simplification has type\n  4 * ((x * x + a * 2 + a * (a * (x\u207b\u00b9 * x\u207b\u00b9))) * 4\u207b\u00b9 - a) \u2264 x * x - a : Prop\nbut is expected to have type\n  (x * x + a * 2 + a * (a * (x\u207b\u00b9 * x\u207b\u00b9))) * 4\u207b\u00b9 \u2264 (x * x - a) * 4\u207b\u00b9 + a : Prop\n  at the line: simpa [mul_add, mul_assoc, div_eq_mul_inv, mul_comm, mul_left_comm] using h4",
+   "seconds": 15,
+   "info": "732 tokens, ended by stop, its format"
+  }
+ ]
+}

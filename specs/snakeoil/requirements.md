@@ -13,7 +13,7 @@
 | 4 | Port and unit translation | Ports and unit types become SysML (first MVP slice) | REQ-STR-008, REQ-STR-009, REQ-STR-010 |
 | 5 | Requirement translation | Formal constraints and prose become SysML requirements | REQ-RQT-001, REQ-RQT-002, REQ-RQT-003, REQ-RQT-004, REQ-RQT-005 |
 | 6 | Behavior translation | State machines with guards become SysML states | REQ-BEH-001, REQ-BEH-002, REQ-BEH-003, REQ-BEH-004, REQ-BEH-005, REQ-BEH-006 |
-| 7 | Problems and diagnostics | What the author sees when a model is wrong | REQ-DGN-001, REQ-DGN-002, REQ-DGN-003, REQ-DGN-004, REQ-DGN-005, REQ-DGN-006, REQ-DGN-007 |
+| 7 | Problems and diagnostics | What the author sees when a model is wrong | REQ-DGN-001, REQ-DGN-002, REQ-DGN-003, REQ-DGN-004, REQ-DGN-005, REQ-DGN-006, REQ-DGN-007, REQ-DGN-041, REQ-DGN-045 |
 | 8 | Reproducibility and environment | Same result everywhere, offline, in the container | REQ-REP-001, REQ-REP-002, REQ-REP-003, REQ-REP-004, REQ-REP-005, REQ-REP-006, REQ-REP-007 |
 | 9 | Reference check | Acceptance by the OMG pilot implementation and the example corpus | REQ-REF-001, REQ-REF-002, REQ-REF-003, REQ-REF-004, REQ-REF-005, REQ-REF-006, REQ-REF-007, REQ-REF-008, REQ-REF-009, REQ-REF-010, REQ-REF-011, REQ-REF-012, REQ-REF-013, REQ-REF-014, REQ-REF-015, REQ-REF-016 |
 | 10 | Translation command | The translate command and its exit codes | REQ-TRN-001, REQ-TRN-002, REQ-TRN-003, REQ-TRN-004, REQ-TRN-005, REQ-TRN-006, REQ-TRN-007, REQ-TRN-008 |
@@ -26,6 +26,22 @@
 | 17 | Package translation (corpus) | Those forms become SysML (corpus, slice 8) | REQ-STR-028, REQ-STR-029, REQ-STR-030, REQ-STR-031, REQ-STR-032, REQ-STR-033, REQ-STR-034 |
 | 18 | Derivation forms (corpus) | Requirement definitions, derivations, part usages and contexts (corpus, slice 9) | REQ-SYN-038, REQ-SYN-039, REQ-SYN-040, REQ-SYN-041, REQ-SYN-042 |
 | 19 | Derivation translation (corpus) | Those forms become SysML (corpus, slice 9) | REQ-STR-035, REQ-STR-036, REQ-STR-037, REQ-STR-038, REQ-STR-039, REQ-STR-040, REQ-STR-041, REQ-STR-043 |
+| 20 | Demand forms | How a requirement is written: function, method with self, values, versions. Suggestion: discuss – this is what a programmer types | REQ-SYN-043, REQ-SYN-044, REQ-SYN-045, REQ-SYN-046, REQ-SYN-061, REQ-SYN-063 |
+| 21 | Demand statements | What may stand inside a constraint and what it means. Suggestion: discuss – it decides what a written demand means | REQ-SYN-047, REQ-SYN-048, REQ-SYN-049, REQ-SYN-050, REQ-SYN-075 |
+| 22 | Demand translation | What these forms become in SysML. Suggestion: discuss – other tools read this output | REQ-RQT-006, REQ-RQT-007, REQ-RQT-008 |
+| 23 | Demand mistakes | Errors and warnings for wrong demands. Suggestion: discuss – these are the messages the author sees | REQ-DGN-008, REQ-DGN-009, REQ-DGN-010, REQ-DGN-011, REQ-DGN-012, REQ-DGN-017, REQ-DGN-018, REQ-DGN-019, REQ-DGN-021, REQ-DGN-022, REQ-DGN-028 |
+| 24 | Unmarked functions | Helper functions in a model: the unsafe mark and the warning without it. Suggestion: discuss – new message and new name of the language | REQ-SYN-062, REQ-DGN-020 |
+| 25 | Value mistakes | Errors for values that would be written ambiguously. Suggestion: discuss – these are messages the author sees | REQ-DGN-023, REQ-DGN-024, REQ-DGN-025, REQ-DGN-026 |
+| 26 | Version mistakes | Errors for versions the core cannot read clearly. Suggestion: discuss – these are messages the author sees | REQ-DGN-027 |
+| 27 | Limits of the translator | What is too large or too deep, the message, and the option and the call that change the limit. Suggestion: discuss – the author sees and writes them | REQ-DGN-029, REQ-TRN-009, REQ-TRN-010, REQ-TRN-011, REQ-TRN-012, REQ-TRN-013, REQ-SYN-064, REQ-DGN-030 |
+| 28 | Connecting forms | The new ways to write equal values and ends | REQ-SYN-065, REQ-SYN-066, REQ-SYN-067, REQ-SYN-068, REQ-SYN-069, REQ-SYN-070, REQ-SYN-071, REQ-SYN-072, REQ-SYN-073, REQ-SYN-074 |
+| 29 | Connecting translation | The SysML written for them | REQ-STR-044, REQ-STR-045, REQ-STR-046 |
+| 30 | Connection problems | The faults that stop the translation | REQ-DGN-031, REQ-DGN-032, REQ-DGN-033, REQ-DGN-034, REQ-DGN-035, REQ-DGN-036, REQ-DGN-037, REQ-DGN-038, REQ-DGN-039, REQ-DGN-040, REQ-DGN-042, REQ-DGN-043, REQ-DGN-044 |
+| 31 | Relations | Related values: the forms and their translation | REQ-SYN-076, REQ-SYN-077, REQ-SYN-078, REQ-STR-047 |
+| 32 | Relation faults | The faults of formulas that stop the run | REQ-DGN-046, REQ-DGN-047, REQ-DGN-048, REQ-DGN-049, REQ-DGN-050, REQ-DGN-051 |
+| 33 | Imports between files | How a model uses definitions of another file, and which results are written. Suggestion: discuss – this is what a programmer types and gets | REQ-IMP-001, REQ-IMP-002, REQ-IMP-003, REQ-IMP-004, REQ-IMP-005, REQ-IMP-006 |
+| 34 | Import faults | What stops the run when an import is wrong, and what the author is told. Suggestion: discuss – these are messages the author sees | REQ-IMP-007, REQ-IMP-008, REQ-IMP-009, REQ-IMP-010, REQ-IMP-011, REQ-IMP-012, REQ-IMP-013, REQ-IMP-014, REQ-IMP-015, REQ-IMP-016, REQ-IMP-026 |
+| 35 | Names and checks of a set | Which definition a name means when files share names, and how the results are checked together. Suggestion: discuss 017 to 020 and 025 – they decide which models are refused; accept the rest | REQ-IMP-017, REQ-IMP-018, REQ-IMP-019, REQ-IMP-020, REQ-IMP-021, REQ-IMP-022, REQ-IMP-023, REQ-IMP-024, REQ-IMP-025 |
 
 ## Requirements
 
@@ -128,7 +144,6 @@
 - Verified by: TC-SYN-007
 - Status: Approved
 - History: Approved in batch in Emacs on 2026-11-24
-
 
 ### REQ-SYN-008 – Implication
 - Level: top   Subject: SnakeOILSystem
@@ -521,6 +536,45 @@
 - Status: Approved
 - History: Approved in batch in Emacs on 2026-11-24
 
+### REQ-RQT-006 – One constraint for each assert
+- Level: top   Subject: SnakeOILSystem
+- Group: Demand translation
+- Text: The SnakeOILSystem shall write each assert statement of a constraint function as a require constraint of its own.
+- Rationale: A checker can then name the demand that fails. Pilot: accepted.
+- Parent: FR-4, FR-2
+- Priority: Must
+- Verification method: Test
+- Acceptance criterion: a test of this requirement passes on its worked example in the test spec
+- Binding: fixed
+- Status: Approved
+- History: 2026-12-22 drafted by the agent from `ideas/alarm-clock-gaps.md`; 2026-12-23 moved here from `draft-rule-forms.md` in Plan of G-BEHAVIOR.DEMAND; Approved confirmed in Emacs on 2026-12-23
+
+### REQ-RQT-007 – Conditional expression in SysML
+- Level: top   Subject: SnakeOILSystem
+- Group: Demand translation
+- Text: The SnakeOILSystem shall write `b if a else c` as the SysML conditional expression `if a ? b else c`.
+- Rationale: Pilot: accepted.
+- Parent: FR-2
+- Priority: Must
+- Verification method: Test
+- Acceptance criterion: a test of this requirement passes on its worked example in the test spec
+- Binding: fixed
+- Status: Approved
+- History: 2026-12-22 drafted by the agent from `ideas/alarm-clock-gaps.md`; 2026-12-23 moved here from `draft-rule-forms.md` in Plan of G-BEHAVIOR.DEMAND; Approved confirmed in Emacs on 2026-12-23
+
+### REQ-RQT-008 – Values and versions in SysML
+- Level: top   Subject: SnakeOILSystem
+- Group: Demand translation
+- Text: The SnakeOILSystem shall write a value of a requirement as an attribute with a default value, and a version of a requirement as a specialization that redefines the values given anew.
+- Rationale: `attribute longest : Real default = 60.0;`, then `attribute :>> longest = 5.0;`. Pilot: with `=` instead of `default =` the version is refused ("Cannot override a binding feature value").
+- Parent: FR-2, NFR-5
+- Priority: Must
+- Verification method: Test
+- Acceptance criterion: a test of this requirement passes on its worked example in the test spec
+- Binding: fixed
+- Status: Approved
+- History: 2026-12-22 drafted by the agent from `ideas/alarm-clock-gaps.md`; 2026-12-23 moved here from `draft-rule-forms.md` in Plan of G-BEHAVIOR.DEMAND; Approved confirmed in Emacs on 2026-12-23
+
 ### REQ-BEH-001 – State definitions
 - Level: top   Subject: SnakeOILSystem
 - Group: Behavior translation
@@ -694,6 +748,392 @@
 - Verified by: TC-DGN-007
 - Status: Approved
 - History: A-59 proposed 2026-12-21; Approved confirmed in Emacs on 2026-12-21
+
+### REQ-DGN-041 – Requirement that the overlay cannot write
+- Level: top   Subject: SnakeOILSystem
+- Group: Problems and diagnostics
+- Text: If the overlay cannot write a requirement of a model into the plain model, then the SnakeOILSystem shall report an error naming the requirement and its line, and write no file.
+- Rationale: NFR-3: a plain model that lacks a requirement looks complete and is not. Today this holds for a requirement function, a method `constraint` and a version of it; the translator writes all three without the overlay. The name is that of the class or function. A requirement of an imported file is not part of the plain model: that file is imported as before. Example: `def positive(c: Clock) -> bool` below `@requirement(id="R1")`.
+- Parent: FR-13, FR-24, NFR-3
+- Priority: Must
+- Verification method: Test
+- Acceptance criterion: a test of this requirement passes on its worked example in the test spec
+- Verified by: TC-DGN-041
+- Whole-node: the overlay is no node of its own; decided by its check on the whole system
+- Binding: fixed
+- Status: Approved
+- History: 2026-12-25 added by amendment A-82 (signed by maldun)
+
+### REQ-DGN-045 – One name from two general types
+- Level: top   Subject: SnakeOILSystem
+- Group: Problems and diagnostics
+- Text: If a part class inherits members with the same name from two general types of which neither derives from the other, and does not declare that name itself, then the SnakeOILSystem shall report a warning naming the class, the member and both general types.
+- Rationale: Python takes the first one, SysML has no order and keeps both. Example: `class A(K, L)` with `x` in `K` and in `L`.
+- Parent: HR-008
+- Priority: Must
+- Verification method: Test
+- Acceptance criterion: the scenario of the check passes with the stated values
+- Verified by: TC-DGN-045
+- Binding: fixed
+- Status: Approved
+- History: new by A-87, 2026-12-26; Approved confirmed in Emacs on 2026-12-27
+
+### REQ-DGN-008 – Missing return True
+- Level: top   Subject: SnakeOILSystem
+- Group: Demand mistakes
+- Text: If a constraint function with assert statements does not end with `return True` outside every if statement, then the SnakeOILSystem shall report an error naming the requirement and the line of the function.
+- Rationale: Decided by maldun: the author writes it, nothing supplies it. The decorator changes nothing about the function.
+- Parent: FR-13, NFR-3
+- Priority: Must
+- Verification method: Test
+- Acceptance criterion: a test of this requirement passes on its worked example in the test spec
+- Whole-node: needs reader and writer together; decided on the whole translator at integration step 6 of N-0
+- Binding: fixed
+- Status: Approved
+- History: 2026-12-22 drafted by the agent from `ideas/alarm-clock-gaps.md`; 2026-12-23 moved here from `draft-rule-forms.md` in Plan of G-BEHAVIOR.DEMAND; Approved confirmed in Emacs on 2026-12-23; 2026-12-23 changed by amendment A-74 (signed by maldun)
+
+### REQ-DGN-009 – Other statement in a constraint function
+- Level: top   Subject: SnakeOILSystem
+- Group: Demand mistakes
+- Text: If a constraint function holds a statement outside the forms of SYN-047 to SYN-049 and a final return, then the SnakeOILSystem shall report an error naming the statement and its line.
+- Rationale: Among them: a forgotten `assert`, a loop, a name assigned twice, a `return` inside an `if`.
+- Parent: FR-13, NFR-3
+- Priority: Must
+- Verification method: Test
+- Acceptance criterion: a test of this requirement passes on its worked example in the test spec
+- Whole-node: needs reader and writer together; decided on the whole translator at integration step 6 of N-0
+- Binding: fixed
+- Status: Approved
+- History: 2026-12-22 drafted by the agent from `ideas/alarm-clock-gaps.md`; 2026-12-23 moved here from `draft-rule-forms.md` in Plan of G-BEHAVIOR.DEMAND; Approved confirmed in Emacs on 2026-12-23
+
+### REQ-DGN-010 – Constraint that demands nothing
+- Level: top   Subject: SnakeOILSystem
+- Group: Demand mistakes
+- Text: If a constraint function demands nothing, or an assert statement tests a tuple, then the SnakeOILSystem shall report an error naming the line.
+- Rationale: `assert (a, b)` is always true in Python. `return True` alone demands nothing.
+- Parent: FR-13, NFR-3
+- Priority: Must
+- Verification method: Test
+- Acceptance criterion: a test of this requirement passes on its worked example in the test spec
+- Whole-node: needs reader and writer together; decided on the whole translator at integration step 6 of N-0
+- Binding: fixed
+- Status: Approved
+- History: 2026-12-22 drafted by the agent from `ideas/alarm-clock-gaps.md`; 2026-12-23 moved here from `draft-rule-forms.md` in Plan of G-BEHAVIOR.DEMAND; Approved confirmed in Emacs on 2026-12-23
+
+### REQ-DGN-011 – Two different subjects
+- Level: top   Subject: SnakeOILSystem
+- Group: Demand mistakes
+- Text: If a requirement class names a subject and the parameter of its constraint, its own or that of its base, has another type, then the SnakeOILSystem shall report an error naming both.
+- Rationale: With SYN-044 the line `subject = ...` is no longer needed; if it is there, it has to agree.
+- Parent: FR-13
+- Priority: Must
+- Verification method: Test
+- Acceptance criterion: a test of this requirement passes on its worked example in the test spec
+- Whole-node: needs reader and writer together; decided on the whole translator at integration step 6 of N-0
+- Binding: fixed
+- Status: Approved
+- History: 2026-12-22 drafted by the agent from `ideas/alarm-clock-gaps.md`; 2026-12-23 moved here from `draft-rule-forms.md` in Plan of G-BEHAVIOR.DEMAND; Approved confirmed in Emacs on 2026-12-23; 2026-12-24 changed by amendment A-75 (signed by maldun)
+
+### REQ-DGN-012 – Unknown value of a requirement
+- Level: top   Subject: SnakeOILSystem
+- Group: Demand mistakes
+- Text: If a constraint uses `self.<name>` and neither the requirement nor a requirement it derives from has that value, then the SnakeOILSystem shall report an error naming the name and the line.
+- Rationale: Example: `self.limt`.
+- Parent: FR-13
+- Priority: Must
+- Verification method: Test
+- Acceptance criterion: a test of this requirement passes on its worked example in the test spec
+- Whole-node: needs reader and writer together; decided on the whole translator at integration step 6 of N-0
+- Binding: fixed
+- Status: Approved
+- History: 2026-12-22 drafted by the agent from `ideas/alarm-clock-gaps.md`; 2026-12-23 moved here from `draft-rule-forms.md` in Plan of G-BEHAVIOR.DEMAND; Approved confirmed in Emacs on 2026-12-23
+
+### REQ-DGN-017 – Requirement that can be False by its text
+- Level: top   Subject: SnakeOILSystem
+- Group: Demand mistakes
+- Text: If a constraint of an error-free requirement has the constant False as a possible result, then the SnakeOILSystem shall warn that the requirement fails in this case, naming the requirement and the line.
+- Rationale: Wish of maldun after the signature of this draft (decision 3, made general): a hint to check whether it is meant. Examples: `b if a else False`, which means `a and b`; `return False`; `assert False` under an `if`. An ordinary comparison such as `c.limit > 0.0` gives no warning, although it can be false. A warning waits until the error is repaired. Error-free: no error is reported between the first decorator and the last line of the requirement while the file is read. A name clash of two definitions is found later and keeps the warning.
+- Parent: FR-13, NFR-3
+- Priority: Must
+- Verification method: Test
+- Acceptance criterion: a test of this requirement passes on its worked example in the test spec
+- Whole-node: needs reader and writer together; decided on the whole translator at integration step 6 of N-0
+- Binding: fixed
+- Status: Approved
+- History: 2026-12-22 drafted by the agent at maldun's wish, after the draft was signed; maldun confirmed in chat that only a written `False` counts; 2026-12-23 moved here from `draft-rule-forms.md` in Plan of G-BEHAVIOR.DEMAND; Approved confirmed in Emacs on 2026-12-23; 2026-12-25 changed by amendment A-80 (signed by maldun)
+
+### REQ-DGN-018 – Version without an id
+- Level: top   Subject: SnakeOILSystem
+- Group: Demand mistakes
+- Text: If a class derived from a requirement class has no `requirement` decorator, then the SnakeOILSystem shall report an error naming the class.
+- Rationale: Every version has an id of its own; two requirements do not share one. Example: `class Short(Long):` without a decorator.
+- Parent: FR-13, NFR-3
+- Priority: Must
+- Verification method: Test
+- Acceptance criterion: a test of this requirement passes on its worked example in the test spec
+- Whole-node: needs reader and writer together; decided on the whole translator at integration step 6 of N-0
+- Binding: fixed
+- Status: Approved
+- History: 2026-12-23 drafted by the agent in Plan of G-BEHAVIOR.DEMAND, after maldun's decision in chat; Approved confirmed in Emacs on 2026-12-23
+
+### REQ-DGN-019 – Version with a constraint of its own
+- Level: top   Subject: SnakeOILSystem
+- Group: Demand mistakes
+- Text: If a class derived from a requirement class defines `constraint`, then the SnakeOILSystem shall report an error naming the class and the line.
+- Rationale: Not supported yet: the SysML form of a version only redefines values (RQT-008).
+- Parent: FR-13, NFR-3
+- Priority: Must
+- Verification method: Test
+- Acceptance criterion: a test of this requirement passes on its worked example in the test spec
+- Whole-node: needs reader and writer together; decided on the whole translator at integration step 6 of N-0
+- Binding: fixed
+- Status: Approved
+- History: 2026-12-23 drafted by the agent in Plan of G-BEHAVIOR.DEMAND, after maldun's decision in chat; Approved confirmed in Emacs on 2026-12-23
+
+### REQ-DGN-020 – Function without a mark
+- Level: top   Subject: SnakeOILSystem
+- Group: Unmarked functions
+- Text: If a top-level function that takes no part and no state machine has no `requirement` or `unsafe` decorator, then the SnakeOILSystem shall warn that it is left out, naming the function and its line.
+- Rationale: Today such a function is left out in silence (REQ-SRD-027, to be amended). A function that takes a part or a machine stays an error (REQ-SRD-127).
+- Parent: FR-13, NFR-3
+- Priority: Must
+- Verification method: Test
+- Acceptance criterion: a test of this requirement passes on its worked example in the test spec
+- Binding: fixed
+- Status: Approved
+- History: 2026-12-23 drafted by the agent in Plan of G-BEHAVIOR.DEMAND, after maldun's decision in chat; Approved confirmed in Emacs on 2026-12-23
+
+### REQ-DGN-021 – Assert with a message
+- Level: top   Subject: SnakeOILSystem
+- Group: Demand mistakes
+- Text: If an assert statement in a constraint function has a message, then the SnakeOILSystem shall report an error naming the line.
+- Rationale: Not supported yet (maldun, 2026-12-23): dropping the message would lose text the author wrote, and allowing it later breaks no model. Example: `assert c.limit > 0.0, "limit"`.
+- Parent: FR-13, NFR-3
+- Priority: Must
+- Verification method: Test
+- Acceptance criterion: a test of this requirement passes on its worked example in the test spec
+- Whole-node: needs reader and writer together; decided on the whole translator at integration step 6 of N-0
+- Binding: fixed
+- Status: Approved
+- History: 2026-12-23 drafted by the agent in Plan of G-BEHAVIOR.DEMAND, after maldun's decision in chat; Approved confirmed in Emacs on 2026-12-23
+
+### REQ-DGN-022 – Value that is not constant
+- Level: top   Subject: SnakeOILSystem
+- Group: Demand mistakes
+- Text: If a requirement value is neither a literal nor a constant expression that has a result, then the SnakeOILSystem shall report an error naming the value and its line.
+- Rationale: The core does not run model code. Examples: `longest * 0.8`, `math.sqrt(2.0)`, `1 / 0`.
+- Parent: FR-13, NFR-3
+- Priority: Must
+- Verification method: Test
+- Acceptance criterion: a test of this requirement passes on its worked example in the test spec
+- Whole-node: needs reader and writer together; decided on the whole translator at integration step 6 of N-0
+- Binding: fixed
+- Status: Approved
+- History: 2026-12-23 added by amendment A-71 (signed by maldun); Approved confirmed in Emacs on 2026-12-23
+
+### REQ-DGN-023 – Value named like the parameter
+- Level: top   Subject: SnakeOILSystem
+- Group: Value mistakes
+- Text: If a requirement value has the name of the constraint parameter of its requirement or of its base, then the SnakeOILSystem shall report an error naming the value and its line.
+- Rationale: The condition would be ambiguous. Example: `c = 3.0` in a requirement whose constraint takes `c: Clock`.
+- Parent: FR-13, NFR-3
+- Priority: Must
+- Verification method: Test
+- Acceptance criterion: a test of this requirement passes on its worked example in the test spec
+- Whole-node: needs reader and writer together; decided on the whole translator at integration step 6 of N-0
+- Binding: fixed
+- Status: Approved
+- History: 2026-12-23 added by amendment A-74 (signed by maldun); Approved confirmed in Emacs on 2026-12-23
+
+### REQ-DGN-024 – Value of another type in a version
+- Level: top   Subject: SnakeOILSystem
+- Group: Value mistakes
+- Text: If a version gives a value a type other than the type it has in the base, then the SnakeOILSystem shall report an error naming the value and its line.
+- Rationale: Other tools warn about such a model. A whole number over a float is read as a float (RQR-057). Example: `count = 4.5` over `count = 3`.
+- Parent: FR-13, NFR-3
+- Priority: Must
+- Verification method: Test
+- Acceptance criterion: a test of this requirement passes on its worked example in the test spec
+- Whole-node: needs reader and writer together; decided on the whole translator at integration step 6 of N-0
+- Binding: fixed
+- Status: Approved
+- History: 2026-12-23 added by amendment A-74 (signed by maldun); Approved confirmed in Emacs on 2026-12-23
+
+### REQ-DGN-025 – Value given twice
+- Level: top   Subject: SnakeOILSystem
+- Group: Value mistakes
+- Text: If a requirement class gives a value twice, then the SnakeOILSystem shall report an error naming the value and the line of the second one.
+- Rationale: Python keeps only the second; two attributes of one name are ambiguous, and other tools only warn. Example: `x = 1.0` and then `x = 2.0`.
+- Parent: FR-13, NFR-3
+- Priority: Must
+- Verification method: Test
+- Acceptance criterion: a test of this requirement passes on its worked example in the test spec
+- Whole-node: needs reader and writer together; decided on the whole translator at integration step 6 of N-0
+- Binding: fixed
+- Status: Approved
+- History: 2026-12-24 added by amendment A-75 (signed by maldun)
+
+### REQ-DGN-026 – New value in a version
+- Level: top   Subject: SnakeOILSystem
+- Group: Value mistakes
+- Text: If an error-free version gives a value that no requirement it derives from has, then the SnakeOILSystem shall warn that no constraint uses the value, naming the value and its line.
+- Rationale: A version has no constraint of its own (REQ-DGN-019), so such a value is never used; often it is a misspelt name. Example: `longets = 5.0` over `longest`. A warning waits until the error is repaired, as for REQ-DGN-017. Error-free: no error is reported between the first decorator and the last line of the version while the file is read.
+- Parent: FR-13, NFR-3
+- Priority: Must
+- Verification method: Test
+- Acceptance criterion: a test of this requirement passes on its worked example in the test spec
+- Whole-node: needs reader and writer together; decided on the whole translator at integration step 6 of N-0
+- Binding: fixed
+- Status: Approved
+- History: 2026-12-24 added by amendment A-75 (signed by maldun); 2026-12-25 changed by amendment A-81 (signed by maldun)
+
+### REQ-DGN-027 – Version with a further base
+- Level: top   Subject: SnakeOILSystem
+- Group: Version mistakes
+- Text: If a class derived from a requirement class has a further base class, then the SnakeOILSystem shall report an error naming the class and the further base.
+- Rationale: The core stays clear: one base, one constraint. Python would use only the constraint of the first base, SysML demands those of all bases. Decided by maldun (2026-12-24): the overlay resolves several bases into a plain model (G-OVERLAY.INHERIT). Example: `class Short(Long, Second)`.
+- Parent: FR-13, NFR-3
+- Priority: Must
+- Verification method: Test
+- Acceptance criterion: a test of this requirement passes on its worked example in the test spec
+- Whole-node: needs reader and writer together; decided on the whole translator at integration step 6 of N-0
+- Binding: fixed
+- Status: Approved
+- History: 2026-12-24 added by amendment A-75 (signed by maldun)
+
+### REQ-DGN-028 – Local name that is not used
+- Level: top   Subject: SnakeOILSystem
+- Group: Demand mistakes
+- Text: If a constraint function assigns a local name that nothing reads, then the SnakeOILSystem shall warn that the name is not used and ask whether an assert is missing, naming the name and its line.
+- Rationale: The expression is not in the result; often an `assert` was forgotten. Decided by maldun (2026-12-24). Example: `late = c.time > 9.0` and then `assert c.ringing`.
+- Parent: FR-13, NFR-3
+- Priority: Must
+- Verification method: Test
+- Acceptance criterion: a test of this requirement passes on its worked example in the test spec
+- Whole-node: needs reader and writer together; decided on the whole translator at integration step 6 of N-0
+- Binding: fixed
+- Status: Approved
+- History: 2026-12-24 added by amendment A-77 (signed by maldun)
+
+### REQ-DGN-029 – Constraint that is too large
+- Level: top   Subject: SnakeOILSystem
+- Group: Limits of the translator
+- Text: If a written-out constraint has more parts than the part limit, then the SnakeOILSystem shall report an error naming the requirement, the limit, how to change it and the line of the constraint.
+- Rationale: Every use of a local name is written out again (SYN-049), so a few lines can double the result each time and the translator seems to hang. A part is a value, an attribute path or an operator; a chain of `and` or of `or` is one operator, and the condition of an `if` counts for each assert in it. Example: `a1 = a0 + a0`, `a2 = a1 + a1` and so on, up to `a13`.
+- Parent: FR-13, NFR-3
+- Priority: Must
+- Verification method: Test
+- Acceptance criterion: a test of this requirement passes on its worked example in the test spec
+- Verified by: TC-DGN-029
+- Whole-node: needs reader and writer together; decided on the whole translator at integration step 6 of N-0
+- Binding: fixed
+- Status: Approved
+- History: 2026-12-25 added by amendment A-78 (signed by maldun)
+
+### REQ-TRN-009 – Part limit
+- Level: top   Subject: SnakeOILSystem
+- Group: Limits of the translator
+- Text: The SnakeOILSystem shall take the part limit of a file from the option `--max-parts N` (N from 1 to 2147483647), else from `limits(max_parts=N)` in that file, else 10000.
+- Rationale: What is too large depends on the machine and on the checker that reads the result. Near 10000 parts the pilot takes about half a minute for one requirement (measured 2026-12-25). The option decides only what is refused, never what is written.
+- Parent: FR-2, NFR-3
+- Priority: Must
+- Verification method: Test
+- Acceptance criterion: a test of this requirement passes on its worked example in the test spec
+- Verified by: TC-TRN-019
+- Whole-node: needs reader and writer together; decided on the whole translator at integration step 6 of N-0
+- Binding: fixed
+- Status: Approved
+- History: 2026-12-25 added by amendment A-78 (signed by maldun); 2026-12-25 changed by amendment A-80 (signed by maldun)
+
+### REQ-TRN-010 – Recursion limit
+- Level: top   Subject: SnakeOILSystem
+- Group: Limits of the translator
+- Text: The SnakeOILSystem shall translate with the recursion limit of the option `--recursion-limit N` (N from 1000 to 2147483647), else of `limits(recursion=N)` in the named file, else of Python.
+- Rationale: How deeply Python may nest depends on the machine; its default is 1000. The option decides only what is refused, never what is written. Python takes no larger one than 2147483647.
+- Parent: FR-2, NFR-3
+- Priority: Must
+- Verification method: Test
+- Acceptance criterion: a test of this requirement passes on its worked example in the test spec
+- Verified by: TC-TRN-020
+- Whole-node: needs reader and writer together; decided on the whole translator at integration step 6 of N-0
+- Binding: fixed
+- Status: Approved
+- History: 2026-12-25 added by amendment A-78 (signed by maldun); 2026-12-25 changed by amendment A-80 (signed by maldun)
+
+### REQ-TRN-011 – Recursion limit reached
+- Level: top   Subject: SnakeOILSystem
+- Group: Limits of the translator
+- Text: If a translation reaches the recursion limit of Python, then the SnakeOILSystem shall name the file it is reading or writing, the limit and how to change it, and end with exit code 2.
+- Rationale: The author learns the cause and the way out. Example: 400 local names that each add 1 to the one before. For an imported file the message also says that `limits(recursion=N)` belongs in the translated file, the only one where it counts.
+- Parent: FR-13, NFR-3
+- Priority: Must
+- Verification method: Test
+- Acceptance criterion: a test of this requirement passes on its worked example in the test spec
+- Verified by: TC-TRN-020
+- Whole-node: needs reader and writer together; decided on the whole translator at integration step 6 of N-0
+- Binding: fixed
+- Status: Approved
+- History: 2026-12-25 added by amendment A-78 (signed by maldun); 2026-12-25 changed by amendment A-80 (signed by maldun)
+
+### REQ-TRN-012 – Limit of the parser
+- Level: top   Subject: SnakeOILSystem
+- Group: Limits of the translator
+- Text: If the parser of Python refuses a model as nested too deeply without a syntax error, then the SnakeOILSystem shall name the file and the parser, and end with exit code 2.
+- Rationale: The parser has a limit of its own that no option raises, so the message must not name one. Example: a sum of 200000 terms. More than 200 nested parentheses or 99 levels of indentation are syntax errors with a line in Python 3.12, reported as such with exit code 1.
+- Parent: FR-13, NFR-3
+- Priority: Must
+- Verification method: Test
+- Acceptance criterion: a test of this requirement passes on its worked example in the test spec
+- Verified by: TC-TRN-021
+- Whole-node: needs reader and writer together; decided on the whole translator at integration step 6 of N-0
+- Binding: fixed
+- Status: Approved
+- History: 2026-12-25 added by amendment A-78 (signed by maldun); 2026-12-25 changed by amendment A-80 (signed by maldun)
+
+### REQ-TRN-013 – Bad limit
+- Level: top   Subject: SnakeOILSystem
+- Group: Limits of the translator
+- Text: If an option for a limit is given twice or without an allowed whole number, then the SnakeOILSystem shall print the usage and end with exit code 2.
+- Rationale: As for every bad call. A recursion limit below the default of Python only breaks models.
+- Parent: FR-13
+- Priority: Must
+- Verification method: Test
+- Acceptance criterion: a test of this requirement passes on its worked example in the test spec
+- Verified by: TC-TRN-022
+- Whole-node: needs reader and writer together; decided on the whole translator at integration step 6 of N-0
+- Binding: fixed
+- Status: Approved
+- History: 2026-12-25 added by amendment A-78 (signed by maldun)
+
+### REQ-SYN-064 – Limits in the file
+- Level: top   Subject: SnakeOILSystem
+- Group: Limits of the translator
+- Text: The SnakeOILSystem shall accept one top-level call of `snakeoil.limits` with `max_parts`, `recursion` or both in a file, above its first definition, and write nothing for it.
+- Rationale: A model that is known to be large carries its limits, so nobody has to remember an option. The call is read, never run. Python can run only one recursion limit, so the one of an imported file does not count. Example: `so.limits(max_parts=20000, recursion=5000)`. A top-level call is a statement at the top level of the file that is nothing but the call. Only it is a setting. A call anywhere else sets nothing and gets no error of `limits`; the message of its place says what happens to it.
+- Parent: FR-1, NFR-3
+- Priority: Must
+- Verification method: Test
+- Acceptance criterion: a test of this requirement passes on its worked example in the test spec
+- Verified by: TC-SYN-064
+- Whole-node: needs reader and writer together; decided on the whole translator at integration step 6 of N-0
+- Binding: fixed
+- Status: Approved
+- History: 2026-12-25 added by amendment A-78 (signed by maldun); 2026-12-25 changed by amendment A-81 (signed by maldun)
+
+### REQ-DGN-030 – Wrong call of limits
+- Level: top   Subject: SnakeOILSystem
+- Group: Limits of the translator
+- Text: If a top-level call of `snakeoil.limits` is a second one, follows a definition, repeats a setting or has anything but allowed whole numbers, then the SnakeOILSystem shall report an error naming `limits` and the line.
+- Rationale: A setting that is ignored in silence misleads. Allowed are plain whole numbers, for `max_parts` at least 1 and for `recursion` at least 1000, as for the options. Allowed are also no more than 2147483647. Python refuses a setting twice only when it runs the file, and the call is never run. Calls elsewhere are not searched for: the search through every expression was itself stopped by the recursion limit that the file raises (V-27).
+- Parent: FR-13, NFR-3
+- Priority: Must
+- Verification method: Test
+- Acceptance criterion: a test of this requirement passes on its worked example in the test spec
+- Verified by: TC-DGN-030
+- Whole-node: needs reader and writer together; decided on the whole translator at integration step 6 of N-0
+- Binding: fixed
+- Status: Approved
+- History: 2026-12-25 added by amendment A-78 (signed by maldun); 2026-12-25 changed by amendment A-80 (signed by maldun); 2026-12-25 changed by amendment A-81 (signed by maldun)
 
 ### REQ-REP-001 – Identical output
 - Level: top   Subject: SnakeOILSystem
@@ -1618,6 +2058,171 @@
 - Status: Approved
 - History: slice 9 draft, 2026-12-01; Approved in batch in Emacs on 2026-12-20
 
+### REQ-SYN-043 – Requirement as a function
+- Level: top   Subject: SnakeOILSystem
+- Group: Demand forms
+- Text: The SnakeOILSystem shall read a top-level function decorated with `requirement(id=...)` as a requirement whose subject is the type of its only parameter.
+- Rationale: Short form for simple requirements (gap 14). Example: `@requirement(id="R1") def positive(c: Clock) -> bool: return c.limit > 0.0`. The name of the function is the name of the requirement, its docstring is the prose.
+- Parent: FR-4, FR-1
+- Priority: Must
+- Verification method: Test
+- Acceptance criterion: a test of this requirement passes on its worked example in the test spec
+- Binding: fixed
+- Status: Approved
+- History: 2026-12-22 drafted by the agent from `ideas/alarm-clock-gaps.md`; 2026-12-23 moved here from `draft-rule-forms.md` in Plan of G-BEHAVIOR.DEMAND; Approved confirmed in Emacs on 2026-12-23
+
+### REQ-SYN-044 – Constraint method with self
+- Level: top   Subject: SnakeOILSystem
+- Group: Demand forms
+- Text: The SnakeOILSystem shall read `def constraint(self, u: T) -> bool` of a requirement class as its constraint, where u is the subject of type T and self is the requirement.
+- Rationale: Form for larger requirements (gap 15). The base class stays free for SYN-046, and it is always visible whose value is meant.
+- Parent: FR-4, FR-1
+- Priority: Must
+- Verification method: Test
+- Acceptance criterion: a test of this requirement passes on its worked example in the test spec
+- Binding: fixed
+- Status: Approved
+- History: 2026-12-22 drafted by the agent from `ideas/alarm-clock-gaps.md`; 2026-12-23 moved here from `draft-rule-forms.md` in Plan of G-BEHAVIOR.DEMAND; Approved confirmed in Emacs on 2026-12-23
+
+### REQ-SYN-045 – Values of a requirement
+- Level: top   Subject: SnakeOILSystem
+- Group: Demand forms
+- Text: The SnakeOILSystem shall read an assignment in a requirement class, other than subject and constraint, as a value of the requirement that its constraint reaches as `self.<name>`.
+- Rationale: Example: `longest = 60.0`, used as `u.elapsed <= self.longest`.
+- Parent: FR-4
+- Priority: Must
+- Verification method: Test
+- Acceptance criterion: a test of this requirement passes on its worked example in the test spec
+- Whole-node: needs reader and writer together; decided on the whole translator at integration step 6 of N-0
+- Binding: fixed
+- Status: Approved
+- History: 2026-12-22 drafted by the agent from `ideas/alarm-clock-gaps.md`; 2026-12-23 moved here from `draft-rule-forms.md` in Plan of G-BEHAVIOR.DEMAND; Approved confirmed in Emacs on 2026-12-23
+
+### REQ-SYN-046 – Version of a requirement
+- Level: top   Subject: SnakeOILSystem
+- Group: Demand forms
+- Text: The SnakeOILSystem shall read a requirement class derived from another requirement class as a specialization that keeps the constraint and every value not given anew.
+- Rationale: Example: `class Short(Long): longest = 5.0`.
+- Parent: FR-4
+- Priority: Must
+- Verification method: Test
+- Acceptance criterion: a test of this requirement passes on its worked example in the test spec
+- Whole-node: needs reader and writer together; decided on the whole translator at integration step 6 of N-0
+- Binding: fixed
+- Status: Approved
+- History: 2026-12-22 drafted by the agent from `ideas/alarm-clock-gaps.md`; 2026-12-23 moved here from `draft-rule-forms.md` in Plan of G-BEHAVIOR.DEMAND; Approved confirmed in Emacs on 2026-12-23
+
+### REQ-SYN-047 – Assert as a demand
+- Level: top   Subject: SnakeOILSystem
+- Group: Demand statements
+- Text: The SnakeOILSystem shall read each assert statement in a constraint function as a condition that holds whenever the conditions of the if statements around it hold.
+- Rationale: `if a: assert b` means `implies(a, b)`; under `else` the condition of the `if` counts as false (gap 18). Decided by maldun as the readable form.
+- Parent: FR-4, FR-1
+- Priority: Must
+- Verification method: Test
+- Acceptance criterion: a test of this requirement passes on its worked example in the test spec
+- Whole-node: needs reader and writer together; decided on the whole translator at integration step 6 of N-0
+- Binding: fixed
+- Status: Approved
+- History: 2026-12-22 drafted by the agent from `ideas/alarm-clock-gaps.md`; 2026-12-23 moved here from `draft-rule-forms.md` in Plan of G-BEHAVIOR.DEMAND; Approved confirmed in Emacs on 2026-12-23
+
+### REQ-SYN-048 – Conditional expression
+- Level: top   Subject: SnakeOILSystem
+- Group: Demand statements
+- Text: The SnakeOILSystem shall read `b if a else c` in a constraint as: b where a holds, and c otherwise within requirements.
+- Rationale: `b if a else True` is the one-line form of `implies(a, b)`.
+- Parent: FR-4, FR-1
+- Priority: Must
+- Verification method: Test
+- Acceptance criterion: a test of this requirement passes on its worked example in the test spec
+- Whole-node: needs reader and writer together; decided on the whole translator at integration step 6 of N-0
+- Binding: fixed
+- Status: Approved
+- History: 2026-12-22 drafted by the agent from `ideas/alarm-clock-gaps.md`; 2026-12-23 moved here from `draft-rule-forms.md` in Plan of G-BEHAVIOR.DEMAND; Approved confirmed in Emacs on 2026-12-23
+
+### REQ-SYN-049 – Named values in a constraint function
+- Level: top   Subject: SnakeOILSystem
+- Group: Demand statements
+- Text: The SnakeOILSystem shall accept assignments to new local names before the first other statement of a constraint function and read each name as the assigned expression.
+- Rationale: Example: `is_closed: Status = Status.CLOSED`, as maldun wrote in REQ-AC-002. Assigning a name twice is refused (DGN-009).
+- Parent: FR-4, FR-1
+- Priority: Must
+- Verification method: Test
+- Acceptance criterion: a test of this requirement passes on its worked example in the test spec
+- Whole-node: needs reader and writer together; decided on the whole translator at integration step 6 of N-0
+- Binding: fixed
+- Status: Approved
+- History: 2026-12-22 drafted by the agent from `ideas/alarm-clock-gaps.md`; 2026-12-23 moved here from `draft-rule-forms.md` in Plan of G-BEHAVIOR.DEMAND; Approved confirmed in Emacs on 2026-12-23
+
+### REQ-SYN-050 – Always is understood
+- Level: top   Subject: SnakeOILSystem
+- Group: Demand statements
+- Text: The SnakeOILSystem shall read a constraint without `always` as a condition that holds at every moment.
+- Rationale: Decided by maldun. `always(p)` stays allowed and means the same (REQ-SYN-011, REQ-LIB-011). The result does not change: the comment of REQ-RQT-005 is still written only where the model says `always`.
+- Parent: FR-4
+- Priority: Must
+- Verification method: Test
+- Acceptance criterion: a test of this requirement passes on its worked example in the test spec
+- Whole-node: needs reader and writer together; decided on the whole translator at integration step 6 of N-0
+- Binding: fixed
+- Status: Approved
+- History: 2026-12-22 drafted by the agent from `ideas/alarm-clock-gaps.md`; 2026-12-23 moved here from `draft-rule-forms.md` in Plan of G-BEHAVIOR.DEMAND; Approved confirmed in Emacs on 2026-12-23
+
+### REQ-SYN-075 – Inherited members in constraints and guards
+- Level: top   Subject: SnakeOILSystem
+- Group: Demand statements
+- Text: The SnakeOILSystem shall accept in a constraint or a guard a member that a part inherits from a general type.
+- Rationale: A common base class with values is ordinary Python. Example: `assert a.mass < 1.0` with `mass` declared in the general class of `A`.
+- Parent: FR-1
+- Priority: Must
+- Verification method: Test
+- Acceptance criterion: the scenario of the check passes with the stated values
+- Verified by: TC-SYN-075
+- Binding: fixed
+- Status: Approved
+- History: new by A-87, 2026-12-26; Approved confirmed in Emacs on 2026-12-27
+
+### REQ-SYN-061 – Name and prose of a requirement function
+- Level: top   Subject: SnakeOILSystem
+- Group: Demand forms
+- Text: The SnakeOILSystem shall read the name of a requirement function as the name of the requirement and its docstring as the prose.
+- Rationale: Same as for a requirement class (RQR-001, RQR-003). Example: `def positive(c: Clock)` with id R1 gives id R1, name positive.
+- Parent: FR-4, FR-1
+- Priority: Must
+- Verification method: Test
+- Acceptance criterion: a test of this requirement passes on its worked example in the test spec
+- Whole-node: needs reader and writer together; decided on the whole translator at integration step 6 of N-0
+- Binding: fixed
+- Status: Approved
+- History: 2026-12-23 drafted by the agent in Plan of G-BEHAVIOR.DEMAND, after maldun's decision in chat; Approved confirmed in Emacs on 2026-12-23
+
+### REQ-SYN-062 – Unsafe mark
+- Level: top   Subject: SnakeOILSystem
+- Group: Unmarked functions
+- Text: The SnakeOILSystem shall leave a top-level function decorated with `unsafe` out of the result and warn that unsafe code remains, naming the function and its line.
+- Rationale: The mark says that the author knows the function is not checked; it does not hide it. It differs from the warning for a function without a mark (DGN-020). The warning ends with a promise (G-BEHAVIOR.UNSAFE) or a proof (G-CHECK). Example: `@unsafe def half(x: float) -> float:`.
+- Parent: FR-21, FR-13
+- Priority: Must
+- Verification method: Test
+- Acceptance criterion: a test of this requirement passes on its worked example in the test spec
+- Binding: fixed
+- Status: Approved
+- History: 2026-12-23 drafted by the agent in Plan of G-BEHAVIOR.DEMAND, after maldun's decision in chat; Approved confirmed in Emacs on 2026-12-23; 2026-12-23 changed by amendment A-72 (signed by maldun)
+
+### REQ-SYN-063 – Constant expression as a value
+- Level: top   Subject: SnakeOILSystem
+- Group: Demand forms
+- Text: The SnakeOILSystem shall read a requirement value written as a constant expression as the result of that expression.
+- Rationale: A constant expression: literals combined with arithmetic, comparisons and logic, no names, no calls. Arithmetic and the leading minus take numbers, not `True` or `False`; `and`, `or` and `not` take only `True` and `False`; otherwise the expression has no result (REQ-DGN-022). Example: `24 * 60 * 60`; `-True`, `1 or 2` and `not 5` have no result. The operators are `+ - * /`, a leading minus, comparisons, `and`, `or` and `not`. Others, such as `2 ** 10`, `7 // 2` and `+5`, are no constant expression (REQ-DGN-022).
+- Parent: FR-4, FR-1
+- Priority: Must
+- Verification method: Test
+- Acceptance criterion: a test of this requirement passes on its worked example in the test spec
+- Whole-node: needs reader and writer together; decided on the whole translator at integration step 6 of N-0
+- Binding: fixed
+- Status: Approved
+- History: 2026-12-23 added by amendment A-71 (signed by maldun); Approved confirmed in Emacs on 2026-12-23; 2026-12-23 changed by amendment A-74 (signed by maldun); 2026-12-24 changed by amendment A-75 (signed by maldun)
+
 ### REQ-STR-035 – Requirement definition translation
 - Level: top   Subject: SnakeOILSystem
 - Group: Derivation translation (corpus)
@@ -1852,7 +2457,906 @@
 - Status: Approved
 - History: A-48 proposed 2026-12-20; Approved confirmed in Emacs on 2026-12-20
 
+### REQ-SYN-065 – Bind statement
+- Level: top   Subject: SnakeOILSystem
+- Group: Connecting forms
+- Text: The SnakeOILSystem shall accept the statement bind(first, second) in a part class as a binding of two values or of two ports.
+- Rationale: Variant 1 and the handing on of a port. Example: `bind(motor.speed, gearbox.input_speed)`, `bind(reader, analyse.pipeline)`.
+- Parent: HR-005
+- Priority: Must
+- Verification method: Test
+- Acceptance criterion: the scenario of the check passes with the stated values
+- Verified by: TC-CON-001
+- Binding: fixed
+- Status: Approved
+- History: draft of 2026-12-25, Plan of G-CONNECT.VALUE; Approved confirmed in Emacs on 2026-12-25
+
+### REQ-SYN-066 – Value declared from a value
+- Level: top   Subject: SnakeOILSystem
+- Group: Connecting forms
+- Text: The SnakeOILSystem shall accept an attribute member whose value names a value of a part member as an attribute that equals that value.
+- Rationale: Variant 2. Example: `shown_speed: attribute[float] = motor.speed`.
+- Parent: HR-005
+- Priority: Must
+- Verification method: Test
+- Acceptance criterion: the scenario of the check passes with the stated values
+- Verified by: TC-CON-002
+- Binding: fixed
+- Status: Approved
+- History: draft of 2026-12-25, Plan of G-CONNECT.VALUE; Approved confirmed in Emacs on 2026-12-25
+
+### REQ-SYN-067 – End named by the member
+- Level: top   Subject: SnakeOILSystem
+- Group: Connecting forms
+- Text: The SnakeOILSystem shall accept the form member.name as an end, where member is a single part member declared earlier in the same part class.
+- Rationale: Example: `motor.speed`. A `Ref` or `Many` member is not an end.
+- Parent: HR-006
+- Priority: Must
+- Verification method: Test
+- Acceptance criterion: the scenario of the check passes with the stated values
+- Verified by: TC-CON-003
+- Frozen: G-CONNECT
+- Binding: fixed
+- Status: Approved
+- History: draft of 2026-12-25, Plan of G-CONNECT.VALUE; Approved confirmed in Emacs on 2026-12-25
+
+### REQ-SYN-068 – End named by the class
+- Level: top   Subject: SnakeOILSystem
+- Group: Connecting forms
+- Text: The SnakeOILSystem shall accept the form Class.name as an end if exactly one part member of the part class has the type Class.
+- Rationale: Question 1. Example: `Motor.speed` with one `motor: Motor`.
+- Parent: HR-006
+- Priority: Must
+- Verification method: Test
+- Acceptance criterion: the scenario of the check passes with the stated values
+- Verified by: TC-CON-004
+- Frozen: G-CONNECT
+- Binding: fixed
+- Status: Approved
+- History: draft of 2026-12-25, Plan of G-CONNECT.VALUE; Approved confirmed in Emacs on 2026-12-25
+
+### REQ-SYN-069 – Own port as an end
+- Level: top   Subject: SnakeOILSystem
+- Group: Connecting forms
+- Text: The SnakeOILSystem shall accept the name of a port member that is typed by a port definition in the same part class as an end of bind.
+- Rationale: A closed part hands its port on. `connect` ends stay `part.port`. An own attribute is not an end: variant 2 covers it.
+- Parent: HR-006
+- Priority: Must
+- Verification method: Test
+- Acceptance criterion: the scenario of the check passes with the stated values
+- Verified by: TC-CON-005
+- Binding: fixed
+- Status: Approved
+- History: draft of 2026-12-25, Plan of G-CONNECT.VALUE; Approved confirmed in Emacs on 2026-12-25; text changed by A-84
+
+### REQ-SYN-070 – Value of a part member
+- Level: top   Subject: SnakeOILSystem
+- Group: Connecting forms
+- Text: The SnakeOILSystem shall accept a part member whose value is a call of its own class without arguments, with the same result as without a value.
+- Rationale: Makes the member name exist for editors and for Python. Example: `motor: Motor = Motor()`.
+- Parent: HR-007
+- Priority: Must
+- Verification method: Test
+- Acceptance criterion: the scenario of the check passes with the stated values
+- Verified by: TC-CON-006
+- Frozen: G-CONNECT
+- Binding: fixed
+- Status: Approved
+- History: draft of 2026-12-25, Plan of G-CONNECT.VALUE; Approved confirmed in Emacs on 2026-12-25
+
+### REQ-SYN-071 – Value of an own port
+- Level: top   Subject: SnakeOILSystem
+- Group: Connecting forms
+- Text: The SnakeOILSystem shall accept a port member typed by a port definition whose value is a call of that definition without arguments, with the same result.
+- Rationale: Example: `reader: Conjugate[SnakeOILPort] = SnakeOILPort()`.
+- Parent: HR-007
+- Priority: Must
+- Verification method: Test
+- Acceptance criterion: the scenario of the check passes with the stated values
+- Verified by: TC-CON-007
+- Binding: fixed
+- Status: Approved
+- History: draft of 2026-12-25, Plan of G-CONNECT.VALUE; Approved confirmed in Emacs on 2026-12-25
+
+### REQ-SYN-072 – Connect through a part member
+- Level: top   Subject: SnakeOILSystem
+- Group: Connecting forms
+- Text: The SnakeOILSystem shall accept in connect an end member.port where member is a part member typed by a part class of the model.
+- Rationale: A reused part defined on its own, used twice. Example: `connect(ExploreSkill.out_code, verifier.reader)`. Changes REQ-SRD-020 (A-79).
+- Parent: HR-006
+- Priority: Must
+- Verification method: Test
+- Acceptance criterion: the scenario of the check passes with the stated values
+- Verified by: TC-CON-008
+- Binding: fixed
+- Status: Approved
+- History: draft of 2026-12-25, Plan of G-CONNECT.VALUE; Approved confirmed in Emacs on 2026-12-25
+
+### REQ-SYN-073 – Runs as Python
+- Level: top   Subject: SnakeOILSystem
+- Group: Connecting forms
+- Text: The SnakeOILSystem shall let a model that uses the connecting forms run as an ordinary Python program without an exception.
+- Rationale: Today `motor.speed` on a `Motor()` value raises AttributeError (tried 2026-12-25).
+- Parent: HR-011
+- Priority: Must
+- Verification method: Test
+- Acceptance criterion: the scenario of the check passes with the stated values
+- Verified by: TC-CON-009
+- Binding: fixed
+- Status: Approved
+- History: draft of 2026-12-25, Plan of G-CONNECT.VALUE; Approved confirmed in Emacs on 2026-12-25
+
+### REQ-SYN-074 – Passes the ordinary checkers
+- Level: top   Subject: SnakeOILSystem
+- Group: Connecting forms
+- Text: The SnakeOILSystem shall let a model that uses the connecting forms pass ruff, mypy --strict, pyright and ty without findings.
+- Rationale: Example: the forms of HR-005 with the values of HR-007 (tried 2026-12-25).
+- Parent: HR-011
+- Priority: Must
+- Verification method: Test
+- Acceptance criterion: the scenario of the check passes with the stated values
+- Verified by: TC-CON-010
+- Binding: fixed
+- Status: Approved
+- History: draft of 2026-12-25, Plan of G-CONNECT.VALUE; Approved confirmed in Emacs on 2026-12-25
+
+### REQ-STR-044 – Binding in the result
+- Level: top   Subject: SnakeOILSystem
+- Group: Connecting translation
+- Text: The SnakeOILSystem shall write each bind statement as a SysML bind of its two ends in the part definition, in source order.
+- Rationale: Example: `bind motor.speed = gearbox.input_speed;` with the names as written in the model.
+- Parent: HR-005, HR-009
+- Priority: Must
+- Verification method: Test
+- Acceptance criterion: the scenario of the check passes with the stated values
+- Verified by: TC-CON-011
+- Binding: fixed
+- Status: Approved
+- History: draft of 2026-12-25, Plan of G-CONNECT.VALUE; Approved confirmed in Emacs on 2026-12-25
+
+### REQ-STR-045 – Bound attribute in the result
+- Level: top   Subject: SnakeOILSystem
+- Group: Connecting translation
+- Text: The SnakeOILSystem shall write an attribute that takes a value from a part member as an attribute usage with that value.
+- Rationale: Example: `attribute shown_speed : Real = motor.speed;`.
+- Parent: HR-005, HR-009
+- Priority: Must
+- Verification method: Test
+- Acceptance criterion: the scenario of the check passes with the stated values
+- Verified by: TC-CON-012
+- Binding: fixed
+- Status: Approved
+- History: draft of 2026-12-25, Plan of G-CONNECT.VALUE; Approved confirmed in Emacs on 2026-12-25
+
+### REQ-STR-046 – Ends written by the member
+- Level: top   Subject: SnakeOILSystem
+- Group: Connecting translation
+- Text: The SnakeOILSystem shall write an end that is named by its class with the name of the part member.
+- Rationale: SysML names the usage, not the definition: `motor.speed` for `Motor.speed`.
+- Parent: HR-006, HR-009
+- Priority: Must
+- Verification method: Test
+- Acceptance criterion: the scenario of the check passes with the stated values
+- Verified by: TC-CON-013
+- Binding: fixed
+- Status: Approved
+- History: draft of 2026-12-25, Plan of G-CONNECT.VALUE; Approved confirmed in Emacs on 2026-12-25
+
+### REQ-DGN-031 – Unknown end
+- Level: top   Subject: SnakeOILSystem
+- Group: Connection problems
+- Text: If an end names a member, value or port that does not exist, then the SnakeOILSystem shall report an error naming the end and its line.
+- Rationale: OC-4. Example: `bind(motor.sped, gearbox.input_speed)`.
+- Parent: HR-008
+- Priority: Must
+- Verification method: Test
+- Acceptance criterion: the scenario of the check passes with the stated values
+- Verified by: TC-CON-014
+- Frozen: G-CONNECT
+- Binding: fixed
+- Status: Approved
+- History: draft of 2026-12-25, Plan of G-CONNECT.VALUE; Approved in batch in Emacs on 2026-12-25
+
+### REQ-DGN-032 – Ambiguous class
+- Level: top   Subject: SnakeOILSystem
+- Group: Connection problems
+- Text: If an end names a class that two or more part members have, then the SnakeOILSystem shall report an error that names the members.
+- Rationale: Question 1. Example: `Motor.speed` with `left` and `right`.
+- Parent: HR-008
+- Priority: Must
+- Verification method: Test
+- Acceptance criterion: the scenario of the check passes with the stated values
+- Verified by: TC-CON-015
+- Frozen: G-CONNECT
+- Binding: fixed
+- Status: Approved
+- History: draft of 2026-12-25, Plan of G-CONNECT.VALUE; Approved in batch in Emacs on 2026-12-25
+
+### REQ-DGN-033 – Part member without a value
+- Level: top   Subject: SnakeOILSystem
+- Group: Connection problems
+- Text: If an end or a value names a part member by its name and the member has no value, then the SnakeOILSystem shall report an error that shows the value to add.
+- Rationale: HR-007. The message shows `motor: Motor = Motor()`.
+- Parent: HR-007, HR-008
+- Priority: Must
+- Verification method: Test
+- Acceptance criterion: the scenario of the check passes with the stated values
+- Verified by: TC-CON-016
+- Frozen: G-CONNECT
+- Binding: fixed
+- Status: Approved
+- History: draft of 2026-12-25, Plan of G-CONNECT.VALUE; Approved in batch in Emacs on 2026-12-25
+
+### REQ-DGN-034 – Own port without a value
+- Level: top   Subject: SnakeOILSystem
+- Group: Connection problems
+- Text: If an end names an own port that is typed by a port definition and has no value, then the SnakeOILSystem shall report an error that shows the value to add.
+- Rationale: HR-007, for `reader`.
+- Parent: HR-007, HR-008
+- Priority: Must
+- Verification method: Test
+- Acceptance criterion: the scenario of the check passes with the stated values
+- Verified by: TC-CON-017
+- Binding: fixed
+- Status: Approved
+- History: draft of 2026-12-25, Plan of G-CONNECT.VALUE; Approved in batch in Emacs on 2026-12-25; text changed by A-84
+
+### REQ-DGN-035 – Value types do not fit
+- Level: top   Subject: SnakeOILSystem
+- Group: Connection problems
+- Text: If the types of two bound values are unrelated, or the type of a declared value does not fit its attribute, then the SnakeOILSystem shall report an error naming both types.
+- Rationale: A type fits itself and the types it specializes: `int` fits `float`, a unit type fits its base. Unrelated means neither fits the other. A declared value has a direction: `int` into `float` is fine, `float` into `int` is not (as mypy says; the pilot is silent). Pilot tried 2026-12-25: it warns only for unrelated types.
+- Parent: HR-008
+- Priority: Must
+- Verification method: Test
+- Acceptance criterion: the scenario of the check passes with the stated values
+- Verified by: TC-CON-018
+- Binding: fixed
+- Status: Approved
+- History: draft of 2026-12-25, Plan of G-CONNECT.VALUE; types as in SysML (maldun, 2026-12-25, chat); Approved in batch in Emacs on 2026-12-25
+
+### REQ-DGN-036 – Port definitions are unrelated
+- Level: top   Subject: SnakeOILSystem
+- Group: Connection problems
+- Text: If the two ends of a bind are ports without the same port definition, then the SnakeOILSystem shall report an error naming both ends and each port definition that the model names.
+- Rationale: As in SysML, where a definition fits the one it specializes (pilot tried 2026-12-25). The language has no port definition derived from another today, so two different definitions are unrelated. A port written `Port[...]` or `@port` has a definition of its own, which belongs to the class that declares the port.
+- Parent: HR-008
+- Priority: Must
+- Verification method: Test
+- Acceptance criterion: the scenario of the check passes with the stated values
+- Verified by: TC-CON-019, TC-CON-027
+- Binding: fixed
+- Status: Approved
+- History: draft of 2026-12-25, Plan of G-CONNECT.VALUE; types as in SysML (maldun, 2026-12-25, chat); Approved in batch in Emacs on 2026-12-25; text changed by A-84
+
+### REQ-DGN-037 – Opposite directions
+- Level: top   Subject: SnakeOILSystem
+- Group: Connection problems
+- Text: If only one of the two ports of a bind is conjugated, then the SnakeOILSystem shall report an error naming both ports.
+- Rationale: Handing on keeps the direction; the pilot accepts the opposite without a warning.
+- Parent: HR-008
+- Priority: Must
+- Verification method: Test
+- Acceptance criterion: the scenario of the check passes with the stated values
+- Verified by: TC-CON-020
+- Binding: fixed
+- Status: Approved
+- History: draft of 2026-12-25, Plan of G-CONNECT.VALUE; Approved in batch in Emacs on 2026-12-25
+
+### REQ-DGN-038 – Value bound to a port
+- Level: top   Subject: SnakeOILSystem
+- Group: Connection problems
+- Text: If one end of a bind is a value and the other is a port, then the SnakeOILSystem shall report an error naming both ends.
+- Rationale: Ends that do not fit.
+- Parent: HR-008
+- Priority: Must
+- Verification method: Test
+- Acceptance criterion: the scenario of the check passes with the stated values
+- Verified by: TC-CON-021
+- Binding: fixed
+- Status: Approved
+- History: draft of 2026-12-25, Plan of G-CONNECT.VALUE; Approved in batch in Emacs on 2026-12-25
+
+### REQ-DGN-039 – Malformed bind
+- Level: top   Subject: SnakeOILSystem
+- Group: Connection problems
+- Text: If bind is not a statement in a part class with exactly two ends, then the SnakeOILSystem shall report an error naming the statement and its line.
+- Rationale: Covers an assigned result and a bind at the top level of a file.
+- Parent: HR-008
+- Priority: Must
+- Verification method: Test
+- Acceptance criterion: the scenario of the check passes with the stated values
+- Verified by: TC-CON-022
+- Binding: fixed
+- Status: Approved
+- History: draft of 2026-12-25, Plan of G-CONNECT.VALUE; Approved in batch in Emacs on 2026-12-25
+
+### REQ-DGN-040 – Wrong value of a member
+- Level: top   Subject: SnakeOILSystem
+- Group: Connection problems
+- Text: If the value of a part or port member is a call of another class, or has arguments, then the SnakeOILSystem shall report an error naming the member.
+- Rationale: Example: `motor: Motor = Gearbox()`. The marks subsets and redefines stay valid.
+- Parent: HR-007, HR-008
+- Priority: Must
+- Verification method: Test
+- Acceptance criterion: the scenario of the check passes with the stated values
+- Verified by: TC-CON-023
+- Binding: fixed
+- Status: Approved
+- History: draft of 2026-12-25, Plan of G-CONNECT.VALUE; Approved in batch in Emacs on 2026-12-25
+
+### REQ-DGN-042 – Own port without a definition
+- Level: top   Subject: SnakeOILSystem
+- Group: Connection problems
+- Text: If an end of bind names an own port that is written with Port or with the port mark, then the SnakeOILSystem shall report an error that says to type the port by a port definition.
+- Rationale: Such a port gets a definition of its own in SysML, so no other port fits it, and without a value ruff, pyright and ty report its name in bind as undefined. Example: `own: Port[In, float]` and `bind(own, inner.pipe)`.
+- Parent: HR-008
+- Priority: Must
+- Verification method: Test
+- Acceptance criterion: the scenario of the check passes with the stated values
+- Verified by: TC-CON-026
+- Binding: fixed
+- Status: Approved
+- History: new by A-84, 2026-12-26; Approved confirmed in Emacs on 2026-12-26
+
+### REQ-DGN-043 – Connected ports of the same direction
+- Level: top   Subject: SnakeOILSystem
+- Group: Connection problems
+- Text: If the two ends of a connect are different ports with the same port definition and both or none of them is conjugated, then the SnakeOILSystem shall report an error naming both ends.
+- Rationale: Two outputs or two inputs cannot serve each other; the pilot accepts them without a message. Example: `connect(plan.out_code, prototype.spec)`.
+- Parent: HR-008
+- Priority: Must
+- Verification method: Test
+- Acceptance criterion: the scenario of the check passes with the stated values
+- Verified by: TC-CON-028
+- Binding: fixed
+- Status: Approved
+- History: new by A-86, 2026-12-26; Approved confirmed in Emacs on 2026-12-26
+
+### REQ-DGN-044 – Connected ports of different definitions
+- Level: top   Subject: SnakeOILSystem
+- Group: Connection problems
+- Text: If the two ends of a connect have different port definitions, then the SnakeOILSystem shall write the interface and report a warning naming both ends and both definitions.
+- Rationale: Often a mistake, but valid in SysML and usual in the OMG examples. Example: `connect(engine.drivePwrPort, transmission.clutchPort)`.
+- Parent: HR-008
+- Priority: Must
+- Verification method: Test
+- Acceptance criterion: the scenario of the check passes with the stated values
+- Verified by: TC-CON-025, TC-CON-029
+- Binding: fixed
+- Status: Approved
+- History: new by A-86, 2026-12-26; Approved confirmed in Emacs on 2026-12-26
+
+### REQ-IMP-001 – Import a definition by its name
+- Level: top   Subject: SnakeOILSystem
+- Group: Imports between files
+- Text: When a model file contains `from <module> import <name>`, the SnakeOILSystem shall take the name as the definition of that name in the model file `<module>.pyoil`.
+- Rationale: Python's rule, so an ordinary editor finds the definition too. Example: `from engine import Engine` in `car.pyoil`, then `motor: Engine`.
+- Parent: HR-013
+- Priority: Must
+- Verification method: Test
+- Acceptance criterion: the scenario of the check passes with the stated values
+- Frozen: G-IMPORT
+- Verified by: TC-IMP-001
+- Binding: fixed
+- Status: Approved
+- History: 2026-12-27 drafted in Plan of G-IMPORT.PAIR; Approved in batch in Emacs on 2026-12-27
+
+### REQ-IMP-002 – What can be imported
+- Level: top   Subject: SnakeOILSystem
+- Group: Imports between files
+- Text: The SnakeOILSystem shall accept part classes, attribute definitions, port definitions and unit types as imported definitions.
+- Rationale: These four worked in round 04. Actions, requirements and state machines follow later (R-15); until then their import is an error. Example: `from units import Torque`.
+- Parent: HR-013
+- Priority: Must
+- Verification method: Test
+- Acceptance criterion: the scenario of the check passes with the stated values
+- Frozen: G-IMPORT
+- Verified by: TC-IMP-002
+- Binding: fixed
+- Status: Approved
+- History: 2026-12-27 drafted in Plan of G-IMPORT.PAIR; Approved in batch in Emacs on 2026-12-27
+
+### REQ-IMP-003 – Origin of an imported definition
+- Level: top   Subject: SnakeOILSystem
+- Group: Imports between files
+- Text: When a model file imports a definition, the SnakeOILSystem shall write a private import of this definition from the package of its file.
+- Rationale: A reader of the result sees where the engine comes from. Example: `private import engine::Engine;` in `car.sysml`.
+- Parent: HR-014
+- Priority: Must
+- Verification method: Test
+- Acceptance criterion: the scenario of the check passes with the stated values
+- Frozen: G-IMPORT
+- Verified by: TC-IMP-003
+- Binding: fixed
+- Status: Approved
+- History: 2026-12-27 drafted in Plan of G-IMPORT.PAIR; Approved in batch in Emacs on 2026-12-27
+
+### REQ-IMP-004 – No copies of definitions
+- Level: top   Subject: SnakeOILSystem
+- Group: Imports between files
+- Text: The SnakeOILSystem shall write each definition only into the result of the file that defines it.
+- Rationale: Two copies could differ after a change. Example: `car.sysml` has no `part def Engine`.
+- Parent: HR-014
+- Priority: Must
+- Verification method: Test
+- Acceptance criterion: the scenario of the check passes with the stated values
+- Frozen: G-IMPORT
+- Verified by: TC-IMP-004
+- Binding: fixed
+- Status: Approved
+- History: 2026-12-27 drafted in Plan of G-IMPORT.PAIR; Approved in batch in Emacs on 2026-12-27
+
+### REQ-IMP-005 – Results of imported files
+- Level: top   Subject: SnakeOILSystem
+- Group: Imports between files
+- Text: Where an output file is given, the SnakeOILSystem shall write the result of every imported file as `<module>.sysml` into the folder of the output file.
+- Rationale: The car's result is of no use without that of the engine. Agreed by maldun, 2026-12-22 (ASM-1). Example: `-o out/car.sysml` also gives `out/engine.sysml`.
+- Parent: HR-014
+- Priority: Must
+- Verification method: Test
+- Acceptance criterion: the scenario of the check passes with the stated values
+- Frozen: G-IMPORT
+- Verified by: TC-IMP-005
+- Binding: fixed
+- Status: Approved
+- History: 2026-12-27 drafted in Plan of G-IMPORT.PAIR; Approved in batch in Emacs on 2026-12-27
+
+### REQ-IMP-006 – Only the named result on the screen
+- Level: top   Subject: SnakeOILSystem
+- Group: Imports between files
+- Text: Where no output file is given, the SnakeOILSystem shall print only the result of the named file and a note that names the imported files.
+- Rationale: Several packages in one stream could not be told apart by other tools. The note goes to the error output. Choice ASM-2 of round 04, not yet confirmed by maldun.
+- Parent: HR-014
+- Priority: Must
+- Verification method: Test
+- Acceptance criterion: the scenario of the check passes with the stated values
+- Frozen: G-IMPORT
+- Verified by: TC-IMP-006
+- Binding: fixed
+- Status: Approved
+- History: 2026-12-27 drafted in Plan of G-IMPORT.PAIR; Approved in batch in Emacs on 2026-12-27
+
+### REQ-IMP-007 – Only the folder of the model is searched
+- Level: top   Subject: SnakeOILSystem
+- Group: Import faults
+- Text: The SnakeOILSystem shall look for an imported model file only in the folder of the translated file.
+- Rationale: Nobody gets an engine from an unexpected place, and no other file is read. Search folders come with G-IMPORT.PACKAGES. Example: `engine.pyoil` lies only in the folder `elsewhere`: it is not found and not opened.
+- Parent: HR-015
+- Priority: Must
+- Verification method: Test
+- Acceptance criterion: the scenario of the check passes with the stated values
+- Frozen: G-IMPORT
+- Verified by: TC-IMP-007
+- Binding: fixed
+- Status: Approved
+- History: 2026-12-27 drafted in Plan of G-IMPORT.PAIR; Approved in batch in Emacs on 2026-12-27
+
+### REQ-IMP-008 – Imported file is missing
+- Level: top   Subject: SnakeOILSystem
+- Group: Import faults
+- Text: If the model file of an imported module does not exist, then the SnakeOILSystem shall report an error naming the file it looked for and the line of the import.
+- Rationale: The author sees which file to add or rename. Modules of Python itself, such as `os`, are not meant: REQ-SRD-093 keeps its warning for them. Example: `from engine import Engine` without `engine.pyoil`.
+- Parent: HR-016
+- Priority: Must
+- Verification method: Test
+- Acceptance criterion: the scenario of the check passes with the stated values
+- Frozen: G-IMPORT
+- Verified by: TC-IMP-008
+- Binding: fixed
+- Status: Approved
+- History: 2026-12-27 drafted in Plan of G-IMPORT.PAIR; Approved in batch in Emacs on 2026-12-27
+
+### REQ-IMP-009 – Imported name is missing
+- Level: top   Subject: SnakeOILSystem
+- Group: Import faults
+- Text: If an imported name is no importable definition of the module, then the SnakeOILSystem shall report an error naming the module, the name and the line.
+- Rationale: Three cases with a message of their own: the module has no such name (the message lists what it has), the name stands inside a class, or it is of a kind outside REQ-IMP-002. Example: `from engine import Motor`.
+- Parent: HR-016
+- Priority: Must
+- Verification method: Test
+- Acceptance criterion: the scenario of the check passes with the stated values
+- Frozen: G-IMPORT
+- Verified by: TC-IMP-009
+- Binding: fixed
+- Status: Approved
+- History: 2026-12-27 drafted in Plan of G-IMPORT.PAIR; Approved in batch in Emacs on 2026-12-27
+
+### REQ-IMP-010 – Files that import each other
+- Level: top   Subject: SnakeOILSystem
+- Group: Import faults
+- Text: If model files import each other in a cycle, then the SnakeOILSystem shall report an error naming every file of the cycle with the line of its import.
+- Rationale: Decided by maldun, 2026-12-21 (OQ-9). A file that imports itself is a cycle too. Example: `car.pyoil` imports `engine`, `engine.pyoil` imports `car`.
+- Parent: HR-016
+- Priority: Must
+- Verification method: Test
+- Acceptance criterion: the scenario of the check passes with the stated values
+- Frozen: G-IMPORT
+- Verified by: TC-IMP-010
+- Binding: fixed
+- Status: Approved
+- History: 2026-12-27 drafted in Plan of G-IMPORT.PAIR; Approved in batch in Emacs on 2026-12-27
+
+### REQ-IMP-011 – File name that is no module name
+- Level: top   Subject: SnakeOILSystem
+- Group: Import faults
+- Text: If an import names a module that is no valid Python name, then the SnakeOILSystem shall report an error naming the module and the characters that are allowed.
+- Rationale: Python only says "invalid syntax". Example: `from my-engine import Engine`.
+- Parent: HR-016
+- Priority: Must
+- Verification method: Test
+- Acceptance criterion: the scenario of the check passes with the stated values
+- Frozen: G-IMPORT
+- Verified by: TC-IMP-011
+- Binding: fixed
+- Status: Approved
+- History: 2026-12-27 drafted in Plan of G-IMPORT.PAIR; Approved in batch in Emacs on 2026-12-27
+
+### REQ-IMP-012 – Same name from two modules
+- Level: top   Subject: SnakeOILSystem
+- Group: Import faults
+- Text: If a model file imports the same name from two modules, then the SnakeOILSystem shall report an error naming the name and both modules.
+- Rationale: In Python the second import silently replaces the first. Choice ASM-7 of round 04, not yet confirmed by maldun; an import with `as` is the way out once a later goal has it. Example: `from cars import Engine` and `from boats import Engine`.
+- Parent: HR-016
+- Priority: Must
+- Verification method: Test
+- Acceptance criterion: the scenario of the check passes with the stated values
+- Frozen: G-IMPORT
+- Verified by: TC-IMP-012
+- Binding: fixed
+- Status: Approved
+- History: 2026-12-27 drafted in Plan of G-IMPORT.PAIR; Approved in batch in Emacs on 2026-12-27
+
+### REQ-IMP-013 – Name of an imported module used again
+- Level: top   Subject: SnakeOILSystem
+- Group: Import faults
+- Text: If a model file gives a class, a usage, a requirement or the id of a requirement the name of a module that the file imports, then the SnakeOILSystem shall report an error naming that name and its line.
+- Rationale: Normal Python, but the pilot rejects the result, because the usage hides the package (round 04). Example: `engine = Engine()` beside `from engine import Engine`.
+- Parent: HR-016
+- Priority: Must
+- Verification method: Test
+- Acceptance criterion: the scenario of the check passes with the stated values
+- Frozen: G-IMPORT
+- Verified by: TC-IMP-013
+- Binding: fixed
+- Status: Approved
+- History: 2026-12-27 drafted in Plan of G-IMPORT.PAIR; Approved in batch in Emacs on 2026-12-27
+
+### REQ-IMP-014 – Import forms that come later
+- Level: top   Subject: SnakeOILSystem
+- Group: Import faults
+- Text: If a model file imports with `from <module> import *`, with `from <module> import <name> as <other>`, from a dotted module that is not Python's own or relatively, then the SnakeOILSystem shall report an error saying that this form is not supported yet.
+- Rationale: These forms are wanted and move to later goals (maldun, 2026-12-27); until then nothing may be lost silently (NFR-3). Binding is open: each goal that brings a form takes it out of this list. Not meant: `import engine as e`, which works today and belongs to G-OVERLAY.PLAIN (FR-23). Example: `from engine import *`.
+- Parent: HR-016
+- Priority: Must
+- Verification method: Test
+- Acceptance criterion: the scenario of the check passes with the stated values
+- Verified by: TC-IMP-014
+- Binding: open
+- Status: Approved
+- History: 2026-12-27 drafted in Plan of G-IMPORT.PAIR; Approved in batch in Emacs on 2026-12-27
+
+### REQ-IMP-015 – Chain of importing files
+- Level: top   Subject: SnakeOILSystem
+- Group: Import faults
+- Text: When the SnakeOILSystem reports an error in an imported file, the SnakeOILSystem shall name every file that led to this file with the line of its import.
+- Rationale: The author translated the car and has to see why the engine matters. It holds for every error in the imported file, not only for its imports. Example: `(imported by car.pyoil line 1)`.
+- Parent: HR-016
+- Priority: Must
+- Verification method: Test
+- Acceptance criterion: the scenario of the check passes with the stated values
+- Frozen: G-IMPORT
+- Verified by: TC-IMP-015
+- Binding: fixed
+- Status: Approved
+- History: 2026-12-27 drafted in Plan of G-IMPORT.PAIR; Approved in batch in Emacs on 2026-12-27
+
+### REQ-IMP-016 – Nothing is written after a fault
+- Level: top   Subject: SnakeOILSystem
+- Group: Import faults
+- Text: If any file of the set has an error, then the SnakeOILSystem shall write no result file.
+- Rationale: Half a set looks complete and is not (FR-19). Example: the car is correct and the engine is not: neither `car.sysml` nor `engine.sysml` is written.
+- Parent: HR-016
+- Priority: Must
+- Verification method: Test
+- Acceptance criterion: the scenario of the check passes with the stated values
+- Frozen: G-IMPORT
+- Verified by: TC-IMP-016
+- Binding: fixed
+- Status: Approved
+- History: 2026-12-27 drafted in Plan of G-IMPORT.PAIR; Approved in batch in Emacs on 2026-12-27
+
+### REQ-IMP-017 – Own class with an imported name
+- Level: top   Subject: SnakeOILSystem
+- Group: Names and checks of a set
+- Text: If a model file defines a class or a requirement with a name that it also imports, or gives a requirement such a name as id, then the SnakeOILSystem shall report an error naming the name, the module and the line of the definition.
+- Rationale: The result would hold two things of one name. The prototype does this already. Example: `class Engine(Part)` below `from engine import Engine`.
+- Parent: HR-016
+- Priority: Must
+- Verification method: Test
+- Acceptance criterion: the scenario of the check passes with the stated values
+- Frozen: G-IMPORT
+- Verified by: TC-IMP-017
+- Binding: fixed
+- Status: Approved
+- History: 2026-12-27 drafted in Plan of G-IMPORT.PAIR; Approved in batch in Emacs on 2026-12-27
+
+### REQ-IMP-018 – Redefinition across files
+- Level: top   Subject: SnakeOILSystem
+- Group: Names and checks of a set
+- Text: If the class in a `redefines` value is another definition than every general type of the owner class, then the SnakeOILSystem shall report an error naming the member and its line.
+- Rationale: FB-01: today only the names are compared, so the `Base` of `left.pyoil` passes for the `Base` of `right.pyoil`, and the pilot rejects the result. General types of general types count. Example: the three files of FB-01.
+- Parent: HR-017
+- Priority: Must
+- Verification method: Test
+- Acceptance criterion: the scenario of the check passes with the stated values
+- Frozen: G-IMPORT
+- Verified by: TC-IMP-018
+- Binding: fixed
+- Status: Approved
+- History: 2026-12-27 drafted in Plan of G-IMPORT.PAIR; Approved in batch in Emacs on 2026-12-27
+
+### REQ-IMP-019 – Valid redefinition across files
+- Level: top   Subject: SnakeOILSystem
+- Group: Names and checks of a set
+- Text: When a class redefines a member of a general type through a class of another file, the SnakeOILSystem shall accept it also if another file has a class of the same name.
+- Rationale: FB-01: such a model is refused today. Example: `X` derives from `B`, `B` from the `Mid` of `right.pyoil`, `Mid` from `Root`; `left.pyoil` has another `Mid`; `redefines(Root.eng)` in `X` is right.
+- Parent: HR-017
+- Priority: Must
+- Verification method: Test
+- Acceptance criterion: the scenario of the check passes with the stated values
+- Frozen: G-IMPORT
+- Verified by: TC-IMP-019
+- Binding: fixed
+- Status: Approved
+- History: 2026-12-27 drafted in Plan of G-IMPORT.PAIR; Approved in batch in Emacs on 2026-12-27
+
+### REQ-IMP-020 – Paths through parts of other files
+- Level: top   Subject: SnakeOILSystem
+- Group: Names and checks of a set
+- Text: When a constraint or guard names a member through a part, the SnakeOILSystem shall look it up in the class that the file declaring the part means.
+- Rationale: FB-01; right since A-87 as far as tried, but no check protects it. Example: `c.engine.power` with an `Engine` in `cars.pyoil` and another in `boats.pyoil`; `c.engine.mass` is an error.
+- Parent: HR-017
+- Priority: Must
+- Verification method: Test
+- Acceptance criterion: the scenario of the check passes with the stated values
+- Frozen: G-IMPORT
+- Verified by: TC-IMP-020
+- Binding: fixed
+- Status: Approved
+- History: 2026-12-27 drafted in Plan of G-IMPORT.PAIR; Approved in batch in Emacs on 2026-12-27
+
+### REQ-IMP-021 – File imported twice
+- Level: top   Subject: SnakeOILSystem
+- Group: Names and checks of a set
+- Text: When several files of a set import the same model file, the SnakeOILSystem shall treat its definitions as one and the same.
+- Rationale: Python's rule (OQ-8). Example: `car` imports `gearbox` and `engine`, `gearbox` imports `engine`: one `Engine`, one `engine.sysml`.
+- Parent: HR-017
+- Priority: Must
+- Verification method: Test
+- Acceptance criterion: the scenario of the check passes with the stated values
+- Frozen: G-IMPORT
+- Verified by: TC-IMP-021
+- Binding: fixed
+- Status: Approved
+- History: 2026-12-27 drafted in Plan of G-IMPORT.PAIR; Approved in batch in Emacs on 2026-12-27
+
+### REQ-IMP-022 – Same results in every folder
+- Level: top   Subject: SnakeOILSystem
+- Group: Names and checks of a set
+- Text: The SnakeOILSystem shall write byte-identical results for copies of a set of model files in different folders.
+- Rationale: NFR-8. Paths may appear in messages, never in results. Example: the engine and car pair in `a/` and in `other place/`.
+- Parent: HR-021
+- Priority: Must
+- Verification method: Test
+- Acceptance criterion: the scenario of the check passes with the stated values
+- Frozen: G-IMPORT
+- Verified by: TC-IMP-022
+- Binding: fixed
+- Status: Approved
+- History: 2026-12-27 drafted in Plan of G-IMPORT.PAIR; Approved in batch in Emacs on 2026-12-27
+
+### REQ-IMP-023 – Check files together
+- Level: top   Subject: SnakeOILSystem
+- Group: Names and checks of a set
+- Text: When several SysML files are checked together, the SnakeOILSystem shall run the pilot on them in one session, every file after those it imports.
+- Rationale: The pilot rejects the car alone (R-14). The order is found from the import lines, not from the order of the arguments. Example: `check --together car.sysml engine.sysml`.
+- Parent: HR-018
+- Priority: Must
+- Verification method: Test
+- Acceptance criterion: the scenario of the check passes with the stated values
+- Frozen: G-IMPORT
+- Verified by: TC-IMP-023
+- Binding: fixed
+- Status: Approved
+- History: 2026-12-27 drafted in Plan of G-IMPORT.PAIR; Approved in batch in Emacs on 2026-12-27
+
+### REQ-IMP-024 – Verdict for each file
+- Level: top   Subject: SnakeOILSystem
+- Group: Names and checks of a set
+- Text: When several SysML files are checked together, the SnakeOILSystem shall report accepted or rejected for each file.
+- Rationale: A single verdict would not say which file is wrong. Example: `engine.sysml: ACCEPTED`, `car.sysml: ACCEPTED`.
+- Parent: HR-018
+- Priority: Must
+- Verification method: Test
+- Acceptance criterion: the scenario of the check passes with the stated values
+- Frozen: G-IMPORT
+- Verified by: TC-IMP-024
+- Binding: fixed
+- Status: Approved
+- History: 2026-12-27 drafted in Plan of G-IMPORT.PAIR; Approved in batch in Emacs on 2026-12-27
+
+### REQ-IMP-025 – Name that is not imported
+- Level: top   Subject: SnakeOILSystem
+- Group: Names and checks of a set
+- Text: If a model file uses a definition of another file that it does not import, then the SnakeOILSystem shall report an error naming the name and its line.
+- Rationale: Python does not know such a name either, and the result would name something it does not import. Found in the reuse review: subjects of requirements and state machines and the parameter of a requirement function are accepted today. Members reached by a path need no import. Example: `def strong(e: Engine)` with only `from cars import Car`, where `cars.pyoil` defines `Engine` too.
+- Parent: HR-017
+- Priority: Must
+- Verification method: Test
+- Acceptance criterion: the scenario of the check passes with the stated values
+- Frozen: G-IMPORT
+- Verified by: TC-IMP-027
+- Binding: fixed
+- Status: Approved
+- History: 2026-12-27 added in Plan of G-IMPORT.PAIR, after the reuse review; Approved confirmed in Emacs on 2026-12-27
+
+### REQ-IMP-026 – Dotted module of Python
+- Level: top   Subject: SnakeOILSystem
+- Group: Import faults
+- Text: If a model file imports from a dotted module of Python itself, then the SnakeOILSystem shall report an error saying that this import needs the overlay.
+- Rationale: The core runs nothing, so it cannot use such a module (FR-27). Example: `from collections.abc import Sequence`.
+- Parent: HR-016
+- Priority: Must
+- Verification method: Test
+- Acceptance criterion: the scenario of the check passes with the stated values
+- Frozen: G-IMPORT
+- Verified by: TC-IMP-028
+- Binding: fixed
+- Status: Approved
+- History: 2026-12-27 added by A-91; Approved confirmed in Emacs on 2026-12-27
+
 ## Assumptions
+
+### REQ-SYN-076 – Asserted relation
+- Level: top   Subject: SnakeOILSystem
+- Group: Relations
+- Text: The SnakeOILSystem shall accept in a part class `assert_constraint(lambda g: formula)`, alone or assigned to a name, as a relation that holds for every such part.
+- Rationale: Variant 3. Example: `geared = assert_constraint(lambda g: g.gearbox.input_speed == g.ratio * g.motor.speed)`.
+- Parent: HR-005
+- Priority: Must
+- Verification method: Test
+- Acceptance criterion: the scenario of the check passes with the stated values
+- Verified by: TC-CON-031
+- Binding: fixed
+- Status: Approved
+- History: new by A-88, 2026-12-27; Approved in batch in Emacs on 2026-12-27
+
+### REQ-SYN-077 – Longer form of a relation
+- Level: top   Subject: SnakeOILSystem
+- Group: Relations
+- Text: The SnakeOILSystem shall accept in a part class a method with the parameter `self` under `@assert_constraint` as a relation with the name of the method, written with the statements that a constraint function of a requirement allows.
+- Rationale: A condition with a premise is easier to read as statements.
+- Parent: HR-005
+- Priority: Must
+- Verification method: Test
+- Acceptance criterion: the scenario of the check passes with the stated values
+- Verified by: TC-CON-031
+- Binding: fixed
+- Status: Approved
+- History: new by A-88, 2026-12-27; Approved in batch in Emacs on 2026-12-27
+
+### REQ-SYN-078 – Formula at a declaration
+- Level: top   Subject: SnakeOILSystem
+- Group: Relations
+- Text: The SnakeOILSystem shall accept `Expression(lambda g: formula)` as the value of an attribute of a part class as the value that the attribute always equals.
+- Rationale: A plain formula fails in Python, because an attribute without a value has no name in the class body.
+- Parent: HR-005
+- Priority: Must
+- Verification method: Test
+- Acceptance criterion: the scenario of the check passes with the stated values
+- Verified by: TC-CON-031
+- Binding: fixed
+- Status: Approved
+- History: new by A-88, 2026-12-27; Approved in batch in Emacs on 2026-12-27
+
+### REQ-STR-047 – Statements of the OMG examples
+- Level: top   Subject: SnakeOILSystem
+- Group: Relations
+- Text: The SnakeOILSystem shall translate the two statements of `vehicle1` and `vehicle2` of `Derivation Constraints`, written in the language, to statements that mean the same.
+- Rationale: FR-10. The original uses `MassValue`, the model `float`.
+- Parent: HR-012
+- Priority: Must
+- Verification method: Test
+- Acceptance criterion: the scenario of the check passes with the stated values
+- Verified by: TC-CON-038
+- Binding: fixed
+- Status: Approved
+- History: new by A-88, 2026-12-27; Approved in batch in Emacs on 2026-12-27
+
+### REQ-DGN-046 – Wrong member in a formula
+- Level: top   Subject: SnakeOILSystem
+- Group: Relation faults
+- Text: If a path in a formula names a member that the part neither has nor inherits, or does not end at an attribute, then the SnakeOILSystem shall report an error naming the member.
+- Rationale: The pilot would reject or misread the result.
+- Parent: HR-008
+- Priority: Must
+- Verification method: Test
+- Acceptance criterion: the scenario of the check passes with the stated values
+- Verified by: TC-CON-033
+- Binding: fixed
+- Status: Approved
+- History: new by A-88, 2026-12-27; Approved in batch in Emacs on 2026-12-27
+
+### REQ-DGN-047 – Types that do not fit in a formula
+- Level: top   Subject: SnakeOILSystem
+- Group: Relation faults
+- Text: If a formula compares or combines values of kinds that do not fit, or gives a value of a kind that does not fit its place, then the SnakeOILSystem shall report an error naming them.
+- Rationale: OC-4. The kinds are number, text and truth value. A relation and a condition need a truth value, arithmetic needs numbers, and a declared value needs the kind of its attribute.
+- Parent: HR-008
+- Priority: Must
+- Verification method: Test
+- Acceptance criterion: the scenario of the check passes with the stated values
+- Verified by: TC-CON-034, TC-CON-039
+- Binding: fixed
+- Status: Approved
+- History: new by A-88, 2026-12-27; Approved in batch in Emacs on 2026-12-27; text changed by A-89
+
+### REQ-DGN-048 – A value from itself
+- Level: top   Subject: SnakeOILSystem
+- Group: Relation faults
+- Text: If the formula of an attribute names that attribute, then the SnakeOILSystem shall report an error naming the attribute.
+- Rationale: Such a value says nothing.
+- Parent: HR-008
+- Priority: Must
+- Verification method: Test
+- Acceptance criterion: the scenario of the check passes with the stated values
+- Verified by: TC-CON-035
+- Binding: fixed
+- Status: Approved
+- History: new by A-88, 2026-12-27; Approved in batch in Emacs on 2026-12-27
+
+### REQ-DGN-049 – Wrong place or shape
+- Level: top   Subject: SnakeOILSystem
+- Group: Relation faults
+- Text: If `assert_constraint` or `Expression` stands at another place or with other arguments than the language defines, then the SnakeOILSystem shall report an error at that line.
+- Rationale: Else the statement would be left out. A nested part class and a `@usage` class are such other places.
+- Parent: NFR-3
+- Priority: Must
+- Verification method: Test
+- Acceptance criterion: the scenario of the check passes with the stated values
+- Verified by: TC-CON-036
+- Binding: fixed
+- Status: Approved
+- History: new by A-88, 2026-12-27; Approved in batch in Emacs on 2026-12-27; text changed by A-89
+
+### REQ-DGN-050 – The overlay stops at a relation
+- Level: top   Subject: SnakeOILSystem
+- Group: Relation faults
+- Text: If building code that the overlay runs calls `assert_constraint` or `Expression`, then the overlay shall stop with an error at that line.
+- Rationale: The overlay cannot write them, and they leave nothing behind when they run.
+- Parent: NFR-3
+- Priority: Must
+- Verification method: Test
+- Acceptance criterion: the scenario of the check passes with the stated values
+- Verified by: TC-CON-037
+- Binding: fixed
+- Status: Approved
+- History: new by A-88, 2026-12-27; Approved in batch in Emacs on 2026-12-27
+
+### REQ-DGN-051 – Relations that say nothing
+- Level: top   Subject: SnakeOILSystem
+- Group: Relation faults
+- Text: If an asserted relation is constantly true, then the SnakeOILSystem shall report an error, and if it is constantly false, a warning, naming the relation.
+- Rationale: Such a relation is a mistake; a requirement gets the same warning today.
+- Parent: HR-008
+- Priority: Must
+- Verification method: Test
+- Acceptance criterion: the scenario of the check passes with the stated values
+- Verified by: TC-DGN-051
+- Binding: fixed
+- Status: Approved
+- History: new by A-89, 2026-12-27; Approved confirmed in Emacs on 2026-12-27
 
 ### ASM-001 – Toolchain on the owner's machine
 - Text: Python 3.12.15, podman 5.7.1 (rootless) and network access for installation are available.
@@ -1997,6 +3501,46 @@
 | REQ-REF-014 | top | FR-11, FR-3 | SnakeOILSystem | – | – | TC-REF-015, TC-REF-016 | Draft |
 | REQ-REF-015 | top | FR-10, FR-2 | SnakeOILSystem | – | – | TC-REF-023 | Draft |
 | REQ-REF-016 | top | FR-10, FR-2 | SnakeOILSystem | – | – | TC-REF-024, TC-REF-025 | Draft |
+| REQ-SYN-043 | top | FR-4, FR-1 | SnakeOILSystem | – | – | – | Approved |
+| REQ-SYN-044 | top | FR-4, FR-1 | SnakeOILSystem | – | – | – | Approved |
+| REQ-SYN-045 | top | FR-4 | SnakeOILSystem | – | – | – | Approved |
+| REQ-SYN-046 | top | FR-4 | SnakeOILSystem | – | – | – | Approved |
+| REQ-SYN-047 | top | FR-4, FR-1 | SnakeOILSystem | – | – | – | Approved |
+| REQ-SYN-048 | top | FR-4, FR-1 | SnakeOILSystem | – | – | – | Approved |
+| REQ-SYN-049 | top | FR-4, FR-1 | SnakeOILSystem | – | – | – | Approved |
+| REQ-SYN-050 | top | FR-4 | SnakeOILSystem | – | – | – | Approved |
+| REQ-SYN-061 | top | FR-4, FR-1 | SnakeOILSystem | – | – | – | Approved |
+| REQ-SYN-062 | top | FR-21, FR-13 | SnakeOILSystem | – | – | – | Approved |
+| REQ-SYN-063 | top | FR-4, FR-1 | SnakeOILSystem | – | – | – | Approved |
+| REQ-RQT-006 | top | FR-4, FR-2 | SnakeOILSystem | – | – | – | Approved |
+| REQ-RQT-007 | top | FR-2 | SnakeOILSystem | – | – | – | Approved |
+| REQ-RQT-008 | top | FR-2, NFR-5 | SnakeOILSystem | – | – | – | Approved |
+| REQ-DGN-008 | top | FR-13, NFR-3 | SnakeOILSystem | – | – | – | Approved |
+| REQ-DGN-009 | top | FR-13, NFR-3 | SnakeOILSystem | – | – | – | Approved |
+| REQ-DGN-010 | top | FR-13, NFR-3 | SnakeOILSystem | – | – | – | Approved |
+| REQ-DGN-011 | top | FR-13 | SnakeOILSystem | – | – | – | Approved |
+| REQ-DGN-012 | top | FR-13 | SnakeOILSystem | – | – | – | Approved |
+| REQ-DGN-017 | top | FR-13, NFR-3 | SnakeOILSystem | – | – | – | Approved |
+| REQ-DGN-018 | top | FR-13, NFR-3 | SnakeOILSystem | – | – | – | Approved |
+| REQ-DGN-019 | top | FR-13, NFR-3 | SnakeOILSystem | – | – | – | Approved |
+| REQ-DGN-020 | top | FR-13, NFR-3 | SnakeOILSystem | – | – | – | Approved |
+| REQ-DGN-021 | top | FR-13, NFR-3 | SnakeOILSystem | – | – | – | Approved |
+| REQ-DGN-022 | top | FR-13, NFR-3 | SnakeOILSystem | – | – | – | Approved |
+| REQ-DGN-023 | top | FR-13, NFR-3 | SnakeOILSystem | – | – | – | Approved |
+| REQ-DGN-024 | top | FR-13, NFR-3 | SnakeOILSystem | – | – | – | Approved |
+| REQ-DGN-025 | top | FR-13, NFR-3 | SnakeOILSystem | – | – | – | Approved |
+| REQ-DGN-026 | top | FR-13, NFR-3 | SnakeOILSystem | – | – | – | Approved |
+| REQ-DGN-027 | top | FR-13, NFR-3 | SnakeOILSystem | – | – | – | Approved |
+| REQ-DGN-028 | top | FR-13, NFR-3 | SnakeOILSystem | – | – | – | Approved |
+| REQ-DGN-029 | top | FR-13, NFR-3 | SnakeOILSystem | – | – | TC-DGN-029 | Approved |
+| REQ-TRN-009 | top | FR-2, NFR-3 | SnakeOILSystem | – | – | TC-TRN-019 | Approved |
+| REQ-TRN-010 | top | FR-2, NFR-3 | SnakeOILSystem | – | – | TC-TRN-020 | Approved |
+| REQ-TRN-011 | top | FR-13, NFR-3 | SnakeOILSystem | – | – | TC-TRN-020 | Approved |
+| REQ-TRN-012 | top | FR-13, NFR-3 | SnakeOILSystem | – | – | TC-TRN-021 | Approved |
+| REQ-TRN-013 | top | FR-13 | SnakeOILSystem | – | – | TC-TRN-022 | Approved |
+| REQ-SYN-064 | top | FR-1, NFR-3 | SnakeOILSystem | – | – | TC-SYN-064 | Approved |
+| REQ-DGN-030 | top | FR-13, NFR-3 | SnakeOILSystem | – | – | TC-DGN-030 | Approved |
+| REQ-DGN-041 | top | FR-13, FR-24, NFR-3 | SnakeOILSystem | – | – | TC-DGN-041 | Approved |
 
 ## Won't (this time)
 - Reverse translation (FR-8), formal checks (FR-6, FR-7), agent-built demos (FR-9, FR-12), usability study (NFR-1).

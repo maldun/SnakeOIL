@@ -1,0 +1,24 @@
+{
+ "task": "one_step_shrinks",
+ "seed": 2,
+ "log": [
+  {
+   "round": 1,
+   "verdict": "does not compile: Unknown identifier `div_le_iff`\n  at the line: rw [div_le_iff (by positivity)]\nambiguous term, use fully qualified name, possible interpretations [@_root_.div_pos, @Nat.div_pos]\n  at the line: apply div_pos",
+   "seconds": 75,
+   "info": "4127 tokens, ended by stop, its format"
+  },
+  {
+   "round": 2,
+   "verdict": "does not compile: Unknown identifier `div_le_iff`\n  at the line: rw [div_le_iff (by positivity)]\nambiguous term, use fully qualified name, possible interpretations [@_root_.div_pos, @Nat.div_pos]\n  at the line: apply div_pos",
+   "seconds": 57,
+   "info": "2907 tokens, ended by stop, its format"
+  },
+  {
+   "round": 3,
+   "verdict": "does not compile: Unknown identifier `div_le_iff`\n  at the line: rw [div_le_iff (by positivity)]\nambiguous term, use fully qualified name, possible interpretations [@_root_.div_pos, @Nat.div_pos]\n  at the line: apply div_pos",
+   "seconds": 60,
+   "info": "3197 tokens, ended by stop, its format"
+  }
+ ]
+}

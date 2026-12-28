@@ -926,3 +926,586 @@ Approved by: maldun, 2026-11-2
 - Installed by `staging/a65/install-a65.sh`; the mirrors follow by `model_sync --write`.
 - Decided by: Mal'Dun Finsterschreck
 - Date: 2026-12-22
+
+## Suppressions approved for prototype round 05 (G-OVERLAY.BUILD)
+- `overlay/build.py`, `import pdb`, T100: the debugger behind `--pdb`, asked for by maldun.
+- `overlay/run.py`, `exec`, S102: running the code of the model is what the overlay is for.
+- `overlay/rules.py`, `eval`, S307: computing the values of a rule needs the model's own code.
+- Decided by: maldun (chat)
+- Date: 2026-12-22
+
+## Suppressions approved for prototype round 06 (G-OVERLAY.RULES)
+- `overlay/sandbox.py`, `subprocess.Popen`, S603: starts bubblewrap with our own arguments, no shell.
+- `overlay/child.py`, `import pdb`, T100: moved from `overlay/build.py`; behind `--pdb` and `breakpoint()`.
+- Decided by: maldun (chat: "yes, I approve both suppressions")
+- Date: 2026-12-22
+
+## Amendment A-66 (approved 2026-12-22, drafted 2026-12-22): an example run is an error, not dropped in silence (NFR-3)
+- Source: the alarm clock of G-BEHAVIOR.SELF (`ideas/alarm-clock-gaps.md`): `def one_use(use: Usage)` was dropped with exit code 0 and no message. Text and decisions: `amendment-a66-example-runs.md` (signed by maldun 2026-12-22).
+- Change: REQ-SRD-127, TC-SRD-134 and TR-A66-001 are new (Draft); the rationale of REQ-SRD-027 says which functions stay silent, its text stays; `reader/structure.py` reports a top-level function that takes a part or a state machine of the file. The regression test `tests/unit/test_example_runs.py` moved into the protected check `tests/acceptance/reader/test_example_runs_a66.py`.
+- Open: the overlay (`prototype/overlay`) drops such a function itself and needs its own error (G-OVERLAY.PLAIN).
+- Installed by `staging/a66/install-a66.sh`.
+- Decided by: Mal'Dun Finsterschreck
+- Date: 2026-12-22
+
+## T-64 (G-CONNECT.VALUE): the vocabulary and the values on members (2026-12-25)
+- Status: done; maldun ran `staging/connect-value/install.sh` (commit `0673443`), `node-borders` green.
+- Done: `bind` in the library; an instance of a part class gives a placeholder (instance, name) for an annotated member; `motor: Motor = Motor()` and `P()` on a port member are accepted (`reader/connections.py`).
+- Tests reported green: TC-CON-006, 007, 009, 010, 023; unit `test_connect_values.py`. Stages 0 and 1: all pass but `accept` (the red checks of T-65 to T-70) and `node-borders`; `integrate` skipped because it needs `accept`.
+- Changed unit test: `test_lost_port_values.py` expected `a: P = P()` to be an error; REQ-SYN-071 makes it a value, the case is now `a: P = P(1)`.
+- Asked by the plan: a member or a class named `bind` translates as `'bind'`; ruff reports the class (F811, it redefines the import).
+- A `bind(...)` statement is still reported as unsupported; the reader reads it from T-65.
+- Open for Verify:
+  - REQ-LIB-042: a member with a default value returns the default, not a placeholder (`__getattr__` is asked for missing names only).
+  - `Ref[Motor] = Motor()` and `Many[Motor] = Motor()` stay errors: only the plain part member takes the value.
+  - The overlay (`overlay/`, another node) does not list `bind` among the calls it would lose: a `bind` in building code is probably dropped there without a message (not tried). Proposal: add `bind` to `UNSEEN_CALLS` and `LANGUAGE_CALLS` in a task of its own.
+
+## T-65 (G-CONNECT.VALUE): bind of two values (2026-12-25)
+- Status: done.
+- Done: the statement `bind(a.x, b.y)` in a part class, nested part or `@usage` context is read as a `Binding` (now a `Member`) and written as `bind a.x = b.y;`. `EndResolver` in `reader/connections.py` resolves `member.name` against the members declared before; features may be inherited or come from an imported part. A `Ref` or `Many` member is no end, also `Many[P, Literal[1]]`.
+- Tests reported green: TC-CON-001, 003, 024; unit `test_connect_bind.py`, the whole unit, integration and smoke suites. Stage 0 and stage 1 (run one by one after the fail-fast stop) pass but `accept`: 27 checks of T-66 to T-70 are red.
+- TC-CON-011 (REQ-STR-044, REQ-SWR-068) is still red: its second `bind` joins an own port, which is T-68.
+- Not covered yet: `bind` with the wrong shape or at the top level still gives the old messages (T-69); an end that fails has a general message (T-69 refines it).
+- Decisions not stated by a requirement, for Verify:
+  - a member that is a nested part class is an end holder like a part member (`Inner.pipe` of a nested `class Inner(Part)`);
+  - any attribute or port of the holder is a feature (typed, `Port[...]` and `@port`); a part inside it is none;
+  - the inherited member itself (`motor` from a general type of the class that binds) is no end: the class body does not see the name in Python (REQ-SYN-067 says "in the same part class"). REQ-SRD-133 can be read as including it: please confirm.
+
+
+## T-66 (G-CONNECT.VALUE): declared values (2026-12-25)
+- Status: done.
+- Done: `x: attribute[T] = member.name` in a part class, nested part or `@usage` context is read into `AttributeDef.bound` (`bound_value` and `EndResolver.bind_value` in `reader/connections.py`, the same rule for ends as `bind`, values only) and written as `attribute x : T = member.name;` with quoted names.
+- Tests reported green: TC-CON-002, 012 (stage 1 and the pilot); unit `test_connect_bound.py` and the whole unit and integration suites. No `.venv` in this worktree: the stage steps were run one by one with the venv of the main checkout and `PYTHONPATH=src`; all of format to unit pass. `accept`: 23 checks fail, all in `test_connect_*` of T-67 to T-70; the pilot check of TC-CON-011 is red (own port, T-68). Smoke was not run.
+- Decisions not stated by a requirement, for Verify:
+  - a port is no declared value (`= motor.plug` is an error);
+  - a value `a.b` that names no part member now gives "is no value of a part member declared before" in place of "unsupported default value" (T-69 refines the message);
+  - deeper names (`a.b.c`), formulas and values in attribute definitions keep "unsupported default value".
+- Not covered yet: the types of the two values are not compared (T-70). A declared value from a part member without a value (`motor: Motor`) is accepted until T-69 (REQ-DGN-033). The overlay (another node) was not tried with a declared value.
+- After the review (2026-12-25): a part that redeclares an inherited attribute as a port offered it as a value; fixed, the nearest declaration of a name counts (for `bind` too). Unit tests added for that, for a nested part and for a `@usage` context. More behavior that no requirement states, for Verify: names of a declared value are quoted like those of `bind`; a nested part class can be the source (`= Inner.speed`); a `redefines` member as the source translates, but the model raises `AttributeError` in Python; with an unknown attribute type and a wrong value only the type is reported.
+
+## T-67 (G-CONNECT.VALUE): ends by class, connect through a part member (2026-12-25)
+- Status: done.
+- Done: one rule (`EndResolver.end` and `holder` in `reader/connections.py`) resolves the ends of `bind`, of declared values and of `connect`. `Class.name` names the only single part member of that class and is written with the member name. `connect` reaches a port of a single part member (A-79), the port may be inherited or imported (A-83). A class that two members have is an error naming them. `_Reader.interface_end` became `EndResolver.connect_end`.
+- Tests reported green: TC-CON-004, 008, 013, 015; unit `test_connect_ends.py`; TC-SRD-020, 023 and the F-6 tests. Stages 0 and 1, run one by one with the venv of the main checkout and `PYTHONPATH=src` (node-borders with `/usr/bin/python3`): all pass but `accept` (19 red checks of T-68 to T-70). `-m large` of unit, acceptance, integration, smoke: 38 pass, 52 skip (ported OMG examples not fetched), 1 fails (TC-CON-011, own port, T-68).
+- Decisions not stated by a requirement, for Verify:
+  - a name before the dot is first a member of that name (as Python reads it), only then a class;
+  - `Ref` and `Many` members do not count for `Class.name`: `motor: Motor` beside `spare: Ref[Motor]` is not ambiguous (REQ-SYN-068 says "part member", REQ-DGN-032 "two or more part members");
+  - the class must be the declared type of the member: `Motor.speed` does not name a member of a special type of `Motor`;
+  - `connect` takes only ports typed by a port definition, as before for nested parts; `bind` also takes `Port[...]` and `@port`;
+  - the error of an end of `connect` now reads "is no port of a nested part or of a part member declared before".
+- Not covered yet: `Motor.speed` with a member without a value is accepted (TC-CON-004); T-69 (REQ-DGN-033) must not refuse the class form.
+
+## T-68 (G-CONNECT.VALUE): own ports and the OMG statements (2026-12-25)
+- Status: done. Slice 1 (T-64 to T-68) is complete.
+- Done: an end of `bind` may be the plain name of a port member declared before in the same part class (`binding_end` in `reader/connections.py`), written by that name. Typed ports, `Port[...]` members and `@port` functions count.
+- Tests reported green: TC-CON-005, 011 (stage 1 and the pilot), 025; unit `test_connect_own_ports.py`; all unit (614) and integration tests; `-m large` of unit, acceptance, integration, smoke: 39 pass, 52 skip (ported OMG examples not fetched). Stage 0 and 1 checks, run one by one with the venv of the main checkout and `PYTHONPATH=src`: all pass but `accept` (16 red checks of TC-CON-016 to 022, T-69 and T-70).
+- Decisions not stated by a requirement, for Verify:
+  - an inherited port is no own end (REQ-SYN-069 says "of the same part class"; the same question as for T-65);
+  - an own port without a value is accepted until T-69 (REQ-DGN-034);
+  - any other plain name keeps the message "is no value or port of a part member declared before" (T-69 refines it).
+
+## T-69 (G-CONNECT.VALUE): faults of the ends (2026-12-26)
+- Status: done.
+- Done: errors for a part member without a value named by `bind`, a declared value or `connect`; for an own typed port without a value; for a `bind` that joins a value and a port; for a `bind` of another shape or at the top level (`reader/connections.py`, `reader/structure.py`). The reader remembers the members written without a value in a set of ids, as for `Many`; IF-002 is unchanged. The messages are inline, so nothing was added in `support/`.
+- Tests reported green: TC-CON-014, 016, 017, 021, 022; unit `test_connect_faults.py`. Stage 0 and 1 checks, run one by one with the venv of the main checkout and `PYTHONPATH=src`: all pass but `accept` (8 red checks of TC-CON-018 to 020, T-70) and `unit` (1 check on the untracked scratch file `examples/my_drive.pyoil`: unused imports). Unit, integration, acceptance and smoke with `-m ""`: 1504 pass, 52 skip, those 9 fail.
+- Question for maldun or Verify (REQ-DGN-034, fixed): an own port written `Port[direction, T]` or as `@port` cannot be given a value (the reader refuses one), so the error is raised for typed ports only and these two stay ends without a value, as in T-68. Such a `Port[...]` model may not pass the type checkers of REQ-SYN-074 (not tried). To decide: keep, refuse these ports as ends, or accept a value for them.
+- Decisions not stated by a requirement, for Verify:
+  - "no value" means nothing is written after the annotation; `subsets(...)` and `redefines(...)` count as a value here;
+  - an end that does not exist is reported as unknown even if its member has no value (one message);
+  - `Class.name` of a member without a value stays accepted (TC-CON-004);
+  - both ends through members without a value give one error each;
+  - any `bind(...)` call at the top level or assigned is an error, without looking at where `bind` was imported from (as for `connect`).
+
+## T-69, after review: one message for one bind (2026-12-26)
+- Both ends of one `bind` through the same part member without a value gave the message twice; now one message names both ends (maldun's decision; commit `14c1674`). Unchanged: two different members give two messages; `connect` still reports each end; `bind(p, p)` with an own port without a value still gives two.
+
+## T-70 (G-CONNECT.VALUE): types and directions (2026-12-26)
+- Status: done.
+- Done: errors for values of unrelated types (`bind`), for a declared value that does not fit its attribute, for ports of different definitions and for ports of which only one is conjugated. The rule for types is `support/value_types.py`; the checks are in `reader/connections.py`.
+- Tests reported green: TC-CON-018, 019, 020; unit `test_connect_types.py`; unit, acceptance, integration and smoke with `-m ""`: 1528 pass, 52 skip (ported OMG examples not fetched), 1 fails on the untracked scratch file `examples/my_drive.pyoil` (unused imports). Format, lint, types, pyright, ty, constants, complexity and node-borders pass (run one by one with a temporary link to the venv of the main checkout, `PYTHONPATH=src`).
+- Touched beyond the plan's list: `support/imports.py` (`FileImports.unit_bases`) and `model_set.py`, so that a unit type of an imported part keeps its base although the file does not import it. No interface of `contracts/` names `FileImports`.
+- Decisions not stated by a requirement, for Verify:
+  - `bool` and `int` are unrelated (as in SysML; mypy accepts a `bool` as an `int`);
+  - a `ScalarValues` name is the Python type it stands for (`Integer` = `int`, `Real` = `float`), and `isq.TorqueValue` = `TorqueValue`;
+  - ports that differ in definition and conjugation give one message, about the definitions.
+- Not covered, for maldun or Verify:
+  - ends that are `Port[...]` members or `@port` functions are not checked for type or direction: they have no port definition and no conjugation (REQ-DGN-036 and 037 speak of those);
+  - port definitions, attribute definitions and unit types are compared by their bare name: two of the same name from different model files count as one.
+
+## Decision on the question of T-69 (REQ-DGN-034), 2026-12-26
+- maldun (chat): own ports written `Port[...]` or `@port` stay usable as ends without a value ("yes keep Port[...] behavior"). The wording of REQ-DGN-034, which asks for an error for any own port without a value, is for Verify or a later amendment.
+
+## T-71 (G-CONNECT.VALUE): example, documents, all stages (2026-12-26)
+- Status: done. Slice 2 is complete.
+- Done: `examples/irrigation.pyoil` (original model with every form: `bind` of values and of an own port, `Class.name`, a declared value, `connect` to ports of one part used twice); section "Connecting values and ports" in `README.md`; entry in `CHANGELOG.md`; D-6 of `docs/deviations.md` updated for A-79.
+- Tests reported green: the example translates, the pilot says ACCEPTED, it runs with Python and has no finding of ruff, mypy --strict, pyright or ty. All 15 steps of `stages.yaml` pass, locally with a dirty tree (no CI, so no evidence for `merge_gate.py`). `accept-pilot` failed first with 43 skips because the worktree had no link to the untracked `third_party/omg-ports`; re-run with a temporary link: 58 pass, 0 skipped.
+- For Verify: link `third_party/omg-ports` of the main checkout before stage 4, otherwise the ported OMG examples are skipped (they were in the runs of T-67 to T-70).
+- Not done: no golden text of the new example was added (`tests/helpers` is protected), so no test but `test_examples_checkers.py` reads it.
+
+## Fixes after Verify of G-CONNECT.VALUE (2026-12-26)
+- Status: done. F-1 (with A-84), F-2, F-4, F-5, F-7 and F-10 of `verification-report-g-connect-value.md`; F-8, F-9, F-11 are untouched.
+- Commits: `4419f8c` and `c77ef51` (F-1, A-84), `dc06fec` (F-4), `fa88dca` (F-5), `2346578` (F-2), `649e82a` (F-7), `705a603` and `2d991ce` (F-10 and its formatting).
+- Done: a type or port definition of the model is named by file and name (`support/imports.py`, `model_set.py`); a direct port is the same definition only as the same declaration, and an own one is refused as an end (REQ-DGN-042). The general class of an imported part is the one its own file means: it was looked up by bare name, found while writing the report of F-1 (a second commit). A `subsets`/`redefines` member named by its name is an error. `Part` keeps its keyword parts as `_snakeoil_usages`. The overlay stops at a `bind` in building code. IF-002 is unchanged (header only). No interface of `contracts/` names `FileImports`.
+- Tests: a failing unit test before each fix (`test_connect_definitions.py`, `test_connect_marked.py`, `test_connect_values.py`, `test_overlay_bind.py`); F-10 in `test_connect_gaps.py`, each shown to fail with its fault planted in a copy of the code. TC-CON-026 and 027 are green. `test_every_kind_of_own_port_is_an_end` became two tests (A-84). The pilot accepts the valid cases of two files without a warning.
+- Decisions not stated by a requirement, for Verify:
+  - a message names the module only when the two types or definitions have the same name;
+  - the class form is offered for a marked member only if `Class.name` names it and no member has the name of the class;
+  - a top-level `bind` in a model with building code is kept by the overlay, so the core reports it (it was dropped);
+  - in building code a `bind` is found by its name, `snakeoil.bind` or an imported alias, also in a helper that is never called (as `comment`); a function of the model named `bind` is not meant; an alias made inside a function is not found;
+  - `bind` of two own direct ports gives one error for each.
+- Not covered, for maldun or Verify:
+  - parts (not their general classes) of the same name from two files still count as one where a name is looked up in the merged table (state machine subjects, `subsets`/`redefines` checks);
+  - `comment`, `doc` and `public_import` under an alias are still lost in building code.
+
+## A-86: `connect` checks port definitions and directions (2026-12-26)
+- Status: done. Commits `7b9c333` (code and unit tests) and `add0b25` (README, changelog).
+- Done: `EndResolver.connected` and `connect_fault` in `reader/connections.py`, called by `interface` in `reader/structure.py`; definitions are compared as for `bind` (`ValueTypes.key`). Two different ports of one definition with both or neither conjugated are an error; ports of different definitions give one warning and the interface is written; the same port twice keeps its one warning. The same with `perform=`. The SysML output and the messages of `bind` are unchanged.
+- Tests reported green: TC-CON-025, 028 and 029 (the five checks that were red); unit `test_connect_ports_checked.py` (12 checks; 8 failed before the code, the 4 of the same port passed before it and guard the one-warning rule). Unit, acceptance and integration suites with `-m "not large"`; ruff, mypy --strict on `src`, pyright, ty, complexipy and `constants_check.py`. The `.pyoil` files of `examples/` and `ideas/release_line.pyoil` translate to the same output and messages as before. The run of all stages follows this entry, in a fresh clone.
+- Decisions not stated by a requirement, for Verify:
+  - the same port is the same (member, port) after the ends are resolved, so `left.socket` and `Left.socket` are one port;
+  - the error names the definition as the file of the first end writes it, without a module;
+  - the warning does not say whether the two directions are the same;
+  - an end that is unknown or has no value is reported alone; the ports are then not compared.
+- Not covered:
+  - the members of two different definitions are not compared (limit of A-86);
+  - `connect` in Python (`vocabulary.py`) checks nothing, as before.
+
+## Amendment A-67 (approved 2026-12-23, drafted 2026-12-23): approved reader requirements make room for the demand forms
+- Source: G-BEHAVIOR.DEMAND. Text: `amendment-a67-demand-forms.md`.
+- Change: new texts for REQ-RQR-004, 016, 024, 035 and REQ-SRD-127; new rationale of REQ-SRD-027 and changed protected check TC-SRD-028. The requirement texts are applied; TC-SRD-028 is not changed yet.
+- Decided by: Mal'Dun Finsterschreck
+- Date: 2026-12-23
+
+## Amendment A-68 (approved 2026-12-23, drafted 2026-12-23): older reader requirements that contradict the demand forms
+- Source: G-BEHAVIOR.DEMAND. Text: `amendment-a68-demand-reader.md`.
+- Change: new texts for REQ-RDR-008, REQ-RQR-018 and REQ-RQR-030. The requirement texts are applied.
+- Decided by: Mal'Dun Finsterschreck
+- Date: 2026-12-23
+
+## Amendment A-69 (approved 2026-12-23, drafted 2026-12-23): REQ-RQR-030 split into two requirements
+- Source: wish of maldun (lint: too long, two sentences). Text: `amendment-a69-split-rqr-030.md`.
+- Change: shorter text for REQ-RQR-030; new REQ-RQR-054. Behavior unchanged. The requirement texts are applied.
+- Decided by: Mal'Dun Finsterschreck
+- Date: 2026-12-23
+
+## Amendment A-70 (approved 2026-12-23, drafted 2026-12-23): reader-writer interface version 2 and versions of requirements
+- Source: G-BEHAVIOR.DEMAND. Text: `amendment-a70-interface-and-versions.md`, `if-006-v2-proposal.md`.
+- Change: new texts for IF-006 and REQ-RQR-020; contract IF-006 v2. Applied to the requirements and to contracts/IF-006 (v2).
+- Decided by: Mal'Dun Finsterschreck
+- Date: 2026-12-23
+
+## Amendment A-71 (approved 2026-12-23, drafted 2026-12-23): a requirement value may be a constant expression
+- Source: decision of maldun in chat. Text: `amendment-a71-constant-values.md`.
+- Change: new REQ-SYN-063, REQ-DGN-022, REQ-RQR-056; new text of REQ-RQR-038. The requirement texts are applied.
+- Decided by: Mal'Dun Finsterschreck
+- Date: 2026-12-23
+
+## Amendment A-72 (approved 2026-12-23, drafted 2026-12-23): an unsafe function gives a warning
+- Source: decision of maldun in chat. Text: `amendment-a72-unsafe-warns.md`.
+- Change: new text of REQ-SYN-062 and of outcome OC-7 of G-BEHAVIOR.DEMAND. Applied to REQ-SYN-062 and OC-7.
+- Decided by: Mal'Dun Finsterschreck
+- Date: 2026-12-23
+
+## Amendment A-73 (approved 2026-12-23, drafted 2026-12-23): a version writes no subject
+- Source: G-BEHAVIOR.DEMAND. Text: `amendment-a73-subject-of-versions.md`.
+- Change: new text of REQ-RQW-002. The requirement text is applied.
+- Decided by: Mal'Dun Finsterschreck
+- Date: 2026-12-23
+
+## Amendment A-74 (approved 2026-12-23, drafted 2026-12-23): findings of prototype run 07
+- Source: G-BEHAVIOR.DEMAND, carry-over of run 07. Text: `amendment-a74-prototype-findings.md`.
+- Change: new REQ-DGN-023, 024, REQ-RQR-058, 059; new texts of REQ-DGN-008 and REQ-RQR-045; new rationale of REQ-SYN-063. The requirement texts are applied.
+- Decided by: Mal'Dun Finsterschreck
+- Date: 2026-12-23
+
+## T-52: Foundation slice of G-BEHAVIOR.DEMAND, 2026-12-23
+- Status: done. maldun installed `staging/demand-borders` (node borders: 0 errors) and accepted the relax checkpoint with no amendment (chat, 2026-12-23).
+- Kept parts adopted unchanged (`vocabulary.py`, `__init__.py`, `model.py`, `reader/structure.py`); no change in `src`. No open requirement was added, changed or dropped.
+- Tests of the task (own feedback, not verification): TC-LIB-038, TC-LIB-039, TC-IFC-009 and the structure reader tests, 158 passed.
+- Stages (dirty tree, not a CI run): format, types, pyright, ty, unit (576), unit-pilot pass. `integrate`, `accept-pilot` and `smoke` are skipped by the runner while `accept` is red, so they were run directly: integrate 21, integrate-pilot 13, accept-pilot 59, smoke 18, all passed.
+- Fixed requirements that fail (all planned for T-53, all behavior that is not written yet):
+
+| Red test | Fixed requirement | What is missing |
+|---|---|---|
+| TC-DGN-008 (2 cases) | REQ-DGN-008 | the message does not name the requirement |
+| TC-DGN-022 `not 5` | REQ-SYN-063, REQ-DGN-022 | `not 5` is folded |
+| TC-DGN-023 (2) | REQ-DGN-023 (reader: REQ-RQR-058) | no error for a value named like the parameter |
+| TC-DGN-024 (2) | REQ-DGN-024 (reader: REQ-RQR-059) | no error for another value type in a version |
+| TC-RQR-004 | REQ-DGN-009 (test of REQ-RQR-004) | a loop before the final return is reported as a missing `return True` |
+
+- Code standard checks that fail: `lint` 5 functions (`_fold`, `requirement`, `tree`, `level`, `render`) and `complexity` 4 (`BodyReader.read`, `requirement`, `function`, `values`): T-53 and T-54. `constants` 1 (`SCALAR_TYPES` in `writer/requirements.py`): T-54.
+- `node-borders` 1 error (B4: `reader/requirements.py` imports the unlisted `reader/demand.py`): fixed by the installed change.
+- Relax checkpoint: no fixed requirement failed for its cost or conflicted with another, so no amendment is proposed.
+- Finding (worktree setup, no product change): without the fetched `third_party/omg-examples`, `omg-ports` and `tla`, `smoke` fails 1 test and the pilot steps skip 9 or more. They were linked from the main tree for the run and removed again. A `.venv` link shows as untracked (`.gitignore` has `.venv/`), so it was removed too.
+
+## T-53: Reading demands of G-BEHAVIOR.DEMAND, 2026-12-23
+- Status: done. maldun accepted the slice 1 relax checkpoint with no amendment (chat, 2026-12-24), after running the round 07 `try/check.sh`.
+- Behavior: the missing `return True` names the requirement (REQ-DGN-008); a statement outside the forms is reported as itself also when the final `return True` is missing (REQ-DGN-009); `not` takes only `True` and `False` (REQ-SYN-063); a value named like the parameter (REQ-RQR-058) and a version with another value type (REQ-RQR-059) are errors.
+- Unit tests first: `tests/unit/test_demand_reading.py` (9 of 10 red before the change; REQ-RQR-057 already held).
+- Refactoring for the complexity limit: `_fold`, `BodyReader.read`, `requirement`, `function`, `values` and `tree` cut; the constant operators moved to `support/reader_constants.py`; the two searches for requirement classes are one, `requirement_classes` in `support/source.py`. Constraint reading was not moved out of `reader/requirements.py` (the reuse map allowed it, nothing needed it).
+- Tests (own feedback, not verification): the 8 red tests are green; fast tests 1446 passed. The stage results are in the last line of this entry.
+- Left for T-54: `lint` 2 (`level`, `render` in `support/rendering.py`), `constants` 1 (`SCALAR_TYPES`).
+- LLS change log: no open requirement added, changed or dropped.
+- Open for Verify: with more than one value problem in one requirement only the first is reported (as before).
+- Stages (dirty tree, not a CI run, run one by one because the runner stops at `constants`): format, types, pyright, ty, node-borders, unit (586), unit-pilot (2), accept (839), integrate (21), integrate-pilot (13), accept-pilot (59), smoke (18) pass; `lint` and `constants` fail only with the T-54 findings; `complexity` passes. `test_doc_check.py` on `tests/unit` reports 99 errors, none in the new file. `rounds/07/try/check.sh`: 0 of 19 examples differ.
+
+## T-54: Writing demands of G-BEHAVIOR.DEMAND, 2026-12-24
+- Status: done, committed by maldun (`21ea724`). Cleanup only; no change of the output.
+- `level` and `render` in `support/rendering.py` are under the complexity limit: the operator levels are a table `OPERATOR_LEVELS`, and `render` hands the prefix and the infix operators to `_render_prefixed` and `_render_infix`.
+- `writer/requirements.py` uses the `SCALAR_TYPES` that `support/writer_constants.py` already had (keyed by type name), so its own copy is gone and no second table was added.
+- Outside the task's "Touches": `support/constants.py`, where `OPERATOR_LEVELS` sits next to the levels.
+- New `tests/unit/test_demand_writing.py` (22 cases) pins the written text, the order of the levels and the value types. It passed on the code before the change; with one parenthesis rule and one type name broken on purpose, 3 cases failed.
+- Tests (own feedback, not verification): all 15 stages pass (dirty tree, not a CI run): unit 608, unit-pilot 2, accept-pilot 59, integrate-pilot 13, smoke 18. The translation of every `.pyoil` file of `examples/` is identical before and after; `rounds/07/try/check.sh`: 0 of 19 examples differ.
+- LLS change log: no open requirement added, changed or dropped.
+
+## Verify of G-BEHAVIOR.DEMAND: decisions and fix of V-1, 2026-12-24
+- maldun (chat, 2026-12-24): the verdict is **Not verified**; V-11 (a misspelt value in a version) becomes a **warning**, not an error. Report: `verification-report-g-behavior-demand.md`.
+- V-1 fixed (REQ-DGN-020, REQ-SRD-129): an unknown form of the requirement mark on a function is an error, as on a class. Unit test first in `tests/unit/test_demand_reading.py` (red before the change); 1471 fast tests pass, ruff, mypy, pyright, ty and complexity clean (dirty tree, not a CI run).
+
+## Amendment A-75 (approved 2026-12-24, drafted 2026-12-24): findings of the verification
+- Source: `verification-report-g-behavior-demand.md`. Text: `amendment-a75-verification-findings.md`; installed with `staging/a75/install.sh`.
+- Change: new REQ-DGN-025 to 027 and REQ-RQR-060 to 062; new texts of REQ-DGN-011, REQ-RQR-029, 031 and 048 and of TR-DEM-004; new rationales of REQ-SYN-063, REQ-RQR-034 and 056 and REQ-SRD-077; new TC-DGN-025 to 027, extended TC-DGN-011, TC-RQR-029, 033 and 036, changed counter case of TC-DGN-023. The new checks are red until the fix task.
+- Bookkeeping: status fields (P-2), fingerprints (P-3), `Whole-node:` lines (P-9).
+- Decided by: Mal'Dun Finsterschreck
+- Date: 2026-12-24
+
+## T-55: Fix task after the verification of G-BEHAVIOR.DEMAND, 2026-12-24
+- Status: done, committed when maldun asked. Plan approved by maldun (chat, 2026-12-24).
+- Fixed: V-2 (a version above its base is an error, with or without its own mark), V-3 (`False` in a lambda warns), V-4 (a statement inside an `if` is named when `return True` is missing), V-5 (`snakeoil.unsafe` without the import), V-9 names (requirement definitions are in the name check), V-6 (`_single_return` removed).
+- A-75: REQ-RQR-031 and 034 on requirement functions, 048, 060, 061, 062. The 12 red acceptance cases are green.
+- Tests first: V-2 in two forms, V-3, V-4 (3 cases), V-5 (2) and V-9 (3) each failed on the code before the fix. New files `tests/unit/test_demand_names.py` and `test_demand_unsafe.py`; the rest in `test_demand_reading.py`. V-6 has no test.
+- Found on the way:
+  - A version above its base **without** its own mark vanished too (not in the report): `requirement_classes` now ignores the order.
+  - `return True` inside an `if` stays the missing-return message (REQ-DGN-008, TC-DGN-008). The first V-4 fix broke that case; the accepted test showed it.
+  - V-5 did not show in the translator for a file with `import snakeoil`, only without it.
+- Tests (own feedback, not verification): all 15 stages pass (dirty tree, not a CI run): unit 622, accept 858, integrate 21, unit-pilot 2, accept-pilot 59, integrate-pilot 13, smoke 18. The SysML text and messages of all 20 translated files of `examples/` are identical to those of `d01868c`; `rounds/07/try/check.sh`: 0 of 19 examples differ.
+- LLS change log: no open requirement added, changed or dropped. No protected file changed.
+- Open for Verify:
+  - New message texts (V-2, further base, other subject, value given twice, new value in a version).
+  - In a version, a `subject` not written as `subject = Part`, or an unknown part, is now an error as in a base; before it was ignored.
+  - The new-value warning is left out when the version is not read; an error on its decorators does not stop it.
+  - A part class named like a requirement class is reported as "needs its own requirement decorator" (as before this task; the message does not fit).
+
+## T-56: Fix task after the second verification of G-BEHAVIOR.DEMAND, 2026-12-24
+- Status: done, committed as `0be64d6` when maldun asked. Plan approved by maldun (chat, 2026-12-24).
+- Fixed:
+  - V-13: a base name means the first requirement of that name, in the reader and in the writer, so no chain of bases comes back to itself. The existing error of two definitions of one name is printed.
+  - V-12: a base with no class of that name above the version is reported; for the own name with a new message, "'A' is a version of itself: there is no requirement 'A' above it".
+  - V-14: only a class with a requirement class as its base is asked for a decorator; `_part_names` (now with `_plain_bases`) no longer lets a class without a base hide a part of its name.
+  - Q-1: the six `Example:` lines. Q-2: REQ-SRD-127 on the V-1 test.
+- Tests first: V-13 (3 cases, each still running after 60 s), V-12 (3) and V-14 (2) failed on the code before the fix. The V-13 cases run the translator in a subprocess with a time limit of 60 s.
+- Found on the way:
+  - With the part written first, V-14 gave a second wrong message, "has a base that is no part class" (in the plan, not in the report).
+  - A **nested** part class named like a requirement (`Outer.Twice`) was wrongly an error; it is now written as a nested part. New test, fails on the code of `26492ae`.
+  - The `complexity` stage caught `_part_names` at 9 in the first stage run; the filter became `_plain_bases`.
+- Tests (own feedback, not verification): all 15 stages pass on the final source (dirty tree, not a CI run): unit 630, accept 858, integrate 21, unit-pilot 2, accept-pilot 59, integrate-pilot 13, smoke 18. The test of the nested part came after that run; format, lint and unit (631) pass with it. The SysML text and messages of the 19 files of `examples/` are identical to those before the first change; `rounds/07/try/check.sh`: 0 of 19 examples differ. `test_doc_check.py` on `tests/unit` still reports older errors, none of them in the V-12 to V-14 or Q-1 tests.
+- LLS change log: no open requirement added, changed or dropped. No protected file changed.
+- Open for the review:
+  - The new message text of V-12.
+  - A version named like its base is reported by the name check, not by a message of its own; it is still read as a version first, so it can also get the new-value warning.
+  - "First of a name" is not what Python does (the last definition wins). It matters only in files that are rejected anyway.
+
+## T-57: Fix task after the review of T-56, 2026-12-24
+- Status: done, committed when maldun asked. Plan approved by maldun (chat, 2026-12-24).
+- Fixed (V-17): `read_requirements` fills `reader.lines` only from classes with a requirement decorator or a requirement class as a base. A definition of another kind above a requirement class of its name no longer counts as its base. No new message.
+- Tests first: 34 cases in `tests/unit/test_demand_reading.py` (8 kinds other than a part x 4 forms, and a part and a derived part). All 34 failed on the code before the fix, on the result (no error), not on the check that the definition is valid alone.
+- Reported green (working tree, dirty, not a CI run): all 15 steps of `stages.yaml`, pilot steps included. The runner hit the 10-minute limit of the shell after `smoke`; `unit-pilot` was then run with its stage command (2 passed).
+- Examples: the SysML text, messages and exit codes of all files in `examples/` are the same as before the fix.
+- LLS change log: no open requirement added, changed or dropped. No protected file changed.
+- Open for Verify:
+  - With a part (or a class derived from a part) above `X(X)`, the unfitting error "'X' has a base that is no part class" stays at the part, beside the right one. Removing it is maldun's choice.
+  - In the pair `A(X)`, `X(A)` below the definition only `A` gets an error: the base of `X(A)` has reported the problem.
+
+## Amendment A-77 (drafted 2026-12-24): unused local name, type parameters
+- Source: V-15 and V-16 of `verification-report-g-behavior-demand-2.md`. Text: `amendment-a77-unused-name-type-parameters.md`; installed with `staging/a77/install.sh`.
+- Change: new REQ-DGN-028 and REQ-RQR-063; new text of REQ-RQR-055; new TC-DGN-028, extended TC-RQR-055. The new checks are red until the fix task T-58.
+- Decided by: maldun (signature in the amendment)
+
+## T-58: Unused local name and type parameters (A-77), 2026-12-24
+- Status: done. Plan approved by maldun (chat, 2026-12-24). A-77 signed, installed and committed (`70137cb`).
+- Done: `BodyReader.locals` notes each local name that nothing in the constraint function reads; `warn_body` (`reader/requirements.py`) warns for a class and a requirement function, only when the requirement was read. `requirement_function` reports type parameters as an error.
+- Tests first: 6 unit cases in `tests/unit/test_demand_reading.py`; 5 failed before the fix (4 warnings, the type parameters). The sixth (an error alone, no warning) passed before, as it must.
+- Reported green (working tree, dirty, not a CI run): all 15 steps of `stages.yaml`, pilot steps included, the 5 red cases of A-77 among them.
+- Examples: the SysML text, messages and exit codes of all files in `examples/` are the same as before the fix.
+- LLS change log: no open requirement added, changed or dropped. No protected file changed by this task.
+- Open for Verify:
+  - A local name read only by an unused name gets no warning of its own (A-77, proposal 2).
+
+## T-59: Warnings of an unused name (V-19, V-20), 2026-12-25
+- Status: done, committed when maldun asked. Plan approved by maldun (chat, 2026-12-25).
+- Fixed (V-19): `_names_read` (`reader/demand.py`) looks for reads only in the statements of the constraint function, without the annotations of local names.
+- Fixed (V-20): `has_error` (`reader/requirements.py`): no warning if an error is reported between the first decorator and the last line of the requirement. Errors of the structure reader count too (type parameters, `@private`; not in the report).
+- Decided by maldun (chat, 2026-12-25): the warnings of REQ-RQR-050 (written `False`) and REQ-RQR-061 (new value in a version) follow the same rule. For 050 this is an exception that the approved texts of REQ-DGN-017 and REQ-RQR-050 do not name.
+- Tests first: 24 cases in `tests/unit/test_demand_reading.py`; 23 failed before the fix, the counter case (an error in another requirement keeps the warning) passed, as it must.
+- Reported green (working tree, dirty, not a CI run): the 11 fast steps with `run_stages.py`; the 4 pilot steps with their commands from `stages.yaml`, side by side.
+- **Seen on the way:** in the first parallel run of the pilot steps `unit-pilot`, `integrate-pilot` and `accept-pilot` had one failure each. Two said "pilot failed to run", the third ended with exit 2 of the probe tool. The three tests passed alone, and the three steps passed in full in a second parallel run, with the same code. The cause is not known; 8 overlapping checks did not show it again.
+- Examples: the SysML text, messages and exit codes of all files in `examples/` are the same as before the fix.
+- LLS change log: no open requirement added, changed or dropped. No protected file changed.
+- Open for Verify:
+  - The warning stays beside a name clash of two definitions: the writer finds the clash after the reader.
+  - "has no constraint" and "this string is ignored" still appear beside an error; they were not part of the question.
+  - Whether the exception for REQ-RQR-050 should also go into the requirement text, for example with the amendment for V-18.
+
+## Amendment A-78 (drafted 2026-12-25): limits of the translator
+- Source: V-18 of `verification-report-g-behavior-demand-4.md`, and maldun's wishes: a clear message at the recursion limit, options for both limits, and `limits` in the file. Text: `amendment-a78-limits-of-the-translator.md`; installed with `staging/a78/install.sh`.
+- Change: new REQ-DGN-029 and 030, REQ-TRN-009 to 013, REQ-SYN-064, REQ-RQR-064 and REQ-LIB-040; new TC-DGN-029 and 030, TC-SYN-064, TC-LIB-040 and TC-TRN-019 to 022 in two new protected test files. The new checks are red until the fix task.
+- Decided by: maldun (signature in the amendment)
+
+## T-60: Limits of the translator (A-78, V-18), 2026-12-25
+- Status: done, committed when maldun asked. Plan approved by maldun (chat, 2026-12-25).
+- Library: `limits(*, max_parts=None, recursion=None)`. New module `file_limits.py` reads the call from the syntax tree; `ModelSet.take_limits` applies it after the file is parsed and before its imports are followed.
+- Size: `parts` (`reader/demand.py`) looks at each object once and without recursion; the check runs before `is_false`. The model of V-18 (23 doubling names) ends with the error after 0.3 s.
+- Nesting: `read_and_write_set` puts the old recursion limit back in every case. The error of Python's parser is caught where the file is parsed (`ModelSet.parse`).
+- Overlay: the plain model keeps the line. **Not in the plan:** `overlay/build.py` puts the recursion limit back too, because its check of the plain model reads the line.
+- **Chosen here, not in A-78:** the highest value of both limits is 2147483647, for the option and in the file. Python takes no larger recursion limit and would fail with an OverflowError. The message names the value. A wrong `limits` stops the run at the first one, like a wrong import.
+- The message for too little memory is now "it is too large for the memory"; it was shared with the recursion limit before.
+- Tests first: the 48 red cases of A-78, and 10 new cases in `tests/unit/test_limits.py`, all failing before the code; an 11th (star import) was added with its code and not seen failing.
+- Reported green (working tree, dirty, not a CI run), with the commands from `stages.yaml`: the 11 fast steps (unit 706, accept 918, integrate 21), `smoke` (18), `unit-pilot` (2), `integrate-pilot` (13), `accept-pilot` (59).
+- **The unexplained failure of T-59 came back:** with all 4 pilot steps side by side, `unit-pilot`, `integrate-pilot` and `accept-pilot` had one failure each ("pilot failed to run", exit 2 of the probe tool), `smoke` none. The three passed in full side by side without `smoke`, same code. Ruled out: the SELinux label of the shared pilot folder (16 runs on fresh copies, 4 at a time, all fine), and compiling `Check.java` (`Check.class` is of 2026-12-23). Suspected, not shown: `smoke` runs `./dev image` first, while the other steps start containers of the same image. Until this is known, run `smoke` on its own.
+- Examples: the SysML text, messages and exit codes of all files in `examples/` are the same as before the first code change.
+- LLS change log: no open requirement added, changed or dropped. No protected file changed.
+
+## T-61: Fix task after the review of T-60 (V-21, V-26), 2026-12-25
+- Status: done, committed when maldun asked. Plan approved by maldun (chat, 2026-12-25).
+- V-21: new module `limits_calls.py` says which calls are calls of `snakeoil.limits`: the first name (`limits`, `so`) has to mean the import at the place of the call. `file_limits.py` uses it instead of its search by name.
+- V-26 and the lambda at the limit: tests only, the code is right. On throwaway copies each fails with its mistake: `self.grow(demanded)` (the `if` test), `>=` (10000 parts) and `max_parts + 1` (10001 parts).
+- Tests first: 30 new cases in `tests/unit/test_limits.py`. On the source of `4363c55` exactly the 11 cases of V-21 fail; the 16 counter cases, the `if` and the two lambda cases pass, as they must.
+- A call of the author's own `limits` at the top level now gets the warning "this statement is not part of the model and is ignored", whose element is `left out [limits]`. That is the warning of any such statement, not an error of `limits`.
+- **Chosen here, in no requirement:** `from other import *` does not end the meaning (the translator does not know what it brings). A binding under a top-level `if` or `try` ends it, whether the branch runs or not. A function called above a later own definition would call the library when run, and is not checked.
+- **Found, not fixed (outside T-61):** the overlay matches `limits` by name too (`UNSEEN_CALLS`, `overlay/run.py`, since T-60). The author's own `limits` called in building code is refused: "'limits' inside building code would be lost". Probed on the working tree.
+- Examples: the SysML text, messages and exit codes of all 19 files in `examples/` are the same as before the first code change.
+- Reported green (working tree, dirty, not a CI run): all 15 stages of `stages.yaml`, one step after another, so `smoke` ran on its own: unit 736, accept 918, integrate 21, unit-pilot 2, accept-pilot 59, integrate-pilot 13, smoke 18. The SysML parse was not run: no model or specification file changed.
+- LLS change log: no open requirement added, changed or dropped. No protected file changed.
+
+## T-62: A setting twice, and `limits` in the overlay, 2026-12-25
+- Status: done, committed when maldun asked. Plan approved by maldun (chat, 2026-12-25).
+- V-22: a setting written twice in one call is an error: "'limits' takes each setting once".
+- Overlay: it takes the calls of `library_calls` (T-61) instead of the name `limits`; `limits` left `UNSEEN_CALLS`. Before, a `so.limits(...)` in building code or in its helper gave exit 0 and a plain model without the call.
+- Tests first: 8 new cases in `tests/unit/test_limits.py`. 6 failed before the code. Two passed, as counter cases: `limits` imported by name in building code, and the parameter `so`. The plan named the parameter as a red case; the old check never saw `so.limits`, so it guards the new rule only.
+- Stays: `comment`, `doc` and `public_import` are still matched by name in the overlay (read in the code, not probed).
+- Examples: the SysML text, messages and exit codes of all 19 files in `examples/` are the same as before the first code change.
+- Reported green (working tree, dirty, not a CI run): all 15 stages of `stages.yaml`, one step after another, so `smoke` ran on its own: unit 744, accept 918, integrate 21, unit-pilot 2, accept-pilot 59, integrate-pilot 13, smoke 18.
+- LLS change log: no open requirement added, changed or dropped. No protected file changed.
+
+## Amendment A-80 (drafted 2026-12-25): texts of the limits and one warning
+- Source: V-23 to V-25 of `verification-report-g-behavior-demand-5.md`, V-22 (T-62) and the exception of T-59. Text: `amendment-a80-limit-texts-and-warning-exception.md`; installed with `staging/a80/install.sh`.
+- Change: texts of REQ-DGN-017 and 030, REQ-TRN-009 to 012; more cases for TC-DGN-017, TC-DGN-030 and TC-TRN-020 to 022 in one new protected test file. The cases of V-23 are red until the fix task.
+- LLS change log: REQ-RQR-050 (open) gets the exception of REQ-DGN-017.
+- Decided by: maldun (signature in the amendment)
+
+## T-63: The file that is too deep (V-23), 2026-12-25
+- Status: done, committed when maldun asked. Ordered by maldun (chat, "fix V-23"); the plan entry was not shown before the code.
+- V-23: the message of the recursion limit names the file that is being loaded or written; for an imported file it says that `limits(recursion=N)` counts in the translated file. The one handler in `translate.py` became two, `load` and `_write`, with `_too_deep`.
+- Tests first: the two cases of TC-TRN-020 from A-80 failed before the code (one while loading, one while writing).
+- Examples: the SysML text, messages and exit codes of all 19 files in `examples/` are the same as before the change.
+- Reported green (working tree, dirty, not a CI run): all 15 stages of `stages.yaml` with `run_stages.py`: unit 744, accept 932, integrate 21, unit-pilot 2, accept-pilot 59, integrate-pilot 13, smoke 18.
+- LLS change log: no open requirement added, changed or dropped. No protected file changed.
+
+## Amendment A-81 (drafted 2026-12-25): top-level limits and one warning
+- Source: V-27, V-28 and V-30 of `verification-report-g-behavior-demand-6.md`. Text: `amendment-a81-top-level-limits-and-version-warning.md`; installed with `staging/a81/install.sh`.
+- Change: texts of REQ-SYN-064, REQ-DGN-026 and 030; more cases for TC-DGN-026, TC-DGN-030 and TC-TRN-020 in one new protected test file; two cases of `test_translate_limits_a78.py` removed. Six new cases are red until T-72.
+- LLS change log: REQ-RQR-061 (open) gets the exception of REQ-DGN-017.
+- Decided by: maldun (signature in the amendment)
+
+## T-72: Only a top-level call sets limits (A-81, V-27, V-29), 2026-12-25
+- Status: done, committed when maldun asked (`510b2b5`). Ordered by maldun (chat, 2026-12-25).
+- Translator: `limits_calls.py` looks at top-level statements only (`settings_calls`); the walk through scopes is gone, and with it the recursion that came before the recursion limit of the file (V-27).
+- Overlay (`overlay/run.py`): it watches `snakeoil.limits` with `sys.monitoring` and takes the recursion limit of the file before the run. A rule that is too deep passes as before (exit code 2). `overlay/plain.py` warns of a call that never ran. Tool numbers and messages are in `overlay/constants.py`.
+- Tests first: the drafts of `staging/a81/drafts/` moved to `tests/unit/test_limits_a81.py`. Before the code 8 unit cases and the 6 protected cases failed (14 of 24, as A-81 says). Removed from `tests/unit/test_limits.py`: the 7 failing and the 10 needless cases of A-81.
+- **Finding, fixed:** the design tried for A-81 refused by the statement that ran. A helper with the call, run by a kept statement (`satisfy(R1, by=h())`), was written, and the warning said the call "never ran". That is against decisions 4 and 5. A call in a statement that is not copied is now refused, whichever statement runs it. Test: `test_the_overlay_refuses_a_helper_that_a_kept_statement_runs`, failing before the fix.
+- **Found, not fixed (A-81 does not cover it):** a model that frees the tool number of the overlay (`sys.monitoring.free_tool_id(4)`) ends with a traceback of `overlay/run.py`, "the run of the model gave no result", exit code 2. Nothing is written. A model that frees it and takes it again could hide a call (from the code, not probed).
+- **Chosen here, in no requirement:** "no monitoring tool of Python is free" is reported at line 1. The recursion limit set by `run_steps` is not put back: the child process ends after its one run (a program that calls `run_steps` itself keeps the file's limit).
+- Speed: a part with 10000 attributes, best of 5 translations in one process: 0.59 s before T-61 (`4363c55`), 1.86 s at `2b9a35a`, 0.60 s now.
+- Examples: the SysML text, messages and exit codes of all 19 files in `examples/` are the same as before the first code change, and so are the overlay's messages, exit codes and plain models (run on a copy).
+- Reported green (working tree, dirty, not a CI run): all 15 stages of `stages.yaml` with `run_stages.py`: unit 744, accept 938, integrate 21, unit-pilot 2, accept-pilot 59, integrate-pilot 13, smoke 18. The SysML parse was not run: no model file changed.
+- LLS change log: no open requirement added, changed or dropped. No protected file changed.
+- Open for Verify: the new limit of A-81 (a model cannot use the tool number that the overlay holds); the finding above that is not fixed.
+
+## Amendment A-82 (drafted 2026-12-25): requirements the overlay cannot write
+- Source: V-31 of `verification-report-g-behavior-demand-6.md`. Text: `amendment-a82-overlay-refuses-lost-requirements.md`; installed with `staging/a82/install.sh`.
+- Change: new REQ-DGN-041 and TC-DGN-041 in one new protected test file. Four of its six cases are red until T-73.
+- Decided by: maldun (signature in the amendment)
+
+## T-73: The overlay refuses a requirement that it cannot write (A-82, V-31), 2026-12-25
+- Status: done, committed when maldun asked. Ordered by maldun (chat, 2026-12-25).
+- Requirement functions (`overlay/run.py`): `requirement(...)` of the run now notes a function, too, and the statement that made it ends with an error that names the function and the line of its `def`. It is judged after the statement, so a model cannot catch the refusal. A function counts if it is of the named file, or if the decorator stands there.
+- Refused rules (`overlay/rules.py`): every message starts with "requirement 'Name':"; the line is as before. `overlay/emit.py` passes the name on (not in "Touches": it is the other caller of `read_rule`).
+- **Found by probing, fixed (REQ-DGN-041 covers it, the plan did not name it):** a requirement class inside a class that is not copied (a class without a base class, also one in a loop) was left out without a message. It is now an error at its line.
+- Tests first: `tests/unit/test_overlay_requirement_a82.py` (25 cases). Before the code its 22 refusal cases and the 4 red cases of TC-DGN-041 failed; 5 counter cases passed. One case of mine expected the wrong refusal (a model that catches the `RuleError` is refused by the check for a class without a name, which is older); it was replaced by a rule that is added after the decorator (seen red on the old source later, with the other 21).
+- **Chosen here, in no requirement:** the two message texts (`NO_FUNCTION`, `NO_INNER_CLASS`); a function without a name of its own is called `<lambda>`; one made by `exec` is reported at the line of the `exec`.
+- **Found, not fixed** (each written without the requirement, exit code 0):
+  - a function that an imported file defines and marks when the named file calls it (`parts.make()`);
+  - `requirement(id=...)` applied in the named file to a function or a class of an imported file;
+  - a version of a requirement class without the decorator (the translator says "has no id").
+- **Found, not changed:** a rule that is too deep to be read still says "the model is too large or too deeply nested" without a name (A-81, decision 7). Some refusals of a built class name another thing than the requirement, or give the line of the building statement.
+- Examples: the SysML text, messages and exit codes of all 19 files in `examples/` are the same as before the first code change, and so are the overlay's messages, exit codes and plain models (run on a copy).
+- Reported green (working tree, dirty, not a CI run): all 15 stages of `stages.yaml` with `run_stages.py`: unit 769, accept 944, integrate 21, unit-pilot 2, accept-pilot 59, integrate-pilot 13, smoke 18.
+- LLS change log: no open requirement added, changed or dropped. No protected file changed.
+- Open for Verify: the forms above that are not fixed.
+
+## T-74: The overlay refuses a version without the decorator (REQ-DGN-041), 2026-12-25
+- Status: done. Ordered by maldun (chat, 2026-12-25).
+- `overlay/run.py`: after each statement, every class of the model that derives from a marked requirement class is noted with its line. At the end of the run, one without `@requirement(...)` is an error that names the class and says that the decorator is missing; no file. It is judged at the end, because a later statement may still apply the decorator.
+- Tests first: 19 new cases in `tests/unit/test_overlay_requirement_a82.py`. On the source of `68362e9` the 14 refusal cases failed; the 5 counter cases passed.
+- Probed (31 models): also refused are a version of a version, one built by `type(...)`, in a loop, in a helper, nested in a class, of an imported requirement, with a second base, deleted or overwritten later. Not refused: a decorated version, a base class that is no requirement, a plain class, a part below a part.
+- **Stays without a message in the overlay:** a version in code that never runs (`if False`, a helper that is not called). It is no part of the model that ran; the translator reports it.
+- **Stricter than the translator:** a version built by `type(...)` is refused; the translator accepts such a file, because it leaves the statement out with a warning.
+- **Chosen here, in no requirement:** the message text (`NO_DECORATOR`); a version built without a `class` statement is reported at the line of the statement that built it.
+- Examples: the messages, exit codes and results of all 19 files in `examples/` are the same as before, with the translator and the overlay (run on a copy).
+- Reported green (working tree, dirty, not a CI run): all 15 stages of `stages.yaml` with `run_stages.py`: unit 788, accept 944, integrate 21, unit-pilot 2, accept-pilot 59, integrate-pilot 13, smoke 18.
+- **Slower:** a chain of versions, each from the one before: 200 of them take 4.3 s instead of 1.0 s. Independent requirements are not slower.
+- **Found, older than A-81, not fixed:** the overlay reads the whole file again for each requirement class with a rule: 200 of them take about 20 s, 1000 are not finished after 55 s; the same on the source of `50b05bd` (report 6).
+- LLS change log: no open requirement added, changed or dropped. No protected file changed.
+
+## T-75: Long chains of versions are fast again (V-36), 2026-12-25
+- Status: done. Ordered by maldun (chat, 2026-12-25).
+- `overlay/run.py`, `_note_derived`: a class that is marked itself is not followed again from the class above it. Classes without a mark are still followed.
+- Test first: one case in `tests/unit/test_overlay_requirement_a82.py`. It counts how often the overlay looks below a class, so it does not depend on the speed of the machine. It failed before the fix.
+- Measured: a chain of 100 versions takes 0.4 s, 200 take 0.6 s, 400 take 1.2 s (20.9 s before, report 7).
+- The other overlay findings of report 7 are moved to `goals/G-OVERLAY/goal.md` (maldun, chat, 2026-12-25).
+- Reported green (working tree, dirty, not a CI run): all 15 stages of `stages.yaml` with `run_stages.py`: unit 789, accept 944, integrate 21, unit-pilot 2, accept-pilot 59, integrate-pilot 13, smoke 18. `examples/`: all 19 files the same as before, translator and overlay.
+- LLS change log: no open requirement added, changed or dropped. No protected file changed.
+
+## F-19, F-24: the feature of a diamond, two missing tests (verification report 3 of G-CONNECT.VALUE), 2026-12-26
+- Status: done, committed (`c1edc97`, `7d9373f`). Ordered through a task of the coding assistant.
+- F-19, done: `reader/connections.py` takes the general classes in the method resolution order of Python. It makes an empty class for each part class with the same bases (`stand_in`) and reads Python's `__mro__`; no model code runs. This holds for `bind`, declared values and `connect`, over one or several files.
+- Tests first: `tests/unit/test_inherited_feature_order.py`; before the code 20 of its 35 cases failed. The expected class is asked from Python.
+- F-24, done: a `connect` over several lines is reported at the line of the statement (error and warning); the overlay's message for a lost `bind` names a class of its own, that for `comment`, `doc` and `public_import` does not. In a copy, P-11 fails 2 cases and P-15 fails 3.
+- **Chosen here, in no requirement:** where Python refuses the order of the classes (inconsistent bases) or they form a cycle, they are read depth first as before, without a message. A general class that is unknown is left out, as before; the translator reports such a model anyway, and a cycle too.
+- **Chosen here, in no requirement:** a name hides the same name of the general classes of its class only, not of an unrelated class. Without a diamond the result is as before.
+- **Not covered:** two unrelated general classes with one name of different kinds (`K.x` an attribute, `L.x` a port): `connect(a.x, b.y)` takes the port of `L`, Python finds the attribute of `K`. The same as before the fix.
+- **Not covered:** constraints and guards do not see inherited members at all ("unknown member 'mass' of part 'A'"); not a fault of the order, and older.
+- The pilot accepts the SysML of the diamond of F-19, with the warning "Duplicate of inherited member name 'x'" at `L`, at `A` and at the end of the interface.
+- Also changed: an end through a chain of about 500 or more general classes stopped at the recursion limit of Python; it translates now (tried with 900).
+- All `.pyoil` files of `examples/`, `specs/snakeoil/ideas/` and `third_party/omg-ports` (38): the same text, messages and exit codes as at `583a4f4`.
+- LLS change log: no open requirement added, changed or dropped. No protected file changed.
+
+## A-87: inherited members, one rule for all uses, 2026-12-27
+- Status: done (REQ-SYN-075, REQ-DGN-045, REQ-SRD-133, REQ-RQR-014).
+- New `support/inheritance.py` (`Hierarchy`): the order in which Python looks into the classes, the member found, and the names inherited twice. It replaces the code of F-19 in `reader/connections.py` and is used for ends, constraints and guards.
+- The warning of REQ-DGN-045: `reader/structure.py`, `report_conflicts`.
+- A path through an inherited part takes the class the declaring file means: new `FileImports.member_parts`, filled in `model_set.py`.
+- Replaces the decision of F-19: a name hides the same name in every class that comes later in the order, related or not.
+- Tests first: `tests/unit/test_inherited_members_rules.py`; before the code 5 of its 9 cases failed.
+- Found in the work: the warning search asked for the class order of every part (300 classes in a chain: 12.5 s instead of 0.3 s). It now looks only where some class has two general classes; a counting test covers it. 900 classes in a chain take 3.6 s, as before the change. The three protected tests of A-87 are green.
+- **Chosen here, in no requirement:** the warning names the classes that declare the name (not the direct general classes it comes through) and says which one Python takes. A class derived from one with the warning gets none for that name, also if it brings a further class that declares it.
+- Accepted by maldun (chat, 2026-12-27; recorded by the agent): what the warning names, and no repeated warning in a derived class.
+- **Chosen here, in no requirement:** where one class declares a name twice, an end still takes the member of the wanted kind, as before.
+- Reported green (working tree, dirty, not a CI run): format, ruff, mypy, pyright, ty, complexity, constants, node borders; unit, acceptance and integration without the pilot: 1994 passed, 76 deselected. The pilot stages were not run yet.
+- LLS change log: no open requirement added, changed or dropped. No protected file changed.
+
+## Test gaps F-16 and F-17, 2026-12-27
+- Status: done (verification report 2 of G-CONNECT.VALUE). Tests and comments only; no change under `src/`.
+- F-16: new `tests/unit/test_files_below.py` (general types and member classes of a file two below; an own part before one from below) and one test in `test_connect_marked.py` (no class form where a member hides the class).
+- Faults planted one at a time, then restored: `general_parts` not passed on, `member_parts` not passed on, the merge order in `resolve_definitions` swapped, the class form offered although hidden. Each made its new test fail, and no other unit test failed. The fourth fault of F-16 (types of nested parts of an imported part) has no effect and has no test.
+- F-17: the missing Given/When/Then comments and one missing `Example:` line (`test_inherited_members_rules.py`) added. `test_doc_check.py --tests-dir tests`: 109 errors, all in other files.
+- Own run, not verification: unit 965 passed, 2 deselected; `ruff format --check` and `ruff check` on `src tools tests` clean. The other stages were not run.
+- LLS change log: no open requirement added, changed or dropped. No protected file changed.
+
+## T-76 to T-81: relations and formulas (A-88, variant 3), 2026-12-27
+- Status: done. One commit for the six tasks, because they share the reader and the model.
+- Library `assert_constraint` and `Expression`; IF-002 v12 (`AssertConstraint`, `AttributeDef.formula`); new `reader/relations.py` (N-2, wired in `reader/__init__.py`), which reads the formulas when all parts are known and uses `BodyReader` of N-2.2; writer and overlay. `read_source` takes `max_parts`, so the limit holds for relations too.
+- Example `examples/relations.pyoil`; the pinned pilot accepts its SysML. TC-CON-038 (pilot) passed once on its own.
+- Own tests: `tests/unit/test_relations_edges.py`.
+- Protected tests, two mistakes of mine, corrected in the staged copy for maldun to install (`staging/a88/fix-tests.sh`): four checks of TC-CON-033 and 035 passed before the code (they got a counter-case); TC-CON-032 looked for `part def A {` where a subclass is written `part def A :> G {`, and its import order failed the lint.
+- **Chosen here, in no requirement:** a relation or formula in a nested part class or a `@usage` context is an error; an unused local name of the longer form is a warning; several `assert`s are joined with `and`; `always(...)` in a formula means the same as without.
+- **Not covered:** arithmetic with a text (`g.label + g.speed`) gets no message; a relation that is false whatever the values (`assert False`) gets none, unlike a requirement; two attributes whose formulas name each other get none.
+- LLS change log: no open requirement added, changed or dropped.
+
+## F-25, F-26, F-27, F-33 (verification report 4 of G-CONNECT.VALUE), 2026-12-27
+- Status: done. Tests first: `tests/unit/test_relations_findings.py`; before the code its 9 cases of F-25, F-26 and F-27 failed.
+- F-25: the formulas are read after the usage contexts; a bare `assert_constraint` in a context is read as a member. Each form there is one error.
+- F-26: a new place "relation" in `tools/probe_library_features.py`; `writer/library_constants.py` written again (the other places are unchanged). The writer refuses such a name as the first of a path in a relation (REQ-SWR-067). Formulas at a declaration are free.
+- F-27: a docstring of the longer form gives a warning; writing it as `doc` is proposed in A-89.
+- F-33: the ten faults of the report are caught now (planted again one at a time).
+- `operands` moved from `reader/demand.py` to `support/expressions.py`.
+- Left: F-28, F-29, F-34 (minor); F-30 to F-32 are A-89.
+- LLS change log: no open requirement added, changed or dropped. No protected file changed.
+
+## T-82, T-83: A-89, 2026-12-27
+- Status: done. Kinds of formulas (`reader/relations.py`), relations that are constantly true (error) or false (warning), `always` in a declared value refused; `AssertConstraint.doc` (IF-002 v13), written as `doc` inside the constraint. The warning of F-27 is gone; its unit test is removed (TC-CON-040 holds the behaviour).
+- **Chosen here, in no requirement:** "constantly true" is `True` or only such demands joined with `and`; "constantly false" is as for requirements (`is_false`). A declared truth value may be constant.
+- LLS change log: no open requirement added, changed or dropped. No protected file changed.
+
+## F-35 to F-38 (verification report 5 of G-CONNECT.VALUE), 2026-12-27
+- Status: done, except IF-002 (staged for maldun) and the records below. Tests first: `tests/unit/test_relations_findings_5.py`; before the code 7 of its cases failed.
+- F-35: the warning is given only where the whole relation is false in every case (`_never` in `reader/relations.py`), no longer for a possible `False`.
+- F-36: `staging/if002-v13/install.sh` brings `contracts/IF-002-structure-model.md` to v13.
+- F-37: six faults planted again, each caught.
+- F-38: `CHANGELOG.md`; a refused name used twice gives one error.
+- Left for maldun: the stray `h * ` in the title of A-89; the rationale of REQ-SWR-067 (no "relation" among the places); the row in "Joint amendments" of `goals/G-MVP/goal.md` for REQ-SRD-080.
+- LLS change log: no open requirement added, changed or dropped. No protected file changed.
+
+## F-28, F-29, and the message of F-34, 2026-12-27
+- Status: done. Ordered by maldun after the signature of report 5, which had accepted them. Tests first: `tests/unit/test_relations_places.py`, 12 cases red before the code.
+- F-28: the overlay follows a renaming or an import inside building code (`overlay/run.py`, `_renamed`); this also closes the same gap of `bind`. A name handed around in another way is still not seen.
+- F-29: a relation or a formula in a `@port` method, an entry or exit action, a helper function or under an `async def` is an error.
+- F-34: a path to a relation, a nested part class or an interface says which it is, no longer "port".
+- LLS change log: no open requirement added, changed or dropped. No protected file changed.
+
+## T-84: forms of import that come later (G-IMPORT.PAIR), 2026-12-27
+- Status: done. REQ-IMP-014; TC-IMP-014 (4 forms) green, red before. Five own cases in `tests/unit/test_import_pair_round04.py` failed before the code.
+- `model_set.py`: `import *`, `as`, a dotted and a relative import say "not supported yet" and what to write instead. The docstrings no longer call the code a prototype. No other behavior changed.
+- **Question for maldun** (answered 2026-12-27: an error in the core, allowed in the overlay; draft A-91): `import os.path` and `from collections.abc import Sequence` (dotted modules of Python itself) are an error, as before. REQ-IMP-014 says so ("from a dotted module"); REQ-SRD-093 as changed by A-90 asks for a warning, as for `import os`. No check covers it. Proposal: the warning, with an amendment that limits REQ-IMP-014 to modules that are not Python's own.
+- LLS change log: no open requirement added, changed or dropped. No protected file changed.
+- Stages 0 and 1, in a copy, each step on its own: all pass except `accept` (1085 passed, 5 failed: TC-IMP-018, 019 and three cases of 027, which belong to T-85 and T-86). Stage 4 (pilot, container) not run.
+
+## T-85: a definition has to be imported to be named (G-IMPORT.PAIR), 2026-12-27
+- Status: done. REQ-IMP-025; TC-IMP-027 green (3 cases were red). Own tests first: `tests/unit/test_names_not_imported.py`, 6 of its cases were red.
+- `FileImports.named_parts` gives the parts a file can name; `parts` stays for paths and general types. Both readers use it. The message: "'Engine' is in another file: import it to use its name".
+- Found beyond the scenario: the parameter of a constraint method (`def constraint(self, e: Engine)`) accepted such a name too; it is refused now. `Ref[Engine]` and `Many[Engine]` were refused without naming `Engine`; they give the new message.
+- **Different from the plan:** the error of a state machine is at the line of `subject` only for a name that lacks its import. For a name that no file has it stays at the class, as REQ-SRD-052 demands.
+- `structure.MachineFactory` has a third argument (the parts that can be named). It is internal to N-2; no interface changed.
+- Amendment A-91 is drafted (`amendment-a91-python-modules-need-the-overlay.md`), not signed, not built on.
+- LLS change log: no open requirement added, changed or dropped. No protected file changed.
+- Stage 0 and 1, in a copy, each step on its own: all pass except `accept` (2 failed: TC-IMP-018 and 019, which belong to T-86). Stage 4 not run.
+
+## T-86: `redefines` compares definitions, not names (G-IMPORT.PAIR, FB-01), 2026-12-27
+- Status: done. REQ-IMP-018 and 019; TC-IMP-018, 019 and 026 green (red before). Own tests first: `tests/unit/test_redefines_definitions.py`, 2 of its cases were red.
+- `Hierarchy.derives` asks for the very class above a part; the walk over bare names is gone.
+- Found on the way: `redefines(Car.engine)` accepted a `Car` that is not imported (REQ-IMP-025); it now gives the message of T-85.
+- Not changed: the value has to name the class that declares the member; `redefines(Sport.engine)` with an inherited `engine` is refused, as before.
+- LLS change log: no open requirement added, changed or dropped. No protected file changed.
+- Stages 0 and 1, in a copy, the parts run on their own: all pass (1036 unit, 1090 acceptance, 21 integration). Of stage 4 only the three import tests with the real pilot and the container were run; they pass.
+
+## A-91: dotted modules of Python need the overlay (G-IMPORT.PAIR), 2026-12-27
+- Status: done. Signed and installed by maldun. REQ-IMP-026; TC-IMP-028 green. In a copy with the code of T-86 both of its cases were red; the own case in `tests/unit/test_import_pair_round04.py` was red before the code too.
+- `model_set.py`, `_dotted`: "'os.path' is a module of Python: importing it needs the overlay". The overlay is unchanged and still runs such a model.
+- Stages 0 and 1, in a copy with the amendment installed: all pass (1037 unit, 1092 acceptance, 21 integration). Stage 4 not run again.
+- LLS change log: no open requirement added, changed or dropped. Protected files changed only by maldun's install.
+
+## T-87: guide, record, all stages (G-IMPORT.PAIR), 2026-12-27
+- Status: done. New `docs/imports.md`, linked in `README.md`.
+- `tests/unit/test_guide_imports.py` ties the guide to the translator: the two example files give the result shown, and each of the nine messages of the table is one the translator gives. Outside the test: the examples pass `mypy --strict`, the pilot accepts both results together and rejects `car.sysml` alone, as the guide says.
+- Stages, in a copy, each step or part run on its own (not through `run_stages.py`): 0 and 1 pass (1047 unit, 1092 acceptance, 21 integration). The slow tests with the real pilot and container pass: 99, none skipped (`tools/no_skips.py`).
+- LLS change log: no open requirement added, changed or dropped. No protected file changed.
+
+**For Verify.** T-84 to T-87 and A-91 have not been checked by a fresh session. Look at:
+- `redefines(Sport.engine)` with an inherited `engine` is refused, as before this goal; no requirement says so.
+- REQ-IMP-014 is open and shared, with 2 accepted errors in `goal_check`.
+- The full SysML parse of `architecture.sysml` (pilot engine, state of `b757b45`) gives 0 errors and 0 warnings. It takes about 7 minutes (405 s): allow for that in a time limit.
+
+## F-1 and F-2 of Verify (G-IMPORT.PAIR), 2026-12-28
+- Status: done, ordered by maldun. Written by the session that did the Verify, so the fixes need a check by another one. Tests first: `tests/unit/test_import_pair_verify.py`, 7 of its 9 cases were red before the code; the other two guard against too much.
+- F-1 (REQ-IMP-015): `ModelFile.chain` keeps who imports a file; `translate._write` tells it if the writer finds an error in an imported file: "error in the imported file engine.pyoil (imported by car.pyoil line 1)".
+- F-2: a requirement function with the name of an imported definition, and an id equal to such a name or to its module, are an error at the requirement (`reader/requirements.py`, `free`). Only names in the import lines of the file count.
+- **Behaviour before its requirement:** REQ-IMP-013 and 017 speak of classes and usages. Amendment A-93 is drafted, not signed. If maldun declines it, F-2 has to be taken out again.
+- LLS change log: no open requirement added, changed or dropped. No protected file changed.
+
+## A-93: a requirement may not hide an import (G-IMPORT.PAIR), 2026-12-28
+- Status: done. Signed and installed by maldun. It gives F-2 its requirement: REQ-IMP-013 and 017 now cover requirements and their ids. The code is that of the entry above.
+- Two new protected tests with two cases each (TC-IMP-013, TC-IMP-017). Three cases fail on the code before F-2; the function named `engine` was refused already.
+- With A-93 installed, in a clone: 1096 acceptance tests, format and lint pass.
+- LLS change log: no open requirement added, changed or dropped. Protected files changed only by maldun's install.
+
+## F-8 of Verify 2 (G-IMPORT.PAIR), 2026-12-28
+- Status: done, ordered by maldun. Written by the session that did Verify 2, so the fix needs a look by another one. Test first: both cases of `test_f_8_a_too_deep_file_names_the_chain` were red before the code.
+- F-8 (REQ-IMP-015), the rest of F-1: if an imported file reaches the recursion limit, the message named that file and the translated one, but not the files between them and no line of an import. `translate._too_deep` now gets the chain, from the reader (`load`) and from the writer (`_write`).
+- LLS change log: no open requirement added, changed or dropped. No protected file changed.
+
+## F-9 of Verify 2 (G-IMPORT.PAIR), 2026-12-28
+- Status: done, ordered by maldun. Two unit tests: a correct file after a wrong one, and a file with a warning only, get no line about who imports them. No code changed; each test fails with its fault planted.
+
+## F-4 of Verify (G-IMPORT.PAIR), 2026-12-28
+- Status: moved, decided by maldun. The rule for `private` definitions goes to G-IMPORT.HIDING, the two refused outputs to G-IMPORT.PACKAGES (notes in the goal records). The hint to rename `my-engine.pyoil` gets no requirement.
+- Three unit tests (`test_f_4_...`) protect the first three behaviours until then. No code changed; each test fails if its check is taken out of the code. They also close three of the seven faults of F-5.

@@ -6,24 +6,28 @@ that names a package element would mean the member instead. Each body is describ
 `Scope`: what its members are called in the SysML text, and the names it looks up.
 """
 
-from collections.abc import Callable, Sequence
+from collections.abc import Callable, Iterator, Sequence
 from dataclasses import dataclass, field
 
 from snakeoil.diagnostics import Diagnostics, Problem
 from snakeoil.model import (
     ActionMember,
     ActionParam,
+    AssertConstraint,
     AttributeDef,
+    Binding,
     ContextMember,
     ContextRef,
     DerivationDef,
     DerivationUse,
+    Expr,
     Interface,
     Member,
     NestedAction,
     NestedPart,
     PartDef,
     PartUsage,
+    Path,
     Perform,
     PortDecl,
     PortUsage,
@@ -33,6 +37,7 @@ from snakeoil.model import (
     StructureModel,
     UsageDecl,
 )
+from snakeoil.support.expressions import operands
 from snakeoil.support.writer_constants import SYSML_SCALARS
 from snakeoil.writer.derivations import needs_import
 from snakeoil.writer.library_constants import PLACES
@@ -234,9 +239,10 @@ class Scopes:
             name = self.spell.usage(member.name)
             self.captured(scope, "ref", name, member.name, member.line)
             return
-        if isinstance(member, Perform):
-            self.perform(scope, member)
+        if isinstance(member, Perform | Binding):
+            self.nameless(scope, member)
             return
+        self.relations(scope, member)
         scope.used |= self.looked_up(port_owner, member)
         if isinstance(member, SatisfyDecl):
             first = member.path[0]
@@ -259,6 +265,19 @@ class Scopes:
             self.spell.member(member.name), member.name, member.line, own_type
         )
         scope.entries.append(entry)
+
+    def relations(self, scope: Scope, member: ContextMember | Member) -> None:
+        """The first name of each path of a relation, each once: the constraint has
+        features of its own."""
+        if isinstance(member, AssertConstraint):
+            for first in dict.fromkeys(_first_names(member.formula)):
+                name = self.spell.member(first)
+                self.captured(scope, "relation", name, first, member.line)
+
+    def nameless(self, scope: Scope, member: Perform | Binding) -> None:
+        """A perform; the ends of a binding name members of this part and hide nothing."""
+        if isinstance(member, Perform):
+            self.perform(scope, member)
 
     def perform(self, scope: Scope, member: Perform) -> None:
         """A `perform`: its action is used, and its bindings are looked up."""
@@ -384,3 +403,11 @@ def report_hidden(
     """One error for each member that hides a name (REQ-STR-043)."""
     for scope in Scopes(model, spell).all():
         _check_scope(scope, diagnostics, file)
+
+
+def _first_names(formula: Expr) -> Iterator[str]:
+    """The first name of every path in the formula."""
+    if isinstance(formula, Path):
+        yield formula.names[0]
+    for child in operands(formula):
+        yield from _first_names(child)

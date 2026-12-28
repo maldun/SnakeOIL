@@ -6,17 +6,22 @@ A model is read from its syntax tree only, never executed (REQ-SRD-001).
 
 import ast
 import math
-from collections.abc import Callable, Generator
+import re
+from collections.abc import Callable, Generator, Mapping
 from contextlib import contextmanager
 from dataclasses import dataclass
 from pathlib import Path
-from typing import Protocol
+from typing import Protocol, TypeGuard
 
+from snakeoil.constants import MAX_PARTS
 from snakeoil.diagnostics import Diagnostics, Problem
 from snakeoil.model import (
     ActionUsage,
+    AssertConstraint,
     AttributeDef,
     AttributeType,
+    Const,
+    ImportDecl,
     Interface,
     Member,
     NestedPart,
@@ -35,17 +40,40 @@ from snakeoil.reader.actions import (
     has_action_base,
     only_action_base,
 )
+from snakeoil.reader.connections import (
+    EndResolver,
+    Formula,
+    Report,
+    ValueTypes,
+    bind_call,
+    bound_value,
+    formula_call,
+    formula_value,
+    is_own_value,
+    is_relation_decorator,
+    relation,
+)
 from snakeoil.reader.derivations import DerivationReader
 from snakeoil.reader.packages import PackageReader
 from snakeoil.support.constants import MAX_INTEGER, PILOT_INTEGERS
+from snakeoil.support.imports import (
+    FileImports,
+    ParsedFile,
+    not_imported,
+    type_names,
+)
+from snakeoil.support.inheritance import Hierarchy
+from snakeoil.support.names import quote
 from snakeoil.support.numbers import outside_pilot_range
 from snakeoil.support.reader_constants import ALLOWED_MODULES, CLASS_DECORATORS, SCALARS
 from snakeoil.support.source import (
     decorator_text,
     doc_lines,
     has_machine_base,
+    is_requirement_decorator,
     keyword_note,
     module_name,
+    requirement_classes,
     source_name,
     written_name,
 )
@@ -102,27 +130,61 @@ class MachineReader(Protocol):
     def machine(self, node: ast.ClassDef) -> StateMachineDef | None: ...
 
 
-MachineFactory = Callable[["_Reader", dict[str, PartDef]], MachineReader]
+MachineFactory = Callable[["_Reader", Hierarchy, Mapping[str, PartDef]], MachineReader]
 """Makes the state reader of one file; N-2 wires it in (`reader/__init__.py`)."""
+
+
+class FormulaReading(Protocol):
+    """What the structure reader needs of the formula reader (N-2, A-88)."""
+
+    def read(self, part: PartDef, formula: Formula) -> None: ...
+
+
+FormulaFactory = Callable[[Hierarchy, ValueTypes, Report, int], FormulaReading]
+"""Makes the formula reader of one file; N-2 wires it in (`reader/__init__.py`)."""
 
 
 class _Reader:
     """Reads one model file; problems go to the diagnostics."""
 
     def __init__(
-        self, file: str, diagnostics: Diagnostics, machines: MachineFactory
+        self,
+        file: str,
+        diagnostics: Diagnostics,
+        machines: MachineFactory,
+        imports: FileImports,
+        formulas: FormulaFactory,
+        max_parts: int,
     ) -> None:
         self.file = file
+        self.imports = imports
         self.machines = machines
+        self.formula_factory, self.max_parts = formulas, max_parts
+        self.formulas: list[Formula] = []
         self.diagnostics = diagnostics
         self.known: set[str] = set(SCALARS)
         self.port_defs: set[str] = set()
         self.part_names: set[str] = set()
+        self.run_subjects: set[str] = set()  # what an example run can take
         self.actions = ActionReader(self, set())
         self.usage_statements: list[ast.Assign] = []
         self.marks: list[_Mark] = []
         self.pending: list[_Pending] = []
         self.packages = PackageReader(self.problem)
+        self.known_parts = dict(imports.parts)
+        self.many_usages: set[int] = set()
+        self.valueless: set[int] = set()  # part and port members without a value
+        self.types = ValueTypes(dict(imports.unit_bases), {}, imports.feature_types)
+        self.hierarchy = Hierarchy(
+            self.known_parts, imports.general_parts, imports.member_parts
+        )
+        self.ends = EndResolver(
+            self.hierarchy,
+            self.many_usages,
+            self.valueless,
+            self.types,
+            self.problem,
+        )
 
     def problem(
         self, node: ast.AST, name: str, message: str, kind: str = "error"
@@ -135,7 +197,7 @@ class _Reader:
         """Type parameters of a class or of a method of a class are never read: an error.
 
         Functions outside a class are not part of the model, nor is anything inside a
-        function (REQ-SRD-027).
+        function (REQ-SRD-027, REQ-SRD-127).
         """
         functions = (ast.FunctionDef, ast.AsyncFunctionDef)
         pending: list[ast.AST] = [tree]
@@ -163,20 +225,44 @@ class _Reader:
         self.late_strings(tree.body)
         self.type_parameters(tree)
         self.packages.read_imports(tree, model)
+        self.read_file_imports(model)
         self.packages.scan_aliases(tree)
         self.actions.action_names = {c.name for c in classes if only_action_base(c)}
-        part_names = _part_names([c for c in classes if not _is_context(c)])
+        part_names = _part_names(
+            [c for c in classes if not _is_context(c)], self.imports.of(PartDef)
+        )
         self.actions.part_names = part_names
         self.part_names = part_names
+        machine_names = {c.name for c in classes if has_machine_base(c)}
+        self.run_subjects = (
+            _part_names(classes, self.imports.of(PartDef)) | machine_names
+        )
         self.derivations = DerivationReader(
             self, part_names, {c.name for c in classes}, set(self.packages.alias_lines)
         )
+        self.requirement_classes = requirement_classes(classes)
         self.read_top_level(tree, model)
         attribute_names = {c.name for c in classes if _only_base(c, "Attribute")}
-        self.port_defs = {c.name for c in classes if _only_base(c, "PortDef")}
+        self.port_defs = {
+            c.name for c in classes if _only_base(c, "PortDef")
+        } | self.imports.of(PortDefinition)
         self.known |= (
             part_names | attribute_names | {c.name for c in classes if _unit_base(c)}
         ) | set(self.packages.imported)
+        units = {c.name: base for c in classes if (base := _unit_base(c))}
+        self.types.declare(
+            type_names(
+                model.module,
+                [
+                    *attribute_names,
+                    *self.port_defs - self.imports.of(PortDefinition),
+                    *units,
+                ],
+                self.imports.names,
+            ),
+            attribute_names,
+            units,
+        )
         self.prepare_actions(classes, model)
         machines: list[ast.ClassDef] = []
         derived = self.derived_classes()
@@ -189,7 +275,9 @@ class _Reader:
             if kind == "machine":
                 machines.append(node)
             self.read_definition(kind, node, model)
+        self.report_conflicts(classes, model)
         self.read_derivations(tree, model, derived)
+        self.read_formulas(model)  # after the contexts: they collect formulas too
         self.resolve_marks(model)  # after the contexts: they have part members too
         self.packages.names = (
             part_names
@@ -207,6 +295,77 @@ class _Reader:
         self.packages.read_statements(tree, model)
         self.read_machines(machines, model)
         return model
+
+    def read_formulas(self, model: StructureModel) -> None:
+        """Read the formulas of the parts; all of their members are known now."""
+        reader = self.formula_factory(
+            self.hierarchy, self.types, self.problem, self.max_parts
+        )
+        parts = {part.name: part for part in model.parts}
+        for formula in self.formulas:
+            if formula.owner in parts:
+                reader.read(parts[formula.owner], formula)
+            else:  # a usage context
+                message = "a relation or a formula stands in a part class"
+                self.problem(formula.node, formula.owner, message)
+
+    def formula_inside(self, function: ast.FunctionDef) -> bool:
+        """Report a relation or a formula in the body of a method (REQ-DGN-049)."""
+        call = formula_call(function)
+        if call is not None:
+            message = "a relation or a formula stands in a part class, not in a method"
+            self.problem(call, function.name, message)
+        return call is not None
+
+    def formulas_in_actions(self, machine: ast.ClassDef) -> None:
+        """An entry or exit action is kept as text, so a call in it would pass."""
+        for node in ast.walk(machine):
+            if isinstance(node, ast.FunctionDef) and _is_action_method(node):
+                self.formula_inside(node)
+
+    def report_conflicts(
+        self, classes: list[ast.ClassDef], model: StructureModel
+    ) -> None:
+        """Warn where SysML keeps two members and Python takes one of them.
+
+        A class below one with such a warning gets none for the same name.
+
+        Requirements: REQ-DGN-045.
+        """
+        nodes = {node.lineno: node for node in classes}
+        for part in model.parts:
+            found = self.hierarchy.conflicts(part)
+            if not found:
+                continue
+            known = {
+                name
+                for general in self.hierarchy.generals_of(part)
+                for name in self.hierarchy.conflicts(general)
+            }
+            for name in sorted(found.keys() - known):
+                self.report_conflict(nodes[part.line], name, found[name])
+
+    def report_conflict(
+        self, node: ast.ClassDef, name: str, owners: list[PartDef]
+    ) -> None:
+        shown = " and ".join(f"'{owner.name}'" for owner in owners)
+        message = (
+            f"'{node.name}' inherits '{name}' from {shown}: Python takes the one of "
+            f"'{owners[0].name}', SysML keeps both; declare '{name}' in '{node.name}'"
+        )
+        self.problem(node, node.name, message, "warning")
+
+    def read_file_imports(self, model: StructureModel) -> None:
+        """Names of other model files are imports like those of the library (FR-14)."""
+        for imported in self.imports.names:
+            declaration = ImportDecl(
+                quote(imported.module), imported.name, imported.line
+            )
+            model.imports.append(declaration)
+            self.packages.imported[imported.name] = declaration
+            if isinstance(imported.definition, PortDefinition):
+                features = {f.name for f in imported.definition.features}
+                self.actions.port_features[imported.name] = features
 
     def read_top_level(self, tree: ast.Module, model: StructureModel) -> None:
         """Check every statement of the module; collect the action usages."""
@@ -256,7 +415,7 @@ class _Reader:
         """Warn about strings that are no docstring, in source order (REQ-SRD-089)."""
         for index, statement in enumerate(body):
             if isinstance(statement, ast.ClassDef) and not any(
-                _is_requirement_decorator(d) for d in statement.decorator_list
+                is_requirement_decorator(d) for d in statement.decorator_list
             ):
                 self.late_strings(statement.body)
             elif index > 0 and _is_docstring(statement):
@@ -265,8 +424,12 @@ class _Reader:
 
     def read_machines(self, nodes: list[ast.ClassDef], model: StructureModel) -> None:
         """Read the state machines after the parts: their guards read the subject's features."""
-        reader = self.machines(self, {p.name: p for p in model.parts})
+        parts = self.imports.parts | {p.name: p for p in model.parts}
+        imports = self.imports
+        hierarchy = Hierarchy(parts, imports.general_parts, imports.member_parts)
+        reader = self.machines(self, hierarchy, imports.named_parts(model.parts))
         for node in nodes:
+            self.formulas_in_actions(node)
             machine = reader.machine(node)
             if machine is not None:
                 model.state_machines.append(machine)
@@ -295,6 +458,8 @@ class _Reader:
         """
         if self.packages.claims(statement):
             return None
+        if self.out_of_place(statement):
+            return None
         if isinstance(statement, ast.Assign):
             usage = self.actions.usage(statement)
             if usage is not None or self.actions.is_usage_statement(statement):
@@ -309,17 +474,32 @@ class _Reader:
         self.check_other(statement)
         return None
 
+    def out_of_place(self, statement: ast.stmt) -> bool:
+        """Report a form of a part class that stands outside one."""
+        if bind_call(statement) is not None:
+            self.ends.malformed(statement)  # REQ-DGN-039
+            return True
+        return self.misplaced(statement)
+
+    def misplaced(self, statement: ast.stmt) -> bool:
+        """Report a relation or a formula outside a part class (REQ-DGN-049)."""
+        if isinstance(statement, ast.ClassDef) or _is_requirement(statement):
+            return False  # a requirement's own reader reports a call inside it
+        found = formula_call(statement) is not None or _is_marked_relation(statement)
+        if found:
+            message = "a relation or a formula stands in a part class"
+            self.problem(statement, source_name(statement), message)
+        return found
+
     def check_other(self, statement: ast.stmt) -> None:
         if isinstance(statement, ast.Import | ast.ImportFrom):
             self.check_import(statement)
             return
-        if isinstance(
-            statement,
-            ast.ClassDef
-            | ast.FunctionDef
-            | ast.AsyncFunctionDef,  # helpers may hold requirement classes (TC-RQR-022)
-        ) or _is_docstring(statement):  # late strings: see late_strings
+        if isinstance(statement, ast.FunctionDef | ast.AsyncFunctionDef):
+            self.check_function(statement)
             return
+        if isinstance(statement, ast.ClassDef) or _is_docstring(statement):
+            return  # late strings: see late_strings
         if isinstance(statement, ast.Assign) and _connect_call(statement.value):
             target = statement.targets[0]
             name = target.id if isinstance(target, ast.Name) else "connect"
@@ -328,6 +508,27 @@ class _Reader:
             return
         message = "this statement is not part of the model and is ignored"
         self.problem(statement, source_name(statement), message, "warning")
+
+    def check_function(self, function: ast.FunctionDef | ast.AsyncFunctionDef) -> None:
+        """An example run is an error (REQ-SRD-127); a helper stays silent.
+
+        A helper may hold a requirement class, which its reader reports (TC-RQR-022).
+        """
+        if any(is_requirement_decorator(d) for d in function.decorator_list):
+            return  # the requirement reader's
+        taken = [n for n in _parameter_types(function) if n in self.run_subjects]
+        if taken:
+            message = (
+                f"'{function.name}' takes '{taken[0]}' of the model: "
+                "example runs are not supported yet"
+            )
+            self.problem(function, function.name, message)
+            return
+        if any(_is_unsafe(d) for d in function.decorator_list):
+            message = f"unsafe code remains: '{function.name}' is not checked"
+        else:
+            message = f"'{function.name}' has no mark and is left out"
+        self.problem(function, function.name, message, "warning")
 
     def check_import(self, statement: ast.Import | ast.ImportFrom) -> None:
         """Imports of other modules are not part of the model (REQ-SRD-093)."""
@@ -378,6 +579,8 @@ class _Reader:
         self, node: ast.ClassDef, names: list[str], part_names: set[str]
     ) -> str:
         """A class whose bases are all plain names: part, or other, or a problem."""
+        if set(names) & self.requirement_classes:
+            return "plain"  # a version: the requirement reader's
         if node.name in part_names:
             return "part"
         if "Part" in names or any(n in part_names for n in names):
@@ -391,14 +594,14 @@ class _Reader:
         message = f"'{node.name}' names a base class more than once"
         self.problem(node, node.name, message)
         if node.name not in part_names or any(
-            _is_requirement_decorator(d) for d in node.decorator_list
+            is_requirement_decorator(d) for d in node.decorator_list
         ):
             return "bad"
         return "part"  # still read, so a use of it is no second error
 
     def classify_without_base(self, node: ast.ClassDef) -> str:
         """Only a requirement class needs no base; any other is an error (REQ-SRD-108)."""
-        if any(_is_requirement_decorator(d) for d in node.decorator_list):
+        if any(is_requirement_decorator(d) for d in node.decorator_list):
             return "plain"
         message = f"'{node.name}' has no base class: it needs a base class such as Part"
         self.problem(node, node.name, message)
@@ -414,7 +617,7 @@ class _Reader:
                 return "bad"
             return "context"
         if _only_base(node, "Requirement"):
-            marked = any(_is_requirement_decorator(d) for d in node.decorator_list)
+            marked = any(is_requirement_decorator(d) for d in node.decorator_list)
             return "plain" if marked else "requirement"
         return "derivation" if _only_base(node, "Derivation") else None
 
@@ -520,7 +723,7 @@ class _Reader:
         """`classify`, and the problems of the class's decorators and keywords."""
         kind = self.classify(node, part_names)
         defined = CLASS_DECORATORS.get(kind)
-        if any(_is_requirement_decorator(d) for d in node.decorator_list):
+        if any(is_requirement_decorator(d) for d in node.decorator_list):
             defined = None  # the requirement reader checks such a class
         if defined is not None:
             self.check_keywords(node)
@@ -624,11 +827,57 @@ class _Reader:
     ) -> Member | None:
         if isinstance(statement, ast.ClassDef):
             return self.nested_part(statement)
+        found = relation(statement)
+        if found is not None:
+            return self.asserted(statement, found, owner.name)
         if isinstance(statement, ast.Assign) and _connect_call(statement.value):
             return self.interface(statement, before)
+        bind = bind_call(statement)
+        if bind is not None:
+            return self.ends.statement(statement, bind, before)
         if isinstance(statement, ast.Expr) and _call_named(statement.value, "perform"):
             return self.actions.perform(statement, self.part_ports(owner))
-        return self.member(statement, owner.name)
+        return self.declared(statement, owner.name, before)
+
+    def asserted(
+        self,
+        statement: ast.stmt,
+        found: tuple[str | None, ast.Call],
+        owner: str,
+    ) -> AssertConstraint:
+        """A relation as a member; its formula is read when all parts are known."""
+        name, call = found
+        member = AssertConstraint(name, Const(True), statement.lineno)
+        self.formulas.append(Formula(owner, call, member))
+        return member
+
+    def relation_method(
+        self, function: ast.FunctionDef, owner: str
+    ) -> AssertConstraint:
+        """A method under `@assert_constraint`: a relation with its name."""
+        for d in function.decorator_list:
+            self.check_decorator(d, function.name, ("assert_constraint",))
+        doc = doc_lines(ast.get_docstring(function, clean=False))
+        member = AssertConstraint(function.name, Const(True), function.lineno, doc)
+        self.formulas.append(Formula(owner, function, member))
+        return member
+
+    def declared(
+        self, statement: ast.stmt, part: str, before: list[Member]
+    ) -> Member | None:
+        """A declared member; its value may be that of a part member before it."""
+        formula = formula_value(statement)
+        if formula is not None:
+            plain_formula, call = formula
+            member = self.member(plain_formula, part)
+            if isinstance(member, AttributeDef):
+                self.formulas.append(Formula(part, call, member))
+            return member
+        bound = bound_value(statement)
+        if bound is None:
+            return self.member(statement, part)
+        plain, value = bound
+        return self.ends.bind_value(self.member(plain, part), value, before)
 
     def part_ports(self, owner: ast.ClassDef) -> dict[str, str]:
         """The ports of a part class: name -> port definition, in the class body."""
@@ -643,7 +892,7 @@ class _Reader:
         return ports
 
     def nested_part(self, node: ast.ClassDef) -> NestedPart | None:
-        if any(_is_requirement_decorator(d) for d in node.decorator_list):
+        if any(is_requirement_decorator(d) for d in node.decorator_list):
             return None  # the requirement reader reports it: not at the top level
         if node.keywords or not _only_base(node, "Part"):
             self.problem(
@@ -653,6 +902,12 @@ class _Reader:
                 f"{keyword_note(node)}",
             )
             return None
+        self.nested_marks(node)
+        members = self.nested_members(node)
+        return NestedPart(node.name, node.lineno, members, self.documentation(node))
+
+    def nested_marks(self, node: ast.ClassDef) -> None:
+        """A nested part class takes no mark."""
         for d in node.decorator_list:
             mark = _decorator_name(d)
             if mark in ("private", "public"):
@@ -660,16 +915,25 @@ class _Reader:
                 self.problem(d, node.name, message)
             else:
                 self.check_decorator(d, node.name, ())
-        return NestedPart(
-            node.name, node.lineno, self.members(node), self.documentation(node)
-        )
+
+    def nested_members(self, node: ast.ClassDef) -> list[Member]:
+        """The members of a nested part class; a formula in it is an error."""
+        count = len(self.formulas)
+        members = self.members(node)
+        for formula in self.formulas[count:]:
+            message = "a relation or a formula is not read in a nested part class"
+            self.problem(formula.node, node.name, message)
+        del self.formulas[count:]
+        return members
 
     def read_definition(
         self, kind: str, node: ast.ClassDef, model: StructureModel
     ) -> None:
         """A class that is a part, unit type, attribute or port definition."""
         if kind == "part":
-            model.parts.append(self.part(node))
+            part = self.part(node)
+            model.parts.append(part)
+            self.known_parts[part.name] = part
         elif kind == "unit":
             unit = UnitType(
                 node.name, _base_names(node)[0], node.lineno, self.documentation(node)
@@ -718,13 +982,10 @@ class _Reader:
             perform = self.actions.interface_perform(statement, performs[0])
             if perform is None:
                 return None
-        ends = [self.interface_end(arg, before) for arg in call.args]
-        if ends[0] is None or ends[1] is None:
+        ends = self.ends.connected(statement, name, call, before)
+        if ends is None:
             return None
-        if ends[0] == ends[1]:
-            message = f"both ends of '{name}' are the same port"
-            self.problem(statement, name, message, "warning")
-        return Interface(name, (ends[0], ends[1]), statement.lineno, perform)
+        return Interface(name, ends, statement.lineno, perform)
 
     def connect_performs(
         self, statement: ast.Assign, call: ast.Call, name: str
@@ -740,24 +1001,6 @@ class _Reader:
             )
             return None
         return performs
-
-    def interface_end(
-        self, arg: ast.expr, before: list[Member]
-    ) -> tuple[str, str] | None:
-        """(nested part, port) of `Part.port`, or None after reporting an error."""
-        if not (isinstance(arg, ast.Attribute) and isinstance(arg.value, ast.Name)):
-            self.problem(arg, source_name(arg), "an end of connect must be Part.port")
-            return None
-        part, port = arg.value.id, arg.attr
-        nested = [m for m in before if isinstance(m, NestedPart) and m.name == part]
-        if nested and any(
-            isinstance(m, PortUsage) and m.name == port for m in nested[0].members
-        ):
-            return part, port
-        self.problem(
-            arg, f"{part}.{port}", f"'{part}.{port}' is no port of a nested part"
-        )
-        return None
 
     def member(self, statement: ast.stmt, part: str) -> Member | None:
         if isinstance(statement, ast.AnnAssign) and isinstance(
@@ -788,6 +1031,10 @@ class _Reader:
 
     def method(self, statement: ast.FunctionDef, part: str) -> Member | None:
         """A method of a part body: read when it is a `@port`."""
+        if _is_relation_method(statement):
+            return self.relation_method(statement, part)
+        if self.formula_inside(statement):
+            return None
         decorators = statement.decorator_list
         if any(isinstance(d, ast.Name) and d.id == "port" for d in decorators):
             for d in decorators:
@@ -824,8 +1071,7 @@ class _Reader:
         ):
             return self.subscripted(statement, name, annotation.value.id, annotation)
         if isinstance(annotation, ast.Name) and annotation.id in self.port_defs:
-            self.no_value(statement, name)
-            return PortUsage(name, annotation.id, False, statement.lineno)
+            return self.port_usage(statement, name, annotation.id, False)
         type_name = self.type_name(annotation, name)
         if type_name is None:
             return None
@@ -833,7 +1079,23 @@ class _Reader:
             message = f"member '{name}' has the type '{type_name}', which is no part: write attribute[{type_name}]"
             self.problem(statement, name, message)
             return None
-        return self.marked(statement, PartUsage(name, type_name, statement.lineno))
+        usage = PartUsage(name, type_name, statement.lineno)
+        if statement.value is None:
+            self.valueless.add(id(usage))
+        if is_own_value(statement.value, type_name):
+            return usage
+        return self.marked(statement, usage)
+
+    def port_usage(
+        self, statement: ast.AnnAssign, name: str, definition: str, conjugated: bool
+    ) -> PortUsage:
+        """A port member typed by a port definition; its one value is `P()`."""
+        if not is_own_value(statement.value, definition):
+            self.no_value(statement, name)
+        usage = PortUsage(name, definition, conjugated, statement.lineno)
+        if statement.value is None:
+            self.valueless.add(id(usage))
+        return usage
 
     def marked(
         self, statement: ast.AnnAssign, usage: PartUsage | None
@@ -865,46 +1127,38 @@ class _Reader:
 
     def resolve_marks(self, model: StructureModel) -> None:
         """Check subsets and redefines against the members of the model (REQ-SRD-068, 070)."""
-        parts = {p.name: p for p in model.parts}
+        own = {p.name: p for p in model.parts}
+        imports = self.imports
+        hierarchy = Hierarchy(
+            imports.parts | own, imports.general_parts, imports.member_parts
+        )
+        named = imports.named_parts(model.parts)
         for pending in self.pending:
             mark = pending.mark
             if mark.kind == "subsets":
-                found = any(
-                    isinstance(m, PartUsage) and m.name == mark.target
-                    for m in pending.members
+                found = _has_part(pending.members, mark.target)
+                fault = f"subsets '{mark.target}', which is no part member of the same class"
+            else:
+                owner, general = (
+                    own.get(pending.owner or ""),
+                    named.get(mark.owner_class),
                 )
-                if not found:
-                    message = f"'{mark.usage.name}' subsets '{mark.target}', which is no part member of the same class"
-                    self.problem(mark.statement, mark.usage.name, message)
-                    mark.usage.subsets = None
-            elif not self.redefinable(parts, pending.owner, mark):
-                message = f"'{mark.usage.name}' redefines '{mark.owner_class}.{mark.target}', which is no part member of a general type"
-                self.problem(mark.statement, mark.usage.name, message)
-                mark.usage.redefines = None
+                found = _redefinable(hierarchy, owner, general, mark.target)
+                fault = f"redefines '{mark.owner_class}.{mark.target}', which is no part member of a general type"
+            if not found:
+                self.wrong_mark(mark, f"'{mark.usage.name}' {fault}", named)
 
-    def redefinable(
-        self, parts: dict[str, PartDef], owner: str | None, mark: "_Mark"
-    ) -> bool:
-        """The class of the value is a general type of the owner and has the member."""
-        if owner is None or owner not in parts:
-            return False
-        seen: set[str] = set()
-        todo = list(parts[owner].general_types)
-        while todo:
-            name = todo.pop()
-            if name in seen or name not in parts:
-                continue
-            seen.add(name)
-            todo += parts[name].general_types
-        general = parts.get(mark.owner_class)
-        return (
-            mark.owner_class in seen
-            and general is not None
-            and any(
-                isinstance(m, PartUsage) and m.name == mark.target
-                for m in general.members
-            )
-        )
+    def wrong_mark(
+        self, mark: "_Mark", message: str, named: dict[str, PartDef]
+    ) -> None:
+        """Report the value of a member and take it back."""
+        if mark.owner_class in self.imports.parts and mark.owner_class not in named:
+            message = not_imported(mark.owner_class)
+        self.problem(mark.statement, mark.usage.name, message)
+        if mark.kind == "subsets":
+            mark.usage.subsets = None
+        else:
+            mark.usage.redefines = None
 
     def subscripted(
         self, statement: ast.AnnAssign, name: str, kind: str, annotation: ast.Subscript
@@ -958,7 +1212,10 @@ class _Reader:
             return inner.id
         if isinstance(inner, ast.Name) and self.alias_as_type(inner, inner.id):
             return None
-        message = f"{form} needs a part class of the model for '{name}'"
+        if isinstance(inner, ast.Name) and inner.id in self.imports.parts:
+            message = not_imported(inner.id)
+        else:
+            message = f"{form} needs a part class of the model for '{name}'"
         self.problem(inner, name, message)
         return None
 
@@ -996,14 +1253,15 @@ class _Reader:
             )
             self.problem(statement, name, message)
             return None
-        return PartUsage(name, type_name, statement.lineno, lower=lower, upper=upper)
+        usage = PartUsage(name, type_name, statement.lineno, lower=lower, upper=upper)
+        self.many_usages.add(id(usage))
+        return usage
 
     def conjugated(
         self, statement: ast.AnnAssign, name: str, inner: ast.expr
     ) -> PortUsage | None:
         if isinstance(inner, ast.Name) and inner.id in self.port_defs:
-            self.no_value(statement, name)
-            return PortUsage(name, inner.id, True, statement.lineno)
+            return self.port_usage(statement, name, inner.id, True)
         if isinstance(inner, ast.Name) and inner.id in self.known:
             message = f"Conjugate needs a port definition, '{inner.id}' is none"
             self.problem(inner, inner.id, message)
@@ -1060,6 +1318,40 @@ class _Reader:
             type_name = self.type_name(argument.annotation, argument.arg) or ""
             inputs.append((argument.arg, type_name))
         return inputs
+
+
+def _is_relation_method(statement: ast.stmt) -> TypeGuard[ast.FunctionDef]:
+    """A method under `@assert_constraint`."""
+    return isinstance(statement, ast.FunctionDef) and any(
+        map(is_relation_decorator, statement.decorator_list)
+    )
+
+
+def _is_marked_relation(statement: ast.stmt) -> bool:
+    """`@assert_constraint` on any function, also an `async` one."""
+    return isinstance(statement, ast.FunctionDef | ast.AsyncFunctionDef) and any(
+        map(is_relation_decorator, statement.decorator_list)
+    )
+
+
+def _is_requirement(statement: ast.stmt) -> bool:
+    return isinstance(statement, ast.FunctionDef) and any(
+        map(is_requirement_decorator, statement.decorator_list)
+    )
+
+
+def _is_action_method(function: ast.FunctionDef) -> bool:
+    names = {_decorator_name(d) for d in function.decorator_list}
+    return bool(names & {"on_entry", "on_exit"})
+
+
+def _is_unsafe(decorator: ast.expr) -> bool:
+    """`unsafe` or `snakeoil.unsafe`, with or without the import (REQ-SRD-128)."""
+    if isinstance(decorator, ast.Attribute):
+        base = decorator.value
+        is_library = isinstance(base, ast.Name) and base.id == "snakeoil"
+        return is_library and decorator.attr == "unsafe"
+    return written_name(decorator) == "unsafe"
 
 
 def _mark_call(value: ast.expr) -> tuple[str, ast.expr | None]:
@@ -1128,12 +1420,58 @@ class _Pending:
     mark: _Mark
 
 
-def _part_names(classes: list[ast.ClassDef]) -> set[str]:
-    """Classes derived from Part, or only from such classes, at any depth."""
-    bases = {
-        c.name: _base_names(c) for c in classes if len(_base_names(c)) == len(c.bases)
+def _has_part(members: list[Member], name: str) -> bool:
+    """One of the members is a part member of that name."""
+    return any(isinstance(m, PartUsage) and m.name == name for m in members)
+
+
+def _redefinable(
+    hierarchy: Hierarchy, owner: PartDef | None, general: PartDef | None, name: str
+) -> bool:
+    """The owner derives from the general class, which declares that part member.
+
+    Requirements: REQ-SRD-070, REQ-IMP-018, REQ-IMP-019.
+    """
+    return (
+        owner is not None
+        and general is not None
+        and hierarchy.derives(owner, general)
+        and _has_part(general.members, name)
+    )
+
+
+def _names_in(annotation: ast.expr) -> list[str]:
+    """The names in a type, also in one written as a text."""
+    names: list[str] = []
+    for part in ast.walk(annotation):
+        if isinstance(part, ast.Name):
+            names.append(part.id)
+        elif isinstance(part, ast.Constant) and isinstance(part.value, str):
+            names.extend(re.findall(r"\w+", part.value))
+    return names
+
+
+def _parameter_types(function: ast.FunctionDef | ast.AsyncFunctionDef) -> list[str]:
+    """The names in the types of the parameters, of every kind of parameter."""
+    parameters = [n for n in ast.walk(function.args) if isinstance(n, ast.arg)]
+    types = [p.annotation for p in parameters if p.annotation is not None]
+    return [name for annotation in types for name in _names_in(annotation)]
+
+
+def _plain_bases(classes: list[ast.ClassDef]) -> dict[str, list[str]]:
+    """The base names of the classes whose bases are all plain names. A class without a
+    base is left out: it is never a part, and may not hide a part of its name."""
+    return {
+        c.name: _base_names(c)
+        for c in classes
+        if c.bases and len(_base_names(c)) == len(c.bases)
     }
-    names: set[str] = set()
+
+
+def _part_names(classes: list[ast.ClassDef], imported: set[str]) -> set[str]:
+    """Imported parts, and classes derived from Part or only from parts, at any depth."""
+    bases = _plain_bases(classes)
+    names = set(imported)
     changed = True
     while changed:
         changed = False
@@ -1177,12 +1515,6 @@ def _literal_bound(node: ast.expr) -> int | None:
     return None
 
 
-def _is_requirement_decorator(node: ast.expr) -> bool:
-    target = node.func if isinstance(node, ast.Call) else node
-    name = target.id if isinstance(target, ast.Name) else getattr(target, "attr", "")
-    return name == "requirement"
-
-
 def _is_filler(statement: ast.stmt) -> bool:
     """`pass`, a docstring or `...`: no member."""
     return (
@@ -1209,13 +1541,27 @@ def _is_docstring(statement: ast.stmt) -> bool:
 
 
 def read_source(
-    source: str, file: str, diagnostics: Diagnostics, *, machines: MachineFactory
+    source: str,
+    file: str,
+    diagnostics: Diagnostics,
+    *,
+    machines: MachineFactory,
+    formulas: FormulaFactory,
+    parsed: ParsedFile | None = None,
+    max_parts: int = MAX_PARTS,
 ) -> StructureModel:
     """Read model source text into a structure model.
+
+    `parsed` is the file with its imports of other model files resolved, if it is known.
 
     A source that is not valid Python gives an error at the first syntax error
     and an empty model; other problems are reported while the rest is still read.
     """
+    if parsed is not None:
+        reader = _Reader(
+            file, diagnostics, machines, parsed.imports, formulas, max_parts
+        )
+        return reader.read(parsed.tree)
     try:
         tree = ast.parse(source, filename=file)
     except SyntaxError as error:
@@ -1224,13 +1570,22 @@ def read_source(
         )
         diagnostics.report(problem)
         return StructureModel(module=module_name(file))
-    return _Reader(file, diagnostics, machines).read(tree)
+    reader = _Reader(file, diagnostics, machines, FileImports(), formulas, max_parts)
+    return reader.read(tree)
 
 
 def read_model(
-    path: Path, diagnostics: Diagnostics, *, machines: MachineFactory
+    path: Path,
+    diagnostics: Diagnostics,
+    *,
+    machines: MachineFactory,
+    formulas: FormulaFactory,
 ) -> StructureModel:
     """Read a model file into a structure model."""
     return read_source(
-        path.read_text(encoding="utf-8-sig"), str(path), diagnostics, machines=machines
+        path.read_text(encoding="utf-8-sig"),
+        str(path),
+        diagnostics,
+        machines=machines,
+        formulas=formulas,
     )

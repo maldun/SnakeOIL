@@ -32,7 +32,7 @@ def _line_of(source: str, text: str) -> int:
     ("member", "name"),
     [
         ("a: P = 5", "a"),
-        ("a: P = P()", "a"),
+        ("a: P = P(1)", "a"),  # the plain P() is a value since REQ-SYN-071
         ("b: Conjugate[P] = 5", "b"),
         ("b: Conjugate[P] = ...", "b"),
     ],

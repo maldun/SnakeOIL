@@ -1,0 +1,36 @@
+"""Sketch: formula, sequence and theorems of one method in one class (idea of maldun). Does not translate."""
+
+from collections.abc import Iterator
+
+import snakeoil as so
+
+
+class NewtonRoot(so.VerifiedSystem):
+    """Square root of `a` by Newton's method."""
+
+    a: so.attribute[float]
+    start: so.attribute[float]
+
+    def assumptions(self) -> bool:
+        return self.a > 0 and self.start > 0 and self.start * self.start >= self.a
+
+    def next_guess(self, x: float) -> float:
+        return (x + self.a / x) / 2
+
+    def guesses(self) -> Iterator[float]:
+        x = self.start
+        while True:
+            yield x
+            x = self.next_guess(x)
+
+    @so.theorem
+    def stays_above(self) -> bool:
+        for x in self.guesses():
+            assert x > 0 and x * x >= self.a
+        return True
+
+    @so.theorem
+    def converges(self) -> bool:
+        for n, x in enumerate(self.guesses()):
+            assert (x * x - self.a) * 4**n <= self.start * self.start - self.a
+        return True

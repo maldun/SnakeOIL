@@ -15,6 +15,8 @@
 | 6 | Package vocabulary (corpus) | Names for package forms (corpus, slice 8) | REQ-LIB-030, REQ-LIB-031, REQ-LIB-032, REQ-LIB-033 |
 | 7 | Derivation vocabulary (corpus) | Names for requirement derivation (corpus, slice 9) | REQ-LIB-034, REQ-LIB-035 |
 | 8 | Interface contracts | What the node hands to others | IF-001 |
+| 9 | Demand vocabulary | What the library offers for demands. Suggestion: accept – internal, checked by mypy and ruff | REQ-LIB-036, REQ-LIB-037, REQ-LIB-038, REQ-LIB-039, REQ-LIB-040 |
+| 10 | Connecting vocabulary | bind and the named attributes of a part value | REQ-LIB-041, REQ-LIB-042, REQ-LIB-043 |
 
 ## Requirements
 
@@ -477,6 +479,111 @@
 - Status: Approved
 - History: slice 9 draft, 2026-12-01; Approved in batch in Emacs on 2026-12-20
 
+### REQ-LIB-041 – Bind function
+- Level: high   Subject: LanguageLib
+- Group: Connecting vocabulary
+- Text: The LanguageLib shall provide the function bind(first, second), which returns nothing.
+- Rationale: A statement in a class body. Example: `bind(motor.speed, gearbox.input_speed)`.
+- Parent: REQ-SYN-065
+- Priority: Must
+- Verification method: Test
+- Acceptance criterion: the scenario of the check passes with the stated values
+- Verified by: TC-CON-001
+- Status: Approved
+- History: draft of 2026-12-25, Plan of G-CONNECT.VALUE; Approved in batch in Emacs on 2026-12-25
+
+### REQ-LIB-042 – Named attributes of a part value
+- Level: high   Subject: LanguageLib
+- Group: Connecting vocabulary
+- Text: When an instance of a part class is asked for a name that its class annotates without a value, the LanguageLib shall return a placeholder that keeps the instance and the name.
+- Rationale: So that `motor.speed` works with `motor: Motor = Motor()`; an unknown name still raises. A name with a value gives that value, as in Python. The overlay can later write a connection that code built (`ideas/overlay-notes.md`).
+- Parent: REQ-SYN-073
+- Priority: Must
+- Verification method: Test
+- Acceptance criterion: the scenario of the check passes with the stated values
+- Verified by: TC-CON-009
+- Binding: fixed
+- Status: Approved
+- History: draft of 2026-12-25, Plan of G-CONNECT.VALUE; Approved in batch in Emacs on 2026-12-25; text changed by A-85
+
+### REQ-LIB-036 – Requirement mark on functions
+- Level: high   Subject: LanguageLib
+- Group: Demand vocabulary
+- Text: The LanguageLib shall provide `requirement(id=...)` for a function as well as for a class, returning it unchanged with its type.
+- Rationale: Today mypy rejects it on a function (probe 2026-12-23, `type-var`). The decorator never changes what a function returns.
+- Parent: REQ-SYN-043
+- Priority: Must
+- Verification method: Test
+- Acceptance criterion: the scenario of the check passes with the stated values
+- Status: Approved
+- History: 2026-12-23 drafted by the agent in Plan of G-BEHAVIOR.DEMAND; Approved confirmed in Emacs on 2026-12-23
+
+### REQ-LIB-037 – Unsafe mark in the library
+- Level: high   Subject: LanguageLib
+- Group: Demand vocabulary
+- Text: The LanguageLib shall provide the decorator `unsafe`, returning the function unchanged with its type.
+- Rationale: IF-001. Example: `@unsafe def half(x: float) -> float:`.
+- Parent: REQ-SYN-062
+- Priority: Must
+- Verification method: Test
+- Acceptance criterion: the scenario of the check passes with the stated values
+- Status: Approved
+- History: 2026-12-23 drafted by the agent in Plan of G-BEHAVIOR.DEMAND; Approved confirmed in Emacs on 2026-12-23
+
+### REQ-LIB-038 – Demand forms pass the checks
+- Level: high   Subject: LanguageLib
+- Group: Demand vocabulary
+- Text: The LanguageLib shall let a model that uses the forms of SYN-043 to SYN-046 pass strict mypy and ruff.
+- Rationale: A programmer's usual editor and style checks must accept what the language asks them to write.
+- Parent: REQ-SYN-043
+- Priority: Must
+- Verification method: Test
+- Acceptance criterion: the scenario of the check passes with the stated values
+- Binding: fixed
+- Status: Approved
+- History: 2026-12-23 drafted by the agent in Plan of G-BEHAVIOR.DEMAND; Approved confirmed in Emacs on 2026-12-23
+
+### REQ-LIB-039 – Misspelt name found by the type check
+- Level: high   Subject: LanguageLib
+- Group: Demand vocabulary
+- Text: The LanguageLib shall let strict mypy report a member that the part does not have when a demand uses it.
+- Rationale: OC-5 of G-BEHAVIOR.DEMAND: found without the translator. Example: `c.limt` for `c.limit` (probe 2026-12-23: found in the long form).
+- Parent: REQ-SYN-044
+- Priority: Must
+- Verification method: Test
+- Acceptance criterion: the scenario of the check passes with the stated values
+- Binding: fixed
+- Status: Approved
+- History: 2026-12-23 drafted by the agent in Plan of G-BEHAVIOR.DEMAND; Approved confirmed in Emacs on 2026-12-23
+
+### REQ-LIB-040 – Limits in the library
+- Level: high   Subject: LanguageLib
+- Group: Demand vocabulary
+- Text: The LanguageLib shall provide a function `limits` with the optional keyword arguments `max_parts` and `recursion`, both whole numbers.
+- Rationale: Editors and mypy find a misspelt setting without the translator (FR-1).
+- Parent: REQ-SYN-064
+- Priority: Must
+- Verification method: Test
+- Acceptance criterion: the scenario of the check passes with the stated values
+- Verified by: TC-LIB-040
+- Binding: fixed
+- Status: Approved
+- History: 2026-12-25 added by amendment A-78 (signed by maldun)
+
+### REQ-LIB-043 – Names for relations
+- Level: high   Subject: LanguageLib
+- Group: Connecting vocabulary
+- Text: The LanguageLib shall provide `assert_constraint` and `Expression` such that the example of TC-CON-031 runs in Python and gets no report from ruff, mypy --strict, pyright and ty.
+- Rationale: OC-5.
+- Parent: REQ-SYN-076
+- Priority: Must
+- Verification method: Test
+- Acceptance criterion: the scenario of the check passes with the stated values
+- Verified by: TC-CON-031
+- Binding: fixed
+- Status: Approved
+- History: new by A-88, 2026-12-27; Approved in batch in Emacs on 2026-12-27
+
 ## Assumptions
 
 none
@@ -519,6 +626,11 @@ none
 | REQ-LIB-033 | high | REQ-SYN-003 | LanguageLib | – | – | TC-LIB-033 | Draft |
 | REQ-LIB-034 | high | REQ-SYN-038, REQ-SYN-039, REQ-SYN-040, REQ-SYN-041, REQ-SYN-042 | LanguageLib | – | – | TC-LIB-034 | Draft |
 | REQ-LIB-035 | high | REQ-SYN-003 | LanguageLib | – | – | TC-LIB-035 | Draft |
+| REQ-LIB-036 | high | REQ-SYN-043 | LanguageLib | – | – | – | Approved |
+| REQ-LIB-037 | high | REQ-SYN-062 | LanguageLib | – | – | – | Approved |
+| REQ-LIB-038 | high | REQ-SYN-043 | LanguageLib | – | – | – | Approved |
+| REQ-LIB-039 | high | REQ-SYN-044 | LanguageLib | – | – | – | Approved |
+| REQ-LIB-040 | high | REQ-SYN-064 | LanguageLib | – | – | TC-LIB-040 | Approved |
 
 ### IF-001 – Model vocabulary interface
 - Level: high   Subject: LanguageLib

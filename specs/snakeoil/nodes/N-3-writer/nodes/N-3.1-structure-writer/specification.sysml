@@ -35,6 +35,8 @@ package Spec_snakeoil_nodes_N_3_writer_nodes_N_3_1_structure_writer {
         //| | 8 | Package form elements | Package forms written as SysML (slice 8) | REQ-SWR-044, REQ-SWR-045, REQ-SWR-046, REQ-SWR-047, REQ-SWR-048, REQ-SWR-049, REQ-SWR-050, REQ-SWR-051, REQ-SWR-052, REQ-SWR-053, REQ-SWR-054 |
         //| | 9 | Derivation form elements | Derivation forms written as SysML (slice 9) | REQ-SWR-055, REQ-SWR-056, REQ-SWR-057, REQ-SWR-058, REQ-SWR-059, REQ-SWR-060, REQ-SWR-061, REQ-SWR-062, REQ-SWR-063, REQ-SWR-064, REQ-SWR-066, REQ-SWR-067 |
         //| | 10 | Interface contracts | What the node hands to others | IF-008 |
+        //| | 11 | Connection writing | Writing bind and bound attributes | REQ-SWR-068, REQ-SWR-069 |
+        //| | 12 | Relation writing | Writing asserted relations and formulas | REQ-SWR-070, REQ-SWR-071 |
         //|
         //| ## Requirements
         //|
@@ -1140,6 +1142,80 @@ package Spec_snakeoil_nodes_N_3_writer_nodes_N_3_1_structure_writer {
         dependency 'REQ-SWR-067:Verified by:TC-SWR-087' from 'REQ-SWR-067' to 'TC-SWR-087';
         dependency 'REQ-SWR-067:Verified by:TC-SWR-088' from 'REQ-SWR-067' to 'TC-SWR-088';
         dependency 'REQ-SWR-067:Verified by:TC-SWR-090' from 'REQ-SWR-067' to 'TC-SWR-090';
+        requirement def <'REQ-SWR-068'> ReqSwr068 {
+            doc /* The StructureWriter shall write each binding as `bind a = b;` with quoted names where SysML needs them. */
+            attribute '@Title' = "Write a binding";
+            attribute 'Level' = "low";
+            attribute 'Subject' = "StructureWriter"; // joined
+            attribute 'Group' = "Connection writing";
+            attribute 'Text' = "@doc";
+            attribute 'Rationale' = "Same quoting as for interfaces.";
+            attribute 'Parent' = "REQ-STR-044";
+            attribute 'Priority' = "Must";
+            attribute 'Verification method' = "Test";
+            attribute 'Acceptance criterion' = "the scenario of the check passes with the stated values";
+            attribute 'Verified by' = "TC-CON-011";
+            attribute 'Status' = "Approved";
+            attribute 'History' = "draft of 2026-12-25, Plan of G-CONNECT.VALUE; Approved in batch in Emacs on 2026-12-25";
+        }
+        dependency 'REQ-SWR-068:Parent:REQ-STR-044' from 'REQ-SWR-068' to 'REQ-STR-044';
+        dependency 'REQ-SWR-068:Verified by:TC-CON-011' from 'REQ-SWR-068' to 'TC-CON-011';
+        requirement def <'REQ-SWR-069'> ReqSwr069 {
+            doc /* The StructureWriter shall write a bound attribute as `attribute name : Type = member.name;`. */
+            attribute '@Title' = "Write a bound attribute";
+            attribute 'Level' = "low";
+            attribute 'Subject' = "StructureWriter"; // joined
+            attribute 'Group' = "Connection writing";
+            attribute 'Text' = "@doc";
+            attribute 'Rationale' = "Example: `attribute shown_speed : Real = motor.speed;`.";
+            attribute 'Parent' = "REQ-STR-045";
+            attribute 'Priority' = "Must";
+            attribute 'Verification method' = "Test";
+            attribute 'Acceptance criterion' = "the scenario of the check passes with the stated values";
+            attribute 'Verified by' = "TC-CON-012";
+            attribute 'Status' = "Approved";
+            attribute 'History' = "draft of 2026-12-25, Plan of G-CONNECT.VALUE; Approved in batch in Emacs on 2026-12-25";
+        }
+        dependency 'REQ-SWR-069:Parent:REQ-STR-045' from 'REQ-SWR-069' to 'REQ-STR-045';
+        dependency 'REQ-SWR-069:Verified by:TC-CON-012' from 'REQ-SWR-069' to 'TC-CON-012';
+        requirement def <'REQ-SWR-070'> ReqSwr070 {
+            doc /* The StructureWriter shall write an asserted relation as `assert constraint name { formula }`, without the name if it has none. */
+            attribute '@Title' = "Write a relation";
+            attribute 'Level' = "low";
+            attribute 'Subject' = "StructureWriter"; // joined
+            attribute 'Group' = "Relation writing";
+            attribute 'Text' = "@doc";
+            attribute 'Rationale' = "The form of SysML v2.";
+            attribute 'Parent' = "REQ-SYN-076";
+            attribute 'Priority' = "Must";
+            attribute 'Verification method' = "Test";
+            attribute 'Acceptance criterion' = "the scenario of the check passes with the stated values";
+            attribute 'Verified by' = "TC-CON-031";
+            attribute 'Binding' = "fixed";
+            attribute 'Status' = "Approved";
+            attribute 'History' = "new by A-88, 2026-12-27; Approved in batch in Emacs on 2026-12-27";
+        }
+        dependency 'REQ-SWR-070:Parent:REQ-SYN-076' from 'REQ-SWR-070' to 'REQ-SYN-076';
+        dependency 'REQ-SWR-070:Verified by:TC-CON-031' from 'REQ-SWR-070' to 'TC-CON-031';
+        requirement def <'REQ-SWR-071'> ReqSwr071 {
+            doc /* The StructureWriter shall write the formula of an attribute as its value: `attribute name : Type = formula;`. */
+            attribute '@Title' = "Write a formula";
+            attribute 'Level' = "low";
+            attribute 'Subject' = "StructureWriter"; // joined
+            attribute 'Group' = "Relation writing";
+            attribute 'Text' = "@doc";
+            attribute 'Rationale' = "The form of SysML v2.";
+            attribute 'Parent' = "REQ-SYN-078";
+            attribute 'Priority' = "Must";
+            attribute 'Verification method' = "Test";
+            attribute 'Acceptance criterion' = "the scenario of the check passes with the stated values";
+            attribute 'Verified by' = "TC-CON-031";
+            attribute 'Binding' = "fixed";
+            attribute 'Status' = "Approved";
+            attribute 'History' = "new by A-88, 2026-12-27; Approved in batch in Emacs on 2026-12-27";
+        }
+        dependency 'REQ-SWR-071:Parent:REQ-SYN-078' from 'REQ-SWR-071' to 'REQ-SYN-078';
+        dependency 'REQ-SWR-071:Verified by:TC-CON-031' from 'REQ-SWR-071' to 'TC-CON-031';
         //| ## Assumptions
         //|
         //| none

@@ -1,0 +1,12 @@
+{
+ "task": "one_step_shrinks",
+ "seed": 4,
+ "log": [
+  {
+   "round": 1,
+   "verdict": "PROVED",
+   "seconds": 8,
+   "info": "1908 tokens, ['claude-haiku-5-5']"
+  }
+ ]
+}

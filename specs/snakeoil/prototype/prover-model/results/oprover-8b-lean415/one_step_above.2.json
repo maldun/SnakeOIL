@@ -1,0 +1,18 @@
+{
+ "task": "one_step_above",
+ "seed": 2,
+ "log": [
+  {
+   "round": 1,
+   "verdict": "does not compile: linarith failed to find a contradiction\ncase a\na x : \u211a\nha : a > 0\nhx : x > 0\nh\u2081 : x + a / x > 0\nh\u2082 : (x + a / x) / 2 > 0\nh\u2083 h\u2084\u2081 : (x - a / x) * (x - a / x) \u2265 0\na\u271d : 0 > x ^ 2 - 2 * a + (a / x) ^ 2\n\u22a2 False failed\nTry this: ring_nf\n  at the line: nlinarith\nunsolved goals\na x : \u211a\nha : a > 0\nhx : x > 0\nh\u2081 : x + a / x > 0\nh\u2082 : (x + a / x) / 2 > 0\nh\u2083 : (x - a / x) * (x - a / x) \u2265 0\nh\u2084 h\u2085\u2081 : x ^ 2 + (a / x) ^ 2 \u2265 2 * a\n\u22a2 x * a * x\u207b\u00b9 * 2 + x ^ 2 + a ^ 2 * x\u207b\u00b9 ^ 2 = x ^ 2 + a * 2 + a ^ 2 * x\u207b\u00b9 ^ 2\n  at the line: have h\u2085\u2082 : (x + a / x) ^ 2 = x ^ 2 + 2 * a + (a / x) ^ 2 := by",
+   "seconds": 59,
+   "info": "3203 tokens, ended by stop, its format"
+  },
+  {
+   "round": 2,
+   "verdict": "PROVED",
+   "seconds": 91,
+   "info": "4850 tokens, ended by stop, its format"
+  }
+ ]
+}

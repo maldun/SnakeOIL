@@ -89,6 +89,23 @@ REF: Final = _names(
     "voids withoutOccurrences"
 )
 
+RELATION: Final = _names(
+    "differencesOf dispatchScope enclosedPerformances endShot immediatePredecessors "
+    "immediateSuccessors incomingTransferSort incomingTransfers incomingTransfersToSelf "
+    "innerSpaceDimension innerSpaceOccurrences intersectionsOf involvedObjects isClosed "
+    "isDispatch isRunToCompletion justOutsideOfOccurrences localClock longerOccurrence "
+    "matingOccurrences middleTimeSlice outerSpaceDimension outgoingTransfers "
+    "outgoingTransfersFromSelf outsideOfOccurrences performers portionOf portionOfLife "
+    "portions predecessors result runToCompletionScope sameLifeOccurrences self "
+    "shorterOccurrence snapshotOf snapshots spaceBoundary spaceBoundaryOf "
+    "spaceEnclosedOccurrences spaceInterior spaceInteriorOf spaceShotOf spaceShots "
+    "spaceSliceOf spaceSlices spaceTimeCoincidentOccurrences spaceTimeEnclosedOccurrences "
+    "spaceTimeEnclosedPoints startShot suboccurrences subperformances successors "
+    "superoccurrence surroundedByOccurrences that this thisPerformance "
+    "timeCoincidentOccurrences timeEnclosedOccurrences timeSliceOf timeSlices unionsOf "
+    "withoutOccurrences"
+)
+
 SATISFY: Final = _names(
     "actors assumptions boundingShapes checkedConstraints concerns constraints "
     "differencesOf dispatchScope done enactedPerformances enclosedPerformances endShot "
@@ -205,6 +222,7 @@ PLACES: Final = MappingProxyType(
         "interface": INTERFACE,
         "perform": PERFORM,
         "ref": REF,
+        "relation": RELATION,
         "satisfy": SATISFY,
         "subject_name": SUBJECT_NAME,
         "subject_type": SUBJECT_TYPE,

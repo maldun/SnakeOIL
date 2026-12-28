@@ -1,0 +1,75 @@
+from snakeoil import Part, Requirement, attribute, requirement
+
+
+class Clock(Part):
+    limit: attribute[float]
+
+
+@requirement(id="E1")
+class Nothing(Requirement):
+    def constraint(self, c: Clock) -> bool:
+        return True
+
+
+@requirement(id="E2")
+class NoEnding(Requirement):
+    def constraint(self, c: Clock) -> bool:
+        assert c.limit > 0.0
+
+
+@requirement(id="E3")
+class Misspelt(Requirement):
+    longest = 1.0
+
+    def constraint(self, c: Clock) -> bool:
+        return c.limit < self.longets
+
+
+@requirement(id="E4")
+class Loop(Requirement):
+    def constraint(self, c: Clock) -> bool:
+        for _ in range(3):
+            assert c.limit > 0.0
+        return True
+
+
+@requirement(id="E5")
+class Message(Requirement):
+    def constraint(self, c: Clock) -> bool:
+        assert c.limit > 0.0, "positive"
+        return True
+
+
+@requirement(id="E6")
+class NotConstant(Requirement):
+    base = 2.0
+    twice = base * 2
+
+    def constraint(self, c: Clock) -> bool:
+        return c.limit > self.twice
+
+
+class Forgotten(NotConstant):
+    base = 1.0
+
+
+@requirement(id="E7")
+class Good(Requirement):
+    def constraint(self, c: Clock) -> bool:
+        return c.limit > 0.0
+
+
+@requirement(id="E8")
+class OwnRule(Good):
+    def constraint(self, c: Clock) -> bool:
+        return c.limit > 1.0
+
+
+@requirement(id="E9")
+def two_things(c: Clock, d: Clock) -> bool:
+    return c.limit > d.limit
+
+
+@requirement(id="E10")
+def written_false(c: Clock) -> bool:
+    return c.limit > 0.0 if c.limit > 1.0 else False

@@ -1,6 +1,922 @@
 # Handover: SnakeOIL
 
-## Start here (end of the session of 2026-12-22)
+## Start here for G-IMPORT.PAIR (2026-12-28): the goal is closed
+
+**Where.** Worktree `.claude/worktrees/import-pair`, branch `goal/import.pair`. The code is in the parent `goal/connect.value` since `6b1ec35`, pushed. The newer commits (documents and three unit tests, no code) still have to be merged there.
+
+**State.**
+- All seven phases are recorded in `goals/G-IMPORT.PAIR/goal.md`. Verify: `verification-report-g-import-pair-2.md`, "verified with accepted deviations", signed by maldun; it accepts F-8 without an independent check.
+- The merge gate passed on `6b1ec35` with local runs (`--allow-local`), no CI.
+- Closed is not validated: VAL-006 is open. The suggested user tests are in `goals/G-IMPORT.PAIR/validation-tests.md`. A failed one becomes a feedback item and a new goal.
+
+**Next.**
+1. maldun: gate, merge into `goal/connect.value` and push of the newer commits.
+2. The FB-04 session (`goal/redefine`, goal G-REDEFINE, T-89) merges `goal/connect.value` into its branch: REQ-IMP-018 and 019, which it waited for, are there now. It takes F-3 (A-94). A trial merge of `6b1ec35` with `886b322` conflicts in seven spec documents (`requirements.md`, `plan.md`, `test-spec.md`, `test-requirements.md`, `binding-map.md`, `implementation-log.md`, `specification.sysml`; the last one is generated), not in code or tests.
+3. The next goal of G-IMPORT is maldun's choice (G-IMPORT.HIDING: `import *` and `as`; G-IMPORT.PACKAGES: dotted and relative imports).
+4. When maldun likes: the user tests.
+
+**Open, for the agent.** F-5 (faults that no test finds; three of the seven have a test now, with F-4), F-6 (three messages), the rest of F-7 (`review-log.md` and `prototype-tests.yaml` have no row for REQ-IMP-026 and TC-IMP-028, `review-log.md` none for the new texts of REQ-IMP-013 and 017; 26 errors of `decomp_check.py`; "not yet confirmed" in the rationales of REQ-IMP-006 and 012; "Status: proposed" in the signed A-90, A-91 and A-93). Details in the two reports.
+
+**Known and accepted.** 2 errors GL5 of `goal_check` for REQ-IMP-014 (open, shared). A warning GL11 (large scope). `trace_check`: 6 old errors of the overlay.
+
+**How to run the checks.**
+- The worktree has no `.venv` and no `third_party`. Work in a clean clone and link both from the main checkout `/home/maldun/prog/Skills/SnakeOIL`; the pilot needs podman and the image `snakeoil-dev`. Put both links into `.git/info/exclude` of the clone, or the runs count as dirty and the merge gate ignores them. Without `third_party`, TC-CON-025 fails.
+- `pyproject.toml` sets `pythonpath`, so `PYTHONPATH` does not switch pytest to other code: to see a test red on old code, replace `src` in a clone.
+- Times: stages 0 and 1 about a minute; stage 4 about 17 minutes in one run, 6.5 with its four steps side by side (one clone each), 5 to 7 in eight parts; the SysML parse 7 minutes or more.
+
+**Rules.** Verified is set by maldun only. Protected files are changed only through a staged install script that maldun runs. An agent whose session starts in the main checkout cannot edit this worktree (it lies below `.claude/`): it hands over patches for `git am`. Commit by path; maldun pushes.
+
+**Decided by maldun (2026-12-28).** The goal is accepted; FB-01 is Verified. F-4 (behaviour without a requirement) is moved: `private` definitions to G-IMPORT.HIDING, the two refused outputs to G-IMPORT.PACKAGES (a note in each goal record); three unit tests protect them until then. The hint to rename `my-engine.pyoil` gets no requirement. F-3: `redefines(Sport.engine)` is accepted if `Sport` inherits `engine`. Built with FB-04 on `goal/redefine` (A-94 is drafted there), not on this branch.
+
+**Decided by maldun (2026-12-27).**
+- FR-23 (names through a module) belongs to G-OVERLAY.PLAIN; `import engine as e` works today and stays.
+- `import *` and `from m import X as Y` come with G-IMPORT.HIDING, dotted and relative imports with G-IMPORT.PACKAGES. Until then: an error "not supported yet" (REQ-IMP-014).
+- `import os` stays a warning until G-OVERLAY.PLAIN; `import os.path` is an error that points to the overlay (A-91).
+
+## Start here (2026-12-27): FB-04, a member declared again
+
+**Started since:** worktree `.claude/worktrees/redefine`, branch `goal/redefine`; its own records are newer than this section.
+
+**What it is.** `feedback/FB-04.md`: a subclass declares an attribute, a part or a port of its general class again. Python replaces the old one; the SysML text holds a second member with the same name, and the pilot warns "Duplicate of inherited member name". Route and priority are maldun's; status of the item is `New`.
+
+**Start.** A new goal, so a worktree and branch of its own, from `goal/connect.value` (it holds the code of `goal/connect` at `686eda5` and the newest records):
+
+```bash
+cd /home/maldun/prog/Skills/SnakeOIL
+git worktree add .claude/worktrees/redefine -b goal/redefine goal/connect.value
+cd .claude/worktrees/redefine && claude --model sonnet
+```
+
+First message: "Plan FB-04, a member declared again (skill plan-phase); read specs/snakeoil/handover.md first." Start the session inside the worktree; from the project root the deny rules block its files. The goal's code and name (`goal/redefine` is a proposal) are maldun's.
+
+**Known, tried with the pilot (in FB-04).**
+- `port :>> p : ~P;`, `port p : ~P :>> p;`, `attribute :>> mass : Real = 2.0;` and `part :>> e : F;` are accepted without warnings.
+- A base value written with `=` cannot be redefined ("Cannot override a binding feature value"). With `attribute x : Integer default = 312;` in the general class, `attribute :>> x = 100;` is accepted. So there are two halves: `:>>` in the subclass and `default =` in the general class.
+- The requirement writer already does both for the values of a requirement (REQ-RQT-008, `writer/requirements.py`).
+- `redefines(Class.member)` marks are written today by `writer/structure.py`, `part_usage` (REQ-LIB-027).
+
+**Where to build on.** `support/inheritance.py` (`Hierarchy`, A-87) says which member Python finds, over several general classes and files; `FileImports.general_parts` and `member_parts` hold what an imported file means.
+
+**Questions for the plan (maldun decides).**
+1. Is every literal value of a part's attribute written `default =`, or only one that some class of the model declares again? The first changes the text of many existing models and golden files; the second cannot see a subclass in another file.
+2. A value that is a formula (`Expression`) or a bound end (`= motor.speed`) is declared again: allowed, and how is the base written?
+3. A member declared again with another kind (attribute, then port) or a type that does not fit: error or warning?
+4. A name inherited from two unrelated classes and declared again (no warning today, A-87): redefine both?
+5. A relation with the same name in the subclass (`assert_constraint` named alike): redefinition, or a second constraint as today?
+6. Together with FB-02 (attribute definitions that derive from one another), as FB-04 proposes, or alone?
+
+**Careful.**
+- Approved expected files (`tests/helpers/golden`, protected) will change if `default =` is written; look at them before the plan.
+- Free numbers on 2026-12-27, over all local branches: A-92, REQ-SYN-079, REQ-STR-048, REQ-SRD-138, REQ-SWR-072, REQ-DGN-052, T-88. Other sessions are active (`goal/import.pair`, `goal/verification-marks`), so look again.
+- `goal/verification-marks` and `goal/import.pair` may touch `reader/structure.py` too.
+- **G-IMPORT.PAIR** (from its handover): FB-04 concerns redefined members too, so it is not to be built at the same time as REQ-IMP-018 and 019. Ask maldun where that goal stands before Implement; planning can go on beside it.
+- Only maldun pushes and approves; give the commands.
+
+**Not part of FB-04, open for maldun:** the stray `h * ` in the title of A-89; a row in "Joint amendments" of `goals/G-MVP/goal.md` for REQ-SRD-080; `Accepted by` of G-CONNECT.VALUE; an independent check of F-35 to F-38 and of F-28, F-29, F-34.
+
+## Start here (2026-12-27, late): variant 3 is verified and merged
+
+Worktree `.claude/worktrees/connect`, branch `goal/connect.value`.
+
+**After the signature.** F-28, F-29 and the message of F-34 are fixed (maldun's order), gated on `686eda5`, pushed and merged into `goal/connect`; not verified independently, as F-35 to F-38.
+
+**State.** Variant 3 is verified ("verified with accepted deviations", report 5, signed by maldun), gated on `59de9b9`, pushed and merged into `goal/connect`. F-35 to F-38 were fixed after report 5 without an independent check. Accepted: F-28, F-29, F-34.
+
+**Next:**
+1. maldun: the stray `h * ` in the title of A-89; a row in "Joint amendments" of `goals/G-MVP/goal.md` for REQ-SRD-080.
+2. G-CONNECT.VALUE: Deploy and Validate are open (VAL-005 postponed by maldun); `Accepted by` is maldun's.
+3. Then G-CONNECT.LINK (Plan), or another goal.
+
+## Start here (2026-12-27, night): the findings of Verify 4 are fixed, short Verify next
+
+Worktree `.claude/worktrees/connect`, branch `goal/connect.value`.
+
+**State.** Verify 4 (`verification-report-g-connect-value-4.md`) proposed "not verified". Fixed since: F-25, F-26, F-33 (without amendment) and F-27, F-30 to F-32 (A-89, approved and implemented). Left: F-28, F-29, F-34 (minor).
+
+**Next:**
+1. maldun: merge gate for the newest commit, push, merge into `goal/connect` (maldun alone pushes).
+2. A short second Verify of these fixes by a fresh session (Opus); the verdict on report 4 is maldun's.
+3. maldun's open: F-28, F-29, F-34; FB-04; the relax checkpoint.
+
+## Start here (2026-12-27, evening): variant 3 is merged, Verify next
+
+Worktree `.claude/worktrees/connect`, branch `goal/connect.value`.
+
+**State.** A-88 (relations and formulas) is planned, approved and implemented (entry "T-76 to T-81" in `implementation-log.md`). `goal/connect` holds A-87 and the tests of F-16 and F-17.
+
+Gate passed on `76cc59a` with maldun's approval; pushed and merged into `goal/connect` (2026-12-27).
+
+**Next:**
+1. Verify of variant 3 by a fresh session (Opus, skill `verify-phase`), started in this worktree.
+2. maldun's open: three gaps without a requirement (arithmetic with a text, a relation that is never true, formulas that name each other); FB-04; the relax checkpoint.
+
+## Start here (2026-12-27, later): A-87 is merged, tests of F-16 and F-17 follow
+
+Worktree `.claude/worktrees/connect`, branch `goal/connect.value`, not pushed.
+
+**State.** A-87 is implemented (`d17ba1c`), passed the gate on `d59a83a` with maldun's approval, is pushed and merged into `goal/connect` (2026-12-27). maldun accepted the two choices of the warning (chat). No review by a fresh reader. The tests for F-16 and F-17 (`7bba45c`) are merged into `goal/connect.value` after that.
+
+**Next:**
+1. maldun: merge gate for the merge of the tests, push, merge into `goal/connect`.
+2. The worktree `.claude/worktrees/connect-test-gaps` and its branch can be removed then.
+3. Decide what comes first: FB-04 or variant 3 (see the section below).
+4. Possible in parallel: prototype round 08 of G-CHECK.NEWTON (start command in the handover on `goal/check.newton`).
+
+## Start here (2026-12-27): write the code of A-87 (Phase 3, Sonnet)
+
+Worktree `.claude/worktrees/connect`, branch `goal/connect.value`. Start the session inside the worktree, on Sonnet (`/model`). `goal/connect` is at `1f9c594`; `goal/connect.value` is ahead of it and gets merged when A-87 is done.
+
+**State.** A-87 (`amendment-a87-inherited-members.md`) is signed and installed (`5e773b4`). REQ-SYN-075 and REQ-DGN-045 and the test code are approved, the prototype test is waived, the guard sentence of TC-SYN-075 is corrected. **No code is written yet.** Exactly three tests are red and must turn green: `test_tc_syn_075_...` and `test_tc_dgn_045_...` in `tests/acceptance/translate/test_inherited_members.py`, `test_tc_con_030_...` in `test_connect_problems.py`. The other tests without the pilot pass (950 unit, 1031 acceptance and integration).
+
+**Next, in this order:**
+1. **Code of A-87**, unit tests first (list below), then `README.md`, `CHANGELOG.md` and an entry in `implementation-log.md`.
+   - The order of the classes is in `reader/connections.py` (`EndResolver.stand_in`, `ordered_features`, from the fix of F-19). It moves to `support/`, so that requirements and states can use it (node borders).
+   - `support/expressions.py`, `member_of` and `path`: also inherited members. `path` finds the class of a part by its name today; for an inherited part it must be the class that the file of the general class means.
+   - `feature_of` in `reader/connections.py`: the first member with the name decides, whatever its kind. This replaces the decision of F-19 that a name hides only the same name in the general classes of its own class.
+   - The warning of REQ-DGN-045 in `reader/structure.py`.
+2. All stages in a fresh clone, review, then merge gate and push by maldun.
+3. Decide what comes first: FB-04 (below) or variant 3 (`assert_constraint`, formulas; Plan, Sonnet, fresh session).
+
+**Unit tests needed for A-87.** These rows of the rule table have no scenario:
+- the two diamonds (one or both middle classes declare the name again), and no second warning at a derived class
+- `bind` and a declared value with an inherited member of the wrong kind
+- a path through an inherited part whose class comes from another file
+- `connect` with `class A(K, L)` gives the error and also the new warning; the test of TC-CON-030 allows both
+
+**User interfaces (new direction of maldun, 2026-12-27).** Read `ideas/user-interface-notes.md`. Other tools build the interface, pyoil describes it with its look; limits are inequalities, within which coding agents may move. Examples: `ideas/button.pyoil` (translates today), `ideas/button_wished.pyoil` (the form maldun wants; runs in Python, does not translate). Order proposed by the agent, not decided: FB-04 with `default =`, a requirement as a method of a part (core), then `__init__` and `Button(lower_x=100)` in the overlay with the common base class `PyOILObject` (idea of maldun; tried in a throwaway copy, nothing breaks). Gaps: requirements cannot be imported (G-IMPORT), FB-07, FB-08.
+
+**maldun's, open, no hurry:** priority and route of `feedback/FB-01.md` to `FB-04.md`, `FB-07.md` and `FB-08.md`; the relax checkpoint; `Accepted by` of G-BEHAVIOR.DEMAND and the Agreement table of G-BEHAVIOR; VAL-005 is postponed, do not press for it.
+
+**Practical.**
+- The worktree has no `.venv`: use `../../../.venv/bin` with `PYTHONPATH=src`.
+- `emacsclient` reaches the Emacs that runs the server, which may not be the one of the session. The tool `requirement_open` reaches the right one, but only for files below `specs/`.
+- `OUT.sysml` and `ideas/my_drive.pyoil` are maldun's own files and not committed; leave them.
+
+## Start here (2026-12-26, earlier): G-CONNECT.VALUE with A-86, merged with G-BEHAVIOR.DEMAND
+
+This file holds the handovers of both lines (G-CONNECT and G-BEHAVIOR); the sections below are older, and each belongs to one of them (the name of the goal is in the heading or the branch).
+
+**State.** Branch `goal/connect.value`, worktree `.claude/worktrees/connect`. A-86 is implemented (`7b9c333`): `connect` checks port definitions (warning) and directions (error). `goal/behavior.demand` (`6d986ff`, verified and closed) is merged into this line. Variants 1, 2 and the ports of G-CONNECT.VALUE were verified before (second report). A-86 and this merge had an independent Verify (`verification-report-g-connect-value-3.md`): "verified with accepted deviations" signed by maldun on 2026-12-26. F-19, F-23 and F-24 are done since; F-22 is part of A-87.
+
+**How the merge was resolved.** Both sides are kept, section by section. The merge commit mixed the two plans in `plan.md` and hid one binding map from `binding_check.py`; both were repaired after the third Verify (F-20, F-21). The group numbers of the connecting requirements moved behind those of the demands. `binding-map.md` has the rows of both maps in one table, then the two signed documents. `_unseen` and `_lost` in `overlay/run.py` were combined by hand. The mirrors are generated again.
+
+**Next:** see the section above.
+
+## Start here (2026-12-26, earlier): G-CONNECT.VALUE without variant 3 is verified and merged into goal/connect
+
+Worktree `.claude/worktrees/connect`, branch `goal/connect.value`. Second report: `verification-report-g-connect-value-2.md`, "verified with accepted deviations" for variants 1, 2 and the ports; verdict approved by maldun (2026-12-26). maldun accepted its deviations "for now": they are still to be fixed.
+
+**Merged:** by maldun into `goal/connect`, fast-forward to `04fe3d3`, both branches pushed. The gate passed with local runs on a clean clone (`--allow-local`, no CI). The goal stays open: variant 3 and formulas (Plan after G-BEHAVIOR.DEMAND is merged), VAL-005 and the relax checkpoint.
+
+**VAL-005 is postponed** (maldun, 2026-12-26): first more examples, seen and written; maldun says when. Do not press for it. A first example to learn from is `ideas/release_line.pyoil`, written by the agent, so it does not count for VAL-005.
+
+**Open question for the relax checkpoint (agent):** `connect` gives no message for unrelated port definitions or two outputs, `bind` does; the pilot accepts both. No requirement asks for a check.
+
+**Next:** the merge with G-BEHAVIOR.DEMAND, before variant 3 is planned. Both lines change the same places: a trial merge on 2026-12-26 had conflicts, among them `test-spec.md`, `test-requirements.md` and `overlay/run.py`.
+
+**Backlog:** F-8, F-9, F-11, F-12, F-14 to F-17 of the second report; `feedback/FB-01.md` (parts of the same name from two files, for G-IMPORT).
+
+## Start here (2026-12-26, earlier): G-CONNECT.VALUE, faults of Verify fixed, short Verify next
+
+Worktree `.claude/worktrees/connect`, branch `goal/connect.value`, not pushed. Report: `verification-report-g-connect-value.md` (unchanged). A-84 is installed.
+
+**Fixed (Sonnet):** F-1 with A-84 (`4419f8c`, `c77ef51`), F-4 (`dc06fec`), F-5 (`fa88dca`), F-2 (`2346578`), F-7 (`649e82a`), F-10 (`705a603`, `2d991ce`). Details, decisions no requirement states and what is not covered: last entry of `implementation-log.md`.
+
+**Next:** a short Verify (Opus, fresh session): these commits and all stages. VAL-005 and the relax checkpoint stay open; variant 3 is not planned yet. F-8, F-9 and F-11 are not touched.
+
+## Start here (2026-12-26, earlier): G-CONNECT.VALUE is implemented, Verify next
+
+Worktree `.claude/worktrees/connect`, branch `goal/connect.value`, not pushed. T-71 is done: `examples/irrigation.pyoil`, documents, all stages pass locally (entry T-71 in `implementation-log.md`).
+
+**Next: Verify of G-CONNECT.VALUE** (skill `verify-phase`, Opus, fresh session). It takes the open points in "For Verify" of the section below. Before stage 4: `ln -s ../../../../third_party/omg-ports third_party/omg-ports`. maldun's open part in the section below is unchanged.
+
+## Start here (2026-12-26, latest): G-CONNECT.VALUE, T-64 to T-70 done, T-71 next
+
+Read this section; the ones below are the history of each task.
+
+**Where.** Worktree `.claude/worktrees/connect`, branch `goal/connect.value`, not pushed. The worktree has no `.venv`: use the main checkout's (`../../../.venv`, a temporary link for stage runs) with `PYTHONPATH=src`.
+
+**Next: T-71** (example model, documents, all stages; `plan.md`, last section; skill `implement-phase`, Sonnet). Then Verify of G-CONNECT.VALUE (Opus, fresh session).
+
+**State.** All TC-CON checks are reported green. Last full run (T-70, not re-run since): 1528 passed, 52 skipped (ported OMG examples not fetched here), 1 failed only because of a scratch file that maldun has removed since. These are the sessions' own runs; only T-66 had a separate review.
+
+**maldun's part, open.**
+- Slice 1 was to be followed by a model of maldun's own and the relax checkpoint. A starter is in `ideas/my_drive.pyoil` (untracked, maldun's; so is `OUT.sysml` in the root); no additions to it were seen. No decision of a relax checkpoint is recorded.
+- Proposed for it, not decided: REQ-LIB-042 (a member with a default returns the default, not a placeholder): keep the code, fix the wording by an amendment.
+
+**Decided in this session (maldun).**
+- A-83 installed: only the feature of an end may be inherited or imported; the part member is declared in the same class.
+- `Port[...]` and `@port` ports stay usable as ends without a value (REQ-DGN-034 says otherwise: wording open).
+- One `bind` through a member without a value gives one message.
+- G-CONNECT.LINK got variant 9, `interface def` with named port ends (commit `435c558`). Both goals were agreed again in chat; the `Accepted by` lines stay empty until the merge.
+
+**For Verify**, besides the entries T-64 to T-70 in `implementation-log.md`:
+- Same-named types or port definitions from different files count as one (a mismatch could pass).
+- The overlay probably drops a `bind` in building code without a message (not tried). Proposal: a task of its own.
+- `bind(p, p)` with an own port without a value still gives its message twice; `connect` reports each end.
+- T-70 touched files beyond its plan entry: `model_set.py`, `support/imports.py` (so that unit types of imported parts are checked).
+
+**Unrelated.** `specs/snakeoil/#requirements.md#` shows as deleted: it was so before these sessions; it looks like a tracked Emacs autosave file. Untouched.
+
+## Start here (2026-12-26): T-70 is done, T-71 is next
+
+Branch `goal/connect.value`, not pushed. Types and directions are checked (TC-CON-018 to 020), so all TC-CON checks are green. **Next: T-71** (examples, documents, all stages; `plan.md`, last section; Sonnet). Open points: entry T-70 in `implementation-log.md`; the question on REQ-DGN-034 (entry T-69) is still open.
+
+## Start here (2026-12-26): T-69 is done, T-70 is next
+
+Branch `goal/connect.value`, not pushed. The faults of the ends are reported (TC-CON-014, 016, 017, 021, 022). **Next: T-70** (types and directions, TC-CON-018 to 020; `plan.md`, last section; Sonnet). **For maldun:** one question on REQ-DGN-034 (ports written `Port[...]` or `@port` cannot take a value): entry T-69 in `implementation-log.md`.
+
+## Start here (2026-12-25, latest): T-68 is done, slice 1 is complete
+
+Branch `goal/connect.value`, not pushed. Every form of G-CONNECT.VALUE translates (own ports, the OMG statements; TC-CON-005, 011, 025). **Next for maldun:** write a model of your own with these forms and translate it, then the relax checkpoint. **Next task: T-69** (faults of the ends; `plan.md`, last section; Sonnet). Open points: entries T-65 to T-68 in `implementation-log.md`.
+
+## Start here (2026-12-25, latest): T-67 is done, T-68 is next
+
+Branch `goal/connect.value`, not pushed. Ends by class and `connect` through a part member work (TC-CON-004, 008, 013, 015). **Next: T-68** (own ports, the OMG statements; `plan.md`, last section; Sonnet). Open points: entry T-67 in `implementation-log.md`.
+
+## Start here (2026-12-25, after the review of T-66)
+
+A-83 is installed (`2bc55c7`): only the feature of an end may be inherited or imported, the part member is declared in the same class. The port bug found by the review is fixed (`7ed0e02`). **Next: T-67** (`plan.md`, last section).
+
+## Start here (2026-12-25, latest): T-66 of G-CONNECT.VALUE is done
+
+Branch `goal/connect.value`, not pushed. Declared values work end to end (TC-CON-002, 012). **Next: T-67** (ends by class, connect through a part member; `plan.md`, last section; Sonnet). Open points: entries T-65 and T-66 in `implementation-log.md`.
+
+## Start here (2026-12-25, earlier): T-65 of G-CONNECT.VALUE is done
+
+Branch `goal/connect.value`, not pushed. `bind` of two values works end to end (TC-CON-001, 003, 024). **Next: T-66** (declared values; `plan.md`, last section; Sonnet). One question on REQ-SRD-133 for maldun or Verify: entry T-65 in `implementation-log.md`.
+
+## Start here (2026-12-25, earlier): T-64 of G-CONNECT.VALUE is done
+
+Branch `goal/connect.value`, not pushed. The node of `reader/connections.py` is installed (`node-borders` green). **Next: T-65** (`plan.md`, last section). Open questions for Verify: entry T-64 in `implementation-log.md`.
+
+## Start here (2026-12-25, later): red tests of G-CONNECT.VALUE are committed
+
+Worktree `.claude/worktrees/connect`, branch `goal/connect.value`, committed and not pushed; maldun installed the tests. Binding map (`binding-map.md`) and task plan (T-64 to T-71, end of `plan.md`) are drafted. Binding map, test code, approvals, waivers and VAL-005 are done (2026-12-25). The shared requirements stay unfrozen until G-CONNECT.LINK is planned (`plan.md`, item 5). The plan of G-CONNECT.VALUE is signed (2026-12-25). **Next: T-64** (`plan.md`, last section; skill `implement-phase`, Sonnet).
+
+- **Tests** (also in `staging/connect-value/tree`): `tests/helpers/connect_models.py`, six `test_connect_*.py` files for TC-CON-001 to 025. **Stubs** in `src/snakeoil/model.py`: `Binding`, `AttributeDef.bound`; no `bind` in the library.
+- **Red run** (scratch copy): 53 failed, 3 passed (TC-CON-009 `skills`, TC-CON-010 `shown` and `skills`: no `bind` in them), 2 pilot checks (stage 4) fail at the translation; the 1373 other tests of acceptance, integration and unit pass.
+- **Chosen by the agent:** the placeholder of REQ-LIB-042 has the attributes `instance` and `name`.
+- `third_party/omg-examples` and `third_party/pilot` in this worktree are links to the main checkout (ignored by git).
+
+## Start here (2026-12-25): Plan of G-CONNECT.VALUE is started, the high-level items wait for maldun
+
+Worktree `.claude/worktrees/connect`, now on branch `goal/connect.value` (from `goal/connect`); the plan work of 2026-12-25 is committed, not pushed. Next: red tests in a fresh session (Sonnet).
+
+- **Done:** maldun's four decisions (goal record of VALUE); HR-005 to HR-012 approved by maldun in Emacs; draft requirements for variants 1, 2 and the ports (REQ-SYN-065 to 074, REQ-STR-044 to 046, REQ-DGN-031 to 040 fixed; REQ-LIB-041/042, REQ-SRD-131 to 134, REQ-SWR-068/069 open) and `amendment-a79-connect-through-member.md` (changes REQ-SRD-020). Lint: 0 errors.
+- **Approved (maldun, chat, 2026-12-25):** the three system groups (review log; the Status lines are still Draft until signed in Emacs) and A-79 (installed in REQ-SRD-020; no protected test changes).
+- **Architecture:** variant B chosen by maldun. `architecture.sysml` is the file to build on: links for the new requirements, IF-002 v11 in `contracts/`. `staging/connect-value/install.sh` adds `reader/connections.py` to `decomposition.yaml` (run it when the module exists).
+- **Next (Sonnet):** maldun reads the scenarios TC-CON-001 to 024 (`test-spec.md`, written; full `sysml_check` 0 errors); TR-CON-001 to 011 installed by maldun (Status Draft, trace_check 0 errors); TC-CON-025 covers only the `bind`/`connect` part of HR-012; binding map, red tests, task plan. After G-BEHAVIOR.DEMAND is merged: variant 3 and formulas in declared values (maldun, 2026-12-25), with the rest of HR-012.
+- **Found:** today's translator refuses `motor: Motor = Motor()`; `motor.speed` on that value raises at run time; `goal_check` counts shared requirements as not frozen (2368, settled as in A-42); no `glossary.md` for the lint.
+
+## Start here (2026-12-25, earlier): the three goals of G-CONNECT are agreed
+
+On this branch (`goal/connect`) the next work is G-CONNECT, see its section below. The section after this one is from 2026-12-24; its table and numbers were updated.
+
+## State of 2026-12-24, evening: something new is explored first, NEWTON waits before Plan
+
+**Next: maldun explores another topic in a fresh session** (Opus, skill `explore-phase`). It is not written down here which one: ask. The gate of Explore for NEWTON is signed; NEWTON goes on afterwards with prototype round 08.
+
+**Where to start the new topic.** In a worktree of its own (CLAUDE.md). Recommended base: `goal/check.newton`, because only this branch has the newest top-level spec (NFR-14, part Model checking); another base would use the same numbers twice. From the session's own folder, with a name that fits:
+`git worktree add /home/maldun/prog/Skills/SnakeOIL/.claude/worktrees/NAME -b goal/NAME goal/check.newton`, then `claude --model opus` in there.
+
+**Next free numbers** (looked up in all local branches on 2026-12-24, the amendment on 2026-12-25): FR-29, NFR-15 (NFR-12 is reserved for G-CONCEPT.DIST), R-22, OQ-22, AC-7, prototype round 09, amendment A-79 (A-76 to A-78 are on `goal/behavior.demand`). G-CONNECT needs no new top-level item.
+
+**All lines of work**
+| Line | State | Next |
+|---|---|---|
+| New topic | not started | Explore, Opus |
+| G-CONNECT, `goal/connect` | Explore done, goal and both subgoals agreed (2026-12-25) | Plan of VALUE (Sonnet) |
+| G-CHECK.NEWTON, `goal/check.newton` | Explore: gate signed, only the prototype is left | round 08 (Sonnet), maldun tries it, then Plan (Sonnet) |
+| G-BEHAVIOR.DEMAND, `goal/behavior.demand` | 2026-12-25: fix task T-60 (amendment A-78) in work | its own handover has the state |
+| MIACode, `~/prog/Python/MIA-code` | our handover file there is committed and pushed | tests the four claims with open models |
+
+**To continue NEWTON:** the worktree exists (`.claude/worktrees/prototype-newton`, branch `prototype/newton`, from `7c76414`), the run order is signed, nothing is done in it.
+`cd /home/maldun/prog/Skills/SnakeOIL/.claude/worktrees/prototype-newton && claude --model sonnet`, first message:
+"Carry out prototype round 08, specs/snakeoil/prototype/rounds/08/run.md; read the handover first. Mathlib is on the fast disk: export PROVER_LIBS=/var/opt/claude/snakeoil-third_party"
+If the new topic changes requirements or given constraints of the top-level spec, the fingerprint in that run order (`ea6493d8ccc1`) no longer fits; maldun has to confirm a new one.
+
+## G-CONNECT (2026-12-25, Agreed): values of parts connected without ports
+
+Whether this is the "new topic" above was not said: ask maldun.
+
+**Next:** Explore is done (2026-12-25). Plan of G-CONNECT.VALUE (skill `plan-phase`, Sonnet). Variant 3 waits for G-BEHAVIOR.DEMAND; the rest of VALUE does not.
+
+**Read first:** `goals/G-CONNECT/goal.md` (ten questions with maldun's decisions at the end), then `ideas/attribute_connections_sketch.pyoil` (eight variants, does not translate, the intended SysML is in the `#|` comments). What works today: `ideas/attribute_connections_today.pyoil`. For ports of reusable parts: `ideas/subsystem-boundary-notes.md`; for the OMG examples: `ideas/connect-omg-examples.md`. Subgoals: `G-CONNECT.VALUE` (variants 1 to 3 and ports of reusable parts), then `G-CONNECT.LINK` (4 to 8).
+
+**Where to work.** Worktree `.claude/worktrees/connect`, branch `goal/connect` (from `goal/check.newton`).
+
+**Decided by maldun.**
+- One subgoal for the first three variants, one for the rest.
+- `a >> b` only where there is a direction (ports, directed attributes); it means "goes from out to in".
+- `bind(a, b)` and `connect(a, b)` as calls for connections without a direction; no `==`, no `@`.
+- 2026-12-25, questions 1 to 10:
+  - An end is named by the member (`motor.speed`) or by the class (`Motor.speed`); the class is an error if two members have it.
+  - `assert_constraint(...)` for the relation (variant 3), `Connection` for a self-defined link.
+  - Types that do not fit are an error everywhere. A flow without directions gets a warning. An arrow between ports that both send and receive is an error that names `connect(a, b)`.
+  - `bind` between ports and `connect` to a port of a reused part belong to VALUE.
+  - FR-10 is in, partly: OMG examples were found for VALUE and variant 8, none for variants 4 to 6.
+- For Plan: whether a formula may use a directed attribute (7); a way around the complaints of ruff and pyright about the member form, else an exception in OC-5 (10); whether an excerpt of an OMG example is enough for FR-10.
+
+**Tried, throwaway, nothing in `src` changed.**
+- The pilot (2026-09.1) accepts the SysML of all eight variants. It also accepts reversed flows, reversed interfaces and out to out without a warning, and `connect` between a text and a number; for a binding of these it only warns. The translator has to check directions and types.
+- `>>` passes `mypy --strict` for ports and directed attributes when `Port`, `PortDef` and `Param` get the operator and `Port` and `Param` are invariant in the carried type. mypy then reports reversed ends and wrong types, but not a reversed `Conjugate`.
+- `motor.speed` in a class body needs `# noqa: F821`, and pyright calls `motor` unbound (its check here covers only `src` and `tools`). `Motor.speed` passes everything but is ambiguous with two motors. Inside a lambda (`lambda d: d.motor.speed`) there is no complaint from ruff.
+- A directed attribute is no number for mypy: `motor.torque + 1.0` is an error (question 7).
+
+**Depends on** G-BEHAVIOR.DEMAND only for variant 3 (the form of a formula). `goal_check` counts 2192 errors on this branch (2026-12-25; 2192 when the goal was drafted): shared requirements not frozen yet, settled in Plan as in A-42.
+
+## G-CHECK.NEWTON (2026-12-24, Explore; for all other goals the sections below and the handover of `goal/behavior.demand` hold)
+
+**Where to work.** Worktree `.claude/worktrees/check-newton`, branch `goal/check.newton` (from `b63f62e` of `goal/behavior`), pushed up to `7c76414`.
+
+**Read first:** `goals/G-CHECK.NEWTON/explore-findings.md` (summary at the top, the example in section 8), then `tls-addendum-model-checking.md`. Not for MINISIM.
+
+**Decided by maldun.**
+- 2026-12-24: the form with `guesses`; Rocq second; the author names the output (`result` is taken in SysML); MIACode tests the four claims with open models.
+- The iteration is a member with a name: `self.guesses` returns `so.Iteration(first=..., step=..., max_steps=...)`. The procedure uses `for`, or `iter` and `next`. Not `for x in self`, no `islice`, no loop with variables of its own.
+- Names: `VerifiedSystem`, `Input`, `@theorem`. Every claim needs a proof; claims that are only stated are not in this goal (FR-21 out, FR-28 partly, scope table changed; "part of OC-4" removed from the parent).
+- z3 checks whether the assumptions can be met. Proofs go through an interface to a prover.
+- SnakeOIL is independent of tools and offers only interfaces. The public version comes with an open demo that people can try locally.
+- The reading test of `skills/read-pyoil` with a weak model is postponed.
+
+**Done.**
+- Four claims proved in Lean and in Rocq, for both loops, with one proof file each; planted faults and bad proofs refused (`prototype/iteration/`, first version `prototype/newton/`).
+- `skills/read-pyoil/SKILL.md`: helps a model to read `.pyoil` files. Section 7 has to move into the main part when DEMAND is merged. The skill for proofs is a draft: `prototype/prover-model/SKILL.md`.
+- Which model can write proofs (`prototype/prover-model/`, `RECOMMENDATIONS.md`, table with `python3 summary.py`):
+
+| Writer | Lean | Tasks | Proved, first answer | Proved in the end |
+|---|---|---|---|---|
+| Claude Sonnet 5.6 | 4.36 | all six | 24 of 24 | 24 |
+| Claude Haiku 5.5 | 4.36 | all six | 21 of 24 | 24 |
+| OProver-8B, Kimina-Prover-Distill-8B, Goedel-Prover-V2-8B (each) | 4.15 | two about one step | 7 of 8 | 8 |
+| Goedel-Code-Prover-8B | 4.15 | two about one step | 0 of 8 | 0 |
+| OProver-8B | 4.36 | two about one step | 4 of 8 | 7 of 8 |
+| OProver-8B | 4.36 | `stays_above` | 0 of 1 | 0 |
+| Goedel-Prover-V2-8B | 4.36 | three | 0 of 3 | 0 |
+
+  Open models need the Lean version they learnt: the same answers often fail with 4.36. No open model has proved one of the four claims with Lean 4.36; with 4.15 only the first answer of Goedel to `stays_above` was accepted (tried once, not in the table).
+
+**New on 2026-12-24, afternoon** (findings, sections 10 to 12).
+- **Decided by maldun: Lean 4.15 with its Mathlib** for the proof of concept. **MIACode manages the versions** (which model needs which prover); SnakeOIL offers only the interface.
+- The 17 faults run against Lean 4.15 too: all refused, both controls accepted (`python3 attack415.py`, 74 s).
+- Hints about renamed lemmas (`HINTS=1`) did not help OProver: 6 of 8 with, 7 of 8 without. Closed.
+- **SysML from the iteration** (`prototype/iteration/sysml/`): `guesses` becomes a list, 108 of 108 values are the same as in Python. Traps: the pilot calls every requirement true; `result` is taken in SysML.
+- Fast copy of `third_party` on the NVMe: `export PROVER_LIBS=/var/opt/claude/snakeoil-third_party`.
+
+**Nothing is running.**
+
+**Open, in this order.**
+1. Done 2026-12-24: `tls-addendum-model-checking.md` approved and merged (part Model checking, NFR-14, fingerprint `ea6493d8ccc1`; signed). Its outcome is OC-7 in NEWTON and OC-5 in G-CHECK.
+2. Prototype round 08, signed by maldun on 2026-12-24 (`prototype/rounds/08/run.md`), see above.
+3. Plan (Sonnet). Implement needs G-BEHAVIOR.DEMAND merged.
+
+**Sister project MIACode** (`~/prog/Python/MIA-code`, a coder for SnakeOIL and testing ground for local models): its file `specs/mia-code/handover-from-snakeoil-newton.md` holds results, settings and traps for the session there. New results of models go there as well. Open with maldun: FR-8 there excepts the check of proofs from the closed box; advised against.
+
+**Waiting for maldun.**
+- Nothing for the gate: all signatures are in place (2026-12-24). OC-1, OC-2 and OC-4 of G-CHECK have no subgoal yet.
+
+**Easy to get wrong.**
+- `python3 control.py` has to pass before results of a model count (also with `LEAN=4.15`). The first check after a pause may take minutes: without `PROVER_LIBS` Mathlib is read from the hard disk.
+- A green requirement in the pilot means nothing: it calls every requirement true. Only a named constraint is calculated.
+- Most early failures of the open models were faults of the test: chat format, system message, length limit, lost feedback, proofs cut out wrongly. If every attempt fails with the same message, suspect the test.
+- A clean run of Lean is not enough; `check.py` has the five conditions, and contradicting assumptions pass all of them except z3.
+- Not in git, in `third_party/` of the main folder (about 15 GB): `mathlib` (v4.36.0), `mathlib-4.15.0`, `lean-4.15.0`, their caches. Mathlib's download tool needs `openssl-devel`; it was linked by hand (`.lake/build/bin/cache-by-hand`).
+- The main folder is on `main` since 2026-12-24, 2:18, so files of `goal/behavior` are not visible there.
+
+## Start here (2026-12-26, latest: G-BEHAVIOR.DEMAND is closed)
+
+- **Closed**, not validated. Suggested user tests: `goals/G-BEHAVIOR.DEMAND/validation-tests.md`. A bug or a failed test opens a new goal.
+- **maldun's, open:** `Accepted by` of the goal (`M-x requirement-sign`); the Agreement table of G-BEHAVIOR (`goal_check` GL4, an error now that a subgoal is closed).
+- **Not on `goal/behavior` yet:** the user guide, the deployment record and these records are on `goal/behavior.demand`.
+
+## Start here (2026-12-26, later: Deploy done, next is Validate)
+
+- **Deploy (P-14):** `docs/requirements.md` (user documentation) and `deployment/current-state.md` for `4dce32a`: smoke 18 passed with the real pilot, 19 example files translate.
+- **Next:** Validate (P-8): maldun decides the validation criterion (`goal.md`: "VAL-nnn to be set in Plan").
+- **Note for sessions:** work with the worktree as the session's directory. From the project root the worktree falls under the `.claude/**` deny rule and edits are refused.
+- The other points under the next heading still hold.
+
+## Start here (2026-12-26: G-BEHAVIOR.DEMAND is merged and pushed; next is Deploy, the user documentation)
+
+Worktree `.claude/worktrees/behavior-demand`, branch `goal/behavior.demand` (`git status -sb` shows what is not committed or pushed yet). The sections below are older; where they differ, this one holds.
+
+- **State:** Verify and Commit are done. Verdict: Verified with accepted deviations (reports 7 and 8, signed by maldun). maldun merged into `goal/behavior` (gate PASS on `5d91726`, then one documentation commit) and pushed both branches at `4dce32a`. Not merged into `main`; that comes with G-BEHAVIOR.
+- **Decided by maldun (chat, 2026-12-26):** local stage runs are accepted in place of CI for this merge, because there is no CI setup. For the next merge this is to be decided again. `merge_gate.py` needs `--allow-local` and a stage run on exactly the merge commit in a clean checkout (`run_stages.py --log` writes into the log of the worktree).
+- **Moved to G-OVERLAY (maldun, chat, 2026-12-25):** the overlay findings of reports 7 and 8: `goals/G-OVERLAY/goal.md`, "Findings taken over". First of them: a forgotten `@requirement` (V-33).
+
+**Next, in this order:**
+1. **Deploy (P-14), for Sonnet, not started, waits for maldun's go:** user documentation of the demand forms and their versions, `unsafe` and the message on a helper that is left out, `limits(...)`, `--max-parts` and `--recursion-limit`, and what the overlay refuses and still loses (V-32, V-33). Run every example through the translator. `deployment/current-state.md` still describes G-MVP.
+2. **Validate (P-8):** maldun decides the validation criterion; `goal.md` still says "VAL-nnn to be set in Plan".
+
+**Beside it:**
+- `goal/connect.value` and `goal/check.newton` lack the merged state of `goal/behavior`; each takes it over in its own session and runs all stages. Conflicts are likely in `plan.md`, `handover.md` and `implementation-log.md`.
+- The history is on GitHub without a secrets scan (deferred to G-CONCEPT.DIST, accepted in report 2). The agent advises to run it soon.
+- Tests for some rules of `limits_calls.py` are missing (V-37); the code was right where probed.
+- `REQ-SRD-077`, frozen by G-MVP, got one more sentence in its rationale through A-75. There is no entry in "Joint amendments" of `goals/G-MVP/goal.md`; see the merge request.
+
+## Start here (2026-12-25: T-75 is done; next are maldun's verdicts and the merge)
+
+Worktree `.claude/worktrees/behavior-demand`, branch `goal/behavior.demand` (`git status -sb` shows what is not committed or pushed yet). The sections below are older; where they differ, this one holds.
+
+- **State:** verification report 7 proposes "Verified with accepted deviations". Its finding V-36 (slow chains of versions) is fixed in T-75, after the report. Details: `implementation-log.md`.
+- **Moved to G-OVERLAY (maldun, chat, 2026-12-25):** the overlay findings V-32 to V-35, the overlay part of V-37, the two forms of T-73 and the speed with many requirement classes. List: `goals/G-OVERLAY/goal.md`, "Findings taken over".
+- **Left of report 7:** V-37, the part on `limits_calls.py` (translator): rules without a test; the code was right where probed.
+- **Waits for maldun:** the verdicts of reports 5, 6 and 7; the "Accepted by" cells of reports 2, 6 and 7; the "Approved by" lines in `plan.md`.
+
+**Next, in this order:**
+1. A short check of T-75 (report 7 was written before it), and the verdicts.
+2. Then Commit (needs a CI run for `merge_gate.py`, and the phase table in `goal.md` updated), Deploy, Validate as further below.
+
+## Start here (2026-12-25: T-74 is done and committed; next is verification report 7)
+
+Worktree `.claude/worktrees/behavior-demand`, branch `goal/behavior.demand` (`git status -sb` shows what is not committed or pushed yet). The sections below are older; where they differ, this one holds.
+
+- **State:** V-27 to V-31 of report 6 are fixed or answered (A-81, T-72, A-82, T-73, T-74). T-74: the overlay refuses a version whose `@requirement(...)` was forgotten. All 15 stages pass on the dirty tree (not a CI run). Details: `implementation-log.md`.
+- **Left to G-OVERLAY (maldun, chat, 2026-12-25):** requirement functions are refused, not written; still left out without a message are a function that an imported file marks when the named file calls it, and a `requirement(...)` of the named file on something of an imported file.
+- **Open, for report 7 to judge:** a model that frees the overlay's monitoring tool number (log, T-72); the message "too deeply nested" does not name the requirement (A-81 against REQ-DGN-041); the overlay is slow with many requirements (log, T-74), older than A-81.
+- **Waits for maldun:** the verdicts and "Accepted by" cells of reports 5 and 6 and report 2; the "Approved by" lines in `plan.md`.
+
+**Next, in this order:**
+1. All stages in a clean checkout, and a review of the commits since report 6 (from `6f24048` on) in a fresh session (Opus), as verification report 7.
+2. Then Commit (needs a CI run for `merge_gate.py`, and the phase table in `goal.md` updated), Deploy, Validate as further below.
+
+## Start here (2026-12-25: T-73 is done and committed; T-74 is next, then verification report 7)
+
+Worktree `.claude/worktrees/behavior-demand`, branch `goal/behavior.demand` (`git status -sb` shows what is not committed or pushed yet). The sections below are older; where they differ, this one holds.
+
+- **State:** T-73 is done: the overlay refuses a requirement function and names it (V-31), every refused rule names its requirement, and a requirement class inside a class that is not copied is refused too. All 15 stages pass on the dirty tree (not a CI run); `examples/` unchanged with the translator and the overlay. Details: `implementation-log.md`, T-73.
+- **Found in T-73, decided by maldun (chat, 2026-12-25):** the overlay still leaves out, without a message, a version without the decorator: fixed in T-74. Left to G-OVERLAY: a function that an imported file marks when the named file calls it, and a `requirement(...)` of the named file on something of an imported file.
+- **Found in T-72, not fixed:** a model that frees the overlay's monitoring tool number ends with a traceback of the overlay; nothing is written.
+- **Waits for maldun:** the verdicts and "Accepted by" cells of reports 5 and 6 and report 2; the "Approved by" lines in `plan.md`.
+
+**Next, in this order:**
+1. T-74 (skill `implement-phase`, Sonnet; failing tests first).
+2. All stages in a clean checkout, and a review of the commits since report 6 (from `6f24048` on: A-81, T-72, A-82, T-73, T-74) in a fresh session (Opus), as verification report 7.
+3. Then Commit, Deploy, Validate as further below.
+
+## Start here (2026-12-25: T-72 is done and committed; A-82 is signed and installed; T-73 is next)
+
+Worktree `.claude/worktrees/behavior-demand`, branch `goal/behavior.demand` (`git status -sb` shows what is not committed or pushed yet). The sections below are older; where they differ, this one holds.
+
+- **State:** T-72 is done: V-27 and V-29 are fixed, V-28 and V-30 are answered by A-81. All 15 stages pass on the dirty tree (not a CI run); `examples/` unchanged with the translator and the overlay. Details: `implementation-log.md`, T-72.
+- **Found in T-72, not fixed:** a model that frees the overlay's monitoring tool number ends with a traceback of the overlay; nothing is written. maldun decides whether it is fixed or accepted.
+- **Waits for maldun:** the verdicts and "Accepted by" cells of reports 5 and 6 and report 2.
+
+**Next, in this order:**
+1. T-73 for V-31, which turns the 4 red cases of A-82 green (skill `implement-phase`, Sonnet; failing tests first). Both before the merge.
+2. All stages in a clean checkout, and a review of the new commits only (Opus, fresh session). Then Commit, Deploy, Validate as further below.
+
+## Start here (2026-12-25: A-81 is signed and installed; T-72 is next, then T-73)
+
+Worktree `.claude/worktrees/behavior-demand`, branch `goal/behavior.demand` (`git status -sb` shows what is not committed or pushed yet). The sections below are older; where they differ, this one holds.
+
+- **State:** report 6 found V-27 to V-31. `amendment-a81-top-level-limits-and-version-warning.md` is signed and installed; its 6 red cases wait for T-72: only a top-level call sets limits, the overlay watches `snakeoil.limits` and warns of a left-out call that never ran, and no warning beside an error for REQ-DGN-026 and REQ-RQR-061. Unit test drafts for T-72 in `staging/a81/drafts/`. T-72 is ordered by maldun. T-73 (V-31: the overlay loses requirement functions) in `plan.md` is a draft; maldun agreed in the chat to the requirement text proposed there, which needs a small amendment of its own.
+- **Waits for maldun:** the signature of the amendment for T-73, once it is drafted; the verdicts and "Accepted by" cells of reports 5 and 6 and report 2.
+
+**Next, in this order:**
+1. T-72 (skill `implement-phase`, Sonnet; failing tests first).
+2. The amendment for T-73 (maldun signs it), then T-73 in the same way. Both before the merge.
+3. All stages in a clean checkout, and a review of the new commits only (Opus, fresh session). Then Commit, Deploy, Validate as further below.
+
+## Start here (2026-12-25: A-80 is signed and applied; T-63 for V-23 is done)
+
+Worktree `.claude/worktrees/behavior-demand`, branch `goal/behavior.demand` (`git status -sb` shows what is not committed or pushed yet). The sections below are older; where they differ, this one holds.
+
+- **State:** V-23 to V-25 and the exception for REQ-DGN-017 and REQ-RQR-050 are in A-80; V-23 is fixed in T-63. So V-18 to V-26 are fixed or answered. All 15 stages pass on the dirty tree (not a CI run).
+- **Waits for maldun:** the signature of report 5 and the two cells "Accepted by" in report 2. Open question of A-80: whether REQ-DGN-026 and REQ-RQR-061 get the same exception in their texts.
+
+**Next:** all stages in a clean checkout and a review of the commits since report 5 only (Opus, fresh session); then Commit, Deploy, Validate as further below.
+
+## Start here (2026-12-25: T-62 for V-22 and the overlay is done and committed)
+
+Worktree `.claude/worktrees/behavior-demand`, branch `goal/behavior.demand`. The sections below are older; where they differ, this one holds.
+
+- **State:** V-21, V-22, V-26 (T-61, T-62) and the overlay finding of T-61 are fixed. Details and stage results: `implementation-log.md`.
+- **Open:** V-23 to V-25 and the exception "no warning beside an error" in REQ-DGN-017 and REQ-RQR-050: one amendment (skill `plan-phase`, Sonnet), maldun signs it; V-23 then needs code. The signature of report 5 and the two cells "Accepted by" in report 2.
+
+**Next:** the amendment; all stages in a clean checkout and a review of the commits since report 5 only (Opus, fresh session); then Commit, Deploy, Validate as further below.
+
+## Start here (2026-12-25: T-61 for V-21 and V-26 is done and committed)
+
+Worktree `.claude/worktrees/behavior-demand`, branch `goal/behavior.demand`. The sections below are older; where they differ, this one holds.
+
+- **State:** V-21 is fixed (new module `limits_calls.py`); V-26 and the lambda at the limit have tests. Details and the stage results: `implementation-log.md`, T-61. `examples/` unchanged.
+- **Found in T-61, not fixed:** the overlay still matches `limits` by name, so an author's own `limits` called in building code is refused (log, T-61). maldun decides whether it is fixed or accepted.
+- **Not touched:** V-22 to V-25, the signature of report 5, the two cells "Accepted by" in report 2.
+
+**Next, in this order:**
+1. T-61 is committed (2026-12-25).
+2. V-22: a small fix task. V-23 to V-25 and the exception for REQ-DGN-017 and REQ-RQR-050: one amendment (skill `plan-phase`, Sonnet). Or maldun accepts them in report 5.
+3. All stages in a clean checkout, and a review of the new commits only (Opus, fresh session). Then Commit, Deploy, Validate as in the section below.
+
+## Start here (2026-12-25: the review of T-59, A-78 and T-60 is done; maldun decides on V-21 to V-26)
+
+Worktree `.claude/worktrees/behavior-demand`, branch `goal/behavior.demand` (`git status -sb` shows what is not pushed yet). The sections below are older; where they differ, this one holds.
+
+- **State:** report `verification-report-g-behavior-demand-5.md`, proposed verdict "Verified with accepted deviations", **not signed**. V-18, V-19 and V-20 are closed. All 15 stages pass on `e997664` in a clean checkout, `smoke` on its own (not a CI run). Only documents changed since.
+- **New, all low:** V-21, an author's own `limits` is refused as a wrong call of `snakeoil.limits`. V-22, a setting twice in one call is accepted. V-23, the message for a too deeply nested imported file names the main file. V-24, exit 1 instead of 2 for two limits of the parser. V-25, the highest limit is in no requirement. V-26, no test covers that the condition of an `if` counts for the size.
+
+**Waits for maldun:**
+- V-21 to V-26: accept in report 5, or send back; then the signature of its verdict. Proposal of the reviewer: fix V-21 and V-26 before the merge.
+- The two cells "Accepted by" in report 2 (scans deferred to G-CONCEPT.DIST), still empty.
+- Whether the texts of REQ-DGN-017 and REQ-RQR-050 get the exception "no warning beside an error" (decided with T-59, not in the texts).
+
+**Next, in this order:**
+1. What is sent back: V-21, V-22 and V-26 as one small fix task, the next free number (skill `implement-phase`, Sonnet; failing tests first); V-23 to V-25 and the exception above as one amendment (skill `plan-phase`, Sonnet), V-23 with a code change after it. Then all stages in a clean checkout, and a review of those commits only (Opus, fresh session).
+2. Then Commit into `goal/behavior` (needs a CI run for `merge_gate.py`, and the phase table in `goal.md` updated), Deploy (P-14; the user documentation should name `--max-parts`, `--recursion-limit` and `limits`), Validate (P-8).
+
+For the stages: links `.venv` and in `third_party/` as in the T-52 section below; remove them afterwards. One after another they take about 12 minutes; run `smoke` on its own (log, T-60). The SysML parse (`sysml_check.py`) takes about 4 minutes more. The checkout used for the review is removed.
+
+## Start here (2026-12-25: T-59 is done and committed; A-78 and T-60 for V-18 are done)
+
+Worktree `.claude/worktrees/behavior-demand`, branch `goal/behavior.demand` (`git status -sb` shows what is not pushed yet). The sections below are older; where they differ, this one holds.
+
+- **State:** V-19 and V-20 are fixed; all 15 stages pass on the dirty tree (not a CI run); `examples/` unchanged. Details, open points and a failure of the pilot steps that came back with T-60 and is not explained: `implementation-log.md`, T-59 and T-60.
+- **Decided (maldun, 2026-12-25, chat):** the warnings of REQ-RQR-050 and REQ-RQR-061 follow V-20 too: no warning beside an error of the same requirement.
+
+**Next, in this order:**
+1. A-78 (V-18) is signed, installed and committed (2026-12-25). Its 48 red cases are green with T-60.
+2. **T-60**, the fix task for A-78, is done and committed. Results: `implementation-log.md`, T-60.
+3. All stages in a clean checkout, and a review of the commits since report 4 only, in a fresh session (Opus).
+4. Then Commit into `goal/behavior` (needs a CI run for `merge_gate.py`, and the phase table in `goal.md` updated), Deploy (P-14), Validate (P-8).
+
+**Signed (maldun, 2026-12-25):** the verdicts of reports 2 and 4. Report 4 stands for Not verified, because V-18 to V-20 were sent back and its table "Accepted deviations" is empty.
+
+**Waits for maldun:** the two cells "Accepted by" in the table of report 2 (scans deferred to G-CONCEPT.DIST), still empty.
+
+For the stages: links `.venv` and in `third_party/` as in the T-52 section below; remove them afterwards. One after another they take about 12 minutes; the pilot steps side by side about 6. Run `smoke` on its own: beside it the other pilot steps failed twice (log, T-60).
+
+### Prompt for the amendment of V-18 (Sonnet, after T-59)
+
+Start: `cd /home/maldun/prog/Skills/SnakeOIL/.claude/worktrees/behavior-demand && claude --model sonnet`
+
+```
+Draft the amendment for V-18 of G-BEHAVIOR.DEMAND (skill plan-phase). Start with the top section of specs/snakeoil/handover.md and the finding V-18 in specs/snakeoil/verification-report-g-behavior-demand-4.md. Use the next free amendment number, checked over all branches, and the form of amendment-a77-unused-name-type-parameters.md. Propose what is measured (the size of a constraint after the local names are replaced), a limit with the measurements behind it, the message and its line, and the test cases; show that no file in examples/ comes near the limit. Stage the protected changes in specs/snakeoil/staging/ with an install script for me. Change no code. Commit only when I ask, by path.
+```
+
+## Start here (written 2026-12-24 for the next day: the review of T-57, A-77 and T-58 is done; V-18 to V-20 are sent back)
+
+Worktree `.claude/worktrees/behavior-demand`, branch `goal/behavior.demand` (`git status -sb` shows what is not pushed yet). The sections below are older; where they differ, this one holds.
+
+- **State:** report `verification-report-g-behavior-demand-4.md`, proposed verdict "Verified with accepted deviations", **not signed**. V-15, V-16 and V-17 are closed, except for V-19 and V-20. All 15 stages pass on `17dfe1b` in a clean checkout (not a CI run). Only documents changed since.
+- **New:** V-18 (medium, older than these commits): local names that use the one before them twice double the result with every line; 22 lines did not finish in 12 s. V-19 (low): no warning of an unused name if an annotation or the decorator contains the same name. V-20 (low): the warning also appears beside some errors.
+
+**Decided (maldun, 2026-12-24, chat):** V-18 to V-20 are sent back, not accepted. So the goal is **Not verified** for now, as report 4 says for this case; its table "Accepted deviations" stays empty.
+
+**Next, in this order:**
+1. **T-59** for V-19 and V-20 (skill `implement-phase`, Sonnet; prompt below).
+2. **V-18:** an amendment first (skill `plan-phase`, Sonnet; prompt below), because no requirement states a size limit. maldun signs and installs it; then a fix task of its own.
+3. All stages in a clean checkout, and a review of those commits only, in a fresh session (Opus).
+4. Then Commit into `goal/behavior` (needs a CI run for `merge_gate.py`, and the phase table in `goal.md` updated), Deploy (P-14: user documentation, deployment record), Validate (P-8: validation criterion).
+
+**Waits for maldun:** "Approved by" in report 4 (for Not verified); the two accepted deviations in report 2; the limit of V-18, in the amendment.
+
+**Later, not decided:** a warning for `if ...: pass`, which demands nothing; the unfitting error at a part above `X(X)`; generics for the overlay.
+
+For the stages: links `.venv` and in `third_party/` as in the T-52 section below; remove them afterwards. Run `run_stages.py` with the system `python3`, in the background: it takes about 12 minutes. The checkout used for the review is removed.
+
+### Prompt for T-59 (Sonnet)
+
+Start: `cd /home/maldun/prog/Skills/SnakeOIL/.claude/worktrees/behavior-demand && claude --model sonnet`
+
+```
+Implement the fix task T-59 of G-BEHAVIOR.DEMAND (skill implement-phase). Start with the top section of specs/snakeoil/handover.md and the findings V-19 and V-20 in specs/snakeoil/verification-report-g-behavior-demand-4.md. Add T-59 to plan.md and show it to me before you start; ask me there whether the warnings of REQ-RQR-050 and REQ-RQR-061 shall follow V-20 too. Write the failing tests first. V-18 is not part of it. Then run all stages, write the log entry and update the handover. Commit only when I ask, by path.
+```
+
+### Prompt for the amendment of V-18 (Sonnet, after T-59)
+
+Start: `cd /home/maldun/prog/Skills/SnakeOIL/.claude/worktrees/behavior-demand && claude --model sonnet`
+
+```
+Draft the amendment for V-18 of G-BEHAVIOR.DEMAND (skill plan-phase). Start with the top section of specs/snakeoil/handover.md and the finding V-18 in specs/snakeoil/verification-report-g-behavior-demand-4.md. Use the next free amendment number, checked over all branches, and the form of amendment-a77-unused-name-type-parameters.md. Propose what is measured (the size of a constraint after the local names are replaced), a limit with the measurements behind it, the message and its line, and the test cases; show that no file in examples/ comes near the limit. Stage the protected changes in specs/snakeoil/staging/ with an install script for me. Change no code. Commit only when I ask, by path.
+```
+
+## Start here (2026-12-24: T-58 is committed; a review of T-57, A-77 and T-58 is next)
+
+Worktree `.claude/worktrees/behavior-demand`, branch `goal/behavior.demand` (it is on `origin`; `git status -sb` shows what is not pushed yet). The sections below are older; where they differ, this one holds.
+
+- **State:** V-17 (T-57, `af11eef`), V-15 and V-16 (A-77 `70137cb`, T-58 `36e6b2d`) are fixed; all 15 stages passed before the commit of T-58 (dirty tree, not a CI run); `examples/` unchanged. `58704a4` removed the committed Emacs auto-save file and ignores `#*#`.
+- **Next:** all stages in a clean checkout and one review of these commits, in a fresh session (prompt below).
+- **Waits for maldun:** the verdict after that review; the two accepted deviations in report 2; whether the unfitting error at a part goes (report 3, way back, step 1).
+- **Then:** Commit (into `goal/behavior`; needs a CI run for `merge_gate.py`, and the phase table in `goal.md` updated), Deploy (P-14: user documentation, deployment record), Validate (P-8: validation criterion).
+- **Later, not decided:** generics for the overlay, with its meta-programming (not in the core). SysML v2 has no type parameters; its nearest form is a requirement used as a template, which may narrow the subject to a subtype. In SnakeOIL a version with another subject is an error (REQ-RQR-048).
+- For the stages: links `.venv` and in `third_party/` as in the T-52 section below; remove them afterwards. Run `run_stages.py` with the system `python3`, in the background: it takes about 12 minutes.
+
+### Prompt for the review (Opus, fresh session)
+
+Start: `cd /home/maldun/prog/Skills/SnakeOIL/.claude/worktrees/behavior-demand && claude --model opus`
+
+```
+Review the commits of G-BEHAVIOR.DEMAND after 1cf04f3 (skill verify-phase, these commits only): T-57, the amendment A-77 and T-58. You did not write the code or its tests. Start with the top section of specs/snakeoil/handover.md, T-57 and T-58 in plan.md and implementation-log.md, specs/snakeoil/amendment-a77-unused-name-type-parameters.md, and V-17 in specs/snakeoil/verification-report-g-behavior-demand-3.md. Run all stages in a clean checkout under .claude/worktrees/, show that the new tests fail on the code before their fix, confirm that protected material changed only through A-77, and probe with your own inputs for requirements that are dropped with exit 0 and no message or that keep the translator from ending, and for wrong or missing warnings of an unused name. Judge the open points under T-57 and T-58 in the log. Change no code and no tests. Add the result to a new file specs/snakeoil/verification-report-g-behavior-demand-4.md with a proposed verdict and empty sign-off lines for me, commit only when I ask, by path.
+```
+
+## Start here (2026-12-24: T-57 is done and committed; a review of its commit is next)
+
+Worktree `.claude/worktrees/behavior-demand`, branch `goal/behavior.demand`, nothing pushed. The sections below are older; where they differ, this one holds.
+
+- **State:** V-17 is fixed; all 15 stages pass on the dirty tree (not a CI run); `examples/` unchanged. Details and open points: `implementation-log.md`, T-57.
+- **Next:** all stages in a clean checkout and a review of that commit only, in a fresh session (prompt below).
+- **Decided (maldun, 2026-12-24, chat):** V-15, an unused local name gets a warning; V-16, type parameters on a requirement function are not allowed. Both need an amendment and are not part of T-57. No generics in the core language; they may be considered for the overlay, with its meta-programming (SysML v2 has none; its nearest form is a requirement definition used as a template, by redefinition).
+- **Waits for maldun:** the verdict in report 3; the two accepted deviations in report 2; whether the unfitting error at a part goes (report 3, way back, step 1).
+- **Then:** Commit (into `goal/behavior`; needs a CI run for `merge_gate.py`, and the phase table in `goal.md` updated), Deploy (P-14: user documentation, deployment record), Validate (P-8: validation criterion).
+- For the stages: links `.venv` and in `third_party/` as in the T-52 section below; remove them afterwards. Run `run_stages.py` with the system `python3`, in the background: it takes about 12 minutes.
+
+### Prompt for the review of T-57 (Opus, fresh session)
+
+Start: `cd /home/maldun/prog/Skills/SnakeOIL/.claude/worktrees/behavior-demand && claude --model opus`
+
+```
+Review the T-57 commit of G-BEHAVIOR.DEMAND (skill verify-phase, this commit only). You did not write the code or its tests. Start with the top section of specs/snakeoil/handover.md, T-57 in plan.md and implementation-log.md, and V-17 in specs/snakeoil/verification-report-g-behavior-demand-3.md. Run all stages in a clean checkout under .claude/worktrees/, show that the new tests fail on the parent of the commit, confirm that no protected material changed, and probe with your own inputs for requirements that are dropped with exit 0 and no message or that keep the translator from ending. Judge the open points under T-57 in the log. Change no code and no tests. Add the result to a new file specs/snakeoil/verification-report-g-behavior-demand-4.md with a proposed verdict and empty sign-off lines for me, commit only when I ask, by path, and leave out #requirements.md#.
+```
+
+## Start here (2026-12-24: the review of T-56 says Not verified; a small fix task T-57 is next)
+
+Worktree `.claude/worktrees/behavior-demand`, branch `goal/behavior.demand`, nothing pushed. The sections below are older; where they differ, this one holds.
+
+- **State:** report `verification-report-g-behavior-demand-3.md` (proposed verdict, not signed). V-12, V-13, V-14, Q-1 and Q-2 are closed; all 15 stages pass on `0be64d6` in a clean checkout (not a CI run).
+- **Now: T-57** (skill `implement-phase`, Sonnet), for V-17, high: `class Setting(Attribute)`, then `@requirement(id="R1") class Setting(Setting)`. The requirement vanishes with exit 0 and no message. T-56 caused it. Input, affected kinds, cause and a repair that was tried are in the report.
+- **Waits for maldun:** the verdict in report 3; the two accepted deviations in report 2; V-15 and V-16.
+- **After T-57:** all stages in a clean checkout and a review of that commit only, in a fresh session (Opus). Then Commit, Deploy and Validate as in the section below.
+- Commit only when maldun asks, by path. Leave out `#requirements.md#`.
+
+### Prompt for T-57 (Sonnet)
+
+Start: `cd /home/maldun/prog/Skills/SnakeOIL/.claude/worktrees/behavior-demand && claude --model sonnet`
+
+```
+Implement the fix task T-57 of G-BEHAVIOR.DEMAND (skill implement-phase). Start with the top section of specs/snakeoil/handover.md and the finding V-17 in specs/snakeoil/verification-report-g-behavior-demand-3.md. Add T-57 to plan.md and show it to me before you start. Write the failing tests first: every affected kind of definition above X(X), V(X) between the two, and A(X), X(A) below. V-15 and V-16 are not part of it. Then run all stages, write the log entry and update the handover. Commit only when I ask, by path, and leave out #requirements.md#.
+```
+
+## Start here (2026-12-24: T-56 is committed as `0be64d6`; a review of that commit is next)
+
+Worktree `.claude/worktrees/behavior-demand`, branch `goal/behavior.demand`, nothing pushed. The sections below are older; where they differ, this one holds.
+
+- **State:** V-12, V-13, V-14, Q-1 and Q-2 are fixed; all 15 stages pass on the dirty tree (not a CI run); `examples/` unchanged. Details and open points: `implementation-log.md`, T-56.
+- **Next:** all stages in a clean checkout and a review of `0be64d6` only, in a fresh session (prompt below).
+- **Waits for maldun:** the signatures in `verification-report-g-behavior-demand-2.md` (verdict, two accepted deviations); V-15 and V-16.
+- **Then:** Commit (into `goal/behavior`; needs a CI run for `merge_gate.py`, and the phase table in `goal.md` updated), Deploy (P-14: user documentation, deployment record), Validate (P-8: validation criterion).
+- For the stages: links `.venv` and in `third_party/` (`omg-examples`, `omg-ports`, `tla`; `pilot` is there already) as in the T-52 section below; remove them afterwards. Do not call pytest with `-m` without `not large`.
+
+### Prompt for the review (Opus, fresh session)
+
+Start: `cd /home/maldun/prog/Skills/SnakeOIL/.claude/worktrees/behavior-demand && claude --model opus`
+
+```
+Review the T-56 commit 0be64d6 of G-BEHAVIOR.DEMAND (skill verify-phase, this commit only). You did not write the code or its tests. Start with the top section of specs/snakeoil/handover.md, T-56 in plan.md and implementation-log.md, and V-12 to V-14 in specs/snakeoil/verification-report-g-behavior-demand-2.md. Run all stages in a clean checkout under .claude/worktrees/, show that the new tests fail on 26492ae, confirm that no protected material changed, and probe with your own inputs for requirements that are dropped with exit 0 and no message or that keep the translator from ending. Judge the open points under T-56 in the log. Change no code and no tests. Add the result to a new file specs/snakeoil/verification-report-g-behavior-demand-3.md with a proposed verdict and empty sign-off lines for me, commit only when I ask, by path, and leave out #requirements.md#.
+```
+
+## Start here (2026-12-24: the second Verify says Not verified; fix task T-56 is next)
+
+Worktree `.claude/worktrees/behavior-demand`, branch `goal/behavior.demand`, nothing pushed. The sections below are older; where they differ, this one holds.
+
+- **State:** report `verification-report-g-behavior-demand-2.md` (proposed verdict, not signed yet). V-1 to V-11 are closed as reported, P-9 is closed. New: V-12 to V-16.
+- **Now: T-56** (skill `implement-phase`, Sonnet). It is not in `plan.md` yet: add it and show maldun first.
+- **Waits for maldun:** the signatures in the report (verdict, two accepted deviations); V-15 (unused local name) and V-16 (type parameters on a requirement function), which do not block the merge and are not part of T-56.
+- **After T-56:** all stages again and a review of that commit only, in a fresh session. Then Commit (into `goal/behavior`; needs a CI run for `merge_gate.py`, and the phase table in `goal.md` updated), Deploy (P-14: user documentation, deployment record), Validate (P-8: validation criterion).
+- For the stages: links `.venv` and in `third_party/` as in the T-52 section below; remove them afterwards. Do not call pytest with `-m` without `not large`.
+- Commit only when maldun asks, by path. Leave out `#requirements.md#`.
+
+| Item | What is wrong | Where |
+|---|---|---|
+| V-12, high | `@requirement(id="R2") class A(A):` with no other `A` above it vanishes: exit 0, no message; also with its own subject and constraint, and a version `B(A)` vanishes too (REQ-SYN-046, REQ-RQR-039, NFR-3) | `reader/requirements.py`, `base_not_read`: reports only a base on a greater line, here the line is equal |
+| V-13, high | a requirement `Long`, then `class Long(Long)`: endless loop; also `Long`, `S(Long)`, `Long(S)`, and with a further version of it (REQ-SWR-015, NFR-3) | seen in `writer/requirements.py`, `inherited_values`; `inherited` in `reader/requirements.py` follows base names the same way, check it too |
+| V-14, low | a part class and a requirement class of one name: the error calls the part "a version of a requirement" and does not name both (REQ-SWR-015, REQ-RQR-051) | `_read_node` in `reader/requirements.py`; `classes` holds names only |
+| Q-1 | six T-55 tests lack an `Example:` line of their own (`test_doc_check.py`); names in `verification-evidence-g-behavior-demand-2.md`, section 8 | `tests/unit/` |
+| Q-2 | no V-1 test is marked REQ-SRD-127 | `tests/unit/test_demand_reading.py` |
+
+A failing test first for V-12, V-13 and V-14. The tests for V-13 need a time limit, or they hang the run.
+
+### Prompt for T-56 (Sonnet)
+
+```
+Implement the fix task T-56 of G-BEHAVIOR.DEMAND (skill implement-phase). Start with the top section of specs/snakeoil/handover.md and the findings V-12 to V-14 in specs/snakeoil/verification-report-g-behavior-demand-2.md. Add T-56 to plan.md and show it to me before you start. Write a failing test first for each finding; give the tests for V-13 a time limit. Q-1 and Q-2 go along. V-15 and V-16 are not part of it. Then run all stages, write the log entry and update the handover. Commit only when I ask, by path, and leave out #requirements.md#.
+```
+
+## Start here (2026-12-24: T-55, the fix task, is done and committed; Verify is next)
+
+Worktree `.claude/worktrees/behavior-demand`, branch `goal/behavior.demand`, nothing pushed. The sections below are older; where they differ, this one holds.
+
+- **State:** V-2 to V-6, V-9 (names) and the cases of A-75 are fixed; all 15 stages pass on the dirty tree (not a CI run); `examples/` unchanged. Details and open points: `implementation-log.md`, T-55.
+- **Next:** **Verify again** in fresh sessions: mechanical on Sonnet, judgement on Opus.
+- **Deferred (maldun, 2026-12-24):** the secrets scan (P-13) and the security scanners (bandit, semgrep, pip-audit) belong to G-CONCEPT.DIST and do not block the merge or a push.
+- Still open after Verify: user documentation and the deployment record (P-14), a validation criterion (P-8).
+- For the stages: links `.venv` and in `third_party/` as in the section below; they are removed again. Do not call pytest with `-m` without `not large`: it replaces the default filter and starts the container tests.
+
+### Verify prompts (two fresh sessions, in this order)
+
+**1. Mechanical part (Sonnet).** Start: `cd /home/maldun/prog/Skills/SnakeOIL/.claude/worktrees/behavior-demand && claude --model sonnet`
+
+```
+Verify G-BEHAVIOR.DEMAND again, mechanical part only (skill verify-phase). You did not write the code. Start with the top section of specs/snakeoil/handover.md. The first run is in specs/snakeoil/verification-report-g-behavior-demand.md and its evidence file; the way back it names is amendment A-75 and task T-55 (commits 277af40 and 08caa86, since the verified 7e6107c). Run all stages of stages.yaml in a clean checkout under .claude/worktrees/, pilot steps included; confirm that protected material changed since 7e6107c only through approved amendments; run the secrets scan (P-13) if a scanner is available, else record it as not run and install nothing without asking me; check the node borders and that the SysML text of all files in examples/ is the same as at 7e6107c, or explain each difference; rebuild the verification matrix for the requirements of V-1 to V-11; for each new test of T-55 and the V-1 fix, show that it fails on the code before the fix. Do not call pytest with -m without "not large". Change no code and no tests. Write the evidence to specs/snakeoil/verification-evidence-g-behavior-demand-2.md, give no verdict, commit only when I ask, by path, and leave out #requirements.md#.
+```
+
+**2. Judgement (Opus), after 1.** Start: `cd /home/maldun/prog/Skills/SnakeOIL/.claude/worktrees/behavior-demand && claude --model opus`
+
+```
+Verify G-BEHAVIOR.DEMAND, judgement part (skill verify-phase). You did not write the code or its tests. Read specs/snakeoil/verification-evidence-g-behavior-demand-2.md and judge it without repeating the full run; the first verdict is in specs/snakeoil/verification-report-g-behavior-demand.md and stays unchanged. Check that V-1 to V-11 are closed, and review the fix commits since 7e6107c against the requirements and A-75 in both directions. Probe with your own inputs for further cases where something the author wrote is dropped with exit 0 and no message. Judge the open points under T-55 in specs/snakeoil/implementation-log.md, and say what is still open before the merge (P-8, P-9, P-14). The secrets scan (P-13) and the security scanners are deferred to G-CONCEPT.DIST (maldun, 2026-12-24): list them as an accepted deviation for me to sign, not as a blocker. Change no code and no tests. Write specs/snakeoil/verification-report-g-behavior-demand-2.md with a proposed verdict and empty sign-off lines for me, commit only when I ask, by path, and leave out #requirements.md#.
+```
+
+## Start here (2026-12-24: the fix task of G-BEHAVIOR.DEMAND is next)
+
+Worktree `.claude/worktrees/behavior-demand`, branch `goal/behavior.demand`, nothing pushed. Start the session **inside the worktree**: from the main folder the rule `Write(.claude/**)` blocks edits here. The sections below are older; where they differ, this one holds.
+
+**State.** Verify says **Not verified** (`verification-report-g-behavior-demand.md`; the four accepted deviations are signed). V-1 is fixed (`277af40`). A-75 (findings V-7 to V-11) and A-76 (step 6 in `decomposition.yaml`) are signed, installed and committed. Fast tests: 1478 pass, 12 fail; the 12 are the new rules of A-75.
+
+**Now: the fix task** (skill `implement-phase`, Sonnet). It is not in `plan.md` yet: add it as T-55 and show maldun. For every item a failing test first; a new test must fail on the code before the fix (P-5 of the report).
+
+| Item | What is wrong | Where |
+|---|---|---|
+| V-2, **the serious one** | a version written above its base vanishes: exit 0, no message (REQ-SYN-046, REQ-RQR-039, NFR-3) | `reader/requirements.py`, `version`: takes for granted that the base has reported a problem |
+| V-3 | `constraint = lambda c: ... if ... else False` gives no warning (REQ-DGN-017, REQ-RQR-050) | the lambda path in `constraint` never fills `false_lines` |
+| V-4 | a loop or `return` inside an `if` is reported as a missing `return True` when that is missing too (REQ-DGN-009, REQ-RQR-046) | `reader/demand.py`, `no_final_true` |
+| V-5 | `@snakeoil.unsafe` is reported as "has no mark" (REQ-SRD-128) | `reader/structure.py`, the check for `"unsafe"` |
+| V-6 | `_single_return` has no caller | `reader/requirements.py` |
+| V-9, names | two definitions of one name (two requirements, or a requirement and a part) are written twice; the approved REQ-SWR-015 asks for an error. **No red test exists yet** | `writer/structure.py`, `_Collisions.find` does not look at requirement definitions |
+| A-75, 12 red cases | another subject in a version (REQ-RQR-048), extras on a requirement function (031, 034), a value given twice (060), a new value in a version: warning (061), a further base (062) | `reader/requirements.py` |
+
+- The rules of A-75 were tried in a throwaway implementation: all 1490 fast tests passed, so the red cases can be met. The code is not kept. The name clash was tried the same way before the new tests were written, and broke no existing test.
+- Lines the tests expect, not stated in A-75: another subject is reported at its `subject = ...` line, a further base at the class line.
+- Report the new value of a version (warning) only when the version has no error, otherwise TC-DGN-023 gets a second message.
+- Several bases stay an error in the core. Resolving them belongs to the overlay, later: `goals/G-OVERLAY.INHERIT/goal.md`.
+
+**After it, in this order.**
+1. **Verify again**, fresh sessions: mechanical on Sonnet, judgement on Opus. All stages with the pilot steps (the pilot has not run since A-75).
+2. Before the merge or a push: the secrets scan (P-13; gitleaks is not installed).
+3. Commit (into `goal/behavior`), Deploy (user documentation and the deployment record are open, P-14), Validate (needs a validation criterion first, P-8).
+
+**Working notes.** For the stages the worktree needs a link `.venv` to `../../../.venv` and, in `third_party/`, `pilot`, `omg-examples`, `omg-ports`, `tla`; remove the links afterwards. The stage runner skips `integrate`, `accept-pilot` and `smoke` while `accept` is red. Commit only when maldun asks. Leave out `#requirements.md#`.
+
+**Beside this goal.** `README.md` on `main` has the full name and a short guide (`171fb8e`, pushed; the local `main` may need `git pull --ff-only`). Its worktree `.claude/worktrees/readme-main` can be removed. `requirement-mode` reads `Approved by` since its A-51. `CHANGELOG.md` on `main` still says `.pyio`.
+
+## Start here (2026-12-24: Verify says Not verified; V-1 is fixed, not committed)
+
+Worktree `.claude/worktrees/behavior-demand`, branch `goal/behavior.demand`. Report: `verification-report-g-behavior-demand.md` (evidence beside it). The sections below are older; where they differ, this one holds.
+
+- **Next:** one amendment batch for V-7 to V-11 (V-11 is a warning, maldun), then one fix task for V-2 to V-6 and the amended cases, a failing test first for each, then Verify again. Sonnet.
+- Commit only when maldun asks. Leave out `#requirements.md#`.
+
+## Start here (2026-12-24: T-54 is done, Verify is next)
+
+Worktree `.claude/worktrees/behavior-demand`, branch `goal/behavior.demand`. Plan Approved (`plan.md`). The sections below are older; where they differ, this one holds.
+
+- **Now: Verify** of G-BEHAVIOR.DEMAND (skill `verify-phase`), in a fresh session that did not write the code.
+- T-52 to T-54 are done and committed (`dc8b39f`, `3d3d759`, `21ea724`); stage results are in `implementation-log.md`, T-54.
+- For the stages: links `.venv` and in `third_party/` as in the T-52 section below; remove them afterwards.
+- Open for Verify: see the T-53 entry (only the first value problem of a requirement is reported).
+- Commit only when maldun asks. Leave out `#requirements.md#`.
+
+## Start here (2026-12-24: T-53 is done, T-54 is next)
+
+Worktree `.claude/worktrees/behavior-demand`, branch `goal/behavior.demand`. Plan Approved (`plan.md`). Skill `implement-phase`, Sonnet. The sections below are older; where they differ, this one holds.
+
+- **Now: T-54** (writing demands): `lint` for `level` and `render` in `support/rendering.py`, `SCALAR_TYPES` into `support/writer_constants.py`, no change of the output. After it, Verify in a fresh session.
+- maldun accepted the slice 1 relax checkpoint with no amendment.
+- For the stages: links `.venv` and in `third_party/` as in the T-52 section below; remove them afterwards.
+- Stage results and findings: `implementation-log.md`, T-53.
+- Commit only when maldun asks. Leave out `#requirements.md#`.
+
+## Start here (2026-12-23: T-52 of G-BEHAVIOR.DEMAND is done, T-53 is next)
+
+Worktree `.claude/worktrees/behavior-demand`, branch `goal/behavior.demand`. Plan approved (tag `plan-baseline-behavior.demand`): `plan.md`, "Plan: G-BEHAVIOR.DEMAND". Skill `implement-phase`, Sonnet. The sections below are older; where they differ, this one holds.
+
+- **Now: T-53**, reading demands: the 8 red tests and the complexity of the reader. A unit test in `tests/unit/` comes before each fix. T-54 (writing) follows. The list of what fails is in `implementation-log.md` under T-52; maldun accepted the relax checkpoint with no amendment.
+- For the stages the worktree needs a link `.venv` to `../../../.venv` and, in `third_party/`, `pilot`, `omg-examples`, `omg-ports` and `tla` from the main tree (without the last three `smoke` fails and pilot tests are skipped). Remove the `.venv` link afterwards: it shows as untracked.
+- The stage runner skips `integrate`, `accept-pilot` and `smoke` while `accept` is red: run them directly.
+- Commit only when maldun asks. The tracked autosave file `#requirements.md#` shows as deleted: leave it out.
+
+## Start here (2026-12-23: Plan of G-BEHAVIOR.DEMAND is done, Implement starts with T-52)
+
+Worktree `.claude/worktrees/behavior-demand`, branch `goal/behavior.demand`. The plan is approved (tag `plan-baseline-behavior.demand`): `plan.md`, "Plan: G-BEHAVIOR.DEMAND". Skill `implement-phase`, Sonnet. The sections below are older; where they differ, this one holds.
+
+- **Now: T-52**, the foundation slice, then the relax checkpoint with maldun. T-53 and T-54 follow.
+- The worktree has no `.venv`; the repository's is `../../../.venv` and `stages.yaml` expects `.venv` at the root of the tree. A link `.venv` may not be covered by the ignore rules: check `git status` and do not commit it.
+- `decomposition.yaml` is protected: stage the change (node N-2.2 lists `src/snakeoil/reader/demand.py`) in `specs/snakeoil/staging/demand-borders/` with an install script that maldun runs, and try it on a copy first.
+- Pilot steps need `third_party/pilot` in the worktree (git-ignored).
+- Commit only when maldun asks. The tracked autosave file `#requirements.md#` shows as deleted: leave it out.
+
+## Start here (2026-12-23, test session of G-BEHAVIOR.DEMAND; the section below still holds)
+
+**Red tests written and staged, not installed, not committed.** `staging/demand-tests/` (14 files, 7 of them new); `tests/unit/test_f6_decisions_slice4.py` changed directly. Install from the repository root: `bash specs/snakeoil/staging/demand-tests/install.sh`.
+
+- Tried on a copy: 1428 fast tests pass, 8 fail; the 3 pilot checks pass. Red: TC-DGN-008 (2 cases, requirement name missing), TC-DGN-022 `not 5`, TC-DGN-023 (2), TC-DGN-024 (2), TC-RQR-004 (a `for` loop before `return t.target > 0` is reported as a missing `return True`, not as the loop: REQ-DGN-009, not known before).
+- TR-DEM-003: on the source of `b63f62e` the new checks fail (the contract and writer files fail at import). TC-LIB-039 passes there and was shown to fail with a planted `__getattr__` on `Part`.
+- `trace_check`: 41 to 6 errors, the 6 older ones (markers of `test_overlay_round0x.py`). No `Verified by:` line needed.
+- Settled (maldun, 2026-12-23): the scenario of TC-RQR-032 now says the error for `x = len("a")` names the value (REQ-RQR-056).
+- Added to the scenarios and approved (maldun, 2026-12-23): `else` branch (TC-SYN-047), `always` on a condition and parentheses of a conditional operand (TC-RQT-006, 007), marks return the object itself (TC-LIB-038), annotated constraint is the only problem (TC-RQR-032).
+- Next: `plan.md` (T-52 to T-54), then the plan gate.
+
+## Start here (2026-12-23, fourth session: Plan for G-BEHAVIOR.DEMAND)
+
+**Where to work.** Worktree `.claude/worktrees/behavior-demand`, branch `goal/behavior.demand` (from `b63f62e`). Start the session inside it:
+`cd /home/maldun/prog/Skills/SnakeOIL/.claude/worktrees/behavior-demand && claude --model sonnet`
+The handover in the main tree is older; this file is the current one. Nothing is pushed.
+
+**Done.**
+- Requirements of the goal written and approved (amendments A-67 to A-74 signed and applied). `contracts/IF-006-requirement-model.md` is version 2.
+- Prototype run 07 (`prototype/rounds/07/`): all seven outcomes met (`validation.md`, signed), carry-over signed.
+- `binding-map.md` signed: 34 of 71 fixed, `Binding: fixed` written.
+- `prototype/reuse-map.md` signed: all eight modules kept, five adapted. No new prototype run for this goal.
+- `prototype/demand` merged into this branch (`fc1110f`); the worktree `.claude/worktrees/prototype-demand` is no longer needed.
+
+**State of the code (not verified).** Fast tests: 1338 pass, 11 fail because they expect the behavior from before A-67 to A-72 (one of them, TC-SRD-028, and others are protected). Missing: the errors of A-74 (REQ-RQR-058, 059), the refusal of `not 5` (REQ-SYN-063), the requirement name in the missing-`return True` message (REQ-DGN-008), tests for the new behavior. Over the complexity limit: five functions (ruff) and four (complexipy), mostly in the requirement reader; new constants are not yet in constants modules.
+
+**Since then.** The requirements shared with sibling goals are frozen when the first sibling of DEMAND enters Plan (maldun, option B; note in `goals/G-BEHAVIOR/goal.md`), so `goal_check` keeps reporting GL5. Test spec: 34 new cases and nine changed checks approved in five groups (`test-spec.md`, "Test cases of G-BEHAVIOR.DEMAND"; `review-log.md`). Test requirements TR-DEM-001 to 005 installed and approved (`staging/demand-tr/`).
+
+**Next: the red tests, in a fresh session that did not write the code** (plan-phase, step 4; Sonnet).
+- Work from the approved scenarios and TR-DEM-001 to 005. Do not take expected values from the output of the translator or from `prototype/rounds/07/try/`; write them by hand from the requirements (TR-DEM-001).
+- New tests for the 34 cases; new expectations for the checks of the table "Checks that change with G-BEHAVIOR.DEMAND". Mark them `@pytest.mark.req("<ID>")`, readable shape of conventions section 5; `test_doc_check.py` must pass.
+- `tests/acceptance` and the other protected paths are denied to the agent: stage the test files under `specs/snakeoil/staging/<name>/` with an install script that maldun runs from the repository root, and try it on a copy first. The unit test `tests/unit/test_f6_decisions_slice4.py` can be changed directly.
+- TR-DEM-003: show that each new check fails on the source of `b63f62e` (export it with `git archive b63f62e src` into the job's temporary folder) or on a planted change. The code on this branch already has the prototype, so most checks pass here.
+- Checks that are expected to stay red after installing, because the code lacks the behavior: REQ-RQR-058, 059 (TC-DGN-023, 024), `not 5` (TC-DGN-022), the requirement name in the missing-`return True` message (TC-DGN-008).
+- Add the `Verified by:` lines of the requirements where `trace_check.py` asks for them; that changes requirement files, so show maldun first.
+- Then `plan.md`: `T-52` foundation slice, `T-53` reading, `T-54` writing (as named in `prototype/reuse-map.md`), then the plan gate.
+
+**Elsewhere (not part of SnakeOIL).** The fork `~/prog/Lisp/claude-code-ide.el` got a scrollback fix, committed with the older changes on `feat/scrollback-history-menu`. Proposed, not yet done, nothing pushed:
+`cd ~/prog/Lisp/claude-code-ide.el && git switch main && git merge --ff-only feat/scrollback-history-menu && git merge --no-edit feat/mcp-instructions fix/ws-send-test-catch`
+
+The rest of the third session's handover, below, still holds (order of the goals, decisions, what waits for maldun).
+
+## Third session (2026-12-23: how a requirement states its demand, and proofs)
+
+**Branch.** `goal/behavior`, pushed up to `0b563ef`. No code in `src` is half done. Uncommitted files that belong to maldun, leave them alone: `input/Concept.md`, `input/snake_oil*`, `specs/mia/`, `specs/snakeoil/staging/poc/`, and the `#...#` and `~` files of the editor.
+
+**Next: Plan for `G-BEHAVIOR.DEMAND`** (Agreed; Sonnet by the model rule; line of work `goal/behavior.demand`, branch not created yet). Input:
+- `goals/G-BEHAVIOR.DEMAND/goal.md`: six outcomes, parts only, no states and no events.
+- `draft-rule-forms.md`, group A: 17 draft requirements. The four decisions there are signed, the requirements stay Draft; in Plan they move into the proper requirements files and are approved there in small groups (one definition per ID). REQ-DGN-017 came after the signature, confirmed in chat.
+- Section 5 of the same file: approved requirements that need an amendment (REQ-RQR-004, 016, 023, 024, 035 and REQ-SRD-127; REQ-RQR-002 only for group B), partly with protected tests.
+- **New after the agreement (maldun's yes in chat):** the goal also takes a warning for a function at the top level that has no mark; today it is left out in silence. This needs an amendment of REQ-SRD-027 and the protected TC-SRD-028, and a new requirement; it is in neither `draft-rule-forms.md` nor its section 5. **To ask maldun in Plan:** the marks come only with UNSAFE, so until then nobody can answer the warning. Either DEMAND brings the simplest mark (unsafe) as well, or the warning stays without an answer for a while.
+- A requirement written as a function runs into the example run error of A-66 today ("example runs are not supported yet"); the amendment of REQ-SRD-127 has to separate the two. Tried with `ideas/newton-sketch.pyoil`.
+- Every decision with its reason: `ideas/alarm-clock-gaps.md`.
+- First steps: skill `plan-phase`, own branch and worktree, next free amendment A-67; the first thing maldun sees is a small group of requirements, no code before that.
+
+**Order of the goals (agreed by maldun, 2026-12-22): two lines side by side.** The rows show the order, not equal time. If approvals become the bottleneck, line 1 goes first. At most two goals at once, each in its own session and worktree.
+
+| Step | Line 1: language | Line 2: files |
+|---|---|---|
+| 1 | G-BEHAVIOR.DEMAND | G-IMPORT.PAIR |
+| 2 | G-CONCEPT.JOIN | G-OVERLAY.PLAIN (recommended) or G-IMPORT.PACKAGES |
+| 3 | G-BEHAVIOR.EFFECT | G-IMPORT.HIDING |
+| 4 | G-BEHAVIOR.EVENT, then G-BEHAVIOR.REPLAY | G-IMPORT.CONCEPT, G-IMPORT.OMG |
+| 5 | G-CHECK, G-BEHAVIOR.UNSAFE | G-IMPORT.PROMISE (needs UNSAFE and G-CHECK) |
+
+- G-IMPORT.PACKAGES has to come before G-IMPORT.CONCEPT and needs its threat model first.
+- Reading example runs is G-BEHAVIOR.REPLAY (Agreed; runs are also replayed against the model), after EVENT and before RUNS. Without it the alarm clock does not translate (REQ-SRD-127).
+- G-CHECK has a goal file now (Proposed, a frame) and the subgoal G-CHECK.NEWTON (Agreed 2026-12-23): the square root by Newton's method, described and proved. It needs only DEMAND, for the procedure EFFECT as well. Its top-level item FR-28 is approved and merged (2026-12-23).
+- LIST, MINISIM, RUNS, SELF, G-SNAKE and the rest of G-CONCEPT are not placed yet. **MINISIM is explored in a fresh context (maldun):** do not read `ideas/algorithms-notes.md`, `prototype/theorem/` or the G-CHECK.NEWTON goal for it, and do not propose their forms there.
+- NEWTON can be explored at any time (Opus). First questions: how inputs and the result are marked in the class, and how a proof about the sequence reaches the loop that is built.
+- Which draft requirement goes to which goal: `draft-rule-forms.md`, section 8.
+
+**Decided by maldun in this session, easy to get wrong.**
+- The author writes `return True`; the decorator only marks the function and never changes what it returns.
+- "Always" is understood. `b if a else False` and any other written `False` as a result gives a **warning**, not an error; an ordinary comparison gives none.
+- Group B (rules about a machine) is built within EVENT, `next_state` and `leads_to` with G-CHECK; group C with G-OVERLAY.PLAIN.
+- Helper functions stay allowed but are marked: unsafe, or with a promise (both G-BEHAVIOR.UNSAFE), or as verified (G-CHECK). A helper that only calculates may be unsafe without a promise; a step that changes data may not. No mark: a warning.
+- Verified means a proof that a machine has checked, otherwise the run stops with an error. A publication counts as a promise. The prover is open, Lean 4 is not fixed.
+
+**Done.**
+- A-66 is installed: an example run at the top level is an error until G-BEHAVIOR.REPLAY.
+- `goals/G-BEHAVIOR.SELF/alarm_clock.pyoil` (maldun's model): eight requirements hold in the proof prototype, no warnings. The translator cannot read it yet: it needs groups A and B, EFFECT and EVENT. The agent does not write into this file.
+- `prototype/proof/`: z3 (`prove.py`) and TLA+ (`tla.py`, needs the git-ignored `third_party/tla/tla2tools.jar`) check the rules of a model. Throwaway; its README has the limits. `compare.py` plants 13 bugs.
+- `prototype/theorem/`: claims written in the language, statements generated from them, proved with Lean 4.36 without Mathlib (convergence of Newton's square root). Throwaway. Findings: `ideas/formal-checks-goal-notes.md`, last three sections. A finished run of Lean is not enough: it ends with exit code 0 when a proof has a gap or assumes the claim.
+- The full name of the project is Snake Outcome and Intent Language.
+
+**Changed against the section below.** The alarm clock is the SELF app and is worked on openly; it is no blind test any more. A fully blind test with a fresh example comes later as its own subgoal.
+
+**Also on this branch since 2026-12-22:** `prototype/overlay` is merged (`6e8babd`), and with it `prototype/import` (round 04): rounds 05 and 06 of G-OVERLAY, both signed, with `src/snakeoil/overlay`; time and chance are allowed and refused on request (NFR-2, NFR-13). The section below still calls round 06 not started. The new texts of FR-2 and FR-24 are merged into `top-level-spec.md` (2026-12-23).
+
+**Waiting for maldun.**
+- Extending the alarm clock specification for a coder is on hold; no agent writes the app until maldun says so.
+- Agreement rows for DEMAND, REPLAY (in G-BEHAVIOR) and NEWTON (in G-CHECK) are empty; `Approved by` in `tls-addendum-proved-calculations.md` is empty although its status is Approved.
+- `spec_check` PT9: the top-level spec changed after round 06; maldun enters the new fingerprint in `prototype/rounds/06/run.md`.
+- Wish of maldun: a skill or an agent that finds proofs. To be written from what NEWTON teaches.
+
+**`goal_check`: 1586 errors.** 92 came with DEMAND: requirements shared with LIST that are not frozen yet, settled in Plan as in A-42.
+
+## Earlier on 2026-12-22 (second session: G-BEHAVIOR; the section above goes first where they differ)
+
+**Branch.** Work goes on **`goal/behavior`** (created from `9908e07`). `goal/mvp` belongs to the closed G-MVP: no new commits there. It also holds `5d94c80` to `9908e07` of this session, which stay (removing them would need a force push). `main` has none of this.
+
+**Goal.** **G-BEHAVIOR** (Proposed, `goals/G-BEHAVIOR/goal.md`): a model says what happens, not only what exists. It goes first; G-SNAKE (set back to Proposed, its language outcomes moved here) and G-CONCEPT wait (maldun). **G-IMPORT runs in parallel since later on 2026-12-22** (maldun): prototype round 04 for G-IMPORT.PAIR is authorized (`prototype/rounds/04/run.md`, worktree `.claude/worktrees/prototype-import`). **G-IMPORT.PAIR:** round 04 is validated and signed (branch `prototype/import`, `10a62c8`); the overall architecture is in the top-level spec (4.3) since 2026-12-22, so Plan is next (Sonnet). **G-OVERLAY** (new, Proposed): Python builds the model, the core stays strict; round 05 (BUILD) is validated and signed on branch `prototype/overlay` (worktree `.claude/worktrees/prototype-overlay`); round 06 (RULES) is authorized there and not started. **After round 06:** merge `tls-addendum-models-run-as-python.md` (approved; new texts of FR-2 and FR-24), not before, because round 06 is tied to the present requirements. **G-CONCEPT.JOIN** is agreed and starts before G-BEHAVIOR is done: Plan is next (Sonnet). Subgoals of G-BEHAVIOR: EFFECT, EVENT, LIST, UNSAFE, RUNS on the pomodoro app; SELF and MINISIM written by maldun. The split is decided in chat, the Agreement tables are not signed.
+
+**Decided by maldun.**
+- Code in a model is allowed but marked: `@effect` is the checkable part, `@effect(unsafe=True, changes=..., ensures=...)` may hold any Python. A missing promise is an error. FR-21 and FR-22 are approved and merged into `top-level-spec.md`.
+- SELF: maldun describes an app of their own (not the pomodoro) by model and by prompt; weak builders (a local model, Haiku), blind comparison. "Better" is at least 20 points more sealed example runs passed, and builds that behave the same at least as often (the exact form of this second condition is the agent's proposal). **Do not ask what the SELF app is**, and do not comment on what it should do.
+
+**Done.** Throwaway prototype `prototype/effect/` (README has the findings): assignments, `+=`, `if`/`else` and preconditions become SysML actions, the pilot accepts them. Findings: steps fit best as methods of the part; values that change need `:=` and not `=`; the pilot accepts wrong types, so mypy must be part of the rules. The two corrected SysML forms still need a SysML reader. `ideas/pomodoro-sketch.pyoil` shows the wished language; it does not translate, and its steps still sit in the state machine.
+
+**Next.**
+1. **MINISIM, step 1 (maldun):** pick a very simple simulation with a known answer and write only what exists (things, quantities, start values) in `input/minisim/`. The agent then shows what it becomes in SysML, and does not write into maldun's file. The next step starts only when maldun agrees.
+2. The lines marked GUESS in the pomodoro sketch and the open questions of G-BEHAVIOR (what silence means, events nobody expects, how much of a list can be checked).
+3. EVENT prototype (timers and choices), then Plan for EFFECT.
+
+**`goal_check`: 310 errors.** Most (284) are existing requirements shared by several subgoals of G-BEHAVIOR; they are frozen in Plan, as in A-42. G-SNAKE does not yet mark the import and concept items in or out (12).
+
+**Careful with.** `C-c C-t` on a goal passes through Verified and Validated and writes each into the History. Status lines are not edited by hand; the status tool does not know goal files.
+
+The sections "How we publish" and "How we run the checks" below still hold, with `goal/behavior` in place of `goal/mvp`.
+
+## Earlier on 2026-12-22 (G-MVP closed; the section above goes first where they differ)
 
 **State.** **G-MVP and its subgoals CORE, SNAKE and CORPUS are closed** (Status `Closed`, Validate `done`; `Accepted by` signed 2026-12-21). `goal/mvp` is merged into `main` (`245e71d`) and tagged `v0.1.0`; `main` is at `a97b267` and `goal/mvp` at `154a4d7`, both pushed. Gate: `merge_gate.py --allow-local` PASS on `8601edf` (approved by maldun); the clean ladder (15 steps) ran on `b2b32d3`, the pilot steps are reused by the gate since A-63. No CI and no artifact for G-MVP (decided): distribution is the proposed subgoal G-CONCEPT.DIST. `goal_check`: GL5 and GL7 are gone for G-MVP; the rest (26 errors) belongs to `G-CONCEPT*`, `G-IMPORT` and G-SNAKE (open iteration goals, NFR-8 to NFR-12 and FR-14 to FR-19 not yet in `top-level-spec.md`).
 
@@ -39,7 +955,7 @@
 
 **Open, in the order I would take it (all maldun's to decide or sign).**
 1. Done: full ladder, `quality.md` evidence, size limit decision (none), version, tag, merge, push, acceptances.
-2. Left of M-7: no artifact is planned for G-MVP (maldun, 2026-12-22): `deploy/build.sh` is not written, `v0.1.0` is a checkout, CI stays deferred. Both move into the proposed subgoal **G-CONCEPT.DIST** (distribution format first, then a build artifact and a CI pipeline; after G-CONCEPT.SPLIT; `goals/G-CONCEPT.DIST/goal.md`, untracked like the other G-CONCEPT goals). A DOI (Zenodo) for the release, M-4 (d): VAL-001/VAL-002 against `test-spec.md` (Phase 7). Optional: a GitHub release from `release-notes-v0.1.0.md` (publishes text: maldun's call).
+2. Left of M-7: no artifact is planned for G-MVP (maldun, 2026-12-22): `deploy/build.sh` is not written, `v0.1.0` is a checkout, CI stays deferred. Both move into the proposed subgoal **G-CONCEPT.DIST** (distribution format first, then a build artifact and a CI pipeline; after G-CONCEPT.SPLIT; `goals/G-CONCEPT.DIST/goal.md`, untracked like the other G-CONCEPT goals). A DOI (Zenodo) for the release, M-4 (d): VAL-001/VAL-002 against `test-spec.md` (Phase 7). Manual tests (`manual-tests.md`, maldun 2026-12-22): M-A to M-D ticked; M-D ran in a container, the test on a real second machine is deferred to G-CONCEPT.DIST (refresh `expected.sha256` first); M-E (own models, VAL-003, VAL-004) is deferred to the proposed subgoal **G-CONCEPT.OWN** (maldun writes a small model from scratch, no help from the agent; findings become feedback). Optional: a GitHub release from `release-notes-v0.1.0.md` (publishes text: maldun's call).
 3. Rerun the clean ladder when something under `src`, `tools`, `tests`, `examples`, `docs`, `containers` or the lock changes (use a clean clone with links to `third_party/` and `.venv`; append the clone's `.stages/log.jsonl` to the repository's log for the gate).
 4. `goal_check` on `main`: GL1 ends with the merge; the other errors belong to `G-CONCEPT` and `G-IMPORT`.
 5. The older `Accepted by` and merge items below are done.

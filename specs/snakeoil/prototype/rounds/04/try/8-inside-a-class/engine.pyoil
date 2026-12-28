@@ -1,0 +1,11 @@
+# SPDX-License-Identifier: MPL-2.0
+"""An engine."""
+
+from snakeoil import Part
+
+
+class Engine(Part):
+    """Turns fuel into motion."""
+
+    class Valve(Part):
+        """An inner detail of the engine."""

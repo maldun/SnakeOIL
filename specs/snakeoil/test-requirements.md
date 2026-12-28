@@ -8,13 +8,17 @@
 | 3 | Exit codes | – | TR-CHK-004 |
 | 4 | Environment | – | TR-GEN-001, TR-GEN-002 |
 | 5 | Isolation | – | TR-GEN-003, TR-SL2-001, TR-SL2-008, TR-SL5-006, TR-SL6-005, TR-SL7-005, TR-SL8-005, TR-SL9-005, TR-A22-002, TR-A23-004, TR-A23-005, TR-A24-001, TR-A25-001, TR-A29-001, TR-A30-001, TR-A32-001, TR-A31-002, TR-A33-001, TR-A34-002, TR-A36-002, TR-A36-003 |
-| 6 | Known answers | – | TR-SL2-002, TR-SL2-003, TR-SL5-004, TR-SL5-005, TR-SL6-002, TR-SL6-003, TR-SL7-002, TR-SL7-003, TR-SL8-002, TR-SL8-003, TR-SL8-006, TR-SL9-002, TR-SL9-003, TR-A23-001, TR-A24-002, TR-A25-002, TR-A29-002, TR-A30-002, TR-A32-002, TR-A31-001, TR-A34-001, TR-A35-001, TR-A36-001, TR-A45-001, TR-A48-001, TR-A52-001, TR-A56-001, TR-A59-001, TR-A60-001, TR-A57-001 |
+| 6 | Known answers | – | TR-SL2-002, TR-SL2-003, TR-SL5-004, TR-SL5-005, TR-SL6-002, TR-SL6-003, TR-SL7-002, TR-SL7-003, TR-SL8-002, TR-SL8-003, TR-SL8-006, TR-SL9-002, TR-SL9-003, TR-A23-001, TR-A24-002, TR-A25-002, TR-A29-002, TR-A30-002, TR-A32-002, TR-A31-001, TR-A34-001, TR-A35-001, TR-A36-001, TR-A45-001, TR-A48-001, TR-A52-001, TR-A56-001, TR-A59-001, TR-A60-001, TR-A57-001, TR-A66-001 |
 | 7 | Golden file | – | TR-SL2-004 |
 | 8 | Type check | – | TR-SL2-005, TR-SL5-003, TR-SL6-004, TR-SL7-004, TR-SL8-004, TR-SL9-004 |
 | 9 | Contracts | – | TR-SL2-006, TR-A23-002 |
 | 10 | Smoke | – | TR-SL2-007 |
 | 11 | Stand-in fidelity | – | TR-SL4-001, TR-SL5-001, TR-SL6-001, TR-SL7-001, TR-SL8-001, TR-SL9-001, TR-A23-003 |
 | 12 | Reference data | – | TR-SL4-002, TR-SL5-002, TR-A22-001, TR-A24-003 |
+| 13 | Demand checks | – | TR-DEM-001, TR-DEM-002, TR-DEM-003, TR-DEM-004, TR-DEM-005 |
+| 14 | Connecting checks | The checks of G-CONNECT.VALUE | TR-CON-001, TR-CON-002, TR-CON-003, TR-CON-004, TR-CON-005, TR-CON-006, TR-CON-007, TR-CON-008, TR-CON-009, TR-CON-010, TR-CON-011 |
+| 15 | Relation checks | The checks of variant 3 | TR-CON-012, TR-CON-013, TR-CON-014 |
+| 16 | Import checks | The checks of G-IMPORT.PAIR | TR-IMP-001, TR-IMP-002, TR-IMP-003, TR-IMP-004, TR-IMP-005, TR-IMP-006 |
 
 
 ### TR-ENV-001 – Fake tools credibility
@@ -1012,5 +1016,291 @@
 - Text: The expected names shall come from the OMG originals (their camel case names) and from the rules of the withdrawn conversion of the writer, not from a run of `tools/model_names.py`; the check shall be shown to fail on a planted change: a conversion that lowers the first letter of a type, that removes the underscore between two digits, or that keeps the leading underscore of `_SnakeGame`.
 - Rationale: A conversion whose expected values come from itself passes whatever it does; the golden texts of the writer before A-57 were its oracle in the dry run (staging/a57).
 - Credibility aspect: reference accuracy
+- Verified by: known answer
+- Status: Approved
+
+### TR-A66-001 – A-66 the checks of example runs come from the amendment and can fail
+- Applies to: TC-SRD-134
+- Requirement: REQ-SRD-127
+- Group: Known answers
+- Kind: unit
+- Text: The expected name and line shall be counted in the source text of the check, not taken from a run of the reader; the check shall be shown to fail on the reader before the change (every run dropped in silence) and on a reader that reports every top-level function.
+- Rationale: The run was dropped with exit code 0, so a check that only looks for a clean exit would pass; a rule that is too wide would refuse the helpers that REQ-SRD-027 allows.
+- Credibility aspect: reference accuracy
+- Verified by: known answer
+- Status: Approved
+
+### TR-CON-001 – Expected results of the forms come from outside the code
+- Applies to: TC-CON-001, TC-CON-002, TC-CON-003, TC-CON-004, TC-CON-005
+- Requirement: REQ-SYN-065
+- Group: Connecting checks
+- Kind: unit
+- Text: The expected bindings, member names, names in messages and lines shall be taken from the scenario and counted in the source text of the check, not from a run of the reader; each check shall be shown to fail on the code before the change.
+- Rationale: An expected value copied from the reader passes whatever the reader does.
+- Credibility aspect: reference accuracy
+- Verified by: known answer
+- Status: Approved
+
+### TR-CON-002 – Expected SysML text is written from the language, not from the writer
+- Applies to: TC-CON-005, TC-CON-008, TC-CON-011, TC-CON-012, TC-CON-013
+- Requirement: REQ-STR-044
+- Group: Connecting checks
+- Kind: unit
+- Text: The expected `bind`, `attribute` and `interface` lines shall be written from the SysML v2 forms (the `#|` comments of the sketch and the pilot probes), not copied from a run of the writer, and compared as whole lines in their order.
+- Rationale: A golden file made by the writer proves only that the writer repeats itself; the order of the members is part of the requirement.
+- Credibility aspect: reference accuracy
+- Verified by: known answer
+- Status: Approved
+
+### TR-CON-003 – The real pilot judges the results
+- Applies to: TC-CON-011, TC-CON-012, TC-CON-038
+- Requirement: REQ-STR-044
+- Group: Connecting checks
+- Kind: setup
+- Text: The acceptance shall come from the pinned pilot release on the freshly translated text; an unavailable pilot shall fail the check and not skip it; the same check shall be shown to report the warning of a planted bind between a text and a number.
+- Rationale: Only the pilot is an independent judge (HR-002); a run that skips or cannot report a warning would show 0 warnings for anything.
+- Credibility aspect: stand-in fidelity
+- Verified by: known answer
+- Status: Approved
+
+### TR-CON-004 – The real checkers, with the project's settings
+- Applies to: TC-CON-010
+- Requirement: REQ-SYN-074
+- Group: Connecting checks
+- Kind: setup
+- Text: ruff, mypy `--strict`, pyright and ty shall run at the versions of `requirements-dev.lock` with the project's configuration on the model files, which shall hold no `noqa` or `type: ignore`; the check shall be shown to fail on the same model without the values.
+- Rationale: A suppressed or unchecked file passes by definition; without the values three of the checkers report the names (tried 2026-12-25).
+- Credibility aspect: measurement conditions
+- Verified by: known answer
+- Status: Approved
+
+### TR-CON-005 – The models are run by a real interpreter
+- Applies to: TC-CON-009
+- Requirement: REQ-SYN-073
+- Group: Connecting checks
+- Kind: setup
+- Text: Each model shall be run as a file by Python 3.12 in a process of its own with the library of the tree under test, and no stand-in for `bind` or for the part classes; a model that raises shall fail the check.
+- Rationale: A stand-in function or a placeholder of the test would hide the lookup that the library has to provide.
+- Credibility aspect: stand-in fidelity
+- Verified by: known answer
+- Status: Approved
+
+### TR-CON-006 – A value changes nothing in the result
+- Applies to: TC-CON-006, TC-CON-007
+- Requirement: REQ-SYN-070
+- Group: Connecting checks
+- Kind: unit
+- Text: The two results shall be compared byte for byte after both runs ended with exit code 0, and the compared text shall be shown to hold the member.
+- Rationale: Two empty or two failed results are also equal.
+- Credibility aspect: reference accuracy
+- Verified by: known answer
+- Status: Approved
+
+### TR-CON-007 – Each fault is the only fault
+- Applies to: TC-CON-014, TC-CON-015, TC-CON-016, TC-CON-017, TC-CON-018, TC-CON-019, TC-CON-020, TC-CON-021, TC-CON-022, TC-CON-023, TC-CON-026, TC-CON-027, TC-CON-028
+- Requirement: REQ-DGN-031
+- Group: Connecting checks
+- Kind: unit
+- Text: Each fault shall have a model of its own, whose corrected form translates without a message; the check shall require exactly the listed errors at the counted lines, exit code 1, and no output file.
+- Rationale: With two faults in a model, or a second unexpected message, a wrong rule can still give the expected line; an output written beside an error is the failure NFR-3 forbids.
+- Credibility aspect: reference accuracy
+- Verified by: known answer
+- Status: Approved
+
+### TR-CON-008 – The type verdicts come from the requirement
+- Applies to: TC-CON-018, TC-CON-019, TC-CON-027
+- Requirement: REQ-DGN-035
+- Group: Connecting checks
+- Kind: unit
+- Text: Each pair of types shall be checked in a model of its own, with the verdict taken from REQ-DGN-035 or REQ-DGN-036 and not from a run of mypy, of the pilot or of the reader.
+- Rationale: The three judge differently on purpose: the pilot accepts a `Real` value in an `Integer` attribute, the translator does not.
+- Credibility aspect: reference accuracy
+- Verified by: known answer
+- Status: Approved
+
+### TR-CON-009 – A warning is counted
+- Applies to: TC-CON-024, TC-CON-025, TC-CON-029, TC-CON-030, TC-DGN-045
+- Requirement: REQ-SRD-134, REQ-DGN-044, REQ-DGN-045
+- Group: Connecting checks
+- Kind: unit
+- Text: The check shall require exactly the warnings that its scenario names, exit code 0 and, where the scenario has one, the written statement. For TC-CON-030 this is the second model.
+- Rationale: A check that only looks for exit code 0 passes without the warning.
+- Credibility aspect: reference accuracy
+- Verified by: known answer
+- Status: Approved
+
+### TR-CON-010 – Isolation of the connecting checks
+- Applies to: TC-CON-001, TC-CON-002, TC-CON-003, TC-CON-004, TC-CON-005, TC-CON-006, TC-CON-007, TC-CON-008, TC-CON-009, TC-CON-010, TC-CON-011, TC-CON-012, TC-CON-013, TC-CON-014, TC-CON-015, TC-CON-016, TC-CON-017, TC-CON-018, TC-CON-019, TC-CON-020, TC-CON-021, TC-CON-022, TC-CON-023, TC-CON-024, TC-CON-025, TC-CON-026, TC-CON-027, TC-CON-028, TC-CON-029, TC-CON-030, TC-CON-031, TC-CON-032, TC-CON-033, TC-CON-034, TC-CON-035, TC-CON-036, TC-CON-037, TC-CON-038, TC-CON-039, TC-CON-040, TC-DGN-051
+- Requirement: REQ-SYN-065
+- Group: Connecting checks
+- Kind: setup
+- Text: Each check shall write its models and results in a temporary folder of its own, use no network, and pass in any order and alone.
+- Rationale: A result left by another check could be read in place of a missing one.
+- Credibility aspect: measurement conditions
+- Verified by: inspection
+- Status: Approved
+
+### TR-CON-011 – The OMG statements come from the fetched original
+- Applies to: TC-CON-025, TC-CON-038
+- Requirement: REQ-STR-044
+- Group: Connecting checks
+- Kind: unit
+- Text: Each expected statement shall be found in the fetched file of the pinned release before it is compared with the result; a missing file shall fail the check and not skip it.
+- Rationale: A statement typed into the check could differ from the original, and the example is what HR-012 compares with.
+- Credibility aspect: reference accuracy
+- Verified by: known answer
+- Status: Approved
+
+### TR-CON-012 – Expected relations are written by hand
+- Applies to: TC-CON-031, TC-CON-032, TC-CON-033, TC-CON-034, TC-CON-035, TC-CON-036, TC-CON-037, TC-CON-038, TC-CON-039, TC-CON-040, TC-DGN-051
+- Requirement: REQ-SWR-070
+- Group: Relation checks
+- Kind: unit
+- Text: The expected statements shall be written from the requirement texts and the SysML of the examples, not taken from the output of the translator.
+- Rationale: A copied output passes whatever it says.
+- Credibility aspect: reference accuracy
+- Verified by: known answer
+- Status: Approved
+
+### TR-CON-013 – One fault for each model
+- Applies to: TC-CON-033, TC-CON-034, TC-CON-035, TC-CON-036, TC-CON-039, TC-CON-040, TC-DGN-051
+- Requirement: REQ-DGN-046
+- Group: Relation checks
+- Kind: unit
+- Text: Each faulty model shall hold one fault, and its check shall require an error at that line and no output file.
+- Rationale: Two faults hide which one stopped the run.
+- Credibility aspect: reference accuracy
+- Verified by: known answer
+- Status: Approved
+
+### TR-CON-014 – The tools are run
+- Applies to: TC-CON-031
+- Requirement: REQ-LIB-043
+- Group: Relation checks
+- Kind: setup
+- Text: The check shall run Python, ruff, mypy --strict, pyright and ty on the model file, at the pins of the lock and with the project's settings.
+- Rationale: A model that only translates may still be wrong for an editor.
+- Credibility aspect: measurement conditions
+- Verified by: known answer
+- Status: Approved
+
+### TR-DEM-001 – Expected results of the demand forms come from the requirements
+- Applies to: TC-SYN-043, TC-SYN-044, TC-SYN-045, TC-SYN-046, TC-SYN-047, TC-SYN-048, TC-SYN-049, TC-SYN-050, TC-SYN-061, TC-SYN-063, TC-RQT-006, TC-RQT-007, TC-IFC-009, TC-RQR-057, TC-SYN-075
+- Requirement: REQ-RQT-006
+- Group: Demand checks
+- Kind: unit
+- Text: The expected blocks, attributes and model values shall be written by hand from the requirement texts and compared exactly, not taken from a run of the translator.
+- Rationale: The code exists before these checks (prototype run 07), so a copied output would pass whatever it says.
+- Credibility aspect: reference accuracy
+- Verified by: known answer
+- Status: Approved
+
+### TR-DEM-002 – Problems are checked by kind, line, name and effect
+- Applies to: TC-SYN-062, TC-DGN-008, TC-DGN-009, TC-DGN-010, TC-DGN-011, TC-DGN-012, TC-DGN-017, TC-DGN-018, TC-DGN-019, TC-DGN-020, TC-DGN-021, TC-DGN-022, TC-DGN-023, TC-DGN-024, TC-DGN-025, TC-DGN-026, TC-DGN-027, TC-DGN-028, TC-DGN-029, TC-TRN-019, TC-TRN-020, TC-TRN-021, TC-TRN-022, TC-SYN-064, TC-DGN-030, TC-DGN-041, TC-LIB-040, TC-RQR-055, TC-RQW-024, TC-SYN-075, TC-DGN-045
+- Requirement: REQ-DGN-008
+- Group: Demand checks
+- Kind: unit
+- Text: Each check shall assert the kind of the problem, its line counted in the source text of the check, the name it mentions, and that nothing is written after an error; a check of a problem shall have a counter-case that gives no problem.
+- Rationale: A check that only asks for some error passes on the wrong one; a rule that is too wide passes without a counter-case.
+- Credibility aspect: reference accuracy
+- Verified by: known answer
+- Status: Approved
+
+### TR-DEM-003 – The new checks can fail
+- Applies to: TC-SYN-043, TC-SYN-044, TC-SYN-045, TC-SYN-046, TC-SYN-047, TC-SYN-048, TC-SYN-049, TC-SYN-050, TC-SYN-061, TC-SYN-062, TC-SYN-063, TC-RQT-006, TC-RQT-007, TC-RQT-008, TC-DGN-008, TC-DGN-009, TC-DGN-010, TC-DGN-011, TC-DGN-012, TC-DGN-017, TC-DGN-018, TC-DGN-019, TC-DGN-020, TC-DGN-021, TC-DGN-022, TC-DGN-023, TC-DGN-024, TC-DGN-025, TC-DGN-026, TC-DGN-027, TC-DGN-028, TC-DGN-029, TC-TRN-019, TC-TRN-020, TC-TRN-021, TC-TRN-022, TC-SYN-064, TC-DGN-030, TC-DGN-041, TC-LIB-040, TC-IFC-009, TC-RQR-055, TC-RQR-057, TC-WRT-015, TC-RQW-024, TC-LIB-038, TC-LIB-039, TC-SYN-075, TC-DGN-045
+- Requirement: REQ-SYN-043
+- Group: Demand checks
+- Kind: setup
+- Text: Each check shall be shown to fail on the source of commit `b63f62e`, or, where it passes there, on a planted change that breaks its requirement.
+- Rationale: A check that passes on its first run proves nothing until it has failed once.
+- Credibility aspect: reference accuracy
+- Verified by: known answer
+- Status: Approved
+
+### TR-DEM-004 – Pilot checks of the demand forms
+- Applies to: TC-RQT-008, TC-WRT-015
+- Requirement: REQ-WRT-015
+- Group: Demand checks
+- Kind: setup
+- Text: The pilot checks shall run the pinned release of `tools/pins.toml` on the text the translator wrote, count only the verdict ACCEPTED without warnings, run at stage 4, and be shown to reject a version that overrides a value bound with `=`.
+- Rationale: The pilot accepts some ambiguous models with a warning (run 07, F-1 and F-2); the rejected case is PRT-21.
+- Credibility aspect: measurement conditions
+- Verified by: known answer
+- Status: Approved
+
+### TR-DEM-005 – Checks of the language library with the usual tools
+- Applies to: TC-LIB-038, TC-LIB-039
+- Requirement: REQ-LIB-038
+- Group: Demand checks
+- Kind: setup
+- Text: The checks shall run strict mypy and `ruff check` with the project's `ruff.toml` at the versions of `requirements-dev.lock` on a copy of the model named `.py`, with `src` as the only added path; the misspelt member shall be asserted by its name and both lines.
+- Rationale: Other versions or settings give other findings; a failing tool call must not count as a finding.
+- Credibility aspect: measurement conditions
+- Verified by: known answer
+- Status: Approved
+
+### TR-IMP-001 – Isolation of the import checks
+- Applies to: TC-IMP-001, TC-IMP-002, TC-IMP-003, TC-IMP-004, TC-IMP-005, TC-IMP-006, TC-IMP-007, TC-IMP-008, TC-IMP-009, TC-IMP-010, TC-IMP-011, TC-IMP-012, TC-IMP-013, TC-IMP-014, TC-IMP-015, TC-IMP-016, TC-IMP-017, TC-IMP-018, TC-IMP-019, TC-IMP-020, TC-IMP-021, TC-IMP-022, TC-IMP-023, TC-IMP-024, TC-IMP-025, TC-IMP-026, TC-IMP-027, TC-IMP-028
+- Requirement: REQ-IMP-001
+- Group: Import checks
+- Kind: setup
+- Text: Each check shall write its files and results in a temporary folder of its own, use no network, and pass in any order and alone.
+- Rationale: An imported file left by another check could be found in place of a missing one.
+- Credibility aspect: measurement conditions
+- Verified by: inspection
+- Status: Approved
+
+### TR-IMP-002 – One fault for each set
+- Applies to: TC-IMP-008, TC-IMP-009, TC-IMP-010, TC-IMP-011, TC-IMP-012, TC-IMP-013, TC-IMP-014, TC-IMP-015, TC-IMP-016, TC-IMP-017, TC-IMP-018, TC-IMP-027, TC-IMP-028
+- Requirement: REQ-IMP-008
+- Group: Import checks
+- Kind: unit
+- Text: Each set shall hold one fault; the check shall require exactly one error at the line counted in the source, exit code 1 and no new result file.
+- Rationale: With two faults or an uncounted second message a wrong rule can still give the expected line. For TC-IMP-009, 012, 013, 015, 017 and 027 the same set without the fault is translated too.
+- Credibility aspect: reference accuracy
+- Verified by: known answer
+- Status: Approved
+
+### TR-IMP-003 – Expected results are written by hand
+- Applies to: TC-IMP-001, TC-IMP-002, TC-IMP-003, TC-IMP-004, TC-IMP-005, TC-IMP-006, TC-IMP-019, TC-IMP-020, TC-IMP-021, TC-IMP-022, TC-IMP-026
+- Requirement: REQ-IMP-003
+- Group: Import checks
+- Kind: unit
+- Text: The expected lines and golden files shall be written from the requirement texts and the SysML v2 forms, not copied from a run of the translator.
+- Rationale: A copied output passes whatever it says. TC-IMP-022 compares two results with each other and first requires that both exist.
+- Credibility aspect: reference accuracy
+- Verified by: known answer
+- Status: Approved
+
+### TR-IMP-004 – A file that must not be read shows itself
+- Applies to: TC-IMP-007
+- Requirement: REQ-IMP-007
+- Group: Import checks
+- Kind: setup
+- Text: The file in the other folder shall be no valid Python, and the check shall require that no syntax error is reported.
+- Rationale: A valid file could be read without a trace.
+- Credibility aspect: measurement conditions
+- Verified by: known answer
+- Status: Approved
+
+### TR-IMP-005 – The stand-in for the pilot
+- Applies to: TC-IMP-023, TC-IMP-024
+- Requirement: REQ-IMP-023
+- Group: Import checks
+- Kind: setup
+- Text: The stand-in shall record every session with its files in order and answer in the form of the recorded transcripts of the real pilot; every order of the arguments shall be tried.
+- Rationale: The real pilot does not say in which order it was given the files. TC-IMP-026 runs the same command with the real pilot.
+- Credibility aspect: stand-in fidelity
+- Verified by: known answer
+- Status: Approved
+
+### TR-IMP-006 – The real pilot and the real container
+- Applies to: TC-IMP-025, TC-IMP-026
+- Requirement: REQ-IMP-022
+- Group: Import checks
+- Kind: setup
+- Text: The checks shall use the pinned pilot and the development image; an unavailable pilot or container shall fail the check and not skip it; the pilot shall reject the importing file alone.
+- Rationale: Only the pilot is an independent judge (HR-002); if it accepted the file alone, it would not look at the imports.
+- Credibility aspect: stand-in fidelity
 - Verified by: known answer
 - Status: Approved

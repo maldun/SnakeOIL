@@ -1,0 +1,10 @@
+### TR-A66-001 – A-66 the checks of example runs come from the amendment and can fail
+- Applies to: TC-SRD-134
+- Requirement: REQ-SRD-127
+- Group: Known answers
+- Kind: unit
+- Text: The expected name and line shall be counted in the source text of the check, not taken from a run of the reader; the check shall be shown to fail on the reader before the change (every run dropped in silence) and on a reader that reports every top-level function.
+- Rationale: The run was dropped with exit code 0, so a check that only looks for a clean exit would pass; a rule that is too wide would refuse the helpers that REQ-SRD-027 allows.
+- Credibility aspect: reference accuracy
+- Verified by: known answer
+- Status: Draft

@@ -1,0 +1,24 @@
+{
+ "task": "one_step_shrinks",
+ "seed": 1,
+ "log": [
+  {
+   "round": 1,
+   "verdict": "does not compile: Unknown identifier `div_le_div_iff`\n  at the line: rw [div_le_div_iff (by positivity) (by positivity)]",
+   "seconds": 24,
+   "info": "1319 tokens at 56/s, ended by stop"
+  },
+  {
+   "round": 2,
+   "verdict": "does not compile: Unknown identifier `div_le_div_iff`\n  at the line: rw [div_le_div_iff (by positivity) (by positivity)]",
+   "seconds": 32,
+   "info": "1749 tokens at 56/s, ended by stop"
+  },
+  {
+   "round": 3,
+   "verdict": "does not compile: Unknown identifier `div_le_div_iff`\n  at the line: rw [div_le_div_iff (by positivity) (by positivity)]",
+   "seconds": 12,
+   "info": "677 tokens at 56/s, ended by stop"
+  }
+ ]
+}

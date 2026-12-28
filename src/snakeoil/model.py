@@ -25,6 +25,8 @@ class AttributeDef:
     type: str
     default: int | float | str | bool | None
     line: int
+    bound: tuple[str, str] | None = None  # IF-002 v11: (member name, attribute name)
+    formula: "Expr | None" = None  # IF-002 v12: `Expression(lambda g: ...)`
 
 
 @dataclass
@@ -99,7 +101,7 @@ class PortUsage:
 
 @dataclass
 class Interface:
-    """An interface: `connect(A.p, B.q)`; an end is (nested part name, port name).
+    """An interface: `connect(A.p, B.q)`; an end is (nested part or part member name, port).
 
     `perform` is (action usage name, flow name) for `perform=u.f` (IF-002 v3).
     """
@@ -108,6 +110,17 @@ class Interface:
     ends: tuple[tuple[str, str], tuple[str, str]]
     line: int
     perform: tuple[str, str] | None = None
+
+
+@dataclass
+class Binding:
+    """A binding: `bind(a, b)`; an end is (member name or None, name) (IF-002 v11).
+
+    The member name is None for an own port of the part. A binding has no name.
+    """
+
+    ends: tuple[tuple[str | None, str], tuple[str | None, str]]
+    line: int
 
 
 @dataclass
@@ -191,6 +204,16 @@ class NestedPart:
     doc: list[str] = field(default_factory=list)
 
 
+@dataclass
+class AssertConstraint:
+    """A relation that holds for every such part: `assert_constraint(...)` (IF-002 v12)."""
+
+    name: str | None
+    formula: "Expr"
+    line: int
+    doc: list[str] = field(default_factory=list)  # IF-002 v13
+
+
 Member = (
     AttributeDef
     | PartUsage
@@ -200,6 +223,8 @@ Member = (
     | NestedPart
     | Interface
     | Perform
+    | Binding
+    | AssertConstraint
 )
 
 
@@ -456,7 +481,41 @@ class Implies:
     consequent: "Expr"
 
 
-Expr = Const | Path | Compare | BoolOp | Not | BinOp | Neg | Implies
+@dataclass
+class Cond:
+    """`then if condition else otherwise`."""
+
+    condition: "Expr"
+    then: "Expr"
+    otherwise: "Expr"
+
+
+@dataclass
+class ValueRef:
+    """`self.<name>`: a value of the requirement."""
+
+    name: str
+
+
+Expr = Const | Path | Compare | BoolOp | Not | BinOp | Neg | Implies | Cond | ValueRef
+
+
+@dataclass
+class Condition:
+    """One demand of a constraint (one `assert`)."""
+
+    expr: Expr
+    always: bool
+    line: int
+
+
+@dataclass
+class RequirementValue:
+    """A value of a requirement."""
+
+    name: str
+    value: Const
+    line: int
 
 
 @dataclass
@@ -471,6 +530,9 @@ class RequirementDef:
     constraint: Expr | None
     always: bool
     line: int
+    conditions: list[Condition] = field(default_factory=list)
+    values: list[RequirementValue] = field(default_factory=list)
+    base: str | None = None
 
 
 @dataclass

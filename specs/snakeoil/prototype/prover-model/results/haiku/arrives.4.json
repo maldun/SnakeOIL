@@ -1,0 +1,12 @@
+{
+ "task": "arrives",
+ "seed": 4,
+ "log": [
+  {
+   "round": 1,
+   "verdict": "PROVED",
+   "seconds": 23,
+   "info": "5520 tokens, ['claude-haiku-5-5']"
+  }
+ ]
+}

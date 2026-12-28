@@ -10,6 +10,7 @@ import shutil
 import subprocess
 import tempfile
 import zipfile
+from collections.abc import Sequence
 from pathlib import Path
 from typing import Protocol
 
@@ -42,6 +43,10 @@ class ContainerRunner:
         self.downloader = downloader or UrlDownloader()
 
     def run(self, path: Path, tag: str) -> str:
+        return self.run_set([path], tag)
+
+    def run_set(self, paths: Sequence[Path], tag: str) -> str:
+        """Run the pilot on several files in one session, in the given order."""
         engine = shutil.which("podman") or shutil.which("docker")
         if engine is None:
             raise PilotUnavailable("no container engine found")
@@ -50,7 +55,7 @@ class ContainerRunner:
         if jar is None:
             raise PilotUnavailable(f"no pilot jar found in {pilot}")
         self._ensure_checker(engine, pilot, jar)
-        return self._run_checker(engine, path, pilot, jar)
+        return self._run_checker(engine, paths, pilot, jar)
 
     def _ensure_pilot(self, tag: str) -> Path:
         """Download and unpack the pinned pilot kernel once (cached)."""
@@ -115,15 +120,18 @@ class ContainerRunner:
             raise PilotUnavailable("could not compile tools/Check.java")
         return classes
 
-    def _run_checker(self, engine: str, path: Path, pilot: Path, jar: Path) -> str:
-        """Run the checker on a copy of the file, mounted read-only at /input.
+    def _run_checker(
+        self, engine: str, paths: Sequence[Path], pilot: Path, jar: Path
+    ) -> str:
+        """Run the checker on copies of the files, mounted read-only at /input.
 
-        The copy lives in a fresh temporary folder, so no folder of the user is
+        The copies live in a fresh temporary folder, so no folder of the user is
         mounted or relabeled.
         """
         classpath = f"/pilot/classes:/pilot/sysml/{jar.name}"
         with tempfile.TemporaryDirectory() as scratch:
-            shutil.copy(path, Path(scratch) / path.name)
+            for path in paths:
+                shutil.copy(path, Path(scratch) / path.name)
             mounts = [(pilot, "/pilot", True), (Path(scratch), "/input", True)]
             return self._container(
                 engine,
@@ -133,5 +141,5 @@ class ContainerRunner:
                 classpath,
                 "Check",
                 "/pilot/sysml/sysml.library",
-                f"/input/{path.name}",
+                *(f"/input/{path.name}" for path in paths),
             )

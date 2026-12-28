@@ -57,7 +57,7 @@ KEYWORDS = {
 PORT = "class MP(PortDef):\n    m: Port[Out, int]\n"
 ACTION = "class A(Action):\n    class B(Action):\n        mp: Param[Out, int]\n"
 IMPORTS = (
-    "from snakeoil import (\n    Action, Attribute, Conjugate, In, Out, Param, Part, Port, PortDef,"
+    "from snakeoil import (\n    Action, Attribute, assert_constraint, Conjugate, In, Out, Param, Part, Port, PortDef,"
     " Requirement, attribute, connect, flow, perform, ref, requirement, satisfy,"
     " usage,\n)\n\n\n"
 )
@@ -80,6 +80,12 @@ REJECT: dict[str, Probe] = {
     "binding": lambda n: (
         f"{PORT}\n\n{ACTION}\n\na = A()\n\n\nclass Car(Part):\n    {n}: MP\n"
         f"    perform(a.B, mp={n}.m)  # noqa: F821\n"
+    ),
+    # inside a relation the pilot looks a name up in the constraint itself first
+    "relation": lambda n: (
+        "class W(Part):\n    w: attribute[float]\n\n\n"
+        f"class Car(Part):\n    {n}: W\n"
+        f"    assert_constraint(lambda c: c.{n}.w > 0.0)\n"
     ),
     "type_part": lambda n: f"class {n}(Part): ...\n\n\nclass Car(Part):\n    x: {n}\n",
     "type_port": lambda n: (

@@ -1,0 +1,185 @@
+diff --git a/specs/snakeoil/architecture.sysml b/specs/snakeoil/architecture.sysml
+index 3c2ae5c..d258b9d 100644
+--- a/specs/snakeoil/architecture.sysml
++++ b/specs/snakeoil/architecture.sysml
+@@ -1050,6 +1050,10 @@ package SnakeOILArchitecture {
+     satisfy reqDgn040 by system.reader.structureReader;
+     requirement reqDgn042 : Spec_snakeoil::requirements::ReqDgn042;
+     satisfy reqDgn042 by system.reader.structureReader;
++    requirement reqDgn043 : Spec_snakeoil::requirements::ReqDgn043;
++    satisfy reqDgn043 by system.reader.structureReader;
++    requirement reqDgn044 : Spec_snakeoil::requirements::ReqDgn044;
++    satisfy reqDgn044 by system.reader.structureReader;
+     requirement reqLib041Node : Spec_snakeoil_nodes_N_1_language_lib::requirements::ReqLib041;
+     satisfy reqLib041Node by system.languageLibrary;
+     requirement reqLib042Node : Spec_snakeoil_nodes_N_1_language_lib::requirements::ReqLib042;
+diff --git a/specs/snakeoil/binding-map.md b/specs/snakeoil/binding-map.md
+index f5c956e..2087bcb 100644
+--- a/specs/snakeoil/binding-map.md
++++ b/specs/snakeoil/binding-map.md
+@@ -4,9 +4,9 @@ Sign with: M-x requirement-sign
+ 
+ Fixed: the requirement must survive a rebuild and has protected tests. Open: the agent may shape it while building; a change is a line in the change log, not an amendment. To change a row, edit its `Binding` cell (or say so) before signing.
+ 
+-No prototype was built for this goal, so there are no probes (step 2). The witnesses are the scenarios TC-CON-001 to 027; nothing is validated yet.
++No prototype was built for this goal, so there are no probes (step 2). The witnesses are the scenarios TC-CON-001 to 029; nothing is validated yet.
+ 
+-Scope: the 32 requirements this goal adds (REQ-DGN-042 by A-84), variants 1, 2 and the ports. Variant 3 gets its rows when it is planned. IF-002 v11 is fixed as an interface between nodes. REQ-SRD-020 (changed by A-79) stays fixed by its existing tests.
++Scope: the 34 requirements this goal adds (REQ-DGN-042 by A-84, REQ-DGN-043 and 044 by A-86), variants 1, 2 and the ports. Variant 3 gets its rows when it is planned. IF-002 v11 is fixed as an interface between nodes. REQ-SRD-020 (changed by A-79) stays fixed by its existing tests.
+ 
+ ## Map
+ | Requirement | Subject | Traces to | Pre-sort | Evidence | Witness | Binding | Decided by |
+@@ -35,6 +35,8 @@ Scope: the 32 requirements this goal adds (REQ-DGN-042 by A-84), variants 1, 2 a
+ | REQ-DGN-039 | SnakeOILSystem | FR-13, NFR-3 | set at drafting | scenario is the witness | TC-CON-022 | fixed | |
+ | REQ-DGN-040 | SnakeOILSystem | FR-1, FR-13, NFR-3 | set at drafting | scenario is the witness | TC-CON-023 | fixed | |
+ | REQ-DGN-042 | SnakeOILSystem | FR-13, NFR-3 | set by A-84 | scenario is the witness | TC-CON-026 | fixed | |
++| REQ-DGN-043 | SnakeOILSystem | FR-13, NFR-3 | set by A-86 | scenario is the witness | TC-CON-028 | fixed | |
++| REQ-DGN-044 | SnakeOILSystem | FR-13, NFR-3 | set by A-86 | scenario is the witness | TC-CON-025, TC-CON-029 | fixed | |
+ | REQ-LIB-041 | LanguageLib | FR-1, FR-3 | candidate fixed | held by REQ-SYN-065; nothing observes the return value | TC-CON-001 | open | |
+ | REQ-LIB-042 | LanguageLib | FR-1, FR-24 | candidate fixed | TC-CON-009 reads `.instance` and `.name` | TC-CON-009 | fixed | |
+ | REQ-SRD-131 | StructureReader | FR-1, FR-3 | candidate fixed | held by REQ-STR-044 (TC-CON-011) | TC-CON-011 | open | |
+@@ -51,12 +53,14 @@ Scope: the 32 requirements this goal adds (REQ-DGN-042 by A-84), variants 1, 2 a
+ | REQ-SRD-133 | open → **fixed** | The feature of an end may be inherited; the part member itself is declared earlier in the same part class (REQ-SYN-067; A-83). Imported features have a unit test (T-65). |
+ | REQ-SRD-134 | candidate fixed → **fixed** | Only this requirement asks for the warning on `bind(a, a)`. |
+ 
+-Share fixed: 3 of the 8 low-level requirements of this goal (38 %, above the 30 % warning: they sit where a person sees them). The 24 requirements of the root node are all fixed.
++Share fixed: 3 of the 8 low-level requirements of this goal (38 %, above the 30 % warning: they sit where a person sees them). The 26 requirements of the root node are all fixed.
+ 
+ ## History
+ | Iteration | Date | Requirement | From → to | Evidence | Amendment | Decided by |
+ |---|---|---|---|---|---|---|
+ | 1 | 2026-12-26 | REQ-DGN-042 | new → fixed | Verify of G-CONNECT.VALUE, F-3 and F-6 | A-84 | maldun, signature of the amendment |
++| 1 | 2026-12-26 | REQ-DGN-043 | new → fixed | first Verify of G-CONNECT.VALUE (notes) and try-outs | A-86 | maldun, signature of the amendment |
++| 1 | 2026-12-26 | REQ-DGN-044 | new → fixed | first Verify of G-CONNECT.VALUE (notes) and try-outs | A-86 | maldun, signature of the amendment |
+ 
+ Reviewed by: Mal'Dun Finsterschreck
+ Date: 2026-12-25
+diff --git a/specs/snakeoil/plan.md b/specs/snakeoil/plan.md
+index 7261451..1c8933b 100644
+--- a/specs/snakeoil/plan.md
++++ b/specs/snakeoil/plan.md
+@@ -598,7 +598,7 @@ Next steps: requirements and scenarios (small review batches), test requirements
+ 
+ Sign with: M-x requirement-sign
+ 
+-**Requirements:** REQ-SYN-065..074, REQ-STR-044..046, REQ-DGN-031..040, 042 (system), N-1 (LIB-041, 042), N-2.1 (SRD-131..134), N-3.1 (SWR-068, 069); REQ-SRD-020 as changed by A-79.   **Status:** Draft
++**Requirements:** REQ-SYN-065..074, REQ-STR-044..046, REQ-DGN-031..040, 042..044 (system), N-1 (LIB-041, 042), N-2.1 (SRD-131..134), N-3.1 (SWR-068, 069); REQ-SRD-020 as changed by A-79.   **Status:** Draft
+ 
+ Red tests: TC-CON-001 to 025, tag `plan-baseline-connect-value`. Binding: `binding-map.md`. Design: variant B (`goals/G-CONNECT.VALUE/architecture-b.pyoil`), the connecting forms of the reader in `reader/connections.py`; IF-002 v11. Variant 3 and formulas in declared values are not in this plan; they are planned after G-BEHAVIOR.DEMAND is merged.
+ 
+diff --git a/specs/snakeoil/requirements.md b/specs/snakeoil/requirements.md
+index 0051638..409bf69 100644
+--- a/specs/snakeoil/requirements.md
++++ b/specs/snakeoil/requirements.md
+@@ -28,7 +28,7 @@
+ | 19 | Derivation translation (corpus) | Those forms become SysML (corpus, slice 9) | REQ-STR-035, REQ-STR-036, REQ-STR-037, REQ-STR-038, REQ-STR-039, REQ-STR-040, REQ-STR-041, REQ-STR-043 |
+ | 20 | Connecting forms | The new ways to write equal values and ends | REQ-SYN-065, REQ-SYN-066, REQ-SYN-067, REQ-SYN-068, REQ-SYN-069, REQ-SYN-070, REQ-SYN-071, REQ-SYN-072, REQ-SYN-073, REQ-SYN-074 |
+ | 21 | Connecting translation | The SysML written for them | REQ-STR-044, REQ-STR-045, REQ-STR-046 |
+-| 22 | Connection problems | The faults that stop the translation | REQ-DGN-031, REQ-DGN-032, REQ-DGN-033, REQ-DGN-034, REQ-DGN-035, REQ-DGN-036, REQ-DGN-037, REQ-DGN-038, REQ-DGN-039, REQ-DGN-040, REQ-DGN-042 |
++| 22 | Connection problems | The faults that stop the translation | REQ-DGN-031, REQ-DGN-032, REQ-DGN-033, REQ-DGN-034, REQ-DGN-035, REQ-DGN-036, REQ-DGN-037, REQ-DGN-038, REQ-DGN-039, REQ-DGN-040, REQ-DGN-042, REQ-DGN-043, REQ-DGN-044 |
+ 
+ ## Requirements
+ 
+@@ -2197,6 +2197,34 @@
+ - Status: Approved
+ - History: new by A-84, 2026-12-26; Approved confirmed in Emacs on 2026-12-26
+ 
++### REQ-DGN-043 – Connected ports of the same direction
++- Level: top   Subject: SnakeOILSystem
++- Group: Connection problems
++- Text: If the two ends of a connect are different ports with the same port definition and both or none of them is conjugated, then the SnakeOILSystem shall report an error naming both ends.
++- Rationale: Two outputs or two inputs cannot serve each other; the pilot accepts them without a message. Example: `connect(plan.out_code, prototype.spec)`.
++- Parent: HR-008
++- Priority: Must
++- Verification method: Test
++- Acceptance criterion: the scenario of the check passes with the stated values
++- Verified by: TC-CON-028
++- Binding: fixed
++- Status: Draft
++- History: new by A-86, 2026-12-26
++
++### REQ-DGN-044 – Connected ports of different definitions
++- Level: top   Subject: SnakeOILSystem
++- Group: Connection problems
++- Text: If the two ends of a connect have different port definitions, then the SnakeOILSystem shall write the interface and report a warning naming both ends and both definitions.
++- Rationale: Often a mistake, but valid in SysML and usual in the OMG examples. Example: `connect(engine.drivePwrPort, transmission.clutchPort)`.
++- Parent: HR-008
++- Priority: Must
++- Verification method: Test
++- Acceptance criterion: the scenario of the check passes with the stated values
++- Verified by: TC-CON-025, TC-CON-029
++- Binding: fixed
++- Status: Draft
++- History: new by A-86, 2026-12-26
++
+ ## Assumptions
+ 
+ ### ASM-001 – Toolchain on the owner's machine
+diff --git a/specs/snakeoil/test-requirements.md b/specs/snakeoil/test-requirements.md
+index 549f698..519efd0 100644
+--- a/specs/snakeoil/test-requirements.md
++++ b/specs/snakeoil/test-requirements.md
+@@ -1094,7 +1094,7 @@
+ - Status: Approved
+ 
+ ### TR-CON-007 – Each fault is the only fault
+-- Applies to: TC-CON-014, TC-CON-015, TC-CON-016, TC-CON-017, TC-CON-018, TC-CON-019, TC-CON-020, TC-CON-021, TC-CON-022, TC-CON-023, TC-CON-026, TC-CON-027
++- Applies to: TC-CON-014, TC-CON-015, TC-CON-016, TC-CON-017, TC-CON-018, TC-CON-019, TC-CON-020, TC-CON-021, TC-CON-022, TC-CON-023, TC-CON-026, TC-CON-027, TC-CON-028
+ - Requirement: REQ-DGN-031
+ - Group: Connecting checks
+ - Kind: unit
+@@ -1127,7 +1127,7 @@
+ - Status: Approved
+ 
+ ### TR-CON-010 – Isolation of the connecting checks
+-- Applies to: TC-CON-001, TC-CON-002, TC-CON-003, TC-CON-004, TC-CON-005, TC-CON-006, TC-CON-007, TC-CON-008, TC-CON-009, TC-CON-010, TC-CON-011, TC-CON-012, TC-CON-013, TC-CON-014, TC-CON-015, TC-CON-016, TC-CON-017, TC-CON-018, TC-CON-019, TC-CON-020, TC-CON-021, TC-CON-022, TC-CON-023, TC-CON-024, TC-CON-025, TC-CON-026, TC-CON-027
++- Applies to: TC-CON-001, TC-CON-002, TC-CON-003, TC-CON-004, TC-CON-005, TC-CON-006, TC-CON-007, TC-CON-008, TC-CON-009, TC-CON-010, TC-CON-011, TC-CON-012, TC-CON-013, TC-CON-014, TC-CON-015, TC-CON-016, TC-CON-017, TC-CON-018, TC-CON-019, TC-CON-020, TC-CON-021, TC-CON-022, TC-CON-023, TC-CON-024, TC-CON-025, TC-CON-026, TC-CON-027, TC-CON-028, TC-CON-029
+ - Requirement: REQ-SYN-065
+ - Group: Connecting checks
+ - Kind: setup
+diff --git a/specs/snakeoil/test-spec.md b/specs/snakeoil/test-spec.md
+index b33fe47..d2d244e 100644
+--- a/specs/snakeoil/test-spec.md
++++ b/specs/snakeoil/test-spec.md
+@@ -523,9 +523,11 @@
+ | TC-CON-022 | REQ-DGN-039 | end-to-end | 1 | `x = bind(a, b)`; `bind(a)`; `bind(a, b, c)`; a `bind` at the top level of the file | the run ends with exit code 1, writes no output, and reports one error naming the statement and its line | exact (stage 1) |
+ | TC-CON-023 | REQ-DGN-040 | end-to-end | 1 | `motor: Motor = Gearbox()`; `motor: Motor = Motor(x=Gearbox())`; `p: P = Q()` | the run ends with exit code 1, writes no output, and reports one error at the line of the member naming it | exact (stage 1) |
+ | TC-CON-024 | REQ-SRD-134 | end-to-end | 1 | `bind(motor.speed, motor.speed)` | exit code 0, one warning naming the end and its line, and the binding is in the result | exact (stage 1) |
+-| TC-CON-025 | REQ-STR-044, REQ-SYN-072 | end-to-end | 1 | the statements of `validation/02-Parts Interconnection/2a-Parts Interconnection.sysml` (release 2026-09.1) that this goal can write: `bind fuelCmdPort = engine.fuelCmdPort;`, `bind shaftPort_d = differential.shaftPort_d;`, and the ends `engine.drivePwrPort to transmission.clutchPort` and `transmission.shaftPort_a to rearAxleAssembly.shaftPort_d`; a model with the parts and ports these need, under the names of the original | both `bind` lines stand in the result as in the original, and both `interface` lines join the same two ends in the same order | 0 differences (stage 1) |
++| TC-CON-025 | REQ-STR-044, REQ-SYN-072, REQ-DGN-044 | end-to-end | 1 | the statements of `validation/02-Parts Interconnection/2a-Parts Interconnection.sysml` (release 2026-09.1) that this goal can write: `bind fuelCmdPort = engine.fuelCmdPort;`, `bind shaftPort_d = differential.shaftPort_d;`, and the ends `engine.drivePwrPort to transmission.clutchPort` and `transmission.shaftPort_a to rearAxleAssembly.shaftPort_d`; a model with the parts and ports these need, under the names of the original | both `bind` lines stand in the result as in the original, and both `interface` lines join the same two ends in the same order; the run ends with exit code 0 and reports exactly two warnings, one for each interface, naming its two definitions | 0 differences (stage 1) |
+ | TC-CON-026 | REQ-DGN-042 | end-to-end | 1 | `own: Port[In, float]` and `bind(own, inner.pipe)`; the same with an own `@port` method | the run ends with exit code 1, writes no output, and reports one error at that line that names `own` and `PortDef` | exact (stage 1) |
+ | TC-CON-027 | REQ-DGN-036 | end-to-end | 1 | `A` with `r: Port[In, float]`, `q: Port[In, float]`, `s: Port[Out, str]`, members `a` and `b` of `A`; `bind(a.r, b.r)`, `bind(a.r, b.q)`, `bind(a.r, b.s)` | the first: exit code 0 and no message; the two others: exit code 1, no output, one error naming both ends | exact (stage 1) |
++| TC-CON-028 | REQ-DGN-043 | end-to-end | 1 | a definition `P`; parts with ports `P` and `Conjugate[P]`; `connect` of two ports `P`, of two ports `Conjugate[P]`, and of one of each, each in a model of its own | the first two: exit code 1, no output, one error at that line naming both ends; the third: exit code 0 and no message | exact (stage 1) |
++| TC-CON-029 | REQ-DGN-044 | end-to-end | 1 | definitions `P` and `Q`; `connect` of a port `P` and a port `Q`, and of a port `P` and a port `Conjugate[Q]` | each: exit code 0, the interface is written, one warning at that line naming both ends, `P` and `Q` | exact (stage 1) |
+ 
+ ## Edge inputs
+ | Rule (REQ) | Edge or pair | Test ID | Expected result |
+@@ -3874,10 +3876,10 @@ package Snake {
+ - Then: exit code 0, one warning naming the end and its line, and the binding is in the result
+ 
+ ### TC-CON-025 – Statements of the OMG example
+-- Verifies: REQ-STR-044, REQ-SYN-072
++- Verifies: REQ-STR-044, REQ-SYN-072, REQ-DGN-044
+ - Given: the statements of `validation/02-Parts Interconnection/2a-Parts Interconnection.sysml` (release 2026-09.1) that this goal can write: `bind fuelCmdPort = engine.fuelCmdPort;`, `bind shaftPort_d = differential.shaftPort_d;`, and the ends `engine.drivePwrPort to transmission.clutchPort` and `transmission.shaftPort_a to rearAxleAssembly.shaftPort_d`; a model with the parts and ports these need, under the names of the original
+ - When: it is translated
+-- Then: both `bind` lines stand in the result as in the original, and both `interface` lines join the same two ends in the same order
++- Then: both `bind` lines stand in the result as in the original, and both `interface` lines join the same two ends in the same order; the run ends with exit code 0 and reports exactly two warnings, one for each interface, naming its two definitions
+ - And: each of the four statements is found in the fetched original; the names of the interfaces and their definitions are not compared, and the statements of `Derivation Constraints` are not covered (formulas, see HR-012)
+ 
+ ### TC-CON-026 – An own port without a definition
+@@ -3891,3 +3893,15 @@ package Snake {
+ - Given: a class `A` with `r: Port[In, float]`, `q: Port[In, float]` and `s: Port[Out, str]`, and two members `a` and `b` of `A`
+ - When: `bind(a.r, b.r)`, `bind(a.r, b.q)` and `bind(a.r, b.s)` are translated, each in a model of its own
+ - Then: the first ends with exit code 0 and no message; the two others end with exit code 1, write no output, and report one error naming both ends
++
++### TC-CON-028 – Two ports of the same direction
++- Verifies: REQ-DGN-043
++- Given: a definition `P`; parts with ports `P` and `Conjugate[P]`; three models: `connect` of two ports `P`, of two ports `Conjugate[P]`, and of one of each
++- When: each is translated
++- Then: the first two end with exit code 1, write no output, and report one error at that line naming both ends; the third ends with exit code 0 and no message
++
++### TC-CON-029 – Ports of different definitions
++- Verifies: REQ-DGN-044
++- Given: definitions `P` and `Q`; `connect` of a port `P` and a port `Q`, and of a port `P` and a port `Conjugate[Q]`
++- When: each is translated
++- Then: each ends with exit code 0, holds the interface, and reports one warning at that line naming both ends, `P` and `Q`

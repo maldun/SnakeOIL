@@ -8,7 +8,7 @@
 | Order | Group | What it covers | Requirements |
 |---|---|---|---|
 | 1 | Reading | Structure elements read from the syntax tree | REQ-SRD-001, REQ-SRD-002, REQ-SRD-003, REQ-SRD-004, REQ-SRD-005, REQ-SRD-006, REQ-SRD-007, REQ-SRD-008, REQ-SRD-014, REQ-SRD-015, REQ-SRD-016, REQ-SRD-017, REQ-SRD-018, REQ-SRD-019 |
-| 2 | Problems | Problems found while reading | REQ-SRD-009, REQ-SRD-010, REQ-SRD-011, REQ-SRD-012, REQ-SRD-013, REQ-SRD-020, REQ-SRD-021, REQ-SRD-022, REQ-SRD-023, REQ-SRD-024, REQ-SRD-025, REQ-SRD-026, REQ-SRD-027, REQ-SRD-028, REQ-SRD-108 |
+| 2 | Problems | Problems found while reading | REQ-SRD-009, REQ-SRD-010, REQ-SRD-011, REQ-SRD-012, REQ-SRD-013, REQ-SRD-020, REQ-SRD-021, REQ-SRD-022, REQ-SRD-023, REQ-SRD-024, REQ-SRD-025, REQ-SRD-026, REQ-SRD-027, REQ-SRD-028, REQ-SRD-108, REQ-SRD-127 |
 | 3 | Action reading | Action elements read from the syntax tree | REQ-SRD-029, REQ-SRD-030, REQ-SRD-031, REQ-SRD-032, REQ-SRD-033, REQ-SRD-034, REQ-SRD-035 |
 | 4 | Action problems | Problems found while reading actions | REQ-SRD-036, REQ-SRD-037, REQ-SRD-038, REQ-SRD-039, REQ-SRD-040, REQ-SRD-041 |
 | 5 | Structure form reading | Structure forms read from the syntax tree (slice 7) | REQ-SRD-059, REQ-SRD-060, REQ-SRD-061, REQ-SRD-062, REQ-SRD-063, REQ-SRD-065, REQ-SRD-067, REQ-SRD-069 |
@@ -18,6 +18,9 @@
 | 9 | Derivation form reading | Derivation forms read from the syntax tree (slice 9) | REQ-SRD-095, REQ-SRD-097, REQ-SRD-099, REQ-SRD-101, REQ-SRD-102, REQ-SRD-104 |
 | 10 | Derivation form problems | Problems found while reading derivation forms (slice 9) | REQ-SRD-096, REQ-SRD-098, REQ-SRD-100, REQ-SRD-103, REQ-SRD-105, REQ-SRD-106, REQ-SRD-107, REQ-SRD-126 |
 | 11 | Lost construct problems | Constructs of structure classes that would be lost | REQ-SRD-109, REQ-SRD-110, REQ-SRD-111, REQ-SRD-119, REQ-SRD-120, REQ-SRD-121 |
+| 12 | Demand structure | Helper functions and version classes. Suggestion: discuss – a new warning on existing models | REQ-SRD-128, REQ-SRD-129, REQ-SRD-130 |
+| 13 | Connection reading | Reading bind, bound values and member ends | REQ-SRD-131, REQ-SRD-132, REQ-SRD-133, REQ-SRD-134 |
+| 14 | Relation reading | Reading asserted relations and formulas | REQ-SRD-135, REQ-SRD-136, REQ-SRD-137 |
 
 ## Requirements
 
@@ -271,7 +274,7 @@
 ### REQ-SRD-020 – Unknown interface end
 - Level: low   Subject: StructureReader
 - Group: Problems
-- Text: If an end of connect is not a port of a nested part that is a direct member of the same part class and comes before the connect assignment, then the StructureReader shall report an error naming the end and its line.
+- Text: If an end of connect is not a port of a nested part or of a single part member that is declared in the same part class before the connect assignment, then the StructureReader shall report an error naming the end and its line.
 - Rationale: Example: `connect(User.nothing, Flashlight.on_off_cmd_port)`. A connect that stands before the nested classes it names is an error (the ends are not defined yet, as in Python itself). A path through a second nested part, `Outer.Inner.port`, is no valid end; deeper paths are a documented limit of this slice (`docs/deviations.md`, D-6).
 - Parent: REQ-RDR-006
 - Priority: Must
@@ -279,7 +282,7 @@
 - Acceptance criterion: the scenario of the check passes with the stated values
 - Verified by: TC-SRD-020, TC-SRD-023
 - Status: Approved
-- History: slice 4 draft, 2026-11-19; A-11 approved 2026-11-25 (maldun), wording follows the implemented behavior; Approved in batch in Emacs on 2026-11-27
+- History: slice 4 draft, 2026-11-19; A-11 approved 2026-11-25 (maldun), wording follows the implemented behavior; Approved in batch in Emacs on 2026-11-27; A-79 (approved by maldun in chat 2026-12-25): a port of a part member is an end
 
 ### REQ-SRD-021 – Conjugate of a non-port
 - Level: low   Subject: StructureReader
@@ -363,14 +366,14 @@
 - Level: low   Subject: StructureReader
 - Group: Problems
 - Text: If a statement at the top level of a file is no import, no docstring, no class and no function definition, then the StructureReader shall report a warning that the statement is not part of the model and is ignored, naming it and its line.
-- Rationale: Owner decision 2026-11-24. Function definitions stay silent, because a function may hold a class that the requirement reader reports itself (TC-RQR-022). Example: `y = 5` and `print("hi")`. Nothing is executed (REQ-SRD-001).
+- Rationale: Owner decision 2026-11-24. A function that takes nothing of the model is warned about unless it is marked (REQ-DGN-020); the others are REQ-SRD-127. Example: `y = 5` and `print("hi")`. Nothing is executed (REQ-SRD-001).
 - Parent: REQ-RDR-006
 - Priority: Must
 - Verification method: Test
 - Acceptance criterion: the scenario of the check passes with the stated values
 - Verified by: TC-SRD-028
 - Status: Approved
-- History: A-11 approved 2026-11-25 (maldun); Approved in batch in Emacs on 2026-11-27
+- History: A-11 approved 2026-11-25 (maldun); Approved in batch in Emacs on 2026-11-27; A-66 rationale changed 2026-12-22; 2026-12-23 changed by amendment A-67 (signed by maldun)
 
 ### REQ-SRD-028 – Default on a port definition feature
 - Level: low   Subject: StructureReader
@@ -798,7 +801,7 @@
 - Level: low   Subject: StructureReader
 - Group: Package form problems
 - Text: If private or public has arguments or marks no definition class, if both mark one class, or if `public_import` names no import, then the StructureReader shall report an error with the line.
-- Rationale: Same rule as REQ-SRD-061 for abstract. A definition class is a part, attribute or port definition class; a nested part class is a part usage, no definition; one class has one visibility (A-20, F-3).
+- Rationale: Same rule as REQ-SRD-061 for abstract. A definition class is a part, attribute or port definition class; a nested part class is a part usage, no definition; one class has one visibility (A-20, F-3). `private` and `public` on a requirement function are reported by the RequirementReader (REQ-RQR-031), not a second time here.
 - Parent: REQ-RDR-015
 - Priority: Must
 - Verification method: Test
@@ -806,7 +809,7 @@
 - Frozen: G-MVP
 - Verified by: TC-SRD-077, TC-SRD-089
 - Status: Approved
-- History: slice 8 draft, 2026-11-29; A-20 (proposed 2026-11-30, findings of the slice 8 verification): nested part class, both marks; Approved in batch in Emacs on 2026-12-20
+- History: slice 8 draft, 2026-11-29; A-20 (proposed 2026-11-30, findings of the slice 8 verification): nested part class, both marks; Approved in batch in Emacs on 2026-12-20; 2026-12-24 changed by amendment A-75 (signed by maldun)
 
 ### REQ-SRD-078 – Alias reading
 - Level: low   Subject: StructureReader
@@ -839,16 +842,16 @@
 ### REQ-SRD-080 – Docstring reading
 - Level: low   Subject: StructureReader
 - Group: Package form reading
-- Text: The StructureReader shall read the docstring of the module and of each element class (definition, unit type, nested part, action, nested action, state machine, state) as its documentation, with the source indentation removed.
+- Text: The StructureReader shall read the docstring of the module and of each element class (definition, unit type, nested part, action, nested action, state machine, state) and of each relation as its documentation, with the source indentation removed.
 - Rationale: A docstring of only blank lines is no documentation, as for requirements (A-07). A-21 (F-3 of the slice 8 verification): the docstrings of unit types, nested parts, actions, state machines and states vanished silently; maldun decided on 2026-11-30 that they are documentation. Example: `class Celsius(float)` with the docstring `Degrees.` gives `attribute def Celsius :> Real { doc /* Degrees. */ }`.
 - Parent: REQ-RDR-015
 - Priority: Must
 - Verification method: Test
 - Acceptance criterion: the scenario of the check passes with the stated values
 - Frozen: G-MVP
-- Verified by: TC-SRD-080, TC-SRD-099
+- Verified by: TC-SRD-080, TC-SRD-099, TC-CON-040
 - Status: Approved
-- History: slice 8 draft, 2026-11-29; widened by A-21 (proposed 2026-11-30), draft; Approved in batch in Emacs on 2026-12-20
+- History: slice 8 draft, 2026-11-29; widened by A-21 (proposed 2026-11-30), draft; Approved in batch in Emacs on 2026-12-20; text changed by A-89
 
 ### REQ-SRD-081 – Order of documentation lines
 - Level: low   Subject: StructureReader
@@ -1021,8 +1024,8 @@
 ### REQ-SRD-093 – Foreign import
 - Level: low   Subject: StructureReader
 - Group: Package form problems
-- Text: If a model imports a module other than snakeoil, snakeoil.lib modules, typing and __future__, or imports relatively, then the StructureReader shall report a warning with the module and the line.
-- Rationale: Decision E8: `import os` and `from . import x` were ignored without a message; nothing is executed (REQ-SRD-001), so another module cannot add to the model. Example: `import os`.
+- Text: If a model imports a module of Python itself without a dot in its name, other than typing and `__future__`, then the StructureReader shall report a warning with the module and the line.
+- Rationale: Decision E8: `import os` and `from . import x` were ignored without a message; nothing is executed (REQ-SRD-001), so another module cannot add to the model. Relative imports and modules that are no part of Python: REQ-IMP-014 and REQ-IMP-008 (A-90). Dotted modules: REQ-IMP-026 (A-91). Example: `import os`.
 - Parent: REQ-RDR-015
 - Priority: Must
 - Verification method: Test
@@ -1333,6 +1336,151 @@
 - Status: Approved
 - History: A-29 proposed 2026-12-15; Approved in batch in Emacs on 2026-12-20
 
+### REQ-SRD-127 – Example run
+- Level: low   Subject: StructureReader
+- Group: Problems
+- Text: If a function at the top level of a file without the `requirement` decorator has a parameter whose type names a part class or a state machine of that file, then the StructureReader shall report an error at the line of the function, naming the function and saying that example runs are not supported yet.
+- Rationale: NFR-3, found with the alarm clock of G-BEHAVIOR.SELF: such a function was dropped with exit code 0 and no message. One error for each function, also for `async def`. A function without such a type cannot be told from a helper and gets the warning of REQ-DGN-020 unless marked. A function with the `requirement` decorator is a requirement (REQ-SYN-043). Temporary: G-BEHAVIOR.RUNS replaces it when runs get a meaning. Example: `def one_use(use: Usage) -> None:` with `class Usage(StateMachine)`.
+- Parent: REQ-RDR-006
+- Priority: Must
+- Verification method: Test
+- Acceptance criterion: the scenario of the check passes with the stated values
+- Verified by: TC-SRD-134
+- Status: Approved
+- History: A-66 proposed 2026-12-22; Approved confirmed in Emacs on 2026-12-22; 2026-12-23 changed by amendment A-67 (signed by maldun)
+
+### REQ-SRD-131 – Read bind
+- Level: low   Subject: StructureReader
+- Group: Connection reading
+- Text: The StructureReader shall read a bind statement as a binding with its two resolved ends and its line.
+- Rationale: An end is a member name with a feature name, or an own port.
+- Parent: REQ-SYN-065
+- Priority: Must
+- Verification method: Test
+- Acceptance criterion: the scenario of the check passes with the stated values
+- Verified by: TC-CON-011
+- Status: Approved
+- History: draft of 2026-12-25, Plan of G-CONNECT.VALUE; Approved in batch in Emacs on 2026-12-25
+
+### REQ-SRD-132 – Read a bound value
+- Level: low   Subject: StructureReader
+- Group: Connection reading
+- Text: The StructureReader shall read an attribute value that names a value of a part member as the bound end of that attribute.
+- Rationale: Literal defaults stay as they are.
+- Parent: REQ-SYN-066
+- Priority: Must
+- Verification method: Test
+- Acceptance criterion: the scenario of the check passes with the stated values
+- Verified by: TC-CON-012
+- Status: Approved
+- History: draft of 2026-12-25, Plan of G-CONNECT.VALUE; Approved in batch in Emacs on 2026-12-25
+
+### REQ-SRD-133 – Resolve ends
+- Level: low   Subject: StructureReader
+- Group: Connection reading
+- Text: The StructureReader shall resolve an end against the members declared before it in the same part class and give the member name; the feature named after the dot may be inherited or imported; of several inherited members with that name it is the one Python finds.
+- Rationale: One rule for bind, declared values and connect. An inherited part member is no end, because Python's class body cannot see its name. Inherited features follow the rules of the general types.
+- Parent: REQ-SYN-067
+- Priority: Must
+- Verification method: Test
+- Acceptance criterion: the scenario of the check passes with the stated values
+- Verified by: TC-CON-003, TC-CON-030
+- Binding: fixed
+- Status: Approved
+- History: draft of 2026-12-25, Plan of G-CONNECT.VALUE; Approved in batch in Emacs on 2026-12-25; text changed by A-83; text changed by A-87
+
+### REQ-SRD-134 – Bind of an end with itself
+- Level: low   Subject: StructureReader
+- Group: Connection reading
+- Text: If both ends of a bind are the same, then the StructureReader shall read the binding and report a warning naming it and its line.
+- Rationale: As for connect (REQ-SRD-025).
+- Parent: REQ-SYN-065
+- Priority: Must
+- Verification method: Test
+- Acceptance criterion: the scenario of the check passes with the stated values
+- Verified by: TC-CON-024
+- Binding: fixed
+- Status: Approved
+- History: draft of 2026-12-25, Plan of G-CONNECT.VALUE; Approved in batch in Emacs on 2026-12-25
+
+### REQ-SRD-128 – Unsafe function
+- Level: low   Subject: StructureReader
+- Group: Demand structure
+- Text: The StructureReader shall leave out a function decorated with `unsafe` that takes no part and no state machine, with a warning naming the function and its line as unsafe.
+- Rationale: SYN-062 as amended by A-72. Also `snakeoil.unsafe`. The message says that unsafe code is still in the model.
+- Parent: REQ-RDR-018
+- Priority: Must
+- Verification method: Test
+- Acceptance criterion: the scenario of the check passes with the stated values
+- Status: Approved
+- History: 2026-12-23 drafted by the agent in Plan of G-BEHAVIOR.DEMAND; approved by maldun in chat on 2026-12-23 (`review-log.md`), status set with A-75
+
+### REQ-SRD-129 – Function without a mark
+- Level: low   Subject: StructureReader
+- Group: Demand structure
+- Text: If a top-level function that takes no part and no state machine has neither a `requirement` nor an `unsafe` decorator, then the StructureReader shall report a warning naming the function and its line.
+- Rationale: DGN-020. The message says that the function is left out. Also `async def`, and other decorators do not count as a mark.
+- Parent: REQ-RDR-018
+- Priority: Must
+- Verification method: Test
+- Acceptance criterion: the scenario of the check passes with the stated values
+- Status: Approved
+- History: 2026-12-23 drafted by the agent in Plan of G-BEHAVIOR.DEMAND; approved by maldun in chat on 2026-12-23 (`review-log.md`), status set with A-75
+
+### REQ-SRD-130 – Version class left to the requirement reader
+- Level: low   Subject: StructureReader
+- Group: Demand structure
+- Text: The StructureReader shall leave a class derived from a requirement class to the RequirementReader without reporting a problem.
+- Rationale: Today `class Short(Long)` is an unsupported base class. Also without a decorator: the requirement reader reports that (REQ-RQR-051).
+- Parent: REQ-RDR-017
+- Priority: Must
+- Verification method: Test
+- Acceptance criterion: the scenario of the check passes with the stated values
+- Status: Approved
+- History: 2026-12-23 drafted by the agent in Plan of G-BEHAVIOR.DEMAND; approved by maldun in chat on 2026-12-23 (`review-log.md`), status set with A-75
+
+### REQ-SRD-135 – Read a relation
+- Level: low   Subject: StructureReader
+- Group: Relation reading
+- Text: The StructureReader shall read an asserted relation as a member of the part with its optional name, its formula and its line, in the order of the source.
+- Rationale: IF-002 v12.
+- Parent: REQ-SYN-076
+- Priority: Must
+- Verification method: Test
+- Acceptance criterion: the scenario of the check passes with the stated values
+- Verified by: TC-CON-031
+- Binding: fixed
+- Status: Approved
+- History: new by A-88, 2026-12-27; Approved in batch in Emacs on 2026-12-27
+
+### REQ-SRD-136 – Read a formula
+- Level: low   Subject: StructureReader
+- Group: Relation reading
+- Text: The StructureReader shall read the value `Expression(...)` of an attribute as the formula of that attribute.
+- Rationale: IF-002 v12.
+- Parent: REQ-SYN-078
+- Priority: Must
+- Verification method: Test
+- Acceptance criterion: the scenario of the check passes with the stated values
+- Verified by: TC-CON-031
+- Binding: fixed
+- Status: Approved
+- History: new by A-88, 2026-12-27; Approved in batch in Emacs on 2026-12-27
+
+### REQ-SRD-137 – Members in a formula
+- Level: low   Subject: StructureReader
+- Group: Relation reading
+- Text: The StructureReader shall resolve each path in a formula from the part itself through the members that a part has or inherits, the member being the one that Python finds.
+- Rationale: The rule of A-87.
+- Parent: REQ-SYN-076
+- Priority: Must
+- Verification method: Test
+- Acceptance criterion: the scenario of the check passes with the stated values
+- Verified by: TC-CON-032
+- Binding: fixed
+- Status: Approved
+- History: new by A-88, 2026-12-27; Approved in batch in Emacs on 2026-12-27
+
 ## Assumptions
 
 none
@@ -1447,3 +1595,7 @@ none
 | REQ-SRD-110 | low | REQ-RDR-006 | StructureReader | – | – | TC-SRD-115 | Draft |
 | REQ-SRD-111 | low | REQ-RDR-006 | StructureReader | – | – | TC-SRD-116 | Draft |
 | REQ-SRD-126 | low | REQ-RDR-016 | StructureReader | – | – | TC-SRD-133 | Draft |
+| REQ-SRD-127 | low | REQ-RDR-006 | StructureReader | – | – | TC-SRD-134 | Draft |
+| REQ-SRD-128 | low | REQ-RDR-018 | StructureReader | – | – | – | Approved |
+| REQ-SRD-129 | low | REQ-RDR-018 | StructureReader | – | – | – | Approved |
+| REQ-SRD-130 | low | REQ-RDR-017 | StructureReader | – | – | – | Approved |

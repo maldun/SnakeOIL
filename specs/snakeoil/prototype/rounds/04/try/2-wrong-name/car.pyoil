@@ -1,0 +1,11 @@
+# SPDX-License-Identifier: MPL-2.0
+"""A car."""
+
+from engine import Motor
+from snakeoil import Part
+
+
+class Car(Part):
+    """A car."""
+
+    motor: Motor

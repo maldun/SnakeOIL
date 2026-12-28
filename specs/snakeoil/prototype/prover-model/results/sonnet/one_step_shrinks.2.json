@@ -1,0 +1,12 @@
+{
+ "task": "one_step_shrinks",
+ "seed": 2,
+ "log": [
+  {
+   "round": 1,
+   "verdict": "PROVED",
+   "seconds": 9,
+   "info": "1387 tokens, ['claude-sonnet-5-6']"
+  }
+ ]
+}

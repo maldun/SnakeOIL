@@ -1,0 +1,101 @@
+diff --git a/src/snakeoil/reader/structure.py b/src/snakeoil/reader/structure.py
+index 3518299..c03e966 100644
+--- a/src/snakeoil/reader/structure.py
++++ b/src/snakeoil/reader/structure.py
+@@ -6,6 +6,7 @@ A model is read from its syntax tree only, never executed (REQ-SRD-001).
+ 
+ import ast
+ import math
++import re
+ from collections.abc import Callable, Generator
+ from contextlib import contextmanager
+ from dataclasses import dataclass
+@@ -118,6 +119,7 @@ class _Reader:
+         self.known: set[str] = set(SCALARS)
+         self.port_defs: set[str] = set()
+         self.part_names: set[str] = set()
++        self.run_subjects: set[str] = set()  # what an example run can take
+         self.actions = ActionReader(self, set())
+         self.usage_statements: list[ast.Assign] = []
+         self.marks: list[_Mark] = []
+@@ -135,7 +137,7 @@ class _Reader:
+         """Type parameters of a class or of a method of a class are never read: an error.
+ 
+         Functions outside a class are not part of the model, nor is anything inside a
+-        function (REQ-SRD-027).
++        function (REQ-SRD-027, REQ-SRD-127).
+         """
+         functions = (ast.FunctionDef, ast.AsyncFunctionDef)
+         pending: list[ast.AST] = [tree]
+@@ -168,6 +170,8 @@ class _Reader:
+         part_names = _part_names([c for c in classes if not _is_context(c)])
+         self.actions.part_names = part_names
+         self.part_names = part_names
++        machine_names = {c.name for c in classes if has_machine_base(c)}
++        self.run_subjects = _part_names(classes) | machine_names
+         self.derivations = DerivationReader(
+             self, part_names, {c.name for c in classes}, set(self.packages.alias_lines)
+         )
+@@ -313,13 +317,11 @@ class _Reader:
+         if isinstance(statement, ast.Import | ast.ImportFrom):
+             self.check_import(statement)
+             return
+-        if isinstance(
+-            statement,
+-            ast.ClassDef
+-            | ast.FunctionDef
+-            | ast.AsyncFunctionDef,  # helpers may hold requirement classes (TC-RQR-022)
+-        ) or _is_docstring(statement):  # late strings: see late_strings
++        if isinstance(statement, ast.FunctionDef | ast.AsyncFunctionDef):
++            self.check_function(statement)
+             return
++        if isinstance(statement, ast.ClassDef) or _is_docstring(statement):
++            return  # late strings: see late_strings
+         if isinstance(statement, ast.Assign) and _connect_call(statement.value):
+             target = statement.targets[0]
+             name = target.id if isinstance(target, ast.Name) else "connect"
+@@ -329,6 +331,19 @@ class _Reader:
+         message = "this statement is not part of the model and is ignored"
+         self.problem(statement, source_name(statement), message, "warning")
+ 
++    def check_function(self, function: ast.FunctionDef | ast.AsyncFunctionDef) -> None:
++        """An example run is an error (REQ-SRD-127); a helper stays silent.
++
++        A helper may hold a requirement class, which its reader reports (TC-RQR-022).
++        """
++        taken = [n for n in _parameter_types(function) if n in self.run_subjects]
++        if taken:
++            message = (
++                f"'{function.name}' takes '{taken[0]}' of the model: "
++                "example runs are not supported yet"
++            )
++            self.problem(function, function.name, message)
++
+     def check_import(self, statement: ast.Import | ast.ImportFrom) -> None:
+         """Imports of other modules are not part of the model (REQ-SRD-093)."""
+         if isinstance(statement, ast.ImportFrom):
+@@ -1128,6 +1143,24 @@ class _Pending:
+     mark: _Mark
+ 
+ 
++def _names_in(annotation: ast.expr) -> list[str]:
++    """The names in a type, also in one written as a text."""
++    names: list[str] = []
++    for part in ast.walk(annotation):
++        if isinstance(part, ast.Name):
++            names.append(part.id)
++        elif isinstance(part, ast.Constant) and isinstance(part.value, str):
++            names.extend(re.findall(r"\w+", part.value))
++    return names
++
++
++def _parameter_types(function: ast.FunctionDef | ast.AsyncFunctionDef) -> list[str]:
++    """The names in the types of the parameters, of every kind of parameter."""
++    parameters = [n for n in ast.walk(function.args) if isinstance(n, ast.arg)]
++    types = [p.annotation for p in parameters if p.annotation is not None]
++    return [name for annotation in types for name in _names_in(annotation)]
++
++
+ def _part_names(classes: list[ast.ClassDef]) -> set[str]:
+     """Classes derived from Part, or only from such classes, at any depth."""
+     bases = {

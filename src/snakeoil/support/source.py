@@ -6,7 +6,7 @@ import inspect
 import os
 from pathlib import Path
 
-from snakeoil.support.constants import CLASS_MARKS, ELLIPSIS, LIMIT
+from snakeoil.support.constants import CLASS_MARKS, ELLIPSIS, LIMIT, PURE
 
 
 def module_name(file: str) -> str:
@@ -14,7 +14,7 @@ def module_name(file: str) -> str:
 
     A name that is not UTF-8 stays as the locale decoded it.
     """
-    stem = Path(file).stem
+    stem = Path(file).stem.removesuffix(PURE)
     try:
         return os.fsencode(stem).decode("utf-8")
     except UnicodeError:
@@ -75,3 +75,31 @@ def doc_lines(text: str | None) -> list[str]:
 def has_machine_base(node: ast.ClassDef) -> bool:
     """True for a class that derives from `StateMachine`."""
     return any(isinstance(b, ast.Name) and b.id == "StateMachine" for b in node.bases)
+
+
+def is_requirement_decorator(node: ast.expr) -> bool:
+    """A decorator written as `requirement`, in any form."""
+    target = node.func if isinstance(node, ast.Call) else node
+    name = target.id if isinstance(target, ast.Name) else getattr(target, "attr", "")
+    return name == "requirement"
+
+
+def requirement_classes(classes: list[ast.ClassDef]) -> set[str]:
+    """Classes that are requirements, and the classes derived from them.
+
+    A class derived from a base written below it counts too, so that it is reported.
+    """
+    names = {
+        node.name
+        for node in classes
+        if any(is_requirement_decorator(d) for d in node.decorator_list)
+    }
+    known = -1
+    while known != len(names):
+        known = len(names)
+        names |= {
+            node.name
+            for node in classes
+            if any(isinstance(b, ast.Name) and b.id in names for b in node.bases)
+        }
+    return names

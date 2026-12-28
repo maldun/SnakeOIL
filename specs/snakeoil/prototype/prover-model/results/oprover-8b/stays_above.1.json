@@ -1,0 +1,24 @@
+{
+ "task": "stays_above",
+ "seed": 1,
+ "log": [
+  {
+   "round": 1,
+   "verdict": "does not compile: Type mismatch: After simplification, term\n  h\u2082\n has type\n  @LT.lt \u211a Rat.instLT 0 self.first_guess\nbut is expected to have type\n  @LT.lt \u211a Rat.instLT 0 (seq self.next_guess self.first_guess 0)\n  at the line: simpa using h\u2082\nUnknown identifier `Function.funext_iff`\n  at the line: <;> simp_all [Function.funext_iff]\nlinarith failed to find a contradiction\nself : NewtonRoot\nh\u2080 : self.assumptions\nn\u271d : \u2115\nhn : n\u271d \u2264 self.max_steps\nn : \u2115\nih :\n  seq self.next_guess self.first_guess n > 0 \u2227\n    seq self.next_guess self.first_guess n * seq self.next_guess self.first_guess n \u2265 self.a\nh\u2082 :\n  seq self.next_guess self.first_guess (n + 1) =\n    (seq self.next_guess self.first_guess n + self.a / seq self.next_guess self.first_guess n) / 2\nh\u2083 : seq self.next_guess self.first_guess n > 0\nh\u2084 : seq self.next_guess self.first_guess n * seq self.next_guess self.first_guess n \u2265 self.a\nh\u2085 : self.a > 0\nh\u2087 : seq self.next_guess s\n  at the line: <;> linarith\nUnknown identifier `le_div_iff`\n  at the line: rw [le_div_iff (by positivity)]",
+   "seconds": 107,
+   "info": "5659 tokens at 54/s, ended by stop, its format"
+  },
+  {
+   "round": 2,
+   "verdict": "does not compile: type expected, got\n  (self.next_guess : \u211a \u2192 \u211a)\n  at the line: have h\u2087 : (next_guess self : \u211a \u2192 \u211a) := fun x : \u211a => ((x + ((self.a : \u211a) / x)) / 2 : \u211a)\nNo goals to be solved\n  at the line: have h\u2088 : (Iteration.seq (next_guess self) (self.first_guess) (n + 1) : \u211a) = ((Iteration.seq (next_guess self) (self.first_guess) n + (self.a / (Iteration.seq (next_guess self) (self.first_guess) n))) / 2 : \u211a) := by\nUnknown identifier `le_div_iff`\n  at the line: rw [le_div_iff (by positivity)]\nlinarith failed to find a contradiction\ncase h1\nself : NewtonRoot\nh\u2080 : self.assumptions\nn\u271d\u00b9 : \u2115\nhn : n\u271d\u00b9 \u2264 self.max_steps\nn\u271d : \u2115\nh\u2082 : self.a > 0\nh\u2083 : self.first_guess > 0\nh\u2084 : self.first_guess * self.first_guess \u2265 self.a\nn : \u2115\nih :\n  seq self.next_guess self.first_guess n > 0 \u2227\n    seq self.next_guess self.first_guess n * seq self.next_guess self.first_guess n \u2265 self.a\nh\u2086 :\n  seq self.next_guess self.first_guess (n + 1) =\n    (seq self.next_guess self.first_guess n + self.a / seq self.next_guess self.first_guess n) / 2\nh\u2087 : seq self.next_guess self.first_guess n > 0\nh\u2088 : seq self.next_guess se\n  at the line: <;> linarith\nType mismatch: After simplification, term\n  h\u2081\u2084\n has type\n  self.a \u2264\n    (seq self.next_guess self.first_guess n + self.a / seq self.next_guess self.first_guess n / 2) *\n      (seq self.next_guess self.first_guess n + self.a / seq self.next_guess self.first_guess n / 2)\nbut is expected to have type\n  self.a \u2264\n    (seq self.next_guess self.first_guess n + self.a / seq self.next_guess self.first_guess n) / 2 *\n      ((seq self.next_guess self.first_guess n + self.a / seq self.next_guess self.first_guess n) / 2)\n  at the line: simpa using h\u2081\u2084",
+   "seconds": 188,
+   "info": "9336 tokens at 51/s, ended by stop, its format"
+  },
+  {
+   "round": 3,
+   "verdict": "does not compile: unexpected token ':='; expected ')', ',' or ':'\n  at the line: have h\u2081 : \u2200 (n : \u2115), (Iteration.seq (fun x : \u211a => ((x + ((self.a : \u211a) / x)) / 2 : \u211a)) (self.first_guess) n > 0) \u2227 ((Iteration.seq (fun x : \u211a => ((x + ((self.a : \u211a) / x)) / 2 : \u211a)) (self.first_guess) n * ((Iteration.seq (fun x : \u211a => ((x + ((self.a : \u211a) / x)) / 2 : \u211a)) (self.first_guess) n)) \u2265 (self.a : \u211a)) := by\nunsolved goals\ncase h\u2081\nself : NewtonRoot\nh\u2080 : self.assumptions\nn : \u2115\nhn : n \u2264 self.max_steps\n\u22a2 \u2200 (n : \u2115),\n    seq (fun x => (x + self.a / x) / 2) self.first_guess n > 0 \u2227\n      seq (fun x => (x + self.a / x) / 2) self.first_guess n * seq (fun x => (x + self.a / x) / 2) self.first_guess n \u2265\n        self.a\n\nself : NewtonRoot\nh\u2080 : self.assumptions\nn : \u2115\nhn : n \u2264 self.max_steps\nh\u2081 :\n  \u2200 (n : \u2115),\n    seq (fun x => (x + self.a / x) / 2) self.first_guess n > 0 \u2227\n      seq (fun x => (x + self.a / x) / 2) self.first_guess n * seq (fun x => (x + self.a / x) / 2) self.first_guess n \u2265\n        self.a\n\u22a2 let\n  at the line: theorem stays_above : \u2200 self : NewtonRoot, assumptions self \u2192 \u2200 n : Nat, n \u2264 self.max_steps \u2192 let x := Iteration.seq (fun x : \u211a => ((x + ((self.a : \u211a) / x)) / 2 : \u211a)) (self.first_guess) n; ((x > 0) \u2227 ((x * x) \u2265 (self.a : \u211a))) := by",
+   "seconds": 235,
+   "info": "10666 tokens at 50/s, ended by stop, its format"
+  }
+ ]
+}

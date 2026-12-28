@@ -1,0 +1,16 @@
+def next_guess(a: float, x: float) -> float:
+    return (x + a / x) / 2
+
+@so.theorem
+def error_shrinks(a: float, x: float) -> bool:
+    y = next_guess(a, x)
+    if a > 0 and x > 0 and x * x >= a:
+        assert y * y - a <= (x * x - a) / 4
+    return True
+
+@so.theorem
+def stays_above(a: float, x: float) -> bool:
+    y = next_guess(a, x)
+    if a > 0 and x > 0:
+        assert y > 0 and y * y >= a
+    return True
