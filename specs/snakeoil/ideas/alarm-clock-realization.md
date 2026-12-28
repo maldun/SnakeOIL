@@ -24,3 +24,5 @@ Realized (translates today): `so.Part`, `so.attribute[float]` with default value
 Consequence for the goals: until EFFECT and EVENT are built, nothing of the machine in the file translates, and one error per run hides the rest. Gap 10 and the rules of group B depend on EVENT; REPLAY (Agreed) is the only goal of this list that is further than Proposed besides G-CHECK, and it needs the steps of EVENT to check a run against.
 
 Open for maldun: the goal that owns the duration type (row 2) and the `assert` in a step (row 6) is not written in any goal record.
+
+Update 2026-12-28 (Explore of G-BEHAVIOR.EFFECT): row 6 is owned by EFFECT now. An `assert` at the start of a step is a precondition, decisions E-7 to E-9 in `goals/G-BEHAVIOR.EFFECT/goal.md`. Row 2 is still open.

@@ -1,5 +1,39 @@
 # Handover: SnakeOIL
 
+## Start here for G-BEHAVIOR.EFFECT (2026-12-28): Explore interview done, the goal waits for maldun's agreement
+
+**Where.** Worktree `.claude/worktrees/behavior-effect`, branch `goal/behavior.effect`, from `goal/redefine` at `fd850b6`, never pushed. Start the session inside the worktree. EFFECT merges only after G-REDEFINE: it changes the `default =` of T-88 into `default :=`. The handover of G-REDEFINE below is about the other branch; its Verify report lands on `goal/redefine`.
+
+**State.**
+- Explore (Opus): the interview with maldun is done, in six topics; 22 decisions and 6 open points are in `goals/G-BEHAVIOR.EFFECT/goal.md`, section "Explore". The most important ones:
+  - a step is a method of the part, or a function in the machine with `self` (the machine) or `@staticmethod`;
+  - every literal value is written `default :=`;
+  - an `assert` at the start of a step is a precondition that the caller must keep, not a guard;
+  - a step may call another `@effect` step, but not in a circle;
+  - an `Enum` is written `enum def ... :> String` with its values;
+  - the translator checks the kind of every assigned value itself;
+  - a step may contain only the forms on a fixed list, and anything else is an error.
+- Principle of maldun (E-18): a kind of data with a counterpart in SysML v2 belongs to the core; any other kind goes to the overlay, which turns it into such forms. Drafted into FR-2 by `tls-addendum-effect.md` (Draft), with R-22, OQ-22 and OQ-23.
+- OC-4 (fixed choice with values, calculated value as a formula) was added by the agent; it is agreed together with the goal.
+- No code, no protected file changed.
+
+**Next, in this order.**
+1. maldun: agree the goal (`M-x requirement-agree-goal` on the heading of `goals/G-BEHAVIOR.EFFECT/goal.md`; also the row in the table "Agreement" of `goals/G-BEHAVIOR/goal.md`) and sign `tls-addendum-effect.md` (`M-x requirement-sign`). Then the agent merges the addendum into `top-level-spec.md`.
+2. maldun: authorize prototype round 09 (EO-1) in `prototype/rounds/09/run.md`. A Sonnet session tries with the pilot:
+   - `default :=` together with `attribute :>> x = 100;` in a subclass;
+   - `enum def Status :> String { enum OPEN = "active"; }`;
+   - the SysML form of a call between steps;
+   - a step in the `state def` that changes a value of the machine.
+   It extends `prototype/effect/` and stays throwaway. A refusal by the pilot comes back to maldun, before Plan.
+3. Plan of EFFECT (Sonnet, skill plan-phase). Look first:
+   - EO-5: what the translator does today with an unmarked function in a part.
+   - The approved expected files (`tests/helpers/golden`, protected): E-4 changes every literal value once more, through staging.
+
+**Careful.**
+- Several sessions are active (`goal/redefine` Verify, `goal/import.pair`); look for free numbers again before Plan.
+- `self` in a step of the machine is new: D-10 (`docs/deviations.md`) becomes a choice for steps. Guards and entry actions stay as they are (OQ-23).
+- Out of scope, owned by other goals: `@on`, `@after` and time (EVENT, also EO-2 and gap 5), lists (LIST), unsafe promises (UNSAFE), example runs (REPLAY).
+
 ## Start here for G-REDEFINE (2026-12-28): not verified yet; F-7 and F-8 are built (T-93), the third Verify is next
 
 **Where.** Worktree `.claude/worktrees/redefine`, branch `goal/redefine`, never pushed. Start the session inside the worktree. No `.venv` and no `third_party` here: link them from the main checkout for the stages (`ln -s ../../../.venv .venv; ln -s ../../../third_party third_party`) and remove the links afterwards.
