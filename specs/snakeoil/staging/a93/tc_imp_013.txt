@@ -1,0 +1,32 @@
+@pytest.mark.req("REQ-IMP-013")
+@pytest.mark.parametrize(
+    ("requirement_id", "name"),
+    [("R-1", "engine"), ("engine", "strong")],
+    ids=["name", "id"],
+)
+def test_tc_imp_013_a_requirement_named_like_a_module(
+    tmp_path: Path, requirement_id: str, name: str
+) -> None:
+    """TC-IMP-013: a requirement and its id may not have the name of a module.
+
+    Example: `@requirement(id="engine")` beside `from engine import Engine`.
+    """
+    # Given a car with an imported engine and a requirement, which translates
+    source = (
+        "from engine import Engine\nfrom snakeoil import Part, requirement\n\n\n"
+        "class Car(Part):\n    motor: Engine\n\n\n"
+        '@requirement(id="{}")\ndef {}(c: Car) -> bool:\n'
+        "    return c.motor.power > 1.0\n"
+    )
+    engine = "from snakeoil import Part, attribute\n\n\n"
+    engine += "class Engine(Part):\n    power: attribute[float]\n"
+    good = source.format("R-1", "strong")
+    translated(tmp_path / "good", {"engine": engine, "car": good})
+
+    # When the requirement has the name of the module as name or as id
+    bad = source.format(requirement_id, name)
+    result = translate_set(tmp_path / "bad", {"engine": engine, "car": bad})
+
+    # Then the error is at the requirement and names it
+    message = only_error(result, "car", line_of(bad, f"def {name}"))
+    assert "'engine'" in message
