@@ -23,7 +23,7 @@ Needs `ruff` and `mypy`, in the repository's `.venv` or on the path.
 | `C-c C-a`, `C-c C-k` | accept or reject a suggestion |
 | `C-c C-d` | draw the part at point with its inner parts, ports and connections (`snakeoil-draw`) |
 
-Snippets (key then `TAB`): `Pre impso Part apart attri attrdef pdef Port Con Act Flow smach State Trans Req reqdef`. A key that is a word, or the start of one, begins with a capital, so that TAB after an ordinary word does not expand it.
+Snippets (key then `TAB`): `Pre impso Part apart attri attrdef pdef Port Con Act Flow smach State Entry Exit Trans Trig Req reqdef`. The snippet keys are also offered first among the completions, so that a popup such as Corfu shows them. A key that is a word, or the start of one, begins with a capital, so that TAB after an ordinary word does not expand it.
 Tests: the command at the top of `tools/emacs/snakeoil-mode-tests.el`.
 
 ## Requirements

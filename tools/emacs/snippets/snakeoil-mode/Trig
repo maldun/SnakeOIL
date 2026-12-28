@@ -1,0 +1,9 @@
+# -*- mode: snippet -*-
+# name: transition with a trigger
+# key: Trig
+# expand-env: ((yas-indent-line 'fixed) (yas-wrap-around-region 'nil))
+# --
+@transition(${1:Running}, ${2:Idle}, trigger=lambda ${3:e}: ${4:not $3.running})
+@staticmethod
+def ${5:stop}(${6:e}: ${7:Engine}) -> bool:
+    return ${8:$6.running}$0

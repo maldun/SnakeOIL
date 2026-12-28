@@ -1,0 +1,9 @@
+# -*- mode: snippet -*-
+# name: exit action of a state
+# key: Exit
+# expand-env: ((yas-indent-line 'fixed) (yas-wrap-around-region 'nil))
+# --
+@on_exit
+@staticmethod
+def ${1:leave}(${2:e}: ${3:Engine}) -> None:
+    ${4:$2.running = False}$0
