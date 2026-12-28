@@ -248,6 +248,28 @@ def quiet(c: Clock) -> bool:
      (insert "\n    " word)
      (should-not (yas-expand)))))
 
+(ert-deftest snakeoil-snippets-are-offered-by-completion ()
+  (skip-unless (require 'yasnippet nil t))
+  (snakeoil-tests-in-empty-model
+   ;; First, so that a popup such as Corfu shows the snippet and not a name that only
+   ;; contains its letters, such as ChildProcessError for Pre.
+   (should (eq (car completion-at-point-functions) #'snakeoil-snippet-completion-at-point))
+   (insert "Pre")
+   (let ((found (snakeoil-snippet-completion-at-point)))
+     (should (equal (all-completions "Pre" (nth 2 found)) '("Pre")))
+     (should (string-search "preamble"
+                            (funcall (plist-get (nthcdr 3 found) :annotation-function) "Pre"))))
+   ;; TAB, or choosing it in the popup, expands it.
+   (completion-at-point)
+   (yas-exit-all-snippets)
+   (should (string-search "from snakeoil import" (buffer-string)))
+   (should-not (string-search "Pre\n" (buffer-string)))
+   ;; Anything else is left to the other completions.
+   (dolist (word '("Pa" "Prefix" "Partial" "re" "part"))
+     (goto-char (point-max))
+     (insert "\n" word)
+     (should-not (snakeoil-snippet-completion-at-point)))))
+
 (ert-deftest snakeoil-next-id-follows-the-ids-of-the-folder ()
   (snakeoil-tests-in-empty-model
    (should (equal (snakeoil-next-id) "REQ-001"))

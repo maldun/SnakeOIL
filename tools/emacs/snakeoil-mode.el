@@ -19,6 +19,7 @@
 ;;; Code:
 
 (require 'python)
+(require 'seq)
 (require 'compile)
 (require 'easymenu)
 
@@ -103,10 +104,46 @@ The prefix is that of the last ID found, \"REQ-001\" if there is none."
     (add-to-list 'yas-snippet-dirs snippets t)
     (yas-load-directory snippets)))
 
+(declare-function yas--get-snippet-tables "yasnippet")
+(declare-function yas--table-name "yasnippet")
+(declare-function yas--fetch "yasnippet")
+(declare-function yas-expand-snippet "yasnippet")
+
+(defun snakeoil-mode--snippet (key)
+  "The snippet with KEY of this mode or a mode derived from it.
+Returns (NAME . SNIPPET), or nil."
+  (seq-some (lambda (table)
+              (and (provided-mode-derived-p (intern (yas--table-name table)) 'snakeoil-mode)
+                   (car (yas--fetch table key))))
+            (yas--get-snippet-tables)))
+
+(defun snakeoil-snippet-completion-at-point ()
+  "Offer the snippet whose key is the word before point, for completion.
+It comes before the other completions, so that a popup such as Corfu
+shows the snippet and not a name that merely contains the letters of the
+key; choosing it, or TAB, expands it.  Any other word is left to the
+other completions."
+  (when (bound-and-true-p yas-minor-mode)
+    (let* ((end (point))
+           (start (save-excursion (skip-syntax-backward "w_") (point)))
+           (key (buffer-substring-no-properties start end))
+           (found (and (< start end) (snakeoil-mode--snippet key))))
+      (when found
+        (list start end (list key)
+              :exclusive 'no
+              :annotation-function (lambda (_) (concat "  snippet: " (car found)))
+              :company-kind (lambda (_) 'snippet)
+              :exit-function
+              (lambda (_ status)
+                (when (memq status '(finished exact sole))
+                  (yas-expand-snippet (cdr found) start (+ start (length key))))))))))
+
 (defun snakeoil-mode--snippets ()
-  "Switch on the snippets, if YASnippet is installed."
+  "Switch on the snippets, if YASnippet is installed, and offer them to complete."
   (when (require 'yasnippet nil t)
-    (yas-minor-mode 1)))
+    (yas-minor-mode 1)
+    ;; Before the completions of a language server, which Eglot adds later at depth 0.
+    (add-hook 'completion-at-point-functions #'snakeoil-snippet-completion-at-point -50 t)))
 
 ;;;###autoload
 (define-derived-mode snakeoil-mode python-mode "SnakeOIL"
