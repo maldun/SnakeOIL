@@ -1604,13 +1604,13 @@ none
 ### REQ-SRD-138 – What is replaced
 - Level: low   Subject: StructureReader
 - Group: Replacement reading
-- Text: If a part class declares a member that replaces an inherited one, then the StructureReader shall record the general types from which it is replaced.
+- Text: If a part class declares a member that replaces an inherited one, then the StructureReader shall record the general types from which it is replaced. If a general type hands down the name no longer, because a class redefined the member under another name, then the StructureReader shall record the class that declares the member in its place.
 - Rationale: The writer needs the general types; `support/inheritance.py` knows them.
 - Parent: REQ-STR-048
 - Priority: Must
 - Verification method: Test
 - Acceptance criterion: the scenario of the check passes with the stated values
-- Verified by: TC-SRD-138
+- Verified by: TC-SRD-138, TC-SWR-092
 - Binding: fixed
 - Status: Approved
-- History: new by A-92, signed by maldun 2026-12-27; Approved in batch in Emacs on 2026-12-28
+- History: new by A-92, signed by maldun 2026-12-27; Approved in batch in Emacs on 2026-12-28; text changed by A-96, signed by maldun 2026-12-28

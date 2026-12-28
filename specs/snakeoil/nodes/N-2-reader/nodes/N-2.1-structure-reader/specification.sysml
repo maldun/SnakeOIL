@@ -2180,7 +2180,7 @@ package Spec_snakeoil_nodes_N_2_reader_nodes_N_2_1_structure_reader {
         //| | REQ-SRD-130 | low | REQ-RDR-017 | StructureReader | – | – | – | Approved |
         //|
         requirement def <'REQ-SRD-138'> ReqSrd138 {
-            doc /* If a part class declares a member that replaces an inherited one, then the StructureReader shall record the general types from which it is replaced. */
+            doc /* If a part class declares a member that replaces an inherited one, then the StructureReader shall record the general types from which it is replaced. If a general type hands down the name no longer, because a class redefined the member under another name, then the StructureReader shall record the class that declares the member in its place. */
             attribute '@Title' = "What is replaced";
             attribute 'Level' = "low";
             attribute 'Subject' = "StructureReader"; // joined
@@ -2191,13 +2191,14 @@ package Spec_snakeoil_nodes_N_2_reader_nodes_N_2_1_structure_reader {
             attribute 'Priority' = "Must";
             attribute 'Verification method' = "Test";
             attribute 'Acceptance criterion' = "the scenario of the check passes with the stated values";
-            attribute 'Verified by' = "TC-SRD-138";
+            attribute 'Verified by' = "TC-SRD-138, TC-SWR-092";
             attribute 'Binding' = "fixed";
             attribute 'Status' = "Approved";
-            attribute 'History' = "new by A-92, signed by maldun 2026-12-27; Approved in batch in Emacs on 2026-12-28";
+            attribute 'History' = "new by A-92, signed by maldun 2026-12-27; Approved in batch in Emacs on 2026-12-28; text changed by A-96, signed by maldun 2026-12-28";
             // blank-after: 0
         }
         dependency 'REQ-SRD-138:Parent:REQ-STR-048' from 'REQ-SRD-138' to 'REQ-STR-048';
         dependency 'REQ-SRD-138:Verified by:TC-SRD-138' from 'REQ-SRD-138' to 'TC-SRD-138';
+        dependency 'REQ-SRD-138:Verified by:TC-SWR-092' from 'REQ-SRD-138' to 'TC-SWR-092';
     }
 }

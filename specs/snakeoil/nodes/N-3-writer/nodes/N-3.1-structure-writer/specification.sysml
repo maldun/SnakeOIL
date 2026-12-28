@@ -678,7 +678,7 @@ package Spec_snakeoil_nodes_N_3_writer_nodes_N_3_1_structure_writer {
         dependency 'REQ-SWR-042:Parent:REQ-WRT-009' from 'REQ-SWR-042' to 'REQ-WRT-009';
         dependency 'REQ-SWR-042:Verified by:TC-SWR-046' from 'REQ-SWR-042' to 'TC-SWR-046';
         requirement def <'REQ-SWR-043'> ReqSwr043 {
-            doc /* The StructureWriter shall write the redefined member of a part usage as the keyword redefines and its name as written after the type, unless the usage replaces a member of its own name from several general types (REQ-SWR-072). */
+            doc /* The StructureWriter shall write the redefined member of a part usage as the keyword redefines and its name as written after the type, unless the usage replaces a member of its own name from several general types (REQ-SWR-072). If the class named in the mark hands down the name no longer, then the StructureWriter shall write the name with the class that declares it. */
             attribute '@Title' = "Redefines";
             attribute 'Level' = "low";
             attribute 'Subject' = "StructureWriter"; // joined
@@ -689,12 +689,13 @@ package Spec_snakeoil_nodes_N_3_writer_nodes_N_3_1_structure_writer {
             attribute 'Priority' = "Must";
             attribute 'Verification method' = "Test";
             attribute 'Acceptance criterion' = "the scenario of the check passes with the stated values";
-            attribute 'Verified by' = "TC-SWR-047";
+            attribute 'Verified by' = "TC-SWR-047, TC-SWR-092";
             attribute 'Status' = "Approved";
-            attribute 'History' = "slice 7 draft, 2026-11-29; Approved in batch in Emacs on 2026-12-20; A-57 and A-58 proposed 2026-12-21 (maldun signed A-57); text and rationale changed by A-95, signed by maldun 2026-12-28";
+            attribute 'History' = "slice 7 draft, 2026-11-29; Approved in batch in Emacs on 2026-12-20; A-57 and A-58 proposed 2026-12-21 (maldun signed A-57); text and rationale changed by A-95, signed by maldun 2026-12-28; text changed by A-96, signed by maldun 2026-12-28";
         }
         dependency 'REQ-SWR-043:Parent:REQ-WRT-009' from 'REQ-SWR-043' to 'REQ-WRT-009';
         dependency 'REQ-SWR-043:Verified by:TC-SWR-047' from 'REQ-SWR-043' to 'TC-SWR-047';
+        dependency 'REQ-SWR-043:Verified by:TC-SWR-092' from 'REQ-SWR-043' to 'TC-SWR-092';
         requirement def <'REQ-SWR-044'> ReqSwr044 {
             doc /* The StructureWriter shall write the imports of the model after the standard import, in source order, as `private import <Package>::<Name>;`. */
             attribute '@Title' = "Imports";
@@ -1266,7 +1267,7 @@ package Spec_snakeoil_nodes_N_3_writer_nodes_N_3_1_structure_writer {
         //| | REQ-SWR-040 | low | REQ-WRT-009 | StructureWriter | – | – | TC-SWR-044 | Draft |
         //| | REQ-SWR-041 | low | REQ-WRT-009 | StructureWriter | – | – | TC-SWR-045 | Draft |
         //| | REQ-SWR-042 | low | REQ-WRT-009 | StructureWriter | – | – | TC-SWR-046 | Draft |
-        //| | REQ-SWR-043 | low | REQ-WRT-009 | StructureWriter | – | – | TC-SWR-047 | Draft |
+        //| | REQ-SWR-043 | low | REQ-WRT-009 | StructureWriter | – | – | TC-SWR-047, TC-SWR-092 | Draft |
         //| | REQ-SWR-044 | low | REQ-WRT-010 | StructureWriter | – | – | TC-SWR-048 | Draft |
         //| | REQ-SWR-045 | low | REQ-WRT-010 | StructureWriter | – | – | TC-SWR-049 | Draft |
         //| | REQ-SWR-046 | low | REQ-WRT-010 | StructureWriter | – | – | TC-SWR-050 | Draft |
@@ -1311,24 +1312,25 @@ package Spec_snakeoil_nodes_N_3_writer_nodes_N_3_1_structure_writer {
         dependency 'IF-008:Parent:REQ-WRT-001' from 'IF-008' to 'REQ-WRT-001';
         dependency 'IF-008:Verified by:TC-IFC-008' from 'IF-008' to 'TC-IFC-008';
         requirement def <'REQ-SWR-072'> ReqSwr072 {
-            doc /* The StructureWriter shall write a member with one replaced type as `:>> name`, and with several as `:>> A::name, B::name`. */
+            doc /* The StructureWriter shall write a member with one replaced type as `:>> name`, with several as `:>> A::name, B::name`, and with a replaced type that is no direct general type as `:>> G::name`, with the package in front if G is defined in another file. */
             attribute '@Title' = "Write a redefinition";
             attribute 'Level' = "low";
             attribute 'Subject' = "StructureWriter"; // joined
             attribute 'Group' = "Redefinition writing";
             attribute 'Text' = "@doc";
-            attribute 'Rationale' = "Both forms are accepted by the pilot (tried 2026-12-27).";
+            attribute 'Rationale' = "All forms are accepted by the pilot (tried 2026-12-27 and 2026-12-28). `:>> name` alone is rejected where a class in between redefined the member under another name. Example: `part :>> cars::G::e : F;`.";
             attribute 'Parent' = "REQ-STR-048";
             attribute 'Priority' = "Must";
             attribute 'Verification method' = "Test";
             attribute 'Acceptance criterion' = "the scenario of the check passes with the stated values";
-            attribute 'Verified by' = "TC-SWR-091";
+            attribute 'Verified by' = "TC-SWR-091, TC-SWR-092";
             attribute 'Binding' = "fixed";
             attribute 'Status' = "Approved";
-            attribute 'History' = "new by A-92, signed by maldun 2026-12-27; Approved in batch in Emacs on 2026-12-28";
+            attribute 'History' = "new by A-92, signed by maldun 2026-12-27; Approved in batch in Emacs on 2026-12-28; text and rationale changed by A-96, signed by maldun 2026-12-28";
             // blank-after: 0
         }
         dependency 'REQ-SWR-072:Parent:REQ-STR-048' from 'REQ-SWR-072' to 'REQ-STR-048';
         dependency 'REQ-SWR-072:Verified by:TC-SWR-091' from 'REQ-SWR-072' to 'TC-SWR-091';
+        dependency 'REQ-SWR-072:Verified by:TC-SWR-092' from 'REQ-SWR-072' to 'TC-SWR-092';
     }
 }

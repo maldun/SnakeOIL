@@ -3556,10 +3556,10 @@
 - Priority: Must
 - Verification method: Test
 - Acceptance criterion: the scenario of the check passes with the stated values
-- Verified by: TC-STR-048
+- Verified by: TC-STR-048, TC-STR-051
 - Binding: fixed
 - Status: Approved
-- History: new by A-92, signed by maldun 2026-12-27; Approved in batch in Emacs on 2026-12-28
+- History: new by A-92, signed by maldun 2026-12-27; Approved in batch in Emacs on 2026-12-28; TC-STR-051 added by A-96, signed by maldun 2026-12-28
 
 ### REQ-STR-049 – Declared again over two general types
 - Level: top   Subject: SnakeOILSystem

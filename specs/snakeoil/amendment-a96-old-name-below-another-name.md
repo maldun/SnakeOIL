@@ -1,8 +1,8 @@
-# Amendment A-96: a name declared again below a class that renamed it (proposed)
+# Amendment A-96: a name declared again below a class that renamed it (approved)
 
 Sign with: M-x requirement-sign
 
-Status: proposed. From findings F-1 and F-2 of `verification-report-g-redefine.md`. Goal G-REDEFINE. Kind: tighten.
+Status: approved. From findings F-1 and F-2 of `verification-report-g-redefine.md`. Goal G-REDEFINE. Kind: tighten.
 
 ## Today
 ```python
@@ -58,5 +58,5 @@ None changes. In a copy of `65e5353` the translator was made to stop at a name d
 ## Task
 T-92: unit tests first, then `support/inheritance.py` and the writer; also F-3 (contract file of IF-002), F-4 (skill `read-pyoil`) and F-5 (three unit tests). To check in the task: whether IF-002 has to say where the class of another file comes from. If it needs a new field, that is a change of the interface and comes back to maldun. Green when: TC-SWR-092, TC-STR-051, all stages. Then a second Verify.
 
-Approved by:
-Date:
+Approved by: Mal'Dun Finsterschreck
+Date: 2026-12-28
