@@ -251,6 +251,8 @@ class ModelSet:
             imports.feature_types |= loaded.imports.feature_types
             imports.general_parts |= loaded.imports.general_parts
             imports.member_parts |= loaded.imports.member_parts
+            imports.part_modules |= loaded.imports.part_modules
+            imports.part_modules |= {id(p): module for p in model.parts}
             for part in model.parts:
                 imports.feature_types |= feature_types(part.members, keys)
                 imports.general_parts[id(part)] = {

@@ -26,6 +26,19 @@ def quote(name: str) -> str:
     return name
 
 
+def qualified(name: str) -> str:
+    """A name with `::` in it (`package::Class`, `Class::member`) as SysML text."""
+    return "::".join(quote(part) for part in name.split("::"))
+
+
+def spelled_with_class(replaces: list[str], generals: list[str]) -> bool:
+    """The member is written `:>> A::x`, not `:>> x` (REQ-SWR-072).
+
+    So if it replaces two or more, or one that is no direct general type.
+    """
+    return len(replaces) > 1 or (len(replaces) == 1 and replaces[0] not in generals)
+
+
 def literal(value: float | str | bool) -> str:
     """A default value as a SysML literal."""
     if isinstance(value, bool):

@@ -178,7 +178,10 @@ class _Reader:
         self.valueless: set[int] = set()  # part and port members without a value
         self.types = ValueTypes(dict(imports.unit_bases), {}, imports.feature_types)
         self.hierarchy = Hierarchy(
-            self.known_parts, imports.general_parts, imports.member_parts
+            self.known_parts,
+            imports.general_parts,
+            imports.member_parts,
+            imports.part_modules,
         )
         self.ends = EndResolver(
             self.hierarchy,
@@ -430,7 +433,9 @@ class _Reader:
         """Read the state machines after the parts: their guards read the subject's features."""
         parts = self.imports.parts | {p.name: p for p in model.parts}
         imports = self.imports
-        hierarchy = Hierarchy(parts, imports.general_parts, imports.member_parts)
+        hierarchy = Hierarchy(
+            parts, imports.general_parts, imports.member_parts, imports.part_modules
+        )
         reader = self.machines(self, hierarchy, imports.named_parts(model.parts))
         for node in nodes:
             self.formulas_in_actions(node)
@@ -1135,23 +1140,27 @@ class _Reader:
         own = {p.name: p for p in model.parts}
         imports = self.imports
         hierarchy = Hierarchy(
-            imports.parts | own, imports.general_parts, imports.member_parts
+            imports.parts | own,
+            imports.general_parts,
+            imports.member_parts,
+            imports.part_modules,
         )
         named = imports.named_parts(model.parts)
         for pending in self.pending:
             mark = pending.mark
+            general: PartDef | None = None
             if mark.kind == "subsets":
                 found = _has_part(pending.members, mark.target)
                 fault = f"subsets '{mark.target}', which is no part member of the same class"
             else:
-                owner, general = (
-                    own.get(pending.owner or ""),
-                    named.get(mark.owner_class),
-                )
+                owner = own.get(pending.owner or "")
+                general = named.get(mark.owner_class)
                 found = _redefinable(hierarchy, owner, general, mark.target)
                 fault = f"redefines '{mark.owner_class}.{mark.target}', which is no part member of a general type"
             if not found:
                 self.wrong_mark(mark, f"'{mark.usage.name}' {fault}", named)
+            elif general is not None:
+                mark.usage.redefines = hierarchy.mark_target(general, mark.target)
 
     def record_replaced(self, model: StructureModel) -> None:
         """Note at each member the general types it is replaced from (REQ-SRD-138)."""

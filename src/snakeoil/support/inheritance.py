@@ -49,6 +49,7 @@ class Hierarchy:
         parts: Mapping[str, PartDef],
         general_parts: Mapping[int, Mapping[str, PartDef]],
         member_parts: Mapping[int, PartDef],
+        modules: Mapping[int, str] | None = None,
     ) -> None:
         """Keep the parts by name.
 
@@ -59,10 +60,13 @@ class Hierarchy:
                 means them, by the id of the part.
             member_parts: the part class of each part member of an imported part, as
                 its own file means it, by the id of the member.
+            modules: the file of each imported part, by the id of the part; a part
+                that is not in it is declared in the file that is read (A-96).
         """
         self.parts = parts
         self.general_parts = general_parts
         self.member_parts = member_parts
+        self.modules = modules or {}
         self.stand_ins: dict[tuple[int, tuple[type, ...]], type | None] = {}
         """The stand-in of a part with these bases, made once (F-19)."""
 
@@ -133,7 +137,7 @@ class Hierarchy:
                 continue
             owners = [c for c in above if _same_kind(member, c)]
             if owners:
-                yield member, self._through(part, self._unrelated(owners))
+                yield member, self._through(part, member.name, self._unrelated(owners))
 
     def declared_again(self, part: PartDef) -> Iterator[DeclaredAgain]:
         """The members of the part, of any kind, whose name it inherits too.
@@ -169,15 +173,77 @@ class Hierarchy:
         """The part class of a part member, or None if it was refused."""
         return self.member_parts.get(id(usage)) or self.parts.get(usage.type)
 
-    def _through(self, part: PartDef, owners: list[PartDef]) -> list[str]:
-        """The direct general types that lead to the owners, one for each, in the
-        order the part names them."""
-        generals = self.generals_of(part)
+    def hands_down(self, part: PartDef, name: str) -> list[PartDef]:
+        """The classes whose declaration of the name reaches the part in SysML.
+
+        The part itself if it declares the name. None if it redefined the member under
+        another name: Python still finds the old name there, SysML does not (A-96).
+        """
+        return self._hands_down(part, name, set())
+
+    def spelled(self, general: PartDef) -> str:
+        """The class that declares the member, with its package if it has one.
+
+        Requirements: REQ-SWR-043, REQ-SWR-072.
+        """
+        package = self.modules.get(id(general))
+        return general.name if package is None else f"{package}::{general.name}"
+
+    def declaring(self, part: PartDef, name: str) -> PartDef | None:
+        """The first class in Python's order that declares the name, or None."""
+        return next((c for c in self.order(part) if _declared(c, name)), None)
+
+    def mark_target(self, general: PartDef, name: str) -> str:
+        """`name`, or `G::name` if the general type hands the name down no longer.
+
+        Requirements: REQ-SWR-043.
+        """
+        owner = self.declaring(general, name)
+        if owner is None or self.hands_down(general, name):
+            return name
+        return f"{self.spelled(owner)}::{name}"
+
+    def _hands_down(self, part: PartDef, name: str, seen: set[int]) -> list[PartDef]:
+        if _declared(part, name):
+            return [part]
+        if _renames(part, name) or id(part) in seen:
+            return []
+        seen.add(id(part))
         found = {
-            next(g.name for g in generals if g is owner or self.derives(g, owner))
-            for owner in owners
+            id(c): c
+            for general in self.generals_of(part)
+            for c in self._hands_down(general, name, seen)
         }
-        return [general.name for general in generals if general.name in found]
+        return self._unrelated(list(found.values()))
+
+    def _through(self, part: PartDef, name: str, owners: list[PartDef]) -> list[str]:
+        """What a member of the part replaces: the direct general types that hand
+        down a declaration the others do not, and the classes that declare the name
+        where the direct one renamed it, in the order the part names them."""
+        handed = {id(g): self.hands_down(g, name) for g in self.generals_of(part)}
+        covered = {id(c) for classes in handed.values() for c in classes}
+        found: list[str] = []
+        seen: set[frozenset[int]] = set()
+        for general in self.generals_of(part):
+            reached = [o for o in owners if general is o or self.derives(general, o)]
+            key = frozenset(id(c) for c in handed[id(general)])
+            if reached and key not in seen:
+                seen |= {key} if key else set()
+                found += self._named(general, key, reached, covered)
+        return list(dict.fromkeys(found))
+
+    def _named(
+        self,
+        general: PartDef,
+        key: frozenset[int],
+        reached: list[PartDef],
+        covered: set[int],
+    ) -> list[str]:
+        """The direct general type if it hands the name down, else the classes that
+        declare it and that no other direct general type hands down."""
+        if key:
+            return [general.name]
+        return [self.spelled(o) for o in reached if id(o) not in covered]
 
     def _unrelated(self, classes: list[PartDef]) -> list[PartDef]:
         """Those of the classes that no other of them derives from."""
@@ -264,6 +330,17 @@ def _same_kind(member: Replacing, general: PartDef) -> bool:
     """
     found = _declared(general, member.name)
     return isinstance(found, Replacing) and kind_of(found) == kind_of(member)
+
+
+def _renames(part: PartDef, name: str) -> bool:
+    """The part redefines the member of that name under another name (A-96)."""
+    return any(
+        isinstance(m, PartUsage)
+        and m.redefines is not None
+        and m.redefines.split("::")[-1] == name
+        and m.name != name
+        for m in part.members
+    )
 
 
 def _names(part: PartDef) -> set[str]:

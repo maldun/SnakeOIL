@@ -16,8 +16,8 @@
 3. Done: T-90 (`6a3ac38`). Entry in `implementation-log.md`; its two questions are decided by maldun. No test is red.
 4. Done: T-91. Entry in `implementation-log.md`. All stages pass, stage 4 included (local run, not CI).
 5. Done: first Verify, `verification-report-g-redefine.md`: **not verified yet**. F-1 (major): a name declared again below a class that renamed it gives a text the pilot rejects.
-6. maldun signs A-96 (`amendment-a96-old-name-below-another-name.md`); the agent stages TC-SWR-092 and TC-STR-051, maldun installs them.
-7. T-92 on Sonnet: F-1 and F-2 by A-96, and F-3 to F-5. F-6 (records) beside it.
+6. Done: maldun signed A-96 (`amendment-a96-old-name-below-another-name.md`); TC-SWR-092 and TC-STR-051 are installed (`d672b65`).
+7. Done: T-92. F-1 and F-2 by A-96, F-3 (contract file IF-002 v14), F-4 (skill `read-pyoil`), F-5 (three unit tests). Entry in `implementation-log.md`. Stages 0 and 1 pass, TC-STR-051 with the pilot passes; stage 4 as a whole was not run. F-6 (records) is still maldun's.
 8. A second, short Verify in a fresh session.
 
 **Open.**

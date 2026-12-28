@@ -131,7 +131,10 @@ class _Reader:
         self.named = imports.named_parts(structure.parts)
         self.taken = _taken_by_imports(imports)
         self.hierarchy = Hierarchy(
-            self.parts, imports.general_parts, imports.member_parts
+            self.parts,
+            imports.general_parts,
+            imports.member_parts,
+            imports.part_modules,
         )
         self.diagnostics = diagnostics
         self.pending: list[Problem] = []  # reported in line order by flush()
