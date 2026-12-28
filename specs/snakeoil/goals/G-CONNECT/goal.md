@@ -105,6 +105,8 @@ Sign with: M-x requirement-agree-goal (agree the goal, point on its heading), M-
 | REQ-DGN-032 | G-CONNECT.VALUE, G-CONNECT.LINK | Same way to name an end |
 | REQ-DGN-033 | G-CONNECT.VALUE, G-CONNECT.LINK | Same way to name an end |
 
+The frozen set stays these six (maldun, 2026-12-29, chat, after G-CONNECT.LINK was planned). `goal_check` GL5 reports 482 requirements as shared by both subgoals: they are in both scopes only through the top-level items FR-1, FR-2, FR-3, FR-13, FR-24 and NFR-3, which both have in scope. Those errors are accepted: 80 of them already carry `Frozen: G-MVP` (a requirement holds one value), and freezing the others would make about 290 open requirements fixed (the reason A-42-style freezing was declined on 2026-12-25).
+
 ## Agreement
 | Subgoal | Agreed by | Date |
 |---|---|---|

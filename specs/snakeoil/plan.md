@@ -1354,6 +1354,7 @@ Every task: protected material is not touched; a finding gets a unit test first;
 6. IF-002 v15 contract test: after G-REDEFINE is merged (v14), as a staged amendment, before T-96 starts.
 7. Prototype tests: none ran; proposal of waivers in `goals/G-CONNECT.LINK/plan-gate-proposals.md`.
 8. Merge order: G-REDEFINE first (it changes `vocabulary.py`, `writer/structure.py`, `support/` and the same spec documents). Expect conflicts in `requirements.md` (group numbers 36 to 40 and the free IDs), `plan.md`, `test-spec.md`, `test-requirements.md` (group number), `binding-map.md` and the generated `specification.sysml`. The IDs used here were free on all local branches on 2026-12-28 (highest: REQ-SYN-079, REQ-STR-050, REQ-DGN-055, REQ-SRD-138, REQ-SWR-072, REQ-LIB-043, HR-021, TC-CON-040, TR-CON-014, VAL-006, A-98, T-94).
+9. GL5 of `goal_check` (decided, maldun 2026-12-29): G-CONNECT keeps its six frozen requirements; the 482 GL5 errors of the two subgoals are accepted (note under the Frozen table of `goals/G-CONNECT/goal.md`).
 
 ## Not part of this plan
 - Flows between ports, and connections with more than two ends (later goals).

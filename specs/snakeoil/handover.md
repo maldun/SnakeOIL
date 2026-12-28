@@ -8,7 +8,7 @@
 
 **Next.** maldun: the open items of `plan.md` ("Open before the plan gate", G-CONNECT.LINK), then `bash specs/snakeoil/staging/connect-link/install.sh` from the worktree root, commit by path, tag `plan-baseline-connect-link`. Implement starts after `goal/redefine` is merged into `main` and this branch is updated (T-95 touches `vocabulary.py`, which G-REDEFINE changes). The IF-002 v15 contract test is written then, outside the implementing session.
 
-**Open, for maldun.** GL5 of `goal_check`: VALUE left the shared requirements unfrozen "until G-CONNECT.LINK is planned" (open item 5 of VALUE's plan); the 51 new requirements add to it. Not changed here.
+**Decided.** GL5 of `goal_check` (maldun, 2026-12-29): G-CONNECT keeps its six frozen requirements; the 482 GL5 errors of VALUE and LINK are accepted (note in `goals/G-CONNECT/goal.md`). HR-022 to 029, A-99, the system requirements and all LINK groups are approved; the red tests are committed and tagged `plan-baseline-connect-link`.
 
 ## Start here for G-IMPORT.PAIR (2026-12-28): the goal is closed
 
