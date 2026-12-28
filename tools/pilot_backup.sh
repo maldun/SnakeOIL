@@ -4,13 +4,16 @@
 # and restore them into third_party/ from that image.
 #
 # Usage:
-#   tools/pilot_backup.sh build IMAGE            e.g. ghcr.io/OWNER/snakeoil-pilot
-#   tools/pilot_backup.sh restore IMAGE_REF [ROOT]
-#     IMAGE_REF is IMAGE:TAG or IMAGE@sha256:...; ROOT defaults to the repository root.
+#   tools/pilot_backup.sh build IMAGE            e.g. localhost/snakeoil-pilot
+#   tools/pilot_backup.sh push OWNER             build if needed, push to ghcr.io/OWNER, pin
+#   tools/pilot_backup.sh restore [IMAGE_REF] [ROOT]
+#     IMAGE_REF is IMAGE:TAG or IMAGE@sha256:..., by default backup_image of tools/pins.toml;
+#     ROOT defaults to the repository root.
 #
 # Both directions check the archives against the SHA-256 pins in tools/pins.toml.
 # The release archive is pinned by the hash of its decompressed content.
-# Restore leaves a folder that already exists untouched.
+# Restore leaves a folder that already exists untouched. Push records the pushed digest as
+# backup_image in tools/pins.toml; commit that change. The package starts private on ghcr.io.
 set -euo pipefail
 script="$(realpath "${BASH_SOURCE[0]}")"
 readonly script
@@ -68,11 +71,51 @@ build() {
     --label "snakeoil.pilot_tag=${pilot_tag}" \
     --label "snakeoil.examples_tag=${examples_tag}" \
     -t "${image}:${pilot_tag}" "${work}"
+  rm -rf "${work}"
+  work=""
   echo "built ${image}:${pilot_tag}"
+}
+
+# record REF: write REF as backup_image into tools/pins.toml.
+record() {
+  if grep -q '^backup_image = ' tools/pins.toml; then
+    sed -i "s|^backup_image = .*|backup_image = \"$1\"|" tools/pins.toml
+  else
+    printf '%s\nbackup_image = "%s"\n' \
+      "# Private backup of the two archives above (tools/pilot_backup.sh), pinned by digest." \
+      "$1" >>tools/pins.toml
+  fi
+  echo "tools/pins.toml: backup_image = \"$1\""
+}
+
+push() {
+  local owner="${1,,}" local_image="localhost/snakeoil-pilot" remote digest
+  remote="ghcr.io/${owner}/snakeoil-pilot"
+  if ! podman image exists "${local_image}:${pilot_tag}"; then
+    build "${local_image}"
+  fi
+  if ! podman login --get-login ghcr.io >/dev/null 2>&1; then
+    echo "log in with a token that has the write:packages scope"
+    podman login ghcr.io -u "${owner}"
+  fi
+  podman tag "${local_image}:${pilot_tag}" "${remote}:${pilot_tag}"
+  work="$(mktemp -d)"
+  trap 'rm -rf "${work}"' EXIT
+  podman push --digestfile "${work}/digest" "${remote}:${pilot_tag}"
+  digest="$(cat "${work}/digest")"
+  if [[ ! "${digest}" =~ ^sha256:[0-9a-f]{64}$ ]]; then
+    echo "unexpected digest '${digest}'; tools/pins.toml unchanged" >&2
+    exit 1
+  fi
+  record "${remote}@${digest}"
+  echo "pushed; check that the package is private: https://github.com/${owner}?tab=packages"
 }
 
 restore() {
   local image="$1" root="${2:-.}" cid
+  if [[ -z "${image}" ]]; then
+    image="$(pin backup_image)"
+  fi
   work="$(mktemp -d)"
   trap 'rm -rf "${work}"' EXIT
   cid="$(podman create "${image}" /none)"
@@ -101,6 +144,7 @@ restore() {
 
 case "${1:-}" in
   build) build "${2:?image name, e.g. ghcr.io/OWNER/snakeoil-pilot}" ;;
-  restore) restore "${2:?image reference}" "${3:-}" ;;
-  *) sed -n '3,13p' "${script}" >&2; exit 2 ;;
+  push) push "${2:?GitHub owner of the package}" ;;
+  restore) restore "${2:-}" "${3:-}" ;;
+  *) sed -n '3,16p' "${script}" >&2; exit 2 ;;
 esac
