@@ -1149,6 +1149,7 @@ class _Reader:
         for pending in self.pending:
             mark = pending.mark
             general: PartDef | None = None
+            owner: PartDef | None = None
             if mark.kind == "subsets":
                 found = _has_part(pending.members, mark.target)
                 fault = f"subsets '{mark.target}', which is no part member of the same class"
