@@ -1,5 +1,27 @@
 # Handover: SnakeOIL
 
+## Start here for G-REDEFINE (2026-12-28): T-88 done, G-IMPORT.PAIR is closed: merge, then T-89
+
+**Where.** Worktree `.claude/worktrees/redefine`, branch `goal/redefine`, never pushed. Start the session inside the worktree. No `.venv` and no `third_party` here: link them from the main checkout for the stages (`ln -s ../../../.venv .venv; ln -s ../../../third_party third_party`) and remove the links afterwards.
+
+**State.**
+- A-92 is signed and installed (`171b346`), with the test fix `c29a86a` (TC-STR-050 allows the `wrote` lines).
+- T-88 is committed (`f5cd574`): a plain value is written `default =`. Stage 0 and 1 pass except `accept`, with exactly 13 red tests of T-89 and T-90. The pilot stages ran on the same code in a throwaway copy, not in this worktree: only TC-STR-048 to 050 fail (T-89).
+- A-94 (F-3 of the Verify of G-IMPORT.PAIR: `redefines` may name a class that inherits the member) is signed and staged (`staging/a94/`, `886b322`), **not installed**. It belongs to T-91.
+- G-IMPORT.PAIR is closed (accepted by maldun) and merged into `goal/connect.value` (`e2ca677` when this was written). REQ-IMP-018 and 019, which T-89 waited for, are there.
+
+**Next, in this order.**
+1. Merge `goal/connect.value` into `goal/redefine`. A trial merge of `e2ca677` showed conflicts in `binding-map.md`, `implementation-log.md`, `plan.md`, `requirements.md`, `specification.sysml` (generated: regenerate with `model_sync.py --write`), `test-requirements.md` and `test-spec.md`, none in `src/` or the tests; this file will conflict too. Keep both sides. **`test-requirements.md` is denied to agent edits:** its conflict is maldun's, or goes through a staged script. Then run the stages: expected red are only the 13 tests of T-89 and T-90.
+2. T-89 (IF-002 v14, the reader records what is replaced, the writer writes `:>>`). PAIR changes `reader/structure.py` and `support/inheritance.py`, so build on the merged code. It does not change `contracts/`.
+3. T-90 (the errors and the warning; README, CHANGELOG).
+4. T-91: maldun runs `specs/snakeoil/staging/a94/install.sh` (it refuses before the merge), then test first, then the condition in `_redefinable`. It does not depend on T-89 or T-90.
+5. Verify of G-REDEFINE in a fresh session, with all stages in this worktree.
+
+**Open.**
+- The Phases table of `goals/G-REDEFINE/goal.md` still says Plan "in progress" and Implement "open"; the goal's Status is `Proposed` (maldun's to agree).
+- `specs/snakeoil/amendment-a94-redefine-an-inherited-member.md` still says "Status: proposed" although signed; its install script does not change that line.
+- FB-02 is a goal of its own.
+
 ## Start here (2026-12-27, next piece of work): FB-04, a member declared again
 
 **What it is.** `feedback/FB-04.md`: a subclass declares an attribute, a part or a port of its general class again. Python replaces the old one; the SysML text holds a second member with the same name, and the pilot warns "Duplicate of inherited member name". Route and priority are maldun's; status of the item is `New`.
