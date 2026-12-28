@@ -15,7 +15,7 @@ Sign with: M-x requirement-sign
 
 Proposed by: Claude Opus 5.6, 2026-12-28.
 
-Approved by:
+Approved by: Mal'Dun Finsterschreck, 2026-12-28
 
 ## The fixes
 | Finding | Result | Evidence |
