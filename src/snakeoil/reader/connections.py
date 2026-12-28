@@ -23,7 +23,7 @@ from snakeoil.model import (
     PortUsage,
     SignaturePort,
 )
-from snakeoil.support.inheritance import Hierarchy
+from snakeoil.support.inheritance import Hierarchy, Inherited, kind_of
 from snakeoil.support.source import source_name
 from snakeoil.support.value_types import fits
 
@@ -619,6 +619,86 @@ class EndResolver:
         for owner in self.hierarchy.order(part):
             yield from (f for f in _features(owner.members) if f.name not in seen)
             seen |= {getattr(member, "name", None) for member in owner.members}
+
+
+class ReplacementCheck:
+    """Says why a member cannot replace the inherited one of its name (A-92)."""
+
+    def __init__(self, hierarchy: Hierarchy, types: ValueTypes) -> None:
+        self.hierarchy = hierarchy
+        self.types = types
+
+    def fault(self, name: str, member: Member, inherited: Inherited) -> str | None:
+        """Why the member cannot replace that one, or None.
+
+        The message follows the name of the class that declares the member.
+
+        Requirements: REQ-DGN-052, REQ-DGN-053, REQ-DGN-054.
+        """
+        general, old = inherited
+        kind, old_kind = kind_of(member), kind_of(old)
+        if kind != old_kind:
+            return (
+                f"declares '{name}' as {kind}, but inherits it from "
+                f"'{general.name}' as {old_kind}: use another name"
+            )
+        if isinstance(old, AttributeDef) and (old.bound or old.formula):
+            what = "a formula" if old.formula else f"the value of '{_dotted(old)}'"
+            return (
+                f"declares '{name}' again, but in '{general.name}' it has {what}, "
+                "which holds always and cannot be replaced"
+            )
+        misfit = self.misfit(member, old)
+        if misfit is None:
+            return None
+        return (
+            f"declares '{name}' again {misfit[0]}, which does not fit the one of "
+            f"'{general.name}' {misfit[1]}"
+        )
+
+    def misfit(self, member: Member, old: Member) -> tuple[str, str] | None:
+        """Both types as a message names them, or None if the first fits.
+
+        A port declared in place has a definition of its own, so it never fits. Nested
+        parts, interfaces and relations have no type to compare.
+        """
+        match member, old:
+            case AttributeDef(), AttributeDef():
+                a, b = self.types.key(member), self.types.key(old)
+                if fits(a, b, self.types.bases):
+                    return None
+                return (
+                    f"with the type {_named(member.type, a, b)}",
+                    f"with the type {_named(old.type, b, a)}",
+                )
+            case PartUsage(), PartUsage():
+                return self.part_misfit(member, old)
+            case PortUsage(), PortUsage():
+                a, b = self.types.key(member), self.types.key(old)
+                if a == b:
+                    return None
+                return (
+                    f"with the port definition {_named(member.type, a, b)}",
+                    f"with the port definition {_named(old.type, b, a)}",
+                )
+            case (
+                (PortUsage() | PortDecl() | SignaturePort()),
+                (PortUsage() | PortDecl() | SignaturePort()),
+            ):
+                return _definition_of(member), _definition_of(old)
+        return None
+
+    def part_misfit(self, member: PartUsage, old: PartUsage) -> tuple[str, str] | None:
+        """The same for two part members."""
+        if self.hierarchy.part_fits(member, old):
+            return None
+        note = " of another file" if member.type == old.type else ""
+        return f"with the class '{member.type}'", f"with the class '{old.type}'{note}"
+
+
+def _dotted(attribute: AttributeDef) -> str:
+    """The end an attribute is bound to, as it is written."""
+    return ".".join(attribute.bound or ())
 
 
 def _named(written: str, key: str, other: str) -> str:

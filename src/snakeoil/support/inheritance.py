@@ -7,11 +7,15 @@ such order, so a name that two unrelated general types declare gets a warning.
 """
 
 from collections.abc import Iterator, Mapping
+from typing import NamedTuple
 
 from snakeoil.model import (
+    AssertConstraint,
     AttributeDef,
     Binding,
+    Interface,
     Member,
+    NestedPart,
     PartDef,
     PartUsage,
     Perform,
@@ -20,6 +24,21 @@ from snakeoil.model import (
     Replacing,
     SignaturePort,
 )
+
+
+class Inherited(NamedTuple):
+    """A member that a part inherits, and the class that declares it."""
+
+    general: PartDef
+    member: Member
+
+
+class DeclaredAgain(NamedTuple):
+    """A member of a part whose name the part inherits too, and what it inherits."""
+
+    name: str
+    member: Member
+    inherited: list[Inherited]
 
 
 class Hierarchy:
@@ -116,6 +135,40 @@ class Hierarchy:
             if owners:
                 yield member, self._through(part, self._unrelated(owners))
 
+    def declared_again(self, part: PartDef) -> Iterator[DeclaredAgain]:
+        """The members of the part, of any kind, whose name it inherits too.
+
+        Each with what stands above it: two members only if they come from classes of
+        which neither derives from the other.
+
+        Requirements: REQ-DGN-052, REQ-DGN-053, REQ-DGN-054, REQ-DGN-055.
+        """
+        above = self._above([part])
+        for member in part.members:
+            name = _name(member)
+            if name is None:
+                continue
+            owners = self._unrelated([c for c in above if _declared(c, name)])
+            found = [
+                Inherited(c, m) for c in owners if (m := _declared(c, name)) is not None
+            ]
+            if found:
+                yield DeclaredAgain(name, member, found)
+
+    def part_fits(self, usage: PartUsage, general: PartUsage) -> bool:
+        """The class of the first part member is that of the second or derives from it.
+
+        Also True if a class is not known: it was refused with an error of its own.
+        """
+        own, other = self._known_class(usage), self._known_class(general)
+        if own is None or other is None:
+            return True
+        return own is other or self.derives(own, other)
+
+    def _known_class(self, usage: PartUsage) -> PartDef | None:
+        """The part class of a part member, or None if it was refused."""
+        return self.member_parts.get(id(usage)) or self.parts.get(usage.type)
+
     def _through(self, part: PartDef, owners: list[PartDef]) -> list[str]:
         """The direct general types that lead to the owners, one for each, in the
         order the part names them."""
@@ -187,20 +240,30 @@ def _declared(part: PartDef, name: str) -> Member | None:
     return next((m for m in part.members if _name(m) == name), None)
 
 
-def _kind(member: Member | None) -> str | None:
-    """Attribute, part or port; None for a member that nothing replaces."""
-    if isinstance(member, AttributeDef):
-        return "attribute"
-    if isinstance(member, PartUsage):
-        return "part"
-    if isinstance(member, PortUsage | PortDecl | SignaturePort):
-        return "port"
-    return None
+def kind_of(member: Member) -> str | None:
+    """The kind of a member as a message names it; None for one without a name."""
+    match member:
+        case AttributeDef():
+            return "an attribute"
+        case PartUsage() | NestedPart():
+            return "a part"
+        case PortUsage() | PortDecl() | SignaturePort():
+            return "a port"
+        case Interface():
+            return "an interface"
+        case AssertConstraint():
+            return "a relation"
+        case _:
+            return None
 
 
 def _same_kind(member: Replacing, general: PartDef) -> bool:
-    """The general type declares a member of that name and kind itself."""
-    return _kind(_declared(general, member.name)) == _kind(member)
+    """The general type declares a member of that name and kind itself.
+
+    A nested part is none: nothing replaces it (limit of A-92).
+    """
+    found = _declared(general, member.name)
+    return isinstance(found, Replacing) and kind_of(found) == kind_of(member)
 
 
 def _names(part: PartDef) -> set[str]:

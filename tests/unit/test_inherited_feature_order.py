@@ -58,6 +58,16 @@ def python_finds(bases: dict[str, str], declaring: Sequence[str]) -> str:
     return next(str(vars(c)["x"]) for c in made["A"].__mro__ if "x" in vars(c))
 
 
+def without_misfit(lines: list[str]) -> list[str]:
+    """The other problems of a model whose second `x` has a type that does not fit.
+
+    That is one error since A-92 (REQ-DGN-053); the ends are still checked.
+    """
+    others = [line for line in lines if "declares 'x' again" not in line]
+    assert len(lines) - len(others) == 1, lines
+    return others
+
+
 def box(second: str, statement: str) -> str:
     """`Box` with `a: A` and `b: B`, where `B` holds `second`."""
     return (
@@ -133,7 +143,10 @@ def test_bind_of_ports_takes_the_port_python_finds(
     code, lines, _ = translate(tmp_path, {"main": source})
 
     # Then only a port of that definition fits
-    assert code == (0 if definition == wanted else 1), lines
+    assert code == 1  # `x: Q` cannot replace `x: P`
+    faults = without_misfit(lines)
+    assert len(faults) == (0 if definition == wanted else 1), lines
+    assert all("bind joins 'a.x'" in fault for fault in faults)
 
 
 VALUE_FORMS = pytest.mark.parametrize(
@@ -161,7 +174,7 @@ def test_a_value_is_the_one_python_finds(
 
     # When translated / Then the str fits
     code, lines, _ = translate(tmp_path, {"main": source})
-    assert (code, lines) == (0, [])
+    assert (code, without_misfit(lines)) == (1, [])
 
 
 @pytest.mark.req("REQ-DGN-043")

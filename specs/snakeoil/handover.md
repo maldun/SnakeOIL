@@ -1,6 +1,6 @@
 # Handover: SnakeOIL
 
-## Start here for G-REDEFINE (2026-12-28): T-88 and T-89 done, T-90 next
+## Start here for G-REDEFINE (2026-12-28): T-88 to T-90 done, T-91 next
 
 **Where.** Worktree `.claude/worktrees/redefine`, branch `goal/redefine`, never pushed. Start the session inside the worktree. No `.venv` and no `third_party` here: link them from the main checkout for the stages (`ln -s ../../../.venv .venv; ln -s ../../../third_party third_party`) and remove the links afterwards.
 
@@ -12,8 +12,8 @@
 
 **Next, in this order.**
 1. Done: `goal/connect.value` (`e2ca677`) is merged in (`fe3bb3b`).
-2. Done: T-89. Entry in `implementation-log.md`, with three open questions for maldun. Red now: exactly the 7 tests of T-90 (TC-DGN-052 to 055).
-3. T-90 (the errors and the warning; README, CHANGELOG). `Hierarchy.replacements` and `_kind` in `support/inheritance.py` say what replaces what; a port declared in place never fits (A-92).
+2. Done: T-89. Entry in `implementation-log.md`, with three open questions for maldun.
+3. Done: T-90. Entry in `implementation-log.md`, with two open questions for maldun. No test is red.
 4. T-91: maldun runs `specs/snakeoil/staging/a94/install.sh` (it refuses before the merge), then test first, then the condition in `_redefinable`. It does not depend on T-89 or T-90.
 5. Verify of G-REDEFINE in a fresh session, with all stages in this worktree.
 

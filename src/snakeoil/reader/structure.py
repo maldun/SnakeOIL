@@ -43,6 +43,7 @@ from snakeoil.reader.actions import (
 from snakeoil.reader.connections import (
     EndResolver,
     Formula,
+    ReplacementCheck,
     Report,
     ValueTypes,
     bind_call,
@@ -62,7 +63,7 @@ from snakeoil.support.imports import (
     not_imported,
     type_names,
 )
-from snakeoil.support.inheritance import Hierarchy
+from snakeoil.support.inheritance import DeclaredAgain, Hierarchy
 from snakeoil.support.names import quote
 from snakeoil.support.numbers import outside_pilot_range
 from snakeoil.support.reader_constants import ALLOWED_MODULES, CLASS_DECORATORS, SCALARS
@@ -173,6 +174,7 @@ class _Reader:
         self.packages = PackageReader(self.problem)
         self.known_parts = dict(imports.parts)
         self.many_usages: set[int] = set()
+        self.statements: dict[int, ast.stmt] = {}  # of each member, by its id
         self.valueless: set[int] = set()  # part and port members without a value
         self.types = ValueTypes(dict(imports.unit_bases), {}, imports.feature_types)
         self.hierarchy = Hierarchy(
@@ -280,6 +282,7 @@ class _Reader:
         self.read_formulas(model)  # after the contexts: they collect formulas too
         self.resolve_marks(model)  # after the contexts: they have part members too
         self.record_replaced(model)  # after the marks: a wrong one is taken back
+        self.check_replaced(model)  # after the formulas: they cannot be replaced
         self.packages.names = (
             part_names
             | attribute_names
@@ -811,6 +814,7 @@ class _Reader:
                 member = self.nested_or_member(statement, node, members)
                 if member is not None:
                     members.append(member)
+                    self.statements[id(member)] = statement
         return members
 
     @contextmanager
@@ -1154,6 +1158,34 @@ class _Reader:
         for part in model.parts:
             for member, generals in self.hierarchy.replacements(part):
                 member.replaces = generals
+
+    def check_replaced(self, model: StructureModel) -> None:
+        """Report each member that cannot replace the inherited one of its name."""
+        check = ReplacementCheck(self.hierarchy, self.types)
+        for part in model.parts:
+            for again in self.hierarchy.declared_again(part):
+                self.report_replaced(part, again, check)
+
+    def report_replaced(
+        self, part: PartDef, again: DeclaredAgain, check: ReplacementCheck
+    ) -> None:
+        """One error for a member that does not fit, a warning for a second relation.
+
+        Requirements: REQ-DGN-052, REQ-DGN-053, REQ-DGN-054, REQ-DGN-055.
+        """
+        name, member, inherited = again
+        statement = self.statements[id(member)]
+        faults = [check.fault(name, member, one) for one in inherited]
+        fault = next((f for f in faults if f is not None), None)
+        if fault is not None:
+            self.problem(statement, name, f"'{part.name}' {fault}")
+        elif isinstance(member, AssertConstraint):
+            message = (
+                f"'{part.name}' inherits a relation '{name}' from "
+                f"'{inherited[0].general.name}': Python drops that one, SysML keeps "
+                "it, so both relations hold"
+            )
+            self.problem(statement, name, message, "warning")
 
     def wrong_mark(
         self, mark: "_Mark", message: str, named: dict[str, PartDef]
