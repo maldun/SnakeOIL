@@ -4236,7 +4236,7 @@ package Spec_snakeoil {
         dependency 'REQ-IMP-012:Parent:HR-016' from 'REQ-IMP-012' to 'HR-016';
         dependency 'REQ-IMP-012:Verified by:TC-IMP-012' from 'REQ-IMP-012' to 'TC-IMP-012';
         requirement def <'REQ-IMP-013'> ReqImp013 {
-            doc /* If a model file gives a class or a usage the name of a module that the file imports, then the SnakeOILSystem shall report an error naming that name and its line. */
+            doc /* If a model file gives a class, a usage, a requirement or the id of a requirement the name of a module that the file imports, then the SnakeOILSystem shall report an error naming that name and its line. */
             attribute '@Title' = "Name of an imported module used again";
             attribute 'Level' = "top";
             attribute 'Subject' = "SnakeOILSystem"; // joined
@@ -4315,7 +4315,7 @@ package Spec_snakeoil {
         dependency 'REQ-IMP-016:Parent:HR-016' from 'REQ-IMP-016' to 'HR-016';
         dependency 'REQ-IMP-016:Verified by:TC-IMP-016' from 'REQ-IMP-016' to 'TC-IMP-016';
         requirement def <'REQ-IMP-017'> ReqImp017 {
-            doc /* If a model file defines a class with a name that it also imports, then the SnakeOILSystem shall report an error naming the name, the module and the line of the class. */
+            doc /* If a model file defines a class or a requirement with a name that it also imports, or gives a requirement such a name as id, then the SnakeOILSystem shall report an error naming the name, the module and the line of the definition. */
             attribute '@Title' = "Own class with an imported name";
             attribute 'Level' = "top";
             attribute 'Subject' = "SnakeOILSystem"; // joined
@@ -13851,8 +13851,8 @@ package Spec_snakeoil {
             attribute 'Verifies' = "REQ-IMP-013";
             attribute 'Level' = "end-to-end";
             attribute 'Stage' = "1";
-            attribute 'Setup / inputs' = "`from engine import Engine`, and in one model `engine = Engine()`, in another `class engine(Part)`; each is translated";
-            attribute 'Expected result' = "an error at the line of the usage or the class naming `engine`";
+            attribute 'Setup / inputs' = "`from engine import Engine`, and in one model `engine = Engine()`, in another `class engine(Part)`, in a third a requirement function `engine`, in a fourth a requirement with the id `engine`; each is translated";
+            attribute 'Expected result' = "an error at the line of the usage, the class or the requirement naming `engine`";
             attribute 'Limit / tolerance' = "exact (stage 1)";
             // derived
             objective { verify requirement : 'REQ-IMP-013'; }
@@ -13899,8 +13899,8 @@ package Spec_snakeoil {
             attribute 'Verifies' = "REQ-IMP-017";
             attribute 'Level' = "end-to-end";
             attribute 'Stage' = "1";
-            attribute 'Setup / inputs' = "`from engine import Engine`, and a class `Engine` in the same file, once above and once below its use; each is translated";
-            attribute 'Expected result' = "one error at the line of the class naming `Engine` and `engine`";
+            attribute 'Setup / inputs' = "`from engine import Engine`, and a class `Engine` in the same file, once above and once below its use; the same import with a requirement function `Engine`, and with a requirement with the id `Engine`; each is translated";
+            attribute 'Expected result' = "one error at the line of the class or the requirement naming `Engine` and `engine`";
             attribute 'Limit / tolerance' = "exact (stage 1)";
             // derived
             objective { verify requirement : 'REQ-IMP-017'; }
@@ -19855,9 +19855,9 @@ package Spec_snakeoil {
         verification def <'TC-IMP-013#scenario'> TcImp013Scenario {
             attribute '@Title' = "Name of a module used again";
             attribute 'Verifies' = "REQ-IMP-013";
-            attribute 'Given' = "`from engine import Engine`, and in one model `engine = Engine()`, in another `class engine(Part)`";
+            attribute 'Given' = "`from engine import Engine`, and in one model `engine = Engine()`, in another `class engine(Part)`, in a third a requirement function `engine`, in a fourth a requirement with the id `engine`";
             attribute 'When' = "each is translated";
-            attribute 'Then' = "an error at the line of the usage or the class naming `engine`";
+            attribute 'Then' = "an error at the line of the usage, the class or the requirement naming `engine`";
             // derived
             objective { verify requirement : 'REQ-IMP-013'; }
         }
@@ -19891,9 +19891,9 @@ package Spec_snakeoil {
         verification def <'TC-IMP-017#scenario'> TcImp017Scenario {
             attribute '@Title' = "Own class beside an import";
             attribute 'Verifies' = "REQ-IMP-017";
-            attribute 'Given' = "`from engine import Engine`, and a class `Engine` in the same file, once above and once below its use";
+            attribute 'Given' = "`from engine import Engine`, and a class `Engine` in the same file, once above and once below its use; the same import with a requirement function `Engine`, and with a requirement with the id `Engine`";
             attribute 'When' = "each is translated";
-            attribute 'Then' = "one error at the line of the class naming `Engine` and `engine`";
+            attribute 'Then' = "one error at the line of the class or the requirement naming `Engine` and `engine`";
             // derived
             objective { verify requirement : 'REQ-IMP-017'; }
         }

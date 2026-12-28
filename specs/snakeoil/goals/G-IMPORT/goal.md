@@ -150,3 +150,4 @@ Sign with: M-x requirement-agree-goal (agree the goal, point on its heading), M-
 ## Joint amendments
 | ID | Requirement | Agreed by | Date |
 |---|---|---|---|
+| A-93 | REQ-IMP-013, REQ-IMP-017 (requirements and their ids too; G-IMPORT.PAIR) | maldun | 2026-12-28 |

@@ -26,5 +26,5 @@ TC-IMP-013 and TC-IMP-017 each get the cases of the list above that belong to th
 ## Install
 After signing, the change is staged in `staging/a93/` with an install script that maldun runs.
 
-Approved by:
-Date:
+Approved by: Mal'Dun Finsterschreck
+Date: 2026-12-28

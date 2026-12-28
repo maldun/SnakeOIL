@@ -3010,7 +3010,7 @@
 ### REQ-IMP-013 – Name of an imported module used again
 - Level: top   Subject: SnakeOILSystem
 - Group: Import faults
-- Text: If a model file gives a class or a usage the name of a module that the file imports, then the SnakeOILSystem shall report an error naming that name and its line.
+- Text: If a model file gives a class, a usage, a requirement or the id of a requirement the name of a module that the file imports, then the SnakeOILSystem shall report an error naming that name and its line.
 - Rationale: Normal Python, but the pilot rejects the result, because the usage hides the package (round 04). Example: `engine = Engine()` beside `from engine import Engine`.
 - Parent: HR-016
 - Priority: Must
@@ -3069,7 +3069,7 @@
 ### REQ-IMP-017 – Own class with an imported name
 - Level: top   Subject: SnakeOILSystem
 - Group: Names and checks of a set
-- Text: If a model file defines a class with a name that it also imports, then the SnakeOILSystem shall report an error naming the name, the module and the line of the class.
+- Text: If a model file defines a class or a requirement with a name that it also imports, or gives a requirement such a name as id, then the SnakeOILSystem shall report an error naming the name, the module and the line of the definition.
 - Rationale: The result would hold two things of one name. The prototype does this already. Example: `class Engine(Part)` below `from engine import Engine`.
 - Parent: HR-016
 - Priority: Must

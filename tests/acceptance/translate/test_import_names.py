@@ -191,3 +191,38 @@ def test_tc_imp_027_a_path_needs_no_import(tmp_path: Path) -> None:
 
     # Then it is translated
     assert "c.engine.power > 1.0" in text
+
+
+@pytest.mark.req("REQ-IMP-017")
+@pytest.mark.parametrize(
+    ("requirement_id", "name"),
+    [("R-1", "Engine"), ("Engine", "strong")],
+    ids=["name", "id"],
+)
+def test_tc_imp_017_a_requirement_named_like_an_import(
+    tmp_path: Path, requirement_id: str, name: str
+) -> None:
+    """TC-IMP-017: a requirement and its id may not have an imported name.
+
+    Example: `@requirement(id="Engine")` beside `from engine import Engine`.
+    """
+    # Given a car with an imported engine and a requirement, which translates
+    source = (
+        "from engine import Engine\nfrom snakeoil import Part, requirement\n\n\n"
+        "class Car(Part):\n    motor: Engine\n\n\n"
+        '@requirement(id="{}")\ndef {}(c: Car) -> bool:\n'
+        "    return c.motor.power > 1.0\n"
+    )
+    engine = "from snakeoil import Part, attribute\n\n\n"
+    engine += "class Engine(Part):\n    power: attribute[float]\n"
+    good = source.format("R-1", "strong")
+    translated(tmp_path / "good", {"engine": engine, "car": good})
+
+    # When the requirement has the imported name as name or as id
+    bad = source.format(requirement_id, name)
+    result = translate_set(tmp_path / "bad", {"engine": engine, "car": bad})
+
+    # Then the error is at the requirement and names the name and the module
+    message = only_error(result, "car", line_of(bad, f"def {name}"))
+    assert "'Engine'" in message
+    assert "engine" in message.replace("Engine", "")

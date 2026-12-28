@@ -613,11 +613,11 @@ All models use `class Clock(Part)` with `elapsed: attribute[float]`, `limit: att
 | TC-IMP-010 | REQ-IMP-010 | end-to-end | 1 | a cycle of `car` and `engine`; a cycle of three files; a file that imports itself; each is translated | exit code 1, and one error names every file of the cycle with the line of its import | exact (stage 1) |
 | TC-IMP-011 | REQ-IMP-011 | end-to-end | 1 | one model with `from my-engine import Engine` beside a file `my-engine.pyoil`, one with `from class import Engine`; each is translated | an error at that line naming `my-engine` or `class`, and the allowed characters | exact (stage 1) |
 | TC-IMP-012 | REQ-IMP-012 | end-to-end | 1 | `cars.pyoil` and `boats.pyoil`, both with a class `Engine`; one model imports `Engine` from both, another imports it twice from `cars`; each is translated | the first: exit code 1 and an error at the second import naming `Engine`, `cars` and `boats`; the second: exit code 0 | exact (stage 1) |
-| TC-IMP-013 | REQ-IMP-013 | end-to-end | 1 | `from engine import Engine`, and in one model `engine = Engine()`, in another `class engine(Part)`; each is translated | an error at the line of the usage or the class naming `engine` | exact (stage 1) |
+| TC-IMP-013 | REQ-IMP-013 | end-to-end | 1 | `from engine import Engine`, and in one model `engine = Engine()`, in another `class engine(Part)`, in a third a requirement function `engine`, in a fourth a requirement with the id `engine`; each is translated | an error at the line of the usage, the class or the requirement naming `engine` | exact (stage 1) |
 | TC-IMP-014 | REQ-IMP-014 | end-to-end | 1 | one model each with `from engine import *`, `from engine import Engine as E`, `from parts.engine import Engine` and `from .engine import Engine`; each is translated | exit code 1 and an error at that line with the words `not supported yet` | exact (stage 1) |
 | TC-IMP-015 | REQ-IMP-015 | end-to-end | 1 | `car` imports `gearbox` in line 2, `gearbox` imports `engine` in line 4; `engine.pyoil` has in one set a missing import and in the other an attribute of an unknown type; `car.pyoil` is translated | the error names `engine.pyoil` and its line, and the messages name `gearbox.pyoil` line 4 and `car.pyoil` line 2 | exact (stage 1) |
 | TC-IMP-016 | REQ-IMP-016 | end-to-end | 1 | a correct `engine.pyoil` with a faulty `car.pyoil`; a correct `car.pyoil` with a faulty `engine.pyoil`; the output folder holds an old `car.sysml`; each is translated with `-o` | exit code 1, no new file, and the old `car.sysml` is unchanged | exact (stage 1) |
-| TC-IMP-017 | REQ-IMP-017 | end-to-end | 1 | `from engine import Engine`, and a class `Engine` in the same file, once above and once below its use; each is translated | one error at the line of the class naming `Engine` and `engine` | exact (stage 1) |
+| TC-IMP-017 | REQ-IMP-017 | end-to-end | 1 | `from engine import Engine`, and a class `Engine` in the same file, once above and once below its use; the same import with a requirement function `Engine`, and with a requirement with the id `Engine`; each is translated | one error at the line of the class or the requirement naming `Engine` and `engine` | exact (stage 1) |
 | TC-IMP-018 | REQ-IMP-018 | end-to-end | 1 | the three files of FB-01: `X` derives from `B` of `right`, whose `Base` has no `eng`; `redefines(Base.eng)` names the `Base` of `left`; `top.pyoil` is translated | exit code 1 and an error at the line of `eng` naming it, no output | exact (stage 1) |
 | TC-IMP-019 | REQ-IMP-019 | end-to-end | 1 | `left` with `Root` (member `eng`) and a class `Mid`; `right` with another `Mid(Root)` and `B(Mid)`; `top` imports `Root`, `Mid` and `B` and has `redefines(Root.eng)` in `X(B)`; `top.pyoil` is translated | exit code 0 and `redefines eng` in `X` | exact (stage 1) |
 | TC-IMP-020 | REQ-IMP-020 | end-to-end | 1 | `cars` with `Engine` (`power`) and `Car`, `boats` with `Engine` (`mass`) and `Boat`; models with `c.engine.power` and with `c.engine.mass`, each in a constraint and in a guard, each with both orders of the imports; each is translated | `power`: exit code 0 and the path in the result; `mass`: exit code 1 and an error at its line naming `mass` | exact (stage 1) |
@@ -4510,9 +4510,9 @@ package Snake {
 
 ### TC-IMP-013 – Name of a module used again
 - Verifies: REQ-IMP-013
-- Given: `from engine import Engine`, and in one model `engine = Engine()`, in another `class engine(Part)`
+- Given: `from engine import Engine`, and in one model `engine = Engine()`, in another `class engine(Part)`, in a third a requirement function `engine`, in a fourth a requirement with the id `engine`
 - When: each is translated
-- Then: an error at the line of the usage or the class naming `engine`
+- Then: an error at the line of the usage, the class or the requirement naming `engine`
 
 ### TC-IMP-014 – Forms that come later
 - Verifies: REQ-IMP-014
@@ -4534,9 +4534,9 @@ package Snake {
 
 ### TC-IMP-017 – Own class beside an import
 - Verifies: REQ-IMP-017
-- Given: `from engine import Engine`, and a class `Engine` in the same file, once above and once below its use
+- Given: `from engine import Engine`, and a class `Engine` in the same file, once above and once below its use; the same import with a requirement function `Engine`, and with a requirement with the id `Engine`
 - When: each is translated
-- Then: one error at the line of the class naming `Engine` and `engine`
+- Then: one error at the line of the class or the requirement naming `Engine` and `engine`
 
 ### TC-IMP-018 – Wrong redefinition
 - Verifies: REQ-IMP-018
