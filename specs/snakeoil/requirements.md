@@ -2843,8 +2843,8 @@
 - Acceptance criterion: the scenario of the check passes with the stated values
 - Verified by: TC-CON-041
 - Binding: fixed
-- Status: Draft
-- History: draft of 2026-12-28, Plan of G-CONNECT.LINK
+- Status: Approved
+- History: draft of 2026-12-28, Plan of G-CONNECT.LINK; Approved in batch in Emacs on 2026-12-29
 
 ### REQ-SYN-081 – Directed attribute in a formula
 - Level: top   Subject: SnakeOILSystem
@@ -2857,8 +2857,8 @@
 - Acceptance criterion: the scenario of the check passes with the stated values
 - Verified by: TC-CON-042
 - Binding: fixed
-- Status: Draft
-- History: draft of 2026-12-28, Plan of G-CONNECT.LINK
+- Status: Approved
+- History: draft of 2026-12-28, Plan of G-CONNECT.LINK; Approved in batch in Emacs on 2026-12-29
 
 ### REQ-SYN-082 – Flow between values
 - Level: top   Subject: SnakeOILSystem
@@ -2871,8 +2871,8 @@
 - Acceptance criterion: the scenario of the check passes with the stated values
 - Verified by: TC-CON-043, TC-CON-044
 - Binding: fixed
-- Status: Draft
-- History: draft of 2026-12-28, Plan of G-CONNECT.LINK
+- Status: Approved
+- History: draft of 2026-12-28, Plan of G-CONNECT.LINK; Approved in batch in Emacs on 2026-12-29
 
 ### REQ-SYN-083 – Connection between values
 - Level: top   Subject: SnakeOILSystem
@@ -2885,8 +2885,8 @@
 - Acceptance criterion: the scenario of the check passes with the stated values
 - Verified by: TC-CON-045
 - Binding: fixed
-- Status: Draft
-- History: draft of 2026-12-28, Plan of G-CONNECT.LINK
+- Status: Approved
+- History: draft of 2026-12-28, Plan of G-CONNECT.LINK; Approved in batch in Emacs on 2026-12-29
 
 ### REQ-SYN-084 – Connection definition
 - Level: top   Subject: SnakeOILSystem
@@ -2899,8 +2899,8 @@
 - Acceptance criterion: the scenario of the check passes with the stated values
 - Verified by: TC-CON-046
 - Binding: fixed
-- Status: Draft
-- History: draft of 2026-12-28, Plan of G-CONNECT.LINK
+- Status: Approved
+- History: draft of 2026-12-28, Plan of G-CONNECT.LINK; Approved in batch in Emacs on 2026-12-29
 
 ### REQ-SYN-085 – Connection of a defined kind
 - Level: top   Subject: SnakeOILSystem
@@ -2913,8 +2913,8 @@
 - Acceptance criterion: the scenario of the check passes with the stated values
 - Verified by: TC-CON-046
 - Binding: fixed
-- Status: Draft
-- History: draft of 2026-12-28, Plan of G-CONNECT.LINK
+- Status: Approved
+- History: draft of 2026-12-28, Plan of G-CONNECT.LINK; Approved in batch in Emacs on 2026-12-29
 
 ### REQ-SYN-086 – Arrow between ports
 - Level: top   Subject: SnakeOILSystem
@@ -2927,8 +2927,8 @@
 - Acceptance criterion: the scenario of the check passes with the stated values
 - Verified by: TC-CON-047
 - Binding: fixed
-- Status: Draft
-- History: draft of 2026-12-28, Plan of G-CONNECT.LINK
+- Status: Approved
+- History: draft of 2026-12-28, Plan of G-CONNECT.LINK; Approved in batch in Emacs on 2026-12-29
 
 ### REQ-SYN-087 – Interface definition
 - Level: top   Subject: SnakeOILSystem
@@ -2941,8 +2941,8 @@
 - Acceptance criterion: the scenario of the check passes with the stated values
 - Verified by: TC-CON-048
 - Binding: fixed
-- Status: Draft
-- History: draft of 2026-12-28, Plan of G-CONNECT.LINK
+- Status: Approved
+- History: draft of 2026-12-28, Plan of G-CONNECT.LINK; Approved in batch in Emacs on 2026-12-29
 
 ### REQ-SYN-088 – Interface of a defined kind
 - Level: top   Subject: SnakeOILSystem
@@ -2955,8 +2955,8 @@
 - Acceptance criterion: the scenario of the check passes with the stated values
 - Verified by: TC-CON-048
 - Binding: fixed
-- Status: Draft
-- History: draft of 2026-12-28, Plan of G-CONNECT.LINK
+- Status: Approved
+- History: draft of 2026-12-28, Plan of G-CONNECT.LINK; Approved in batch in Emacs on 2026-12-29
 
 ### REQ-SYN-089 – Flows and links run as Python
 - Level: top   Subject: SnakeOILSystem
@@ -2969,8 +2969,8 @@
 - Acceptance criterion: the scenario of the check passes with the stated values
 - Verified by: TC-CON-050
 - Binding: fixed
-- Status: Draft
-- History: draft of 2026-12-28, Plan of G-CONNECT.LINK
+- Status: Approved
+- History: draft of 2026-12-28, Plan of G-CONNECT.LINK; Approved in batch in Emacs on 2026-12-29
 
 ### REQ-SYN-090 – Flows and links pass the ordinary checkers
 - Level: top   Subject: SnakeOILSystem
@@ -2983,8 +2983,8 @@
 - Acceptance criterion: the scenario of the check passes with the stated values
 - Verified by: TC-CON-051
 - Binding: fixed
-- Status: Draft
-- History: draft of 2026-12-28, Plan of G-CONNECT.LINK
+- Status: Approved
+- History: draft of 2026-12-28, Plan of G-CONNECT.LINK; Approved in batch in Emacs on 2026-12-29
 
 ### REQ-STR-051 – Directed attribute in the result
 - Level: top   Subject: SnakeOILSystem
@@ -2997,8 +2997,8 @@
 - Acceptance criterion: the scenario of the check passes with the stated values
 - Verified by: TC-CON-041
 - Binding: fixed
-- Status: Draft
-- History: draft of 2026-12-28, Plan of G-CONNECT.LINK
+- Status: Approved
+- History: draft of 2026-12-28, Plan of G-CONNECT.LINK; Approved in batch in Emacs on 2026-12-29
 
 ### REQ-STR-052 – Flow in the result
 - Level: top   Subject: SnakeOILSystem
@@ -3011,8 +3011,8 @@
 - Acceptance criterion: the scenario of the check passes with the stated values
 - Verified by: TC-CON-043
 - Binding: fixed
-- Status: Draft
-- History: draft of 2026-12-28, Plan of G-CONNECT.LINK
+- Status: Approved
+- History: draft of 2026-12-28, Plan of G-CONNECT.LINK; Approved in batch in Emacs on 2026-12-29
 
 ### REQ-STR-053 – Connection in the result
 - Level: top   Subject: SnakeOILSystem
@@ -3025,8 +3025,8 @@
 - Acceptance criterion: the scenario of the check passes with the stated values
 - Verified by: TC-CON-045
 - Binding: fixed
-- Status: Draft
-- History: draft of 2026-12-28, Plan of G-CONNECT.LINK
+- Status: Approved
+- History: draft of 2026-12-28, Plan of G-CONNECT.LINK; Approved in batch in Emacs on 2026-12-29
 
 ### REQ-STR-054 – Connection definition in the result
 - Level: top   Subject: SnakeOILSystem
@@ -3039,8 +3039,8 @@
 - Acceptance criterion: the scenario of the check passes with the stated values
 - Verified by: TC-CON-046
 - Binding: fixed
-- Status: Draft
-- History: draft of 2026-12-28, Plan of G-CONNECT.LINK
+- Status: Approved
+- History: draft of 2026-12-28, Plan of G-CONNECT.LINK; Approved in batch in Emacs on 2026-12-29
 
 ### REQ-STR-055 – Connection of a kind in the result
 - Level: top   Subject: SnakeOILSystem
@@ -3053,8 +3053,8 @@
 - Acceptance criterion: the scenario of the check passes with the stated values
 - Verified by: TC-CON-046
 - Binding: fixed
-- Status: Draft
-- History: draft of 2026-12-28, Plan of G-CONNECT.LINK
+- Status: Approved
+- History: draft of 2026-12-28, Plan of G-CONNECT.LINK; Approved in batch in Emacs on 2026-12-29
 
 ### REQ-STR-056 – Arrow in the result
 - Level: top   Subject: SnakeOILSystem
@@ -3067,8 +3067,8 @@
 - Acceptance criterion: the scenario of the check passes with the stated values
 - Verified by: TC-CON-047, TC-CON-054
 - Binding: fixed
-- Status: Draft
-- History: draft of 2026-12-28, Plan of G-CONNECT.LINK
+- Status: Approved
+- History: draft of 2026-12-28, Plan of G-CONNECT.LINK; Approved in batch in Emacs on 2026-12-29
 
 ### REQ-STR-057 – Interface definition in the result
 - Level: top   Subject: SnakeOILSystem
@@ -3081,8 +3081,8 @@
 - Acceptance criterion: the scenario of the check passes with the stated values
 - Verified by: TC-CON-048
 - Binding: fixed
-- Status: Draft
-- History: draft of 2026-12-28, Plan of G-CONNECT.LINK
+- Status: Approved
+- History: draft of 2026-12-28, Plan of G-CONNECT.LINK; Approved in batch in Emacs on 2026-12-29
 
 ### REQ-STR-058 – Interface of a kind in the result
 - Level: top   Subject: SnakeOILSystem
@@ -3095,8 +3095,8 @@
 - Acceptance criterion: the scenario of the check passes with the stated values
 - Verified by: TC-CON-048
 - Binding: fixed
-- Status: Draft
-- History: draft of 2026-12-28, Plan of G-CONNECT.LINK
+- Status: Approved
+- History: draft of 2026-12-28, Plan of G-CONNECT.LINK; Approved in batch in Emacs on 2026-12-29
 
 ### REQ-DGN-056 – Flow against the directions
 - Level: top   Subject: SnakeOILSystem
@@ -3109,8 +3109,8 @@
 - Acceptance criterion: the scenario of the check passes with the stated values
 - Verified by: TC-CON-055
 - Binding: fixed
-- Status: Draft
-- History: draft of 2026-12-28, Plan of G-CONNECT.LINK
+- Status: Approved
+- History: draft of 2026-12-28, Plan of G-CONNECT.LINK; Approved in batch in Emacs on 2026-12-29
 
 ### REQ-DGN-057 – Flow without a direction
 - Level: top   Subject: SnakeOILSystem
@@ -3123,8 +3123,8 @@
 - Acceptance criterion: the scenario of the check passes with the stated values
 - Verified by: TC-CON-044
 - Binding: fixed
-- Status: Draft
-- History: draft of 2026-12-28, Plan of G-CONNECT.LINK
+- Status: Approved
+- History: draft of 2026-12-28, Plan of G-CONNECT.LINK; Approved in batch in Emacs on 2026-12-29
 
 ### REQ-DGN-058 – Arrow against the directions
 - Level: top   Subject: SnakeOILSystem
@@ -3137,8 +3137,8 @@
 - Acceptance criterion: the scenario of the check passes with the stated values
 - Verified by: TC-CON-056
 - Binding: fixed
-- Status: Draft
-- History: draft of 2026-12-28, Plan of G-CONNECT.LINK
+- Status: Approved
+- History: draft of 2026-12-28, Plan of G-CONNECT.LINK; Approved in batch in Emacs on 2026-12-29
 
 ### REQ-DGN-059 – Arrow at a port without one direction
 - Level: top   Subject: SnakeOILSystem
@@ -3151,8 +3151,8 @@
 - Acceptance criterion: the scenario of the check passes with the stated values
 - Verified by: TC-CON-057
 - Binding: fixed
-- Status: Draft
-- History: draft of 2026-12-28, Plan of G-CONNECT.LINK
+- Status: Approved
+- History: draft of 2026-12-28, Plan of G-CONNECT.LINK; Approved in batch in Emacs on 2026-12-29
 
 ### REQ-DGN-060 – Arrow between values
 - Level: top   Subject: SnakeOILSystem
@@ -3165,8 +3165,8 @@
 - Acceptance criterion: the scenario of the check passes with the stated values
 - Verified by: TC-CON-058
 - Binding: fixed
-- Status: Draft
-- History: draft of 2026-12-28, Plan of G-CONNECT.LINK
+- Status: Approved
+- History: draft of 2026-12-28, Plan of G-CONNECT.LINK; Approved in batch in Emacs on 2026-12-29
 
 ### REQ-DGN-061 – Unknown end of a kind
 - Level: top   Subject: SnakeOILSystem
@@ -3179,8 +3179,8 @@
 - Acceptance criterion: the scenario of the check passes with the stated values
 - Verified by: TC-CON-059
 - Binding: fixed
-- Status: Draft
-- History: draft of 2026-12-28, Plan of G-CONNECT.LINK
+- Status: Approved
+- History: draft of 2026-12-28, Plan of G-CONNECT.LINK; Approved in batch in Emacs on 2026-12-29
 
 ### REQ-DGN-062 – End left out or given twice
 - Level: top   Subject: SnakeOILSystem
@@ -3193,8 +3193,8 @@
 - Acceptance criterion: the scenario of the check passes with the stated values
 - Verified by: TC-CON-060
 - Binding: fixed
-- Status: Draft
-- History: draft of 2026-12-28, Plan of G-CONNECT.LINK
+- Status: Approved
+- History: draft of 2026-12-28, Plan of G-CONNECT.LINK; Approved in batch in Emacs on 2026-12-29
 
 ### REQ-DGN-063 – Types of a flow or connection do not fit
 - Level: top   Subject: SnakeOILSystem
@@ -3207,8 +3207,8 @@
 - Acceptance criterion: the scenario of the check passes with the stated values
 - Verified by: TC-CON-061
 - Binding: fixed
-- Status: Draft
-- History: draft of 2026-12-28, Plan of G-CONNECT.LINK
+- Status: Approved
+- History: draft of 2026-12-28, Plan of G-CONNECT.LINK; Approved in batch in Emacs on 2026-12-29
 
 ### REQ-DGN-064 – End of a kind does not fit
 - Level: top   Subject: SnakeOILSystem
@@ -3221,8 +3221,8 @@
 - Acceptance criterion: the scenario of the check passes with the stated values
 - Verified by: TC-CON-062
 - Binding: fixed
-- Status: Draft
-- History: draft of 2026-12-28, Plan of G-CONNECT.LINK
+- Status: Approved
+- History: draft of 2026-12-28, Plan of G-CONNECT.LINK; Approved in batch in Emacs on 2026-12-29
 
 ### REQ-DGN-065 – Definition that is not two ends
 - Level: top   Subject: SnakeOILSystem
@@ -3235,8 +3235,8 @@
 - Acceptance criterion: the scenario of the check passes with the stated values
 - Verified by: TC-CON-063
 - Binding: fixed
-- Status: Draft
-- History: draft of 2026-12-28, Plan of G-CONNECT.LINK
+- Status: Approved
+- History: draft of 2026-12-28, Plan of G-CONNECT.LINK; Approved in batch in Emacs on 2026-12-29
 
 ### REQ-DGN-066 – Flow with a port as an end
 - Level: top   Subject: SnakeOILSystem
@@ -3249,8 +3249,8 @@
 - Acceptance criterion: the scenario of the check passes with the stated values
 - Verified by: TC-CON-064
 - Binding: fixed
-- Status: Draft
-- History: draft of 2026-12-28, Plan of G-CONNECT.LINK
+- Status: Approved
+- History: draft of 2026-12-28, Plan of G-CONNECT.LINK; Approved in batch in Emacs on 2026-12-29
 
 ### REQ-DGN-067 – Connection of a value and a port
 - Level: top   Subject: SnakeOILSystem
@@ -3263,8 +3263,8 @@
 - Acceptance criterion: the scenario of the check passes with the stated values
 - Verified by: TC-CON-065
 - Binding: fixed
-- Status: Draft
-- History: draft of 2026-12-28, Plan of G-CONNECT.LINK
+- Status: Approved
+- History: draft of 2026-12-28, Plan of G-CONNECT.LINK; Approved in batch in Emacs on 2026-12-29
 
 ### REQ-DGN-068 – Interface definition of one direction
 - Level: top   Subject: SnakeOILSystem
@@ -3277,8 +3277,8 @@
 - Acceptance criterion: the scenario of the check passes with the stated values
 - Verified by: TC-CON-066
 - Binding: fixed
-- Status: Draft
-- History: draft of 2026-12-28, Plan of G-CONNECT.LINK
+- Status: Approved
+- History: draft of 2026-12-28, Plan of G-CONNECT.LINK; Approved in batch in Emacs on 2026-12-29
 
 ### REQ-DGN-069 – Interface definition of two port definitions
 - Level: top   Subject: SnakeOILSystem
@@ -3291,8 +3291,8 @@
 - Acceptance criterion: the scenario of the check passes with the stated values
 - Verified by: TC-CON-067
 - Binding: fixed
-- Status: Draft
-- History: draft of 2026-12-28, Plan of G-CONNECT.LINK
+- Status: Approved
+- History: draft of 2026-12-28, Plan of G-CONNECT.LINK; Approved in batch in Emacs on 2026-12-29
 
 ### REQ-DGN-070 – Malformed flow, link or arrow
 - Level: top   Subject: SnakeOILSystem
@@ -3305,8 +3305,8 @@
 - Acceptance criterion: the scenario of the check passes with the stated values
 - Verified by: TC-CON-068
 - Binding: fixed
-- Status: Draft
-- History: draft of 2026-12-28, Plan of G-CONNECT.LINK
+- Status: Approved
+- History: draft of 2026-12-28, Plan of G-CONNECT.LINK; Approved in batch in Emacs on 2026-12-29
 
 ### REQ-IMP-001 – Import a definition by its name
 - Level: top   Subject: SnakeOILSystem
