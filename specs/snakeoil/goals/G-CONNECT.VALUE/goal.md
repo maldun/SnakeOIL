@@ -115,7 +115,7 @@ Sign with: M-x requirement-agree-goal (agree the goal, point on its heading), M-
 | Implement | done | T-64 to T-71, 2026-12-26; variant 3: T-76 to T-83 and the findings of reports 4 and 5, `implementation-log.md`, 2026-12-27 |
 | Verify | done | First run of 2026-12-26: not verified (`verification-report-g-connect-value.md`). Second run of 2026-12-26 at `4b69640`: F-1 to F-4 fixed, proposed "verified with accepted deviations" for variants 1, 2 and the ports (`verification-report-g-connect-value-2.md`), verdict approved by maldun 2026-12-26. Variant 3: fourth report (`ac6c247`) not verified; fifth report (`337956d`) "verified with accepted deviations", approved by maldun 2026-12-27. F-35 to F-38 were fixed after it, without an independent check |
 | Commit | done | Variants 1, 2 and the ports: merged into `goal/connect` by maldun on 2026-12-26 (fast-forward to `04fe3d3`); `merge_gate.py --allow-local` PASS, approved by maldun; local runs, no CI. Variant 3: merged into `goal/connect` on 2026-12-27 at `59de9b9`, gate PASS (`--allow-local`) approved by maldun; local runs, no CI |
-| Deploy | open |  |
+| Deploy | done | Current-state deployment of `1059987` on `main`, no release: `deployment/current-state.md`; both examples translate and the pilot accepts them (2026-12-28). User documentation: the README sections "Connecting values and ports" and "Relations and formulas" |
 | Validate | open | VAL-005 postponed by maldun, 2026-12-26 (note above) |
 
 ## Findings: `bind` between ports (2026-12-25)
