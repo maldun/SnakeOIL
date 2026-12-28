@@ -319,6 +319,26 @@ def test_a_mark_stays_plain_if_another_general_type_still_hands_the_name_down() 
 
 
 @pytest.mark.req("REQ-SWR-043")
+def test_a_mark_stays_plain_if_a_class_below_the_declaring_one_declares_the_name_again() -> (
+    None
+):
+    """A-98: a declaration below the class of the mark is still that member.
+
+    Example: `N(Car)` declares `engine` again, `y: F = redefines(Car.engine)` in `X(N)`: `engine`.
+    """
+    # Given X(N) with N(Car) that declares engine again
+    source = (
+        CAR + part("N(Car)", "engine: F") + part("X(N)", "y: F = redefines(Car.engine)")
+    )
+
+    # When the reader has checked the mark
+    found = mark(read(source), "X", "y")
+
+    # Then the name that reaches X replaces that of Car, and is written as it is
+    assert found == "engine"
+
+
+@pytest.mark.req("REQ-SWR-043")
 def test_the_class_of_a_mark_is_found_from_the_class_it_names_not_from_the_part() -> (
     None
 ):
