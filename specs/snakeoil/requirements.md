@@ -3558,8 +3558,8 @@
 - Acceptance criterion: the scenario of the check passes with the stated values
 - Verified by: TC-STR-048
 - Binding: fixed
-- Status: Draft
-- History: new by A-92, signed by maldun 2026-12-27
+- Status: Approved
+- History: new by A-92, signed by maldun 2026-12-27; Approved in batch in Emacs on 2026-12-28
 
 ### REQ-STR-049 – Declared again over two general types
 - Level: top   Subject: SnakeOILSystem
@@ -3572,8 +3572,8 @@
 - Acceptance criterion: the scenario of the check passes with the stated values
 - Verified by: TC-STR-049
 - Binding: fixed
-- Status: Draft
-- History: new by A-92, signed by maldun 2026-12-27
+- Status: Approved
+- History: new by A-92, signed by maldun 2026-12-27; Approved in batch in Emacs on 2026-12-28
 
 ### REQ-STR-050 – A plain value is a default
 - Level: top   Subject: SnakeOILSystem
@@ -3586,8 +3586,8 @@
 - Acceptance criterion: the scenario of the check passes with the stated values
 - Verified by: TC-STR-050
 - Binding: fixed
-- Status: Draft
-- History: new by A-92, signed by maldun 2026-12-27
+- Status: Approved
+- History: new by A-92, signed by maldun 2026-12-27; Approved in batch in Emacs on 2026-12-28
 
 ### REQ-DGN-052 – A replacement of another kind
 - Level: top   Subject: SnakeOILSystem
@@ -3600,8 +3600,8 @@
 - Acceptance criterion: the scenario of the check passes with the stated values
 - Verified by: TC-DGN-052
 - Binding: fixed
-- Status: Draft
-- History: new by A-92, signed by maldun 2026-12-27
+- Status: Approved
+- History: new by A-92, signed by maldun 2026-12-27; Approved in batch in Emacs on 2026-12-28
 
 ### REQ-DGN-053 – A type that does not fit
 - Level: top   Subject: SnakeOILSystem
@@ -3614,8 +3614,8 @@
 - Acceptance criterion: the scenario of the check passes with the stated values
 - Verified by: TC-DGN-053
 - Binding: fixed
-- Status: Draft
-- History: new by A-92, signed by maldun 2026-12-27
+- Status: Approved
+- History: new by A-92, signed by maldun 2026-12-27; Approved in batch in Emacs on 2026-12-28
 
 ### REQ-DGN-054 – Replacing a formula
 - Level: top   Subject: SnakeOILSystem
@@ -3628,8 +3628,8 @@
 - Acceptance criterion: the scenario of the check passes with the stated values
 - Verified by: TC-DGN-054
 - Binding: fixed
-- Status: Draft
-- History: new by A-92, signed by maldun 2026-12-27
+- Status: Approved
+- History: new by A-92, signed by maldun 2026-12-27; Approved in batch in Emacs on 2026-12-28
 
 ### REQ-DGN-055 – A relation with an inherited name
 - Level: top   Subject: SnakeOILSystem
@@ -3642,5 +3642,5 @@
 - Acceptance criterion: the scenario of the check passes with the stated values
 - Verified by: TC-DGN-055
 - Binding: fixed
-- Status: Draft
-- History: new by A-92, signed by maldun 2026-12-27
+- Status: Approved
+- History: new by A-92, signed by maldun 2026-12-27; Approved in batch in Emacs on 2026-12-28

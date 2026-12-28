@@ -2,7 +2,7 @@
 
 Sign with: M-x requirement-sign
 
-Status: proposed. From finding F-3 of the Verify of G-IMPORT.PAIR; maldun decided on 2026-12-28 to accept the form, together with FB-04. Goal G-REDEFINE. Kind: relax.
+Status: approved. From finding F-3 of the Verify of G-IMPORT.PAIR; maldun decided on 2026-12-28 to accept the form, together with FB-04. Goal G-REDEFINE. Kind: relax.
 
 ## Today
 ```python
