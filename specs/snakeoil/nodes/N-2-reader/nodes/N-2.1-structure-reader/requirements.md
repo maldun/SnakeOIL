@@ -704,8 +704,8 @@
 ### REQ-SRD-070 – Redefines of an unknown member
 - Level: low   Subject: StructureReader
 - Group: Structure form problems
-- Text: If the class of a redefines value is no general type of the owner class, or has no such part member, then the StructureReader shall report an error with the member name and its line.
-- Rationale: Example: `redefines(Engine.cyl)` in a class that does not derive from Engine.
+- Text: If the class of a redefines value is no general type of the owner class, or neither declares nor inherits such a part member, then the StructureReader shall report an error with the member name and its line.
+- Rationale: Example: `redefines(Engine.cyl)` in a class that does not derive from Engine. The inherited member is the one that Python finds (A-87). Example: `redefines(Sport.engine)`, where `Sport` derives from `Car` and `Car` declares `engine`.
 - Parent: REQ-RDR-014
 - Priority: Must
 - Verification method: Test

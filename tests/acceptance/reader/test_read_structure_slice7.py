@@ -388,3 +388,27 @@ def test_tc_rdr_014_the_corpus_examples_are_read_as_a_whole() -> None:
     assert (cyl.lower, cyl.upper) == (4, 6)
     assert usage(redefinition, "SmallEngine", "small_cyl").redefines == "cyl"
     assert usage(redefinition, "BigVehicle", "big_eng").redefines == "eng"
+
+
+@pytest.mark.req("REQ-SRD-070")
+@pytest.mark.parametrize("general", ["Car", "Sport"])
+def test_tc_srd_070_an_inherited_member_may_be_named(general: str) -> None:
+    """TC-SRD-070: the class may declare the member or inherit it (A-94).
+
+    Example: `redefines(Sport.engine)`, where Sport derives from Car, which has `engine`.
+    """
+    # Given a class derived from Sport, which inherits engine from Car
+    # When it is read, with the member named through Car or through Sport
+    model, diagnostics, _ = read(
+        "class Engine(Part): ...\n\n\n"
+        "class V8(Engine): ...\n\n\n"
+        "class Car(Part):\n"
+        "    engine: Engine\n\n\n"
+        "class Sport(Car): ...\n\n\n"
+        "class Racer(Sport):\n"
+        f"    engine: V8 = redefines({general}.engine)\n"
+    )
+
+    # Then there is no problem, and the usage redefines engine
+    assert diagnostics.problems == []
+    assert usage(model, "Racer", "engine").redefines == "engine"

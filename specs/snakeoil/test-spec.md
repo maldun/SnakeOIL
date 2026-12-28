@@ -282,7 +282,7 @@
 | TC-SRD-067 | REQ-SRD-067 | unit | 1 | `eng: Engine = subsets("parts")` next to the member `parts` | the member eng subsets `parts`; the value is not evaluated | exact (stage 1) |
 | TC-SRD-068 | REQ-SRD-068 | unit | 1 | `subsets("parts")` in a class without a member `parts` | one error naming the member and its line | exact (stage 1) |
 | TC-SRD-069 | REQ-SRD-069 | unit | 1 | `small_eng: SmallEngine = redefines(Vehicle.eng)` in a class derived from Vehicle | the member redefines `eng` of Vehicle | exact (stage 1) |
-| TC-SRD-070 | REQ-SRD-070 | unit | 1 | `redefines(Engine.cyl)` in a class not derived from Engine, and `redefines(Vehicle.nothing)` | one error each naming the member and its line | exact (stage 1) |
+| TC-SRD-070 | REQ-SRD-070 | unit | 1 | `redefines(Engine.cyl)` in a class not derived from Engine, and `redefines(Vehicle.nothing)`; another model with `redefines(Sport.engine)`, where Sport inherits `engine` from Car | one error each naming the member and its line; the other model: no problem, and the usage redefines `engine` as with `redefines(Car.engine)` | exact (stage 1) |
 | TC-RDR-014 | REQ-RDR-014 | component | 1 | the four corpus originals read as a whole | the attribute members, reference parts, abstract parts, general types, multiplicities, subsettings and redefinitions of training 02 to 05 in the model, and no problem | exact (stage 1) |
 | TC-SWR-041 | REQ-SWR-037 | unit | 1 | the scenario of attribute definition members | `attribute def VehicleStatus` with two attribute usages inside | exact (stage 1) |
 | TC-SWR-042 | REQ-SWR-038 | unit | 1 | the scenario of reference part usages | `ref part driver : Person;` | exact (stage 1) |
@@ -2456,9 +2456,9 @@ package Snake {
 
 ### TC-SRD-070 – Redefines of an unknown member
 - Verifies: REQ-SRD-070
-- Given: `x: Cylinder = redefines(Engine.cyl)` at line 15 in a class that does not derive from Engine, and `y: Engine = redefines(Vehicle.nothing)` at line 20 in a class derived from Vehicle
-- When: it is read
-- Then: one error naming x at line 15 and one naming y at line 20
+- Given: `x: Cylinder = redefines(Engine.cyl)` at line 15 in a class that does not derive from Engine, and `y: Engine = redefines(Vehicle.nothing)` at line 20 in a class derived from Vehicle; in another model `redefines(Sport.engine)` in a class derived from Sport, which inherits `engine` from Car
+- When: each is read
+- Then: one error naming x at line 15 and one naming y at line 20; the other model has no problem, and its usage redefines `engine` as with `redefines(Car.engine)`
 
 ### TC-RDR-014 – The corpus structure examples are read as a whole
 - Verifies: REQ-RDR-014

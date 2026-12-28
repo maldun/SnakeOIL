@@ -10749,8 +10749,8 @@ package Spec_snakeoil {
             attribute 'c2' = "REQ-SRD-070";
             attribute 'c3' = "unit";
             attribute 'c4' = "1";
-            attribute 'c5' = "`redefines(Engine.cyl)` in a class not derived from Engine, and `redefines(Vehicle.nothing)`";
-            attribute 'c6' = "one error each naming the member and its line";
+            attribute 'c5' = "`redefines(Engine.cyl)` in a class not derived from Engine, and `redefines(Vehicle.nothing)`; another model with `redefines(Sport.engine)`, where Sport inherits `engine` from Car";
+            attribute 'c6' = "one error each naming the member and its line; the other model: no problem, and the usage redefines `engine` as with `redefines(Car.engine)`";
             attribute 'c7' = "exact (stage 1)";
         }
         verification def <'TC-RDR-014'> TcRdr014 {
@@ -17074,9 +17074,9 @@ package Spec_snakeoil {
         verification def <'TC-SRD-070#scenario'> TcSrd070Scenario {
             attribute '@Title' = "Redefines of an unknown member";
             attribute 'Verifies' = "REQ-SRD-070";
-            attribute 'Given' = "`x: Cylinder = redefines(Engine.cyl)` at line 15 in a class that does not derive from Engine, and `y: Engine = redefines(Vehicle.nothing)` at line 20 in a class derived from Vehicle";
-            attribute 'When' = "it is read";
-            attribute 'Then' = "one error naming x at line 15 and one naming y at line 20";
+            attribute 'Given' = "`x: Cylinder = redefines(Engine.cyl)` at line 15 in a class that does not derive from Engine, and `y: Engine = redefines(Vehicle.nothing)` at line 20 in a class derived from Vehicle; in another model `redefines(Sport.engine)` in a class derived from Sport, which inherits `engine` from Car";
+            attribute 'When' = "each is read";
+            attribute 'Then' = "one error naming x at line 15 and one naming y at line 20; the other model has no problem, and its usage redefines `engine` as with `redefines(Car.engine)`";
             // derived
             objective { verify requirement : 'REQ-SRD-070'; }
         }

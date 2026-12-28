@@ -987,13 +987,13 @@ package Spec_snakeoil_nodes_N_2_reader_nodes_N_2_1_structure_reader {
         dependency 'REQ-SRD-069:Parent:REQ-RDR-014' from 'REQ-SRD-069' to 'REQ-RDR-014';
         dependency 'REQ-SRD-069:Verified by:TC-SRD-069' from 'REQ-SRD-069' to 'TC-SRD-069';
         requirement def <'REQ-SRD-070'> ReqSrd070 {
-            doc /* If the class of a redefines value is no general type of the owner class, or has no such part member, then the StructureReader shall report an error with the member name and its line. */
+            doc /* If the class of a redefines value is no general type of the owner class, or neither declares nor inherits such a part member, then the StructureReader shall report an error with the member name and its line. */
             attribute '@Title' = "Redefines of an unknown member";
             attribute 'Level' = "low";
             attribute 'Subject' = "StructureReader"; // joined
             attribute 'Group' = "Structure form problems";
             attribute 'Text' = "@doc";
-            attribute 'Rationale' = "Example: `redefines(Engine.cyl)` in a class that does not derive from Engine.";
+            attribute 'Rationale' = "Example: `redefines(Engine.cyl)` in a class that does not derive from Engine. The inherited member is the one that Python finds (A-87). Example: `redefines(Sport.engine)`, where `Sport` derives from `Car` and `Car` declares `engine`.";
             attribute 'Parent' = "REQ-RDR-014";
             attribute 'Priority' = "Must";
             attribute 'Verification method' = "Test";
