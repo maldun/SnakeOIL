@@ -1,14 +1,26 @@
 # Handover: SnakeOIL
 
-## Start here for G-CONNECT.LINK (2026-12-28): the plan package is drafted, not signed
+## Start here for G-CONNECT.LINK (2026-12-29): the plan is signed, Implement waits for G-REDEFINE
 
-**Where.** Worktree `.claude/worktrees/connect-link`, branch `goal/connect.link` (from `main` at `1119f6c`). Nothing is committed yet; the changes are in the working tree of the worktree.
+**Where.** Worktree `.claude/worktrees/connect-link`, branch `goal/connect.link` (from `main` at `1119f6c`), pushed with the tag `plan-baseline-connect-link` (on `fde27d6`, the red tests). Commits: `694819c` plan package, `80c9515` A-99, `fde27d6` red tests, `6a13e12` HR approvals, `55d8582` requirement groups, `867954f` GL5 decision.
 
-**State.** Plan package of the goal: HR-022 to 029; requirements REQ-SYN-080 to 090, REQ-STR-051 to 058, REQ-DGN-056 to 070, REQ-LIB-044 to 047, REQ-SRD-139 to 145, REQ-SWR-073 to 078 (all Draft); A-99 (proposed); TC-CON-041 to 069 and VAL-007 in `test-spec.md`; TR-CON-015 to 025 and the red tests staged in `staging/connect-link/` (protected paths, maldun installs); `plan.md` T-95 to T-104; `binding-map.md`; `goals/G-CONNECT.LINK/plan-gate-proposals.md` (waivers). Decided by maldun on 2026-12-28: question 7 (`Param[D, T]` is T; `flow(a, b)` between values; `>>` only between ports), a half-directed flow warns, VAL-007, exactly two ends.
+**State.** Signed or approved by maldun on 2026-12-28 and 2026-12-29:
+- HR-022 to 029 (Approved).
+- REQ-SYN-080 to 090, REQ-STR-051 to 058, REQ-DGN-056 to 070 (Approved, `Binding: fixed`). The node requirements REQ-LIB-044 to 047, REQ-SRD-139 to 145 and REQ-SWR-073 to 078 are reviewed (group verdicts in `review-log.md`) and stay Draft: open, completed by the agent in its tasks.
+- A-99 (connect between values): REQ-SRD-020 and REQ-LIB-016 changed, logged in `implementation-log.md`.
+- The binding map (REQ-LIB-044, 045, 046 and REQ-SRD-145 fixed) and the waivers in `goals/G-CONNECT.LINK/plan-gate-proposals.md`.
+- TC-CON-041 to 069 and VAL-007 in `test-spec.md`; TR-CON-015 to 025 and the red tests installed by maldun. Red run: 70 fail for missing forms, 12 pass (checks of models that use only names that exist today).
+- GL5: G-CONNECT keeps its six frozen requirements; the 482 GL5 errors of VALUE and LINK are accepted (note in `goals/G-CONNECT/goal.md`).
 
-**Next.** maldun: the open items of `plan.md` ("Open before the plan gate", G-CONNECT.LINK), then `bash specs/snakeoil/staging/connect-link/install.sh` from the worktree root, commit by path, tag `plan-baseline-connect-link`. Implement starts after `goal/redefine` is merged into `main` and this branch is updated (T-95 touches `vocabulary.py`, which G-REDEFINE changes). The IF-002 v15 contract test is written then, outside the implementing session.
+Decisions of the goal: question 7 (`Param[D, T]` is T for the checkers; `flow(a, b)` between values; `>>` only between ports), a flow with one directed end warns, VAL-007, a definition has exactly two ends.
 
-**Decided.** GL5 of `goal_check` (maldun, 2026-12-29): G-CONNECT keeps its six frozen requirements; the 482 GL5 errors of VALUE and LINK are accepted (note in `goals/G-CONNECT/goal.md`). HR-022 to 029, A-99, the system requirements and all LINK groups are approved; the red tests are committed and tagged `plan-baseline-connect-link`.
+**Checks at `867954f`.** `trace_check`: the 6 old errors. `spec_check`: no HS errors (the PT errors are old); one warning HS7 on HR-029 (its metric has no number), left as approved. `goal_check`: GL5 accepted as above, GL11 warning (large scope; keeping one goal was decided at the split check).
+
+**Next.**
+1. Merge `goal/redefine` into `main`, then update `goal/connect.link` from `main`. Expect conflicts in `requirements.md` (group numbers 36 to 40, free IDs), `plan.md`, `test-spec.md`, `test-requirements.md`, `binding-map.md` and the generated `specification.sysml`; re-check the IDs and re-run `model_sync`.
+2. Stage the IF-002 v15 contract test (G-REDEFINE brings v14) outside the implementing session, before T-96 (`plan.md`, open item 6).
+3. Implement T-95 to T-104 (`plan.md`, "# Plan: G-CONNECT.LINK") in a fresh session on Sonnet; slice 1 is T-95 to T-101, slice 2 T-102 to T-104.
+4. Set the Plan phase of `goals/G-CONNECT.LINK/goal.md` to done when you close the gate (it says "in progress").
 
 ## Start here for G-IMPORT.PAIR (2026-12-28): the goal is closed
 
