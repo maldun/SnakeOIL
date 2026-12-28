@@ -89,7 +89,7 @@ Sign with: M-x requirement-agree-goal (agree the goal, point on its heading), M-
 | Explore | done | `feedback/FB-04.md` with its trials; no prototype: the goal is small (proposed) |
 | Plan | done | A-92 (signed by maldun 2026-12-27), A-94 and A-95 (signed 2026-12-28); goal agreed and items approved 2026-12-28 |
 | Implement | done | T-88 to T-91 done, `implementation-log.md` |
-| Verify | open | |
+| Verify | in progress | `verification-report-g-redefine.md`: not verified yet (F-1); A-96 proposed, then T-92 and a second Verify |
 | Commit | open | |
 | Deploy | open | |
 | Validate | open | |

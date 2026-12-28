@@ -1,6 +1,6 @@
 # Handover: SnakeOIL
 
-## Start here for G-REDEFINE (2026-12-28): T-88 to T-91 done, Verify next
+## Start here for G-REDEFINE (2026-12-28): not verified yet, F-1 is open
 
 **Where.** Worktree `.claude/worktrees/redefine`, branch `goal/redefine`, never pushed. Start the session inside the worktree. No `.venv` and no `third_party` here: link them from the main checkout for the stages (`ln -s ../../../.venv .venv; ln -s ../../../third_party third_party`) and remove the links afterwards.
 
@@ -15,13 +15,16 @@
 2. Done: T-89. Entry in `implementation-log.md`; its three questions are decided by maldun.
 3. Done: T-90 (`6a3ac38`). Entry in `implementation-log.md`; its two questions are decided by maldun. No test is red.
 4. Done: T-91. Entry in `implementation-log.md`. All stages pass, stage 4 included (local run, not CI).
-5. Verify of G-REDEFINE in a fresh session, with all stages in this worktree.
+5. Done: first Verify, `verification-report-g-redefine.md`: **not verified yet**. F-1 (major): a name declared again below a class that renamed it gives a text the pilot rejects.
+6. maldun signs A-96 (`amendment-a96-old-name-below-another-name.md`); the agent stages TC-SWR-092 and TC-STR-051, maldun installs them.
+7. T-92 on Sonnet: F-1 and F-2 by A-96, and F-3 to F-5. F-6 (records) beside it.
+8. A second, short Verify in a fresh session.
 
 **Open.**
-- A-95 (the exception in REQ-SWR-043) is signed and installed; no code. Nothing is left before Verify.
+- A-95 (the exception in REQ-SWR-043) is signed and installed; no code.
 - Plan and Implement are done; the goal is Agreed and its items are Approved (`7de6f9e`).
 - The three questions of T-89 are decided (`implementation-log.md`); the third is FB-09, not part of this goal.
-- FB-02 is a goal of its own.
+- Feedback FB-02 to FB-09 is triaged (maldun, 2026-12-28). Order of the open ones: FB-08, FB-02, then FB-03 with FB-09; FB-07 under G-IMPORT.
 
 ## Start here for G-IMPORT.PAIR (2026-12-28): the goal is closed
 
