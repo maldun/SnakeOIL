@@ -1502,3 +1502,6 @@ Approved by: maldun, 2026-11-2
 - Status: done, ordered by maldun. Written by the session that did Verify 2, so the fix needs a look by another one. Test first: both cases of `test_f_8_a_too_deep_file_names_the_chain` were red before the code.
 - F-8 (REQ-IMP-015), the rest of F-1: if an imported file reaches the recursion limit, the message named that file and the translated one, but not the files between them and no line of an import. `translate._too_deep` now gets the chain, from the reader (`load`) and from the writer (`_write`).
 - LLS change log: no open requirement added, changed or dropped. No protected file changed.
+
+## F-9 of Verify 2 (G-IMPORT.PAIR), 2026-12-28
+- Status: done, ordered by maldun. Two unit tests: a correct file after a wrong one, and a file with a warning only, get no line about who imports them. No code changed; each test fails with its fault planted.

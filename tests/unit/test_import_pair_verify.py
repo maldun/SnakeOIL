@@ -1,4 +1,4 @@
-"""Regression tests of the findings F-1, F-2 and F-8 of Verify (G-IMPORT.PAIR)."""
+"""Regression tests of the findings F-1, F-2, F-8 and F-9 of Verify (G-IMPORT.PAIR)."""
 
 from pathlib import Path
 
@@ -90,6 +90,47 @@ def test_f_1_each_wrong_file_has_its_own_chain(tmp_path: Path) -> None:
     assert result.code == 1
     assert ["engine.pyoil" in told[0], "line 1)" in told[0]] == [True, True]
     assert ["tank.pyoil" in told[1], "line 2)" in told[1]] == [True, True]
+
+
+def test_f_9_a_correct_file_after_a_wrong_one_has_no_chain(tmp_path: Path) -> None:
+    """F-9, REQ-IMP-015: only the wrong file is told, not a correct one written later.
+
+    Example: engine.pyoil has an error, tank.pyoil has none; the car imports both.
+    """
+    # Given a car that imports a wrong engine, then a correct tank
+    car = (
+        "from engine import Engine\nfrom tank import Tank\nfrom snakeoil import Part\n"
+    )
+    car += "\n\nclass Car(Part):\n    motor: Engine\n    fuel: Tank\n"
+    tank = STRONG_ENGINE.replace("Engine", "Tank")
+
+    # When it is translated
+    files = {"engine": twice("Engine"), "tank": tank, "car": car}
+    result = translate_set(tmp_path, files)
+
+    # Then the only line about an import is that of the engine
+    assert result.code == 1
+    (told,) = [x for x in result.err.splitlines() if "imported by" in x]
+    assert "engine.pyoil" in told
+
+
+def test_f_9_a_warning_in_an_imported_file_has_no_chain(tmp_path: Path) -> None:
+    """F-9: a warning of the writer is no error, so nothing is told about an import.
+
+    Example: the prose of a requirement in engine.pyoil, which is not verified.
+    """
+    # Given a car that imports an engine with a requirement that has a docstring
+    engine = STRONG_ENGINE + FUNCTION.format(
+        id="R-1", name="strong", subject="Engine", path="power"
+    )
+
+    # When it is translated
+    result = translate_set(tmp_path, {"engine": engine, "car": CAR})
+
+    # Then it succeeds with the warning, and no message calls the engine wrong
+    assert result.code == 0
+    assert [(p.file, p.kind) for p in result.problems] == [("engine.pyoil", "warning")]
+    assert "imported" not in result.err
 
 
 def test_f_1_the_named_file_has_no_chain(tmp_path: Path) -> None:
