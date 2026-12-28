@@ -1,8 +1,8 @@
-# Amendment A-97: a mark that names a class above the one that renamed the member (proposed)
+# Amendment A-97: a mark that names a class above the one that renamed the member (approved)
 
 Sign with: M-x requirement-sign
 
-Status: proposed. From finding F-7 of the second run in `verification-report-g-redefine.md`. Goal G-REDEFINE. Kind: tighten.
+Status: approved. From finding F-7 of the second run in `verification-report-g-redefine.md`. Goal G-REDEFINE. Kind: tighten.
 
 ## Today
 ```python
