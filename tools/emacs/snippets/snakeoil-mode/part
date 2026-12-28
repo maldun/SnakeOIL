@@ -1,0 +1,8 @@
+# -*- mode: snippet -*-
+# name: part
+# key: part
+# expand-env: ((yas-indent-line 'fixed) (yas-wrap-around-region 'nil))
+# --
+class ${1:Engine}(Part):
+    """${2:What it is.}"""
+$0

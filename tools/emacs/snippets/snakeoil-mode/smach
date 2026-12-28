@@ -1,0 +1,13 @@
+# -*- mode: snippet -*-
+# name: state machine
+# key: smach
+# expand-env: ((yas-indent-line 'fixed) (yas-wrap-around-region 'nil))
+# --
+class ${1:Modes}(StateMachine):
+    """${2:What changes when.}"""
+
+    subject = ${3:Engine}
+
+    class ${4:Idle}(State):
+        initial = True
+$0

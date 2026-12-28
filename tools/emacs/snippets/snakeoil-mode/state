@@ -1,0 +1,8 @@
+# -*- mode: snippet -*-
+# name: state
+# key: state
+# expand-env: ((yas-indent-line 'fixed) (yas-wrap-around-region 'nil))
+# --
+class ${1:Running}(State):
+    """${2:What holds here.}"""
+$0

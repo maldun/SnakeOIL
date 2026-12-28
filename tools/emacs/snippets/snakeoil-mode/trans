@@ -1,0 +1,9 @@
+# -*- mode: snippet -*-
+# name: transition
+# key: trans
+# expand-env: ((yas-indent-line 'fixed) (yas-wrap-around-region 'nil))
+# --
+@transition(${1:Idle}, ${2:Running})
+@staticmethod
+def ${3:start}(${4:e}: ${5:Engine}) -> bool:
+    return ${6:e.running}$0

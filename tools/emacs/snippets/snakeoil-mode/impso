@@ -1,0 +1,7 @@
+# -*- mode: snippet -*-
+# name: import
+# key: impso
+# expand-env: ((yas-indent-line 'fixed) (yas-wrap-around-region 'nil))
+# --
+from snakeoil import ${1:Part, attribute}
+$0

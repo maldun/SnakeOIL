@@ -19,18 +19,31 @@ Needs `ruff` and `mypy`, in the repository's `.venv` or on the path.
 |---|---|
 | `C-c C-v` | check the current model file (`snakeoil-check`) |
 | `M-g n`, `M-g p` | go to the next or previous finding |
+| `M-n`, `M-p`, `M-l` | next item, previous item, list of all items |
+| `C-c C-a`, `C-c C-k` | accept or reject a suggestion |
+
+Snippets (key then `TAB`): `impso part apart attr attrdef pdef port con act flow smach state trans req reqdef`.
+Tests: the command at the top of `tools/emacs/snakeoil-mode-tests.el`.
 
 ## Requirements
 | ID | Requirement |
 |---|---|
 | REQ-EMC-001 | When a file ending in `.pyoil` is opened after the mode is loaded, the mode shall use `snakeoil-mode` for it. |
 | REQ-EMC-002 | When the mode is loaded, it shall switch every open buffer of a `.pyoil` file to `snakeoil-mode`. |
-| REQ-EMC-003 | The mode shall derive highlighting, indentation and editing from `python-mode`, adding none of its own. |
+| REQ-EMC-003 | The mode shall derive highlighting and indentation from `python-mode`, adding none of its own. |
 | REQ-EMC-004 | When `snakeoil-check` is called, the mode shall offer to save the unsaved model buffers, then run `ruff check` and `mypy --strict` on the current file. |
 | REQ-EMC-005 | The mode shall run both checkers even if the first reports findings, and the check shall fail if either fails. |
 | REQ-EMC-006 | The mode shall show the output in the buffer `*snakeoil-check*`, from which Emacs can jump to each finding. |
 | REQ-EMC-007 | The mode shall use a checker from the repository's `.venv/bin` if it is there, else the one on the path. |
 | REQ-EMC-008 | If the buffer has no file, then `snakeoil-check` shall stop with an error message. |
+| REQ-EMC-009 | The mode shall offer to go to the next and previous item of the model and to list all items, each with its kind, ID and maturity. |
+| REQ-EMC-010 | Where YASnippet is installed, the mode shall offer snippets for the forms of the language; each snippet with its defaults shall be part of a model that translates. |
+| REQ-EMC-011 | When the requirement snippet is expanded, the mode shall propose the ID after the highest one of the same prefix in the file and its folder. |
+| REQ-EMC-012 | When an agent suggests a text, the mode shall show it below its item and change the buffer only when the person accepts it; it shall save nothing. |
+| REQ-EMC-013 | If the item was changed after the suggestion, then the mode shall refuse to replace it. |
+| REQ-EMC-014 | The only optional dependencies shall be claude-code-ide, for the tools of the agent, and YASnippet, for the snippets; without them the rest of the mode shall work. |
+| REQ-EMC-015 | A mode derived from `snakeoil-mode` shall inherit its commands, menu and snippets; a change of the major mode shall keep the suggestions that wait for an answer. |
+| REQ-EMC-016 | A derived mode or library shall be able to add kinds of items (`snakeoil-item-kinds`) and its own snippets. |
 
 ## Design
 - `snakeoil-mode` is defined with `define-derived-mode` from `python-mode`.

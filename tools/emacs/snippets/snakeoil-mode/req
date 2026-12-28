@@ -1,0 +1,12 @@
+# -*- mode: snippet -*-
+# name: requirement with a condition
+# key: req
+# expand-env: ((yas-indent-line 'fixed) (yas-wrap-around-region 'nil))
+# --
+@requirement(id="${1:`(snakeoil-next-id)`}")
+class ${2:ItRuns}:
+    """${3:The sentence that must hold.}"""
+
+    subject = ${4:Engine}
+    constraint = lambda ${5:r}: always(${6:r.running})
+$0

@@ -1,0 +1,9 @@
+# -*- mode: snippet -*-
+# name: port definition
+# key: pdef
+# expand-env: ((yas-indent-line 'fixed) (yas-wrap-around-region 'nil))
+# --
+class ${1:Signal}(PortDef):
+    """${2:What goes through it.}"""
+
+    ${3:value}: Port[${4:Out}, ${5:bool}]$0

@@ -1,0 +1,8 @@
+# -*- mode: snippet -*-
+# name: action
+# key: act
+# expand-env: ((yas-indent-line 'fixed) (yas-wrap-around-region 'nil))
+# --
+class ${1:Work}(Action):
+    """${2:What is done.}"""
+$0

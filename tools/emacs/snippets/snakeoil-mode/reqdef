@@ -1,0 +1,8 @@
+# -*- mode: snippet -*-
+# name: requirement in words
+# key: reqdef
+# expand-env: ((yas-indent-line 'fixed) (yas-wrap-around-region 'nil))
+# --
+class ${1:ItIsQuiet}(Requirement):
+    """${2:The sentence that must hold.}"""
+$0

@@ -1,0 +1,6 @@
+# -*- mode: snippet -*-
+# name: flow between actions
+# key: flow
+# expand-env: ((yas-indent-line 'fixed) (yas-wrap-around-region 'nil))
+# --
+${1:result_flow} = flow(${2:First.result}, ${3:Second.received})$0

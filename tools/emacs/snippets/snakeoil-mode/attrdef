@@ -1,0 +1,8 @@
+# -*- mode: snippet -*-
+# name: attribute definition
+# key: attrdef
+# expand-env: ((yas-indent-line 'fixed) (yas-wrap-around-region 'nil))
+# --
+class ${1:Status}(Attribute):
+    """${2:What it says.}"""
+$0

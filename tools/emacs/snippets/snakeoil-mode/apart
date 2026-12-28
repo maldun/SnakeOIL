@@ -1,0 +1,9 @@
+# -*- mode: snippet -*-
+# name: abstract part
+# key: apart
+# expand-env: ((yas-indent-line 'fixed) (yas-wrap-around-region 'nil))
+# --
+@abstract
+class ${1:AnyEngine}(Part):
+    """${2:What it is.}"""
+$0
