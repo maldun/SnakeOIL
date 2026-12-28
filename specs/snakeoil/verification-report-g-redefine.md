@@ -1,13 +1,108 @@
 # Verification report: G-REDEFINE, a member declared again
 
 **Goal:** G-REDEFINE (iteration goal), supervised
-**Branch:** goal/redefine @ `65e5353`   **Compared with:** `e2ca677` (`goal/connect.value`, the code without this goal); protected files with `171b346^`, the commit before A-92
+**Branch:** goal/redefine @ `65e5353` (first run), @ `77d5f13` (second run, next section)   **Compared with:** `e2ca677` (`goal/connect.value`, the code without this goal); protected files with `171b346^`, the commit before A-92
 **Scope:** T-88 to T-91; A-92, A-94, A-95. G-IMPORT.PAIR came in with the merge `fe3bb3b` and has its own reports.
 **Date:** 2026-12-28   **Reviewers:** maldun (human, not yet), Claude Opus 5.6 (AI; signs this report as the verifier; did not write the code; worked from the plan, the log and the code)
 
 Sign with: M-x requirement-sign
 
-## Verdict
+## Second run: `77d5f13` (T-92, A-96)
+**Date:** 2026-12-28   **Reviewer:** Claude Opus 5.5 (AI; a fresh session; did not write the code, did not see the implementation chat; worked from this report, A-96, the T-92 entry of the log and the code). maldun (human, not yet).
+**Scope:** `65e5353..77d5f13`: `acf4651` (records), `d672b65` (A-96, protected tests), `77d5f13` (T-92). The log was not taken as proof: every claim below was checked again in a clean clone of `77d5f13` (`.venv` and `third_party` linked from the main checkout, the clone's own `src` in use).
+
+### Verdict of the second run
+**Proposed: not verified yet.** F-1 is fixed in every form of its table but one: F-7. F-7 is older than this goal, but like F-1 the translator reports success for a text the pilot rejects, and A-96 meant to close F-1. The repair is small: the rule of REQ-SWR-043 needs one word from maldun, then a short task and a third run of F-7 alone.
+
+If maldun accepts F-7 as a known limit (it is not a regression: `e2ca677` writes the same text), the verdict would be **verified with accepted deviations** (F-2 closed; F-6, F-7, F-8, F-9 accepted or routed).
+
+Proposed by: Claude Opus 5.5, 2026-12-28.
+
+Approved by:
+
+### F-1 to F-5 against the code
+| # | Result | Evidence (own models, translated with `77d5f13`, then the pinned pilot) |
+|---|---|---|
+| F-1 | **fixed, except F-7** | The model of F-1: `part :>> G::e : F;`, accepted. G and L in another file: `part :>> cars::G::e : F;`, accepted together. Three files (G, L, N each in its own): `part :>> base::G::e : F;`, accepted. `import cars as c` with `c.L`: `cars::G::e`, accepted. `K(A)` renames, `B` declares, `L(K, B)`: `:>> A::e, B::e`, accepted. A-94 `redefines(Sport.engine)` in one and two files: `redefines Car::engine` / `cars::Car::engine`, accepted. A class below N that declares `e` again: `:>> e`, accepted. Both `e` and `h` renamed one after the other: `:>> G::e`, `:>> L::h`, accepted. Quoted names (`class item`, member `end`) and a file named `package`: `'item'::'end'`, `'package'::G::e`, accepted. A diamond in which the other side still hands down `e`: `:>> e`, accepted. **Still rejected:** `y: F = redefines(Car.engine)` below `Sport` (F-7) |
+| F-2 | **fixed** | The model of F-2: `attribute :>> M::x, N::x : Real;`. The pilot warns only at `M` (line 12), as decided for T-89; the warning at `L` is gone |
+| F-3 | **fixed** | `contracts/IF-002-structure-model.md` is v14: `replaces` on the five members, the wider values of `redefines`, a paragraph with the rule. No field was added. The paragraph was not read by maldun (the log asks for it) |
+| F-4 | **fixed** | `skills/read-pyoil/SKILL.md`: `attribute x : T default = value`, two rows for a name declared again. The installed skill is a link into the worktree `connect` and still shows the old text |
+| F-5 | **fixed** | I planted the three surviving faults again, one at a time (hidden type with two replaced types not checked; a bound value over a plain one refused; an interface named "a part" in the message). Each is now found, and each by exactly its new test in `test_renamed_replacements.py` (1 failed, 1119 passed each time) |
+
+### New findings
+| # | Finding | Severity | Destination |
+|---|---|---|---|
+| F-7 | A mark that names a class *above* the one that renamed the member still gives a text the pilot rejects | major (silent invalid output), not a regression | Phase 2 (wording of REQ-SWR-043, maldun), then Phase 3, regression test first |
+| F-8 | Planted faults in the T-92 code: 3 of 9 survive; each changes the output of a case A-96 names | minor (tests) | Phase 3, unit tests |
+| F-9 | Records after the triage: three new `trace_check.py` errors, FB-04 still names A-96 as proposed | minor | maldun, next records commit |
+
+#### F-7: `redefines(Car.engine)` below `Sport`
+```python
+class Car(Part):
+    engine: E
+class Sport(Car):
+    v8: F = redefines(Car.engine)
+class X(Sport):
+    y: F = redefines(Car.engine)
+```
+gives `part y : F redefines engine;` with exit code 0; pilot: `REJECTED ... Couldn't resolve reference to Feature 'engine'`. The same text on `e2ca677`, `65e5353` and `77d5f13`. It was the last row of the F-1 table.
+- Cause: `Hierarchy.mark_target` asks whether the class *named in the mark* (`Car`) hands the name down. `Car` declares it, so the answer is yes. What matters is whether the general types of the class that holds the mark (`X`) hand it down, and `Sport` does not.
+- REQ-SWR-043 as amended says the same as the code ("If the class named in the mark hands down the name no longer"), so the code meets the requirement word for word. The wording is the gap: with "if no general type of the part that holds the mark hands the name down" the case is covered, and `redefines(Sport.engine)` keeps its result (`Car::engine`).
+
+#### F-8: planted faults in the T-92 code
+Unit and acceptance tests without the pilot, one fault at a time:
+
+| Fault | Found? | What it changes (own model; the pilot accepts both texts) |
+|---|---|---|
+| `_renames` never true | yes | |
+| the package left out of `spelled` | yes | |
+| `mark_target` always the plain name | yes | |
+| `spelled_with_class` only for two or more | yes | |
+| `part_modules` not filled in `model_set` | yes | |
+| no classes looked up in `hiding.py` | yes | |
+| `_named` ignores `covered` | **no** | the diamond where `B(A)` still hands down `e`: `:>> e` becomes `:>> A::e, B::e` |
+| `seen` also keeps the empty key | **no** | `L(K1, K2)`, both renamed (A-96 table, row 4): `:>> A::e, B::e` becomes `:>> A::e` |
+| `_marked` compares the whole `G::e` | **no** | `e: F = redefines(L.e)` below `L`: `part :>> G::e : F;` gets a second `redefines G::e` |
+
+The second row is a form A-96 names in its table and that no test covers. The pilot accepts all three changed texts, so none is a wrong result today. They are gaps in the tests.
+
+#### F-9: records
+- `trace_check.py`: 9 errors (6 on `65e5353`). New: FB-04 ("in plan"), FB-05 and FB-06 ("implemented") are referenced by no requirement. They came in with the triage in `acf4651`.
+- FB-04 "Resolved by" still says "F-1 with A-96 (proposed)". A-96 is signed and T-92 is done.
+- F-6 is unchanged: no rows for T-88 to T-92 in `prototype/status.md`, nothing in `review-log.md` or `prototype-tests.yaml`, `deployment/current-state.md` last changed in `e2ca677`.
+
+### Protected material
+| Question | Result |
+|---|---|
+| Changes since `65e5353` | only in `d672b65` (`plan: amend A-96`, author maldun): three new files (`tests/helpers/renamed_models.py`, `tests/acceptance/translate/test_declared_again_renamed.py`, `tests/acceptance/reference/test_declared_again_renamed_pilot.py`) and two `Applies to` lines in `test-requirements.md` (TR-CON-010, TR-RDF-001 get TC-STR-051 and TC-SWR-092). Nothing removed or weakened |
+| Same as staged | the three files are byte for byte those in `specs/snakeoil/staging/a96/` |
+| Signature | A-96 carries maldun's name and a date. The repository cannot prove who typed it |
+| `stages.yaml`, `ruff.toml`, `pyrightconfig.json`, `pyproject.toml`, lock file, `.claude` | unchanged since `65e5353` |
+| `agent_config_diff.py --base 65e5353` | one row: `skills/read-pyoil/SKILL.md` (+3 −1), F-4. A person reads it |
+
+### Existing models
+All 71 `.pyoil` files were translated with `65e5353` and `77d5f13`. Texts, messages and exit codes are identical for all 71 (30 of them end with an error on both).
+
+### Automated checks
+Clean clone of `77d5f13`. **Local runs, no CI**, and the runner calls the tree dirty because of the two links. So this is no evidence for the merge gate.
+
+| Check | Result |
+|---|---|
+| Stages 0 and 1 (`run_stages.py --upto 1 --keep-going`) | all 11 pass; unit 1120 |
+| Stage 4 (`--only 4 --keep-going`) | all 4 pass: `accept-pilot` 72 (69 before; the three new of TC-STR-051 and TC-SWR-092 among them), `integrate-pilot` 13, `smoke` 18, `unit-pilot` 2. Stage 4 was not run as a whole in T-92; now it was |
+| `trace_check.py` | 9 errors: the 6 known overlay markers and F-9 |
+| `binding_check.py` | exit code 0; root 145 of 245 fixed (59 %) |
+| `sysml_check.py` | 0 errors, 0 warnings; parsed by the pilot engine (`jupyter-sysml-kernel-0.63.0`, Java 25). This settles an open point of the first run |
+| `model_sync.py` | 13 node folders, 2099 mirrored items, no findings |
+| `decomp_check.py` | 81 errors, the same 81 as on `65e5353` |
+| `test_doc_check.py` | 114 errors, as on `65e5353`; none in the new tests |
+| Speed | a chain of 250 classes with 20 attributes each, declared again in every class, median of three: `e2ca677` 4.0 s, `65e5353` 8.9 s, `77d5f13` 10.7 s. No bound exists (HLS: "no bound", NFR-4 "feels instant"). A note for Phase 7, not a finding |
+
+### Not checked in the second run
+- gitleaks, semgrep, bandit, pip-audit, vulture, jscpd, the license check, the merge gate, `req_prototype_tests.py` (as in the first run).
+- A class with two general types that renames the member of only one of them (`L(G, H)`, `h = redefines(G.e)`): `77d5f13` writes `:>> H::e, G::e` below it, `65e5353` wrote `:>> e`. The pilot accepts both; the translator warns at `L`. Which `e` SysML's `redefines e` in `L` means, and the order `H` before `G`, I did not settle.
+
+## Verdict of the first run
 **Proposed: not verified yet. F-1 goes back first; after its fix a short second run is enough.**
 
 - **F-1 (major, a regression):** if a class replaced an inherited part under *another* name (`h: F = redefines(G.e)`), and a class below declares the old name `e` again, the translator ends with exit code 0 and the pilot **rejects** the text. The code before this goal gave a text the pilot accepts. `redefines(Sport.engine)` of A-94 has the same fault.
