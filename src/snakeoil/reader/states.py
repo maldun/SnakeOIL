@@ -7,6 +7,7 @@ subject of the machine.
 """
 
 import ast
+from collections.abc import Mapping
 from typing import Protocol
 
 from snakeoil.model import (
@@ -18,6 +19,7 @@ from snakeoil.model import (
     TransitionDef,
 )
 from snakeoil.support.expressions import Expressions, Stop
+from snakeoil.support.imports import not_imported
 from snakeoil.support.inheritance import Hierarchy
 from snakeoil.support.source import (
     decorator_text,
@@ -141,10 +143,19 @@ def _dropped_by_machine(statement: ast.stmt) -> bool:
 class StateReader:
     """Reads machine classes into state machines of the structure model."""
 
-    def __init__(self, host: Host, hierarchy: Hierarchy) -> None:
+    def __init__(
+        self, host: Host, hierarchy: Hierarchy, named: Mapping[str, PartDef]
+    ) -> None:
+        """Keep the parts.
+
+        Args:
+            host: takes the problems.
+            hierarchy: every part the file can reach.
+            named: those of them the file can name (REQ-IMP-025).
+        """
         self.host = host
         self.hierarchy = hierarchy
-        self.parts = hierarchy.parts
+        self.named = named
 
     def machine(self, node: ast.ClassDef) -> StateMachineDef | None:
         """The machine of a class, or None if its header or subject is wrong (reported)."""
@@ -254,13 +265,20 @@ class StateReader:
             self.host.problem(
                 node, node.name, f"state machine '{node.name}' has several subjects"
             )
-        value = values[0]
-        part = self.parts.get(value.id) if isinstance(value, ast.Name) else None
-        if part is None:
-            what = value.id if isinstance(value, ast.Name) else "an expression"
-            message = f"the subject of '{node.name}' is {what}, not a part of the model"
-            self.host.problem(node, node.name, message)
-        return part
+        return self.named_part(node, values[0])
+
+    def named_part(self, node: ast.ClassDef, value: ast.expr) -> PartDef | None:
+        """The part that is the subject of a machine, or None after an error."""
+        name = value.id if isinstance(value, ast.Name) else ""
+        if name in self.named:
+            return self.named[name]
+        if name in self.hierarchy.parts:
+            self.host.problem(value, name, not_imported(name))
+            return None
+        what = name or "an expression"
+        message = f"the subject of '{node.name}' is {what}, not a part of the model"
+        self.host.problem(node, node.name, message)
+        return None
 
     def states(self, node: ast.ClassDef, subject: str) -> list[StateDef]:
         states: list[StateDef] = []

@@ -156,6 +156,32 @@
 | REQ-DGN-055 |  | SnakeOILSystem | HR-008 | set by A-92 | scenario is the witness | TC-DGN-055 | fixed |  |  |
 | REQ-SRD-138 |  | StructureReader | REQ-STR-048 | set by A-92 | scenario is the witness | TC-SRD-138 | fixed |  |  |
 | REQ-SWR-072 |  | StructureWriter | REQ-STR-048 | set by A-92 | scenario is the witness | TC-SWR-091 | fixed |  |  |
+| REQ-IMP-001 |  | SnakeOILSystem | HR-013 | set at drafting | scenario is the witness | TC-IMP-001 | fixed |  |  |
+| REQ-IMP-002 |  | SnakeOILSystem | HR-013 | set at drafting | scenario is the witness | TC-IMP-002 | fixed |  |  |
+| REQ-IMP-003 |  | SnakeOILSystem | HR-014 | set at drafting | scenario is the witness | TC-IMP-003 | fixed |  |  |
+| REQ-IMP-004 |  | SnakeOILSystem | HR-014 | set at drafting | scenario is the witness | TC-IMP-004 | fixed |  |  |
+| REQ-IMP-005 |  | SnakeOILSystem | HR-014 | set at drafting | scenario is the witness | TC-IMP-005 | fixed |  |  |
+| REQ-IMP-006 |  | SnakeOILSystem | HR-014 | set at drafting | scenario is the witness | TC-IMP-006 | fixed |  |  |
+| REQ-IMP-007 |  | SnakeOILSystem | HR-015 | set at drafting | scenario is the witness | TC-IMP-007 | fixed |  |  |
+| REQ-IMP-008 |  | SnakeOILSystem | HR-016 | set at drafting | scenario is the witness | TC-IMP-008 | fixed |  |  |
+| REQ-IMP-009 |  | SnakeOILSystem | HR-016 | set at drafting | scenario is the witness | TC-IMP-009 | fixed |  |  |
+| REQ-IMP-010 |  | SnakeOILSystem | HR-016 | set at drafting | scenario is the witness | TC-IMP-010 | fixed |  |  |
+| REQ-IMP-011 |  | SnakeOILSystem | HR-016 | set at drafting | scenario is the witness | TC-IMP-011 | fixed |  |  |
+| REQ-IMP-012 |  | SnakeOILSystem | HR-016 | set at drafting | scenario is the witness | TC-IMP-012 | fixed |  |  |
+| REQ-IMP-013 |  | SnakeOILSystem | HR-016 | set at drafting | scenario is the witness | TC-IMP-013 | fixed |  |  |
+| REQ-IMP-014 |  | SnakeOILSystem | HR-016 | set at drafting | scenario is the witness | TC-IMP-014 | open |  | each later goal takes its import form out of the list |
+| REQ-IMP-015 |  | SnakeOILSystem | HR-016 | set at drafting | scenario is the witness | TC-IMP-015 | fixed |  |  |
+| REQ-IMP-016 |  | SnakeOILSystem | HR-016 | set at drafting | scenario is the witness | TC-IMP-016 | fixed |  |  |
+| REQ-IMP-017 |  | SnakeOILSystem | HR-016 | set at drafting | scenario is the witness | TC-IMP-017 | fixed |  |  |
+| REQ-IMP-018 |  | SnakeOILSystem | HR-017 | set at drafting | scenario is the witness | TC-IMP-018 | fixed |  |  |
+| REQ-IMP-019 |  | SnakeOILSystem | HR-017 | set at drafting | scenario is the witness | TC-IMP-019 | fixed |  |  |
+| REQ-IMP-020 |  | SnakeOILSystem | HR-017 | set at drafting | scenario is the witness | TC-IMP-020 | fixed |  |  |
+| REQ-IMP-021 |  | SnakeOILSystem | HR-017 | set at drafting | scenario is the witness | TC-IMP-021 | fixed |  |  |
+| REQ-IMP-022 |  | SnakeOILSystem | HR-021 | set at drafting | scenario is the witness | TC-IMP-022, TC-IMP-025 | fixed |  |  |
+| REQ-IMP-023 |  | SnakeOILSystem | HR-018 | set at drafting | scenario is the witness | TC-IMP-023 | fixed |  |  |
+| REQ-IMP-024 |  | SnakeOILSystem | HR-018 | set at drafting | scenario is the witness | TC-IMP-024 | fixed |  |  |
+| REQ-IMP-025 |  | SnakeOILSystem | HR-017 | set at drafting | scenario is the witness | TC-IMP-027 | fixed |  |  |
+| REQ-IMP-026 |  | SnakeOILSystem | HR-016 | set by A-91 | scenario is the witness | TC-IMP-028 | fixed |  |  |
 
 ---
 
@@ -255,3 +281,28 @@ The rows are in the table "Map of both goals" at the top of this file.
 | 0 | 2026-12-24 | REQ-RQR-063 | new → open | verification V-15 | A-77 | maldun |
 | 0 | 2026-12-24 | REQ-DGN-025 to 027 | new → fixed | verification V-7, V-9, V-11 | A-75 | maldun |
 | 0 | 2026-12-24 | REQ-RQR-060 to 062 | new → open | verification V-7, V-9, V-11 | A-75 | maldun |
+
+---
+
+# Binding map: G-IMPORT.PAIR
+
+Sign with: M-x requirement-sign
+
+Fixed: the requirement must survive a rebuild and has protected tests. Open: the agent may shape it while building; a change is a line in the change log, not an amendment. To change a row, edit its `Binding` cell (or say so) before signing.
+
+Scope: REQ-IMP-001 to 025. The rows are in the table "Map of both goals" at the top of this file. The bindings are those of the approved requirements; nothing is changed here. Witnesses are the scenarios TC-IMP-001 to 027, for FR-14, FR-17 and FR-19 also the validated prototype round 04.
+
+## Decide these (the short list)
+| To decide | Proposal | Question |
+|---|---|---|
+| REQ-IMP-014 | open | "Not supported yet" is wanted only until the goals G-IMPORT.HIDING and G-IMPORT.PACKAGES bring the forms. Agreed? |
+
+Share fixed: 24 of 25. All of them are in the root node: this goal adds no low-level requirement.
+
+## History
+| Iteration | Date | Requirement | From → to | Evidence | Amendment | Decided by |
+|---|---|---|---|---|---|---|
+
+Reviewed by: Mal'Dun Finsterschreck
+Date: 2026-12-27
+Iteration: 0 (plan gate)

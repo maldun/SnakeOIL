@@ -18,7 +18,8 @@
 | 13 | Demand checks | – | TR-DEM-001, TR-DEM-002, TR-DEM-003, TR-DEM-004, TR-DEM-005 |
 | 14 | Connecting checks | The checks of G-CONNECT.VALUE | TR-CON-001, TR-CON-002, TR-CON-003, TR-CON-004, TR-CON-005, TR-CON-006, TR-CON-007, TR-CON-008, TR-CON-009, TR-CON-010, TR-CON-011 |
 | 15 | Relation checks | The checks of variant 3 | TR-CON-012, TR-CON-013, TR-CON-014 |
-| 16 | Replacement checks | The checks of A-92 | TR-RDF-001 |
+| 16 | Import checks | The checks of G-IMPORT.PAIR | TR-IMP-001, TR-IMP-002, TR-IMP-003, TR-IMP-004, TR-IMP-005, TR-IMP-006 |
+| 17 | Replacement checks | The checks of A-92 | TR-RDF-001 |
 
 
 ### TR-ENV-001 – Fake tools credibility
@@ -1236,6 +1237,72 @@
 - Text: The checks shall run strict mypy and `ruff check` with the project's `ruff.toml` at the versions of `requirements-dev.lock` on a copy of the model named `.py`, with `src` as the only added path; the misspelt member shall be asserted by its name and both lines.
 - Rationale: Other versions or settings give other findings; a failing tool call must not count as a finding.
 - Credibility aspect: measurement conditions
+- Verified by: known answer
+- Status: Approved
+
+### TR-IMP-001 – Isolation of the import checks
+- Applies to: TC-IMP-001, TC-IMP-002, TC-IMP-003, TC-IMP-004, TC-IMP-005, TC-IMP-006, TC-IMP-007, TC-IMP-008, TC-IMP-009, TC-IMP-010, TC-IMP-011, TC-IMP-012, TC-IMP-013, TC-IMP-014, TC-IMP-015, TC-IMP-016, TC-IMP-017, TC-IMP-018, TC-IMP-019, TC-IMP-020, TC-IMP-021, TC-IMP-022, TC-IMP-023, TC-IMP-024, TC-IMP-025, TC-IMP-026, TC-IMP-027, TC-IMP-028
+- Requirement: REQ-IMP-001
+- Group: Import checks
+- Kind: setup
+- Text: Each check shall write its files and results in a temporary folder of its own, use no network, and pass in any order and alone.
+- Rationale: An imported file left by another check could be found in place of a missing one.
+- Credibility aspect: measurement conditions
+- Verified by: inspection
+- Status: Approved
+
+### TR-IMP-002 – One fault for each set
+- Applies to: TC-IMP-008, TC-IMP-009, TC-IMP-010, TC-IMP-011, TC-IMP-012, TC-IMP-013, TC-IMP-014, TC-IMP-015, TC-IMP-016, TC-IMP-017, TC-IMP-018, TC-IMP-027, TC-IMP-028
+- Requirement: REQ-IMP-008
+- Group: Import checks
+- Kind: unit
+- Text: Each set shall hold one fault; the check shall require exactly one error at the line counted in the source, exit code 1 and no new result file.
+- Rationale: With two faults or an uncounted second message a wrong rule can still give the expected line. For TC-IMP-009, 012, 013, 015, 017 and 027 the same set without the fault is translated too.
+- Credibility aspect: reference accuracy
+- Verified by: known answer
+- Status: Approved
+
+### TR-IMP-003 – Expected results are written by hand
+- Applies to: TC-IMP-001, TC-IMP-002, TC-IMP-003, TC-IMP-004, TC-IMP-005, TC-IMP-006, TC-IMP-019, TC-IMP-020, TC-IMP-021, TC-IMP-022, TC-IMP-026
+- Requirement: REQ-IMP-003
+- Group: Import checks
+- Kind: unit
+- Text: The expected lines and golden files shall be written from the requirement texts and the SysML v2 forms, not copied from a run of the translator.
+- Rationale: A copied output passes whatever it says. TC-IMP-022 compares two results with each other and first requires that both exist.
+- Credibility aspect: reference accuracy
+- Verified by: known answer
+- Status: Approved
+
+### TR-IMP-004 – A file that must not be read shows itself
+- Applies to: TC-IMP-007
+- Requirement: REQ-IMP-007
+- Group: Import checks
+- Kind: setup
+- Text: The file in the other folder shall be no valid Python, and the check shall require that no syntax error is reported.
+- Rationale: A valid file could be read without a trace.
+- Credibility aspect: measurement conditions
+- Verified by: known answer
+- Status: Approved
+
+### TR-IMP-005 – The stand-in for the pilot
+- Applies to: TC-IMP-023, TC-IMP-024
+- Requirement: REQ-IMP-023
+- Group: Import checks
+- Kind: setup
+- Text: The stand-in shall record every session with its files in order and answer in the form of the recorded transcripts of the real pilot; every order of the arguments shall be tried.
+- Rationale: The real pilot does not say in which order it was given the files. TC-IMP-026 runs the same command with the real pilot.
+- Credibility aspect: stand-in fidelity
+- Verified by: known answer
+- Status: Approved
+
+### TR-IMP-006 – The real pilot and the real container
+- Applies to: TC-IMP-025, TC-IMP-026
+- Requirement: REQ-IMP-022
+- Group: Import checks
+- Kind: setup
+- Text: The checks shall use the pinned pilot and the development image; an unavailable pilot or container shall fail the check and not skip it; the pilot shall reject the importing file alone.
+- Rationale: Only the pilot is an independent judge (HR-002); if it accepted the file alone, it would not look at the imports.
+- Credibility aspect: stand-in fidelity
 - Verified by: known answer
 - Status: Approved
 

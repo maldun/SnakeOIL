@@ -7,7 +7,7 @@ A model is read from its syntax tree only, never executed (REQ-SRD-001).
 import ast
 import math
 import re
-from collections.abc import Callable, Generator
+from collections.abc import Callable, Generator, Mapping
 from contextlib import contextmanager
 from dataclasses import dataclass
 from pathlib import Path
@@ -56,7 +56,12 @@ from snakeoil.reader.connections import (
 from snakeoil.reader.derivations import DerivationReader
 from snakeoil.reader.packages import PackageReader
 from snakeoil.support.constants import MAX_INTEGER, PILOT_INTEGERS
-from snakeoil.support.imports import FileImports, ParsedFile, type_names
+from snakeoil.support.imports import (
+    FileImports,
+    ParsedFile,
+    not_imported,
+    type_names,
+)
 from snakeoil.support.inheritance import Hierarchy
 from snakeoil.support.names import quote
 from snakeoil.support.numbers import outside_pilot_range
@@ -125,7 +130,7 @@ class MachineReader(Protocol):
     def machine(self, node: ast.ClassDef) -> StateMachineDef | None: ...
 
 
-MachineFactory = Callable[["_Reader", Hierarchy], MachineReader]
+MachineFactory = Callable[["_Reader", Hierarchy, Mapping[str, PartDef]], MachineReader]
 """Makes the state reader of one file; N-2 wires it in (`reader/__init__.py`)."""
 
 
@@ -422,7 +427,7 @@ class _Reader:
         parts = self.imports.parts | {p.name: p for p in model.parts}
         imports = self.imports
         hierarchy = Hierarchy(parts, imports.general_parts, imports.member_parts)
-        reader = self.machines(self, hierarchy)
+        reader = self.machines(self, hierarchy, imports.named_parts(model.parts))
         for node in nodes:
             self.formulas_in_actions(node)
             machine = reader.machine(node)
@@ -1122,46 +1127,38 @@ class _Reader:
 
     def resolve_marks(self, model: StructureModel) -> None:
         """Check subsets and redefines against the members of the model (REQ-SRD-068, 070)."""
-        parts = self.imports.parts | {p.name: p for p in model.parts}
+        own = {p.name: p for p in model.parts}
+        imports = self.imports
+        hierarchy = Hierarchy(
+            imports.parts | own, imports.general_parts, imports.member_parts
+        )
+        named = imports.named_parts(model.parts)
         for pending in self.pending:
             mark = pending.mark
             if mark.kind == "subsets":
-                found = any(
-                    isinstance(m, PartUsage) and m.name == mark.target
-                    for m in pending.members
+                found = _has_part(pending.members, mark.target)
+                fault = f"subsets '{mark.target}', which is no part member of the same class"
+            else:
+                owner, general = (
+                    own.get(pending.owner or ""),
+                    named.get(mark.owner_class),
                 )
-                if not found:
-                    message = f"'{mark.usage.name}' subsets '{mark.target}', which is no part member of the same class"
-                    self.problem(mark.statement, mark.usage.name, message)
-                    mark.usage.subsets = None
-            elif not self.redefinable(parts, pending.owner, mark):
-                message = f"'{mark.usage.name}' redefines '{mark.owner_class}.{mark.target}', which is no part member of a general type"
-                self.problem(mark.statement, mark.usage.name, message)
-                mark.usage.redefines = None
+                found = _redefinable(hierarchy, owner, general, mark.target)
+                fault = f"redefines '{mark.owner_class}.{mark.target}', which is no part member of a general type"
+            if not found:
+                self.wrong_mark(mark, f"'{mark.usage.name}' {fault}", named)
 
-    def redefinable(
-        self, parts: dict[str, PartDef], owner: str | None, mark: "_Mark"
-    ) -> bool:
-        """The class of the value is a general type of the owner and has the member."""
-        if owner is None or owner not in parts:
-            return False
-        seen: set[str] = set()
-        todo = list(parts[owner].general_types)
-        while todo:
-            name = todo.pop()
-            if name in seen or name not in parts:
-                continue
-            seen.add(name)
-            todo += parts[name].general_types
-        general = parts.get(mark.owner_class)
-        return (
-            mark.owner_class in seen
-            and general is not None
-            and any(
-                isinstance(m, PartUsage) and m.name == mark.target
-                for m in general.members
-            )
-        )
+    def wrong_mark(
+        self, mark: "_Mark", message: str, named: dict[str, PartDef]
+    ) -> None:
+        """Report the value of a member and take it back."""
+        if mark.owner_class in self.imports.parts and mark.owner_class not in named:
+            message = not_imported(mark.owner_class)
+        self.problem(mark.statement, mark.usage.name, message)
+        if mark.kind == "subsets":
+            mark.usage.subsets = None
+        else:
+            mark.usage.redefines = None
 
     def subscripted(
         self, statement: ast.AnnAssign, name: str, kind: str, annotation: ast.Subscript
@@ -1215,7 +1212,10 @@ class _Reader:
             return inner.id
         if isinstance(inner, ast.Name) and self.alias_as_type(inner, inner.id):
             return None
-        message = f"{form} needs a part class of the model for '{name}'"
+        if isinstance(inner, ast.Name) and inner.id in self.imports.parts:
+            message = not_imported(inner.id)
+        else:
+            message = f"{form} needs a part class of the model for '{name}'"
         self.problem(inner, name, message)
         return None
 
@@ -1418,6 +1418,26 @@ class _Pending:
     owner: str | None  # the module-level part class; None for a nested part
     members: list[Member]
     mark: _Mark
+
+
+def _has_part(members: list[Member], name: str) -> bool:
+    """One of the members is a part member of that name."""
+    return any(isinstance(m, PartUsage) and m.name == name for m in members)
+
+
+def _redefinable(
+    hierarchy: Hierarchy, owner: PartDef | None, general: PartDef | None, name: str
+) -> bool:
+    """The owner derives from the general class, which declares that part member.
+
+    Requirements: REQ-SRD-070, REQ-IMP-018, REQ-IMP-019.
+    """
+    return (
+        owner is not None
+        and general is not None
+        and hierarchy.derives(owner, general)
+        and _has_part(general.members, name)
+    )
 
 
 def _names_in(annotation: ast.expr) -> list[str]:

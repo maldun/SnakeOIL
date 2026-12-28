@@ -1,5 +1,5 @@
 # SPDX-License-Identifier: MPL-2.0
-"""What a model file gets from other model files (G-IMPORT.PAIR, prototype round 04)."""
+"""What a model file gets from other model files (G-IMPORT.PAIR)."""
 
 import ast
 from collections.abc import Iterable, Mapping
@@ -59,6 +59,15 @@ class FileImports:
         """The imported names of one kind of definition."""
         return {n.name for n in self.names if isinstance(n.definition, kind)}
 
+    def named_parts(self, own: Iterable[PartDef]) -> dict[str, PartDef]:
+        """The parts the file can name: its own ones and those it imports.
+
+        Requirements: REQ-IMP-025.
+        """
+        imported = [n.definition for n in self.names]
+        named = {d.name: d for d in imported if isinstance(d, PartDef)}
+        return named | {part.name: part for part in own}
+
 
 @dataclass
 class ParsedFile:
@@ -66,6 +75,11 @@ class ParsedFile:
 
     tree: ast.Module
     imports: FileImports = field(default_factory=FileImports)
+
+
+def not_imported(name: str) -> str:
+    """The message for a name of a file that this one reaches but does not import."""
+    return f"'{name}' is in another file: import it to use its name"
 
 
 def definitions(model: StructureModel) -> dict[str, Definition]:

@@ -41,6 +41,10 @@ class Hierarchy:
         known = self.general_parts.get(id(part), self.parts)
         return [known[name] for name in part.general_types if name in known]
 
+    def derives(self, part: PartDef, general: PartDef) -> bool:
+        """The part derives from that very class, not from one of the same name."""
+        return any(above is general for above in self._above([part]))
+
     def class_of(self, usage: PartUsage) -> PartDef:
         """The part class of a part member, as the file that declares it means it."""
         return self.member_parts.get(id(usage)) or self.parts[usage.type]

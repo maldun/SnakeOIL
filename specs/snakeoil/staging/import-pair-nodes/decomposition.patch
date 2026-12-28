@@ -1,0 +1,13 @@
+diff --git a/specs/snakeoil/decomposition.yaml b/specs/snakeoil/decomposition.yaml
+index b7cc9c9..3110158 100644
+--- a/specs/snakeoil/decomposition.yaml
++++ b/specs/snakeoil/decomposition.yaml
+@@ -23,6 +23,8 @@ decomposition:
+     code:
+     - src/snakeoil/translate.py
+     - src/snakeoil/__main__.py
++    - src/snakeoil/model_set.py
++    - src/snakeoil/module_names.py
+     folder: specs/snakeoil
+     status: Draft
+     children:

@@ -23,6 +23,8 @@ decomposition:
     code:
     - src/snakeoil/translate.py
     - src/snakeoil/__main__.py
+    - src/snakeoil/model_set.py
+    - src/snakeoil/module_names.py
     folder: specs/snakeoil
     status: Draft
     children:

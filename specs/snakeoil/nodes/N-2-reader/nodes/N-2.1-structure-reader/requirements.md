@@ -1025,8 +1025,8 @@
 ### REQ-SRD-093 – Foreign import
 - Level: low   Subject: StructureReader
 - Group: Package form problems
-- Text: If a model imports a module other than snakeoil, snakeoil.lib modules, typing and __future__, or imports relatively, then the StructureReader shall report a warning with the module and the line.
-- Rationale: Decision E8: `import os` and `from . import x` were ignored without a message; nothing is executed (REQ-SRD-001), so another module cannot add to the model. Example: `import os`.
+- Text: If a model imports a module of Python itself without a dot in its name, other than typing and `__future__`, then the StructureReader shall report a warning with the module and the line.
+- Rationale: Decision E8: `import os` and `from . import x` were ignored without a message; nothing is executed (REQ-SRD-001), so another module cannot add to the model. Relative imports and modules that are no part of Python: REQ-IMP-014 and REQ-IMP-008 (A-90). Dotted modules: REQ-IMP-026 (A-91). Example: `import os`.
 - Parent: REQ-RDR-015
 - Priority: Must
 - Verification method: Test

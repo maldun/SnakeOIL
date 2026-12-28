@@ -385,29 +385,25 @@ def test_tc_srd_096_a_second_doc_of_one_alias_is_a_warning() -> None:
 
 @pytest.mark.req("REQ-SRD-093")
 def test_tc_srd_097_a_foreign_import_is_a_warning() -> None:
-    """TC-SRD-097: imports of other modules are not part of the model; typing is allowed.
+    """TC-SRD-097: modules of Python are not part of the model; typing is allowed.
 
-    Example: `import os`, `from . import x`; `from typing import Literal` is silent.
+    Example: `import os`; `from typing import Literal` is silent (A-90).
     """
-    # Given four imports, two of them foreign
+    # Given three imports, one of them foreign
     _, diagnostics, source = read(
         "from __future__ import annotations\n"
         "from typing import Literal\n"
-        "import os\n"
-        "from . import helper\n\n\n"
+        "import os\n\n\n"
         "class A(Part): ...\n",
         header=BARE,
     )
 
     # When it is read
-    # Then two warnings, at `import os` naming os and at the relative import
+    # Then one warning, at `import os` naming os
     assert errors(diagnostics) == []
-    found = warnings(diagnostics)
-    assert [p.line for p in found] == [
-        line_of(source, "import os"),
-        line_of(source, "from . import helper"),
-    ]
-    assert "os" in names(found[0])
+    (warning,) = warnings(diagnostics)
+    assert warning.line == line_of(source, "import os")
+    assert "os" in names(warning)
 
 
 @pytest.mark.req("REQ-SRD-079")

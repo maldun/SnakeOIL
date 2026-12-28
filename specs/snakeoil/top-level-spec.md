@@ -26,7 +26,7 @@ All items of section 3, also those for later iterations. The current iteration i
 | G-SELF: the compiler as demo | The compiler's own model exists and the compiler is rebuilt from it | FR-11 (compiler) | Hardest completeness test, after the language is stable |
 | G-SKETCH: graphical app | Models can be sketched graphically and saved as models | FR-11 (graphical app) | Independent product; different supervision and environment |
 | G-REVERSE: reverse translation | SysML v2 text turns back into the language | FR-8 | Explicitly later per owner |
-| G-IMPORT (subgoals below): models use other models | A programmer splits a model into files and uses definitions of one in another, with Python's rules; one checkable model set | FR-14 to FR-19, FR-23, NFR-8, NFR-9, STAB-1 | One subgoal per example; goal record `goals/G-IMPORT/goal.md`, draft items merged 2026-12-22 |
+| G-IMPORT (subgoals below): models use other models | A programmer splits a model into files and uses definitions of one in another, with Python's rules; one checkable model set | FR-14 to FR-19, NFR-8, NFR-9, STAB-1 | One subgoal per example; goal record `goals/G-IMPORT/goal.md`, draft items merged 2026-12-22 |
 | G-IMPORT.PAIR (first) | `engine.pyoil` and `car.pyoil` in one folder: the car has an engine of the imported type. Translated, the pair gives a correct result that the reference tooling accepts together; a missing file, a wrong name and a cycle are each reported with file, line and reason | FR-14, FR-17 (same folder), FR-19, NFR-8 | The central risk: files that depend on each other pass the reference tooling in a stable order. Thin and end to end |
 | G-IMPORT.HIDING | The engine module with a private requirement and a private action: the car cannot name them, they still show in checks and traces | FR-15 | Own risk: what hidden means for each kind of element; maldun's decision on traces (OQ-11) is tested here |
 | G-IMPORT.PACKAGES | A `parts/` folder with a front-page file and a `piston` file below it, used by a model outside the folder; search folders named by the user | FR-16, FR-17 (search folders), NFR-9 | Folder and path rules, and the safety rule against reading outside the named places |
@@ -242,7 +242,7 @@ The package `SnakeOILArchitecture` in `architecture.sysml` is the detailed node 
 | OQ-6: Scope of "executable behavior" | Medium: FR-5 | RESOLVED 2026-11-16 by owner: expressions and functions as well as loops are in scope of the language; the first goal restricts itself (see candidate goals). Guards and triggers are functions or lambdas like constraints. State machines are dedicated classes built with inheritance and decorators in the style of the Python standard library's context-manager tools (owner decision 2026-11-16) |
 | R-14: The reference tooling checks files only one at a time today and in a fixed order; files that depend on each other fail (spike) | High: FR-14, FR-18 | Plan: new check mode, files in dependency order; measured in the spike |
 | R-15: A rule of "everything importable" is large (requirements, actions, state machines each have their own hiding) | Medium | Thin first goal; fallback to whole modules with hidden contents (maldun's decision) |
-| OQ-7: Does "from m import *" and a renamed import (`as`) belong to the first goal? | Low | Plan; default: only named imports in G-IMPORT.PAIR |
+| OQ-7: Does "from m import *" and a renamed import (`as`) belong to the first goal? | Low | RESOLVED 2026-12-27 by maldun: wanted, but not in the first goal; both come with G-IMPORT.HIDING. Until then an error says "not supported yet" |
 | OQ-8: Names of the same module imported twice by different paths (a "diamond"): must be one thing | Medium | Plan; Python rule: the module counts once |
 | OQ-9: Cycles between files | Medium | RESOLVED 2026-12-21 by maldun: option A, any cycle is an error naming the files (FR-19). Allowing cycles is a possible later goal. |
 | OQ-10: Interplay with the reverse translation (G-REVERSE, amendment A-55): SysML result files must give back the files | Medium | Plan of G-REVERSE; keep one result per file as default |
@@ -251,8 +251,8 @@ The package `SnakeOILArchitecture` in `architecture.sysml` is the detailed node 
 | OQ-13: Who may call a module verified, and what record proves it? | High: FR-22 | Plan of G-IMPORT.PROMISE; the record names the exact content of the module |
 | OQ-14: Is a promise that is only stated passed on through a chain of modules? | Medium: FR-22 | Yes, the report shows it through the whole chain |
 | OQ-15: Is a promise public although the inside of the definition is hidden (FR-15)? | Medium | Yes: whoever may name a definition sees its promise |
-| OQ-16: Which subgoal of G-IMPORT builds FR-23? | Medium | RESOLVED 2026-12-22 by maldun: G-IMPORT.PAIR; so PAIR covers named imports and names through a module (changes the default of OQ-7) |
-| OQ-17: Is renaming a single name (`from m import Engine as E`) also wanted? | Low | Not part of FR-23; stays with OQ-7 |
+| OQ-16: Which subgoal of G-IMPORT builds FR-23? | Medium | RESOLVED 2026-12-27 by maldun: G-OVERLAY.PLAIN (replaces the decision of 2026-12-22, G-IMPORT.PAIR) |
+| OQ-17: Is renaming a single name (`from m import Engine as E`) also wanted? | Low | RESOLVED 2026-12-27 by maldun: with G-IMPORT.HIDING, as OQ-7 |
 | R-16: A rule built by running code gives back only its source text, not the finished rule | High: FR-25 | Prototype of G-OVERLAY.BUILD |
 | R-17: Python cannot hold Python code to the rules of NFR-13; the operating system has to separate it | High: NFR-13 | Prototype of G-OVERLAY.RULES, Plan |
 | OQ-18: Which one does an import mean if a model and the plain model made from it both exist? | Medium: FR-24 | The plain one for the core; it is reported if it is outdated |
@@ -305,3 +305,5 @@ NFR-2 and NFR-13 have new texts, adopted at maldun's request on 2026-12-22 (chat
 The item FR-28 was merged from `tls-addendum-proved-calculations.md`, which maldun approved on 2026-12-23; the candidate goal G-CHECK names it. FR-2 and FR-24 have new texts from `tls-addendum-models-run-as-python.md`, which maldun approved on 2026-12-22; they waited for the end of prototype round 06. The other items are unchanged.
 
 The item NFR-14, the part Model checking in section 4.3, the scenario AC-6, the risks R-18 to R-21 and the questions OQ-20 and OQ-21 were merged from `tls-addendum-model-checking.md`, which maldun approved on 2026-12-24. The existing items are unchanged.
+
+The goal table (row G-IMPORT) and the questions OQ-7, OQ-16 and OQ-17 were changed as in `tls-addendum-import-scope.md`, which maldun approved on 2026-12-27. The existing items are unchanged.

@@ -1,5 +1,9 @@
 # Review log: snakeoil
 
+G-IMPORT.PAIR, take-over mode: HLS review; LLS review (round 04 wrote no drafts to take over); reuse: review as usual, map signed (`prototype/reuse-map-import-pair.md`) – recorded by the agent, 2026-12-27
+
+HR-013 to HR-021 (`high-level-spec.md`): approved by maldun in chat, 2026-12-27; recorded by the agent; Status is set by maldun in Emacs.
+
 | Item | Kind | Fingerprint | Reviewed by | Date | Result | Note |
 |---|---|---|---|---|---|---|
 | G-MVP | goal | 7b3b7af16027 | Stefan Reiterer | 2026-11-16 | approved | Outcome criteria, scope, split and agreement approved 2026-11-16 |
@@ -914,3 +918,65 @@
 | TC-SYN-075 | check | 12daa3b56694 | maldun | 2026-12-27 | approved | test code of the check (A-87), approved in chat; recorded by the agent |
 | TC-DGN-045 | check | ca9caf07b3d5 | maldun | 2026-12-27 | approved | test code of the check (A-87), approved in chat; recorded by the agent |
 | TC-CON-030 | check | d4caf0e19e55 | maldun | 2026-12-27 | approved | test code of the check (A-87), approved in chat; recorded by the agent |
+| group:Imports between files | group | 74909eaf5b43 | maldun | 2026-12-27 | approved | approved in chat 2026-12-27; recorded by the agent; Status is set by maldun in Emacs |
+| REQ-IMP-001 | requirement | 278ae5909eb8 | maldun | 2026-12-27 | approved | group verdict group:Imports between files: approved in chat 2026-12-27; recorded by the agent; Status is set by maldun in Emacs |
+| REQ-IMP-002 | requirement | 6082cbdec879 | maldun | 2026-12-27 | approved | group verdict group:Imports between files: approved in chat 2026-12-27; recorded by the agent; Status is set by maldun in Emacs |
+| REQ-IMP-003 | requirement | c5ed20710324 | maldun | 2026-12-27 | approved | group verdict group:Imports between files: approved in chat 2026-12-27; recorded by the agent; Status is set by maldun in Emacs |
+| REQ-IMP-004 | requirement | 7566479e21fa | maldun | 2026-12-27 | approved | group verdict group:Imports between files: approved in chat 2026-12-27; recorded by the agent; Status is set by maldun in Emacs |
+| REQ-IMP-005 | requirement | 782a40dd4c97 | maldun | 2026-12-27 | approved | group verdict group:Imports between files: approved in chat 2026-12-27; recorded by the agent; Status is set by maldun in Emacs |
+| REQ-IMP-006 | requirement | bd30b5f73dfb | maldun | 2026-12-27 | approved | group verdict group:Imports between files: approved in chat 2026-12-27; recorded by the agent; Status is set by maldun in Emacs |
+| group:Import faults | group | c0af5e9ba332 | maldun | 2026-12-27 | approved | approved in chat 2026-12-27; recorded by the agent; Status is set by maldun in Emacs |
+| REQ-IMP-007 | requirement | 7c84711d75de | maldun | 2026-12-27 | approved | group verdict group:Import faults: approved in chat 2026-12-27; recorded by the agent; Status is set by maldun in Emacs |
+| REQ-IMP-008 | requirement | b6eb0b6dc503 | maldun | 2026-12-27 | approved | group verdict group:Import faults: approved in chat 2026-12-27; recorded by the agent; Status is set by maldun in Emacs |
+| REQ-IMP-009 | requirement | db88a088cde6 | maldun | 2026-12-27 | approved | group verdict group:Import faults: approved in chat 2026-12-27; recorded by the agent; Status is set by maldun in Emacs |
+| REQ-IMP-010 | requirement | a3b9d5176d15 | maldun | 2026-12-27 | approved | group verdict group:Import faults: approved in chat 2026-12-27; recorded by the agent; Status is set by maldun in Emacs |
+| REQ-IMP-011 | requirement | e6bfb2d0a49f | maldun | 2026-12-27 | approved | group verdict group:Import faults: approved in chat 2026-12-27; recorded by the agent; Status is set by maldun in Emacs |
+| REQ-IMP-012 | requirement | 3152e51de81b | maldun | 2026-12-27 | approved | group verdict group:Import faults: approved in chat 2026-12-27; recorded by the agent; Status is set by maldun in Emacs |
+| REQ-IMP-013 | requirement | 48eb21d270aa | maldun | 2026-12-27 | approved | group verdict group:Import faults: approved in chat 2026-12-27; recorded by the agent; Status is set by maldun in Emacs |
+| REQ-IMP-014 | requirement | 9c066ec08bec | maldun | 2026-12-27 | approved | group verdict group:Import faults: approved in chat 2026-12-27; recorded by the agent; Status is set by maldun in Emacs |
+| REQ-IMP-015 | requirement | cbaafdc0896b | maldun | 2026-12-27 | approved | group verdict group:Import faults: approved in chat 2026-12-27; recorded by the agent; Status is set by maldun in Emacs |
+| REQ-IMP-016 | requirement | c3d5b7a9b468 | maldun | 2026-12-27 | approved | group verdict group:Import faults: approved in chat 2026-12-27; recorded by the agent; Status is set by maldun in Emacs |
+| group:Names and checks of a set | group | 656d5b08ecfe | maldun | 2026-12-27 | approved | approved in chat 2026-12-27; recorded by the agent; Status is set by maldun in Emacs |
+| REQ-IMP-017 | requirement | b2e4016013b8 | maldun | 2026-12-27 | approved | group verdict group:Names and checks of a set: approved in chat 2026-12-27; recorded by the agent; Status is set by maldun in Emacs |
+| REQ-IMP-018 | requirement | 3b925b65a65f | maldun | 2026-12-27 | approved | group verdict group:Names and checks of a set: approved in chat 2026-12-27; recorded by the agent; Status is set by maldun in Emacs |
+| REQ-IMP-019 | requirement | 9edf7c24fce2 | maldun | 2026-12-27 | approved | group verdict group:Names and checks of a set: approved in chat 2026-12-27; recorded by the agent; Status is set by maldun in Emacs |
+| REQ-IMP-020 | requirement | a8f1bfc42659 | maldun | 2026-12-27 | approved | group verdict group:Names and checks of a set: approved in chat 2026-12-27; recorded by the agent; Status is set by maldun in Emacs |
+| REQ-IMP-021 | requirement | e89c48200069 | maldun | 2026-12-27 | approved | group verdict group:Names and checks of a set: approved in chat 2026-12-27; recorded by the agent; Status is set by maldun in Emacs |
+| REQ-IMP-022 | requirement | ddce43d43752 | maldun | 2026-12-27 | approved | group verdict group:Names and checks of a set: approved in chat 2026-12-27; recorded by the agent; Status is set by maldun in Emacs |
+| REQ-IMP-023 | requirement | a996a8a01997 | maldun | 2026-12-27 | approved | group verdict group:Names and checks of a set: approved in chat 2026-12-27; recorded by the agent; Status is set by maldun in Emacs |
+| REQ-IMP-024 | requirement | 6437695200f4 | maldun | 2026-12-27 | approved | group verdict group:Names and checks of a set: approved in chat 2026-12-27; recorded by the agent; Status is set by maldun in Emacs |
+| TC-IMP-001 | check | 0504467fcaa7 | maldun | 2026-12-27 | approved | scenario approved in chat 2026-12-27, no test code yet; recorded by the agent |
+| TC-IMP-002 | check | 63ff5042127f | maldun | 2026-12-27 | approved | scenario approved in chat 2026-12-27, no test code yet; recorded by the agent |
+| TC-IMP-003 | check | 59a847b9daf1 | maldun | 2026-12-27 | approved | scenario approved in chat 2026-12-27, no test code yet; recorded by the agent |
+| TC-IMP-004 | check | 102d16594a64 | maldun | 2026-12-27 | approved | scenario approved in chat 2026-12-27, no test code yet; recorded by the agent |
+| TC-IMP-005 | check | 1893551b064f | maldun | 2026-12-27 | approved | scenario approved in chat 2026-12-27, no test code yet; recorded by the agent |
+| TC-IMP-006 | check | 6f95cdcef07c | maldun | 2026-12-27 | approved | scenario approved in chat 2026-12-27, no test code yet; recorded by the agent |
+| TC-IMP-007 | check | ce7a5bdff71a | maldun | 2026-12-27 | approved | scenario approved in chat 2026-12-27, no test code yet; recorded by the agent |
+| TC-IMP-008 | check | 0f1480087141 | maldun | 2026-12-27 | approved | scenario approved in chat 2026-12-27, no test code yet; recorded by the agent |
+| TC-IMP-009 | check | e1cbe2a04a6f | maldun | 2026-12-27 | approved | scenario approved in chat 2026-12-27, no test code yet; recorded by the agent |
+| TC-IMP-010 | check | eb7b5663f9c7 | maldun | 2026-12-27 | approved | scenario approved in chat 2026-12-27, no test code yet; recorded by the agent |
+| TC-IMP-011 | check | 6f73d3b0f718 | maldun | 2026-12-27 | approved | scenario approved in chat 2026-12-27, no test code yet; recorded by the agent |
+| TC-IMP-012 | check | e450ffdd8193 | maldun | 2026-12-27 | approved | scenario approved in chat 2026-12-27, no test code yet; recorded by the agent |
+| TC-IMP-013 | check | fb5c14b264cf | maldun | 2026-12-27 | approved | scenario approved in chat 2026-12-27, no test code yet; recorded by the agent |
+| TC-IMP-014 | check | b2c5d46e0e33 | maldun | 2026-12-27 | approved | scenario approved in chat 2026-12-27, no test code yet; recorded by the agent |
+| TC-IMP-015 | check | dd021ea03385 | maldun | 2026-12-27 | approved | scenario approved in chat 2026-12-27, no test code yet; recorded by the agent |
+| TC-IMP-016 | check | 707942ad3a82 | maldun | 2026-12-27 | approved | scenario approved in chat 2026-12-27, no test code yet; recorded by the agent |
+| TC-IMP-017 | check | cd139b4a5a60 | maldun | 2026-12-27 | approved | scenario approved in chat 2026-12-27, no test code yet; recorded by the agent |
+| TC-IMP-018 | check | 5e5af7fa31e4 | maldun | 2026-12-27 | approved | scenario approved in chat 2026-12-27, no test code yet; recorded by the agent |
+| TC-IMP-019 | check | accc3aee4d23 | maldun | 2026-12-27 | approved | scenario approved in chat 2026-12-27, no test code yet; recorded by the agent |
+| TC-IMP-020 | check | ab959c620e34 | maldun | 2026-12-27 | approved | scenario approved in chat 2026-12-27, no test code yet; recorded by the agent |
+| TC-IMP-021 | check | d54edbb6c67f | maldun | 2026-12-27 | approved | scenario approved in chat 2026-12-27, no test code yet; recorded by the agent |
+| TC-IMP-022 | check | c3abfe061a75 | maldun | 2026-12-27 | approved | scenario approved in chat 2026-12-27, no test code yet; recorded by the agent |
+| TC-IMP-023 | check | 886cdb6a267b | maldun | 2026-12-27 | approved | scenario approved in chat 2026-12-27, no test code yet; recorded by the agent |
+| TC-IMP-024 | check | 3bfa65f1bdd9 | maldun | 2026-12-27 | approved | scenario approved in chat 2026-12-27, no test code yet; recorded by the agent |
+| TC-IMP-025 | check | 2534917956a0 | maldun | 2026-12-27 | approved | scenario approved in chat 2026-12-27, no test code yet; recorded by the agent |
+| TC-IMP-026 | check | a7b5c9d90764 | maldun | 2026-12-27 | approved | scenario approved in chat 2026-12-27, no test code yet; recorded by the agent |
+| REQ-IMP-025 | requirement | c9b74b8a8c5a | maldun | 2026-12-27 | approved | approved in chat 2026-12-27; scenario without test code; recorded by the agent |
+| TC-IMP-027 | check | 24a18745a91e | maldun | 2026-12-27 | approved | approved in chat 2026-12-27; scenario without test code; recorded by the agent |
+| TR-IMP-001 | test requirement | f00988be2340 | maldun | 2026-12-27 | approved | approved in chat 2026-12-27; TC-IMP-021 reworded (A-90 install); recorded by the agent |
+| TR-IMP-002 | test requirement | 9b311b739741 | maldun | 2026-12-27 | approved | approved in chat 2026-12-27; TC-IMP-021 reworded (A-90 install); recorded by the agent |
+| TR-IMP-003 | test requirement | b4171f1f0282 | maldun | 2026-12-27 | approved | approved in chat 2026-12-27; TC-IMP-021 reworded (A-90 install); recorded by the agent |
+| TR-IMP-004 | test requirement | cf3ad9097299 | maldun | 2026-12-27 | approved | approved in chat 2026-12-27; TC-IMP-021 reworded (A-90 install); recorded by the agent |
+| TR-IMP-005 | test requirement | 3f23c21ff2bc | maldun | 2026-12-27 | approved | approved in chat 2026-12-27; TC-IMP-021 reworded (A-90 install); recorded by the agent |
+| TR-IMP-006 | test requirement | 7fe6d6552589 | maldun | 2026-12-27 | approved | approved in chat 2026-12-27; TC-IMP-021 reworded (A-90 install); recorded by the agent |
+| TC-IMP-021 | check | 2478c12daa62 | maldun | 2026-12-27 | approved | approved in chat 2026-12-27; TC-IMP-021 reworded (A-90 install); recorded by the agent |

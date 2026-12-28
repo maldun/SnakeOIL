@@ -57,8 +57,11 @@ package Spec_snakeoil {
         //| | 30 | Connection problems | The faults that stop the translation | REQ-DGN-031, REQ-DGN-032, REQ-DGN-033, REQ-DGN-034, REQ-DGN-035, REQ-DGN-036, REQ-DGN-037, REQ-DGN-038, REQ-DGN-039, REQ-DGN-040, REQ-DGN-042, REQ-DGN-043, REQ-DGN-044 |
         //| | 31 | Relations | Related values: the forms and their translation | REQ-SYN-076, REQ-SYN-077, REQ-SYN-078, REQ-STR-047 |
         //| | 32 | Relation faults | The faults of formulas that stop the run | REQ-DGN-046, REQ-DGN-047, REQ-DGN-048, REQ-DGN-049, REQ-DGN-050, REQ-DGN-051 |
-        //| | 33 | Members declared again | What is written for them, and plain values as defaults | REQ-STR-048, REQ-STR-049, REQ-STR-050 |
-        //| | 34 | Replacement faults | What cannot replace an inherited member | REQ-DGN-052, REQ-DGN-053, REQ-DGN-054, REQ-DGN-055 |
+        //| | 33 | Imports between files | How a model uses definitions of another file, and which results are written. Suggestion: discuss – this is what a programmer types and gets | REQ-IMP-001, REQ-IMP-002, REQ-IMP-003, REQ-IMP-004, REQ-IMP-005, REQ-IMP-006 |
+        //| | 34 | Import faults | What stops the run when an import is wrong, and what the author is told. Suggestion: discuss – these are messages the author sees | REQ-IMP-007, REQ-IMP-008, REQ-IMP-009, REQ-IMP-010, REQ-IMP-011, REQ-IMP-012, REQ-IMP-013, REQ-IMP-014, REQ-IMP-015, REQ-IMP-016, REQ-IMP-026 |
+        //| | 35 | Names and checks of a set | Which definition a name means when files share names, and how the results are checked together. Suggestion: discuss 017 to 020 and 025 – they decide which models are refused; accept the rest | REQ-IMP-017, REQ-IMP-018, REQ-IMP-019, REQ-IMP-020, REQ-IMP-021, REQ-IMP-022, REQ-IMP-023, REQ-IMP-024, REQ-IMP-025 |
+        //| | 36 | Members declared again | What is written for them, and plain values as defaults | REQ-STR-048, REQ-STR-049, REQ-STR-050 |
+        //| | 37 | Replacement faults | What cannot replace an inherited member | REQ-DGN-052, REQ-DGN-053, REQ-DGN-054, REQ-DGN-055 |
         //|
         //| ## Requirements
         //|
@@ -3994,6 +3997,525 @@ package Spec_snakeoil {
         dependency 'REQ-DGN-044:Parent:HR-008' from 'REQ-DGN-044' to 'HR-008';
         dependency 'REQ-DGN-044:Verified by:TC-CON-025' from 'REQ-DGN-044' to 'TC-CON-025';
         dependency 'REQ-DGN-044:Verified by:TC-CON-029' from 'REQ-DGN-044' to 'TC-CON-029';
+        requirement def <'REQ-IMP-001'> ReqImp001 {
+            doc /* When a model file contains `from <module> import <name>`, the SnakeOILSystem shall take the name as the definition of that name in the model file `<module>.pyoil`. */
+            attribute '@Title' = "Import a definition by its name";
+            attribute 'Level' = "top";
+            attribute 'Subject' = "SnakeOILSystem"; // joined
+            attribute 'Group' = "Imports between files";
+            attribute 'Text' = "@doc";
+            attribute 'Rationale' = "Python's rule, so an ordinary editor finds the definition too. Example: `from engine import Engine` in `car.pyoil`, then `motor: Engine`.";
+            attribute 'Parent' = "HR-013";
+            attribute 'Priority' = "Must";
+            attribute 'Verification method' = "Test";
+            attribute 'Acceptance criterion' = "the scenario of the check passes with the stated values";
+            attribute 'Frozen' = "G-IMPORT";
+            attribute 'Verified by' = "TC-IMP-001";
+            attribute 'Binding' = "fixed";
+            attribute 'Status' = "Approved";
+            attribute 'History' = "2026-12-27 drafted in Plan of G-IMPORT.PAIR; Approved in batch in Emacs on 2026-12-27";
+        }
+        dependency 'REQ-IMP-001:Parent:HR-013' from 'REQ-IMP-001' to 'HR-013';
+        dependency 'REQ-IMP-001:Verified by:TC-IMP-001' from 'REQ-IMP-001' to 'TC-IMP-001';
+        requirement def <'REQ-IMP-002'> ReqImp002 {
+            doc /* The SnakeOILSystem shall accept part classes, attribute definitions, port definitions and unit types as imported definitions. */
+            attribute '@Title' = "What can be imported";
+            attribute 'Level' = "top";
+            attribute 'Subject' = "SnakeOILSystem"; // joined
+            attribute 'Group' = "Imports between files";
+            attribute 'Text' = "@doc";
+            attribute 'Rationale' = "These four worked in round 04. Actions, requirements and state machines follow later (R-15); until then their import is an error. Example: `from units import Torque`.";
+            attribute 'Parent' = "HR-013";
+            attribute 'Priority' = "Must";
+            attribute 'Verification method' = "Test";
+            attribute 'Acceptance criterion' = "the scenario of the check passes with the stated values";
+            attribute 'Frozen' = "G-IMPORT";
+            attribute 'Verified by' = "TC-IMP-002";
+            attribute 'Binding' = "fixed";
+            attribute 'Status' = "Approved";
+            attribute 'History' = "2026-12-27 drafted in Plan of G-IMPORT.PAIR; Approved in batch in Emacs on 2026-12-27";
+        }
+        dependency 'REQ-IMP-002:Parent:HR-013' from 'REQ-IMP-002' to 'HR-013';
+        dependency 'REQ-IMP-002:Verified by:TC-IMP-002' from 'REQ-IMP-002' to 'TC-IMP-002';
+        requirement def <'REQ-IMP-003'> ReqImp003 {
+            doc /* When a model file imports a definition, the SnakeOILSystem shall write a private import of this definition from the package of its file. */
+            attribute '@Title' = "Origin of an imported definition";
+            attribute 'Level' = "top";
+            attribute 'Subject' = "SnakeOILSystem"; // joined
+            attribute 'Group' = "Imports between files";
+            attribute 'Text' = "@doc";
+            attribute 'Rationale' = "A reader of the result sees where the engine comes from. Example: `private import engine::Engine;` in `car.sysml`.";
+            attribute 'Parent' = "HR-014";
+            attribute 'Priority' = "Must";
+            attribute 'Verification method' = "Test";
+            attribute 'Acceptance criterion' = "the scenario of the check passes with the stated values";
+            attribute 'Frozen' = "G-IMPORT";
+            attribute 'Verified by' = "TC-IMP-003";
+            attribute 'Binding' = "fixed";
+            attribute 'Status' = "Approved";
+            attribute 'History' = "2026-12-27 drafted in Plan of G-IMPORT.PAIR; Approved in batch in Emacs on 2026-12-27";
+        }
+        dependency 'REQ-IMP-003:Parent:HR-014' from 'REQ-IMP-003' to 'HR-014';
+        dependency 'REQ-IMP-003:Verified by:TC-IMP-003' from 'REQ-IMP-003' to 'TC-IMP-003';
+        requirement def <'REQ-IMP-004'> ReqImp004 {
+            doc /* The SnakeOILSystem shall write each definition only into the result of the file that defines it. */
+            attribute '@Title' = "No copies of definitions";
+            attribute 'Level' = "top";
+            attribute 'Subject' = "SnakeOILSystem"; // joined
+            attribute 'Group' = "Imports between files";
+            attribute 'Text' = "@doc";
+            attribute 'Rationale' = "Two copies could differ after a change. Example: `car.sysml` has no `part def Engine`.";
+            attribute 'Parent' = "HR-014";
+            attribute 'Priority' = "Must";
+            attribute 'Verification method' = "Test";
+            attribute 'Acceptance criterion' = "the scenario of the check passes with the stated values";
+            attribute 'Frozen' = "G-IMPORT";
+            attribute 'Verified by' = "TC-IMP-004";
+            attribute 'Binding' = "fixed";
+            attribute 'Status' = "Approved";
+            attribute 'History' = "2026-12-27 drafted in Plan of G-IMPORT.PAIR; Approved in batch in Emacs on 2026-12-27";
+        }
+        dependency 'REQ-IMP-004:Parent:HR-014' from 'REQ-IMP-004' to 'HR-014';
+        dependency 'REQ-IMP-004:Verified by:TC-IMP-004' from 'REQ-IMP-004' to 'TC-IMP-004';
+        requirement def <'REQ-IMP-005'> ReqImp005 {
+            doc /* Where an output file is given, the SnakeOILSystem shall write the result of every imported file as `<module>.sysml` into the folder of the output file. */
+            attribute '@Title' = "Results of imported files";
+            attribute 'Level' = "top";
+            attribute 'Subject' = "SnakeOILSystem"; // joined
+            attribute 'Group' = "Imports between files";
+            attribute 'Text' = "@doc";
+            attribute 'Rationale' = "The car's result is of no use without that of the engine. Agreed by maldun, 2026-12-22 (ASM-1). Example: `-o out/car.sysml` also gives `out/engine.sysml`.";
+            attribute 'Parent' = "HR-014";
+            attribute 'Priority' = "Must";
+            attribute 'Verification method' = "Test";
+            attribute 'Acceptance criterion' = "the scenario of the check passes with the stated values";
+            attribute 'Frozen' = "G-IMPORT";
+            attribute 'Verified by' = "TC-IMP-005";
+            attribute 'Binding' = "fixed";
+            attribute 'Status' = "Approved";
+            attribute 'History' = "2026-12-27 drafted in Plan of G-IMPORT.PAIR; Approved in batch in Emacs on 2026-12-27";
+        }
+        dependency 'REQ-IMP-005:Parent:HR-014' from 'REQ-IMP-005' to 'HR-014';
+        dependency 'REQ-IMP-005:Verified by:TC-IMP-005' from 'REQ-IMP-005' to 'TC-IMP-005';
+        requirement def <'REQ-IMP-006'> ReqImp006 {
+            doc /* Where no output file is given, the SnakeOILSystem shall print only the result of the named file and a note that names the imported files. */
+            attribute '@Title' = "Only the named result on the screen";
+            attribute 'Level' = "top";
+            attribute 'Subject' = "SnakeOILSystem"; // joined
+            attribute 'Group' = "Imports between files";
+            attribute 'Text' = "@doc";
+            attribute 'Rationale' = "Several packages in one stream could not be told apart by other tools. The note goes to the error output. Choice ASM-2 of round 04, not yet confirmed by maldun.";
+            attribute 'Parent' = "HR-014";
+            attribute 'Priority' = "Must";
+            attribute 'Verification method' = "Test";
+            attribute 'Acceptance criterion' = "the scenario of the check passes with the stated values";
+            attribute 'Frozen' = "G-IMPORT";
+            attribute 'Verified by' = "TC-IMP-006";
+            attribute 'Binding' = "fixed";
+            attribute 'Status' = "Approved";
+            attribute 'History' = "2026-12-27 drafted in Plan of G-IMPORT.PAIR; Approved in batch in Emacs on 2026-12-27";
+        }
+        dependency 'REQ-IMP-006:Parent:HR-014' from 'REQ-IMP-006' to 'HR-014';
+        dependency 'REQ-IMP-006:Verified by:TC-IMP-006' from 'REQ-IMP-006' to 'TC-IMP-006';
+        requirement def <'REQ-IMP-007'> ReqImp007 {
+            doc /* The SnakeOILSystem shall look for an imported model file only in the folder of the translated file. */
+            attribute '@Title' = "Only the folder of the model is searched";
+            attribute 'Level' = "top";
+            attribute 'Subject' = "SnakeOILSystem"; // joined
+            attribute 'Group' = "Import faults";
+            attribute 'Text' = "@doc";
+            attribute 'Rationale' = "Nobody gets an engine from an unexpected place, and no other file is read. Search folders come with G-IMPORT.PACKAGES. Example: `engine.pyoil` lies only in the folder `elsewhere`: it is not found and not opened.";
+            attribute 'Parent' = "HR-015";
+            attribute 'Priority' = "Must";
+            attribute 'Verification method' = "Test";
+            attribute 'Acceptance criterion' = "the scenario of the check passes with the stated values";
+            attribute 'Frozen' = "G-IMPORT";
+            attribute 'Verified by' = "TC-IMP-007";
+            attribute 'Binding' = "fixed";
+            attribute 'Status' = "Approved";
+            attribute 'History' = "2026-12-27 drafted in Plan of G-IMPORT.PAIR; Approved in batch in Emacs on 2026-12-27";
+        }
+        dependency 'REQ-IMP-007:Parent:HR-015' from 'REQ-IMP-007' to 'HR-015';
+        dependency 'REQ-IMP-007:Verified by:TC-IMP-007' from 'REQ-IMP-007' to 'TC-IMP-007';
+        requirement def <'REQ-IMP-008'> ReqImp008 {
+            doc /* If the model file of an imported module does not exist, then the SnakeOILSystem shall report an error naming the file it looked for and the line of the import. */
+            attribute '@Title' = "Imported file is missing";
+            attribute 'Level' = "top";
+            attribute 'Subject' = "SnakeOILSystem"; // joined
+            attribute 'Group' = "Import faults";
+            attribute 'Text' = "@doc";
+            attribute 'Rationale' = "The author sees which file to add or rename. Modules of Python itself, such as `os`, are not meant: REQ-SRD-093 keeps its warning for them. Example: `from engine import Engine` without `engine.pyoil`.";
+            attribute 'Parent' = "HR-016";
+            attribute 'Priority' = "Must";
+            attribute 'Verification method' = "Test";
+            attribute 'Acceptance criterion' = "the scenario of the check passes with the stated values";
+            attribute 'Frozen' = "G-IMPORT";
+            attribute 'Verified by' = "TC-IMP-008";
+            attribute 'Binding' = "fixed";
+            attribute 'Status' = "Approved";
+            attribute 'History' = "2026-12-27 drafted in Plan of G-IMPORT.PAIR; Approved in batch in Emacs on 2026-12-27";
+        }
+        dependency 'REQ-IMP-008:Parent:HR-016' from 'REQ-IMP-008' to 'HR-016';
+        dependency 'REQ-IMP-008:Verified by:TC-IMP-008' from 'REQ-IMP-008' to 'TC-IMP-008';
+        requirement def <'REQ-IMP-009'> ReqImp009 {
+            doc /* If an imported name is no importable definition of the module, then the SnakeOILSystem shall report an error naming the module, the name and the line. */
+            attribute '@Title' = "Imported name is missing";
+            attribute 'Level' = "top";
+            attribute 'Subject' = "SnakeOILSystem"; // joined
+            attribute 'Group' = "Import faults";
+            attribute 'Text' = "@doc";
+            attribute 'Rationale' = "Three cases with a message of their own: the module has no such name (the message lists what it has), the name stands inside a class, or it is of a kind outside REQ-IMP-002. Example: `from engine import Motor`.";
+            attribute 'Parent' = "HR-016";
+            attribute 'Priority' = "Must";
+            attribute 'Verification method' = "Test";
+            attribute 'Acceptance criterion' = "the scenario of the check passes with the stated values";
+            attribute 'Frozen' = "G-IMPORT";
+            attribute 'Verified by' = "TC-IMP-009";
+            attribute 'Binding' = "fixed";
+            attribute 'Status' = "Approved";
+            attribute 'History' = "2026-12-27 drafted in Plan of G-IMPORT.PAIR; Approved in batch in Emacs on 2026-12-27";
+        }
+        dependency 'REQ-IMP-009:Parent:HR-016' from 'REQ-IMP-009' to 'HR-016';
+        dependency 'REQ-IMP-009:Verified by:TC-IMP-009' from 'REQ-IMP-009' to 'TC-IMP-009';
+        requirement def <'REQ-IMP-010'> ReqImp010 {
+            doc /* If model files import each other in a cycle, then the SnakeOILSystem shall report an error naming every file of the cycle with the line of its import. */
+            attribute '@Title' = "Files that import each other";
+            attribute 'Level' = "top";
+            attribute 'Subject' = "SnakeOILSystem"; // joined
+            attribute 'Group' = "Import faults";
+            attribute 'Text' = "@doc";
+            attribute 'Rationale' = "Decided by maldun, 2026-12-21 (OQ-9). A file that imports itself is a cycle too. Example: `car.pyoil` imports `engine`, `engine.pyoil` imports `car`.";
+            attribute 'Parent' = "HR-016";
+            attribute 'Priority' = "Must";
+            attribute 'Verification method' = "Test";
+            attribute 'Acceptance criterion' = "the scenario of the check passes with the stated values";
+            attribute 'Frozen' = "G-IMPORT";
+            attribute 'Verified by' = "TC-IMP-010";
+            attribute 'Binding' = "fixed";
+            attribute 'Status' = "Approved";
+            attribute 'History' = "2026-12-27 drafted in Plan of G-IMPORT.PAIR; Approved in batch in Emacs on 2026-12-27";
+        }
+        dependency 'REQ-IMP-010:Parent:HR-016' from 'REQ-IMP-010' to 'HR-016';
+        dependency 'REQ-IMP-010:Verified by:TC-IMP-010' from 'REQ-IMP-010' to 'TC-IMP-010';
+        requirement def <'REQ-IMP-011'> ReqImp011 {
+            doc /* If an import names a module that is no valid Python name, then the SnakeOILSystem shall report an error naming the module and the characters that are allowed. */
+            attribute '@Title' = "File name that is no module name";
+            attribute 'Level' = "top";
+            attribute 'Subject' = "SnakeOILSystem"; // joined
+            attribute 'Group' = "Import faults";
+            attribute 'Text' = "@doc";
+            attribute 'Rationale' = "Python only says \"invalid syntax\". Example: `from my-engine import Engine`.";
+            attribute 'Parent' = "HR-016";
+            attribute 'Priority' = "Must";
+            attribute 'Verification method' = "Test";
+            attribute 'Acceptance criterion' = "the scenario of the check passes with the stated values";
+            attribute 'Frozen' = "G-IMPORT";
+            attribute 'Verified by' = "TC-IMP-011";
+            attribute 'Binding' = "fixed";
+            attribute 'Status' = "Approved";
+            attribute 'History' = "2026-12-27 drafted in Plan of G-IMPORT.PAIR; Approved in batch in Emacs on 2026-12-27";
+        }
+        dependency 'REQ-IMP-011:Parent:HR-016' from 'REQ-IMP-011' to 'HR-016';
+        dependency 'REQ-IMP-011:Verified by:TC-IMP-011' from 'REQ-IMP-011' to 'TC-IMP-011';
+        requirement def <'REQ-IMP-012'> ReqImp012 {
+            doc /* If a model file imports the same name from two modules, then the SnakeOILSystem shall report an error naming the name and both modules. */
+            attribute '@Title' = "Same name from two modules";
+            attribute 'Level' = "top";
+            attribute 'Subject' = "SnakeOILSystem"; // joined
+            attribute 'Group' = "Import faults";
+            attribute 'Text' = "@doc";
+            attribute 'Rationale' = "In Python the second import silently replaces the first. Choice ASM-7 of round 04, not yet confirmed by maldun; an import with `as` is the way out once a later goal has it. Example: `from cars import Engine` and `from boats import Engine`.";
+            attribute 'Parent' = "HR-016";
+            attribute 'Priority' = "Must";
+            attribute 'Verification method' = "Test";
+            attribute 'Acceptance criterion' = "the scenario of the check passes with the stated values";
+            attribute 'Frozen' = "G-IMPORT";
+            attribute 'Verified by' = "TC-IMP-012";
+            attribute 'Binding' = "fixed";
+            attribute 'Status' = "Approved";
+            attribute 'History' = "2026-12-27 drafted in Plan of G-IMPORT.PAIR; Approved in batch in Emacs on 2026-12-27";
+        }
+        dependency 'REQ-IMP-012:Parent:HR-016' from 'REQ-IMP-012' to 'HR-016';
+        dependency 'REQ-IMP-012:Verified by:TC-IMP-012' from 'REQ-IMP-012' to 'TC-IMP-012';
+        requirement def <'REQ-IMP-013'> ReqImp013 {
+            doc /* If a model file gives a class, a usage, a requirement or the id of a requirement the name of a module that the file imports, then the SnakeOILSystem shall report an error naming that name and its line. */
+            attribute '@Title' = "Name of an imported module used again";
+            attribute 'Level' = "top";
+            attribute 'Subject' = "SnakeOILSystem"; // joined
+            attribute 'Group' = "Import faults";
+            attribute 'Text' = "@doc";
+            attribute 'Rationale' = "Normal Python, but the pilot rejects the result, because the usage hides the package (round 04). Example: `engine = Engine()` beside `from engine import Engine`.";
+            attribute 'Parent' = "HR-016";
+            attribute 'Priority' = "Must";
+            attribute 'Verification method' = "Test";
+            attribute 'Acceptance criterion' = "the scenario of the check passes with the stated values";
+            attribute 'Frozen' = "G-IMPORT";
+            attribute 'Verified by' = "TC-IMP-013";
+            attribute 'Binding' = "fixed";
+            attribute 'Status' = "Approved";
+            attribute 'History' = "2026-12-27 drafted in Plan of G-IMPORT.PAIR; Approved in batch in Emacs on 2026-12-27";
+        }
+        dependency 'REQ-IMP-013:Parent:HR-016' from 'REQ-IMP-013' to 'HR-016';
+        dependency 'REQ-IMP-013:Verified by:TC-IMP-013' from 'REQ-IMP-013' to 'TC-IMP-013';
+        requirement def <'REQ-IMP-014'> ReqImp014 {
+            doc /* If a model file imports with `from <module> import *`, with `from <module> import <name> as <other>`, from a dotted module that is not Python's own or relatively, then the SnakeOILSystem shall report an error saying that this form is not supported yet. */
+            attribute '@Title' = "Import forms that come later";
+            attribute 'Level' = "top";
+            attribute 'Subject' = "SnakeOILSystem"; // joined
+            attribute 'Group' = "Import faults";
+            attribute 'Text' = "@doc";
+            attribute 'Rationale' = "These forms are wanted and move to later goals (maldun, 2026-12-27); until then nothing may be lost silently (NFR-3). Binding is open: each goal that brings a form takes it out of this list. Not meant: `import engine as e`, which works today and belongs to G-OVERLAY.PLAIN (FR-23). Example: `from engine import *`.";
+            attribute 'Parent' = "HR-016";
+            attribute 'Priority' = "Must";
+            attribute 'Verification method' = "Test";
+            attribute 'Acceptance criterion' = "the scenario of the check passes with the stated values";
+            attribute 'Verified by' = "TC-IMP-014";
+            attribute 'Binding' = "open";
+            attribute 'Status' = "Approved";
+            attribute 'History' = "2026-12-27 drafted in Plan of G-IMPORT.PAIR; Approved in batch in Emacs on 2026-12-27";
+        }
+        dependency 'REQ-IMP-014:Parent:HR-016' from 'REQ-IMP-014' to 'HR-016';
+        dependency 'REQ-IMP-014:Verified by:TC-IMP-014' from 'REQ-IMP-014' to 'TC-IMP-014';
+        requirement def <'REQ-IMP-015'> ReqImp015 {
+            doc /* When the SnakeOILSystem reports an error in an imported file, the SnakeOILSystem shall name every file that led to this file with the line of its import. */
+            attribute '@Title' = "Chain of importing files";
+            attribute 'Level' = "top";
+            attribute 'Subject' = "SnakeOILSystem"; // joined
+            attribute 'Group' = "Import faults";
+            attribute 'Text' = "@doc";
+            attribute 'Rationale' = "The author translated the car and has to see why the engine matters. It holds for every error in the imported file, not only for its imports. Example: `(imported by car.pyoil line 1)`.";
+            attribute 'Parent' = "HR-016";
+            attribute 'Priority' = "Must";
+            attribute 'Verification method' = "Test";
+            attribute 'Acceptance criterion' = "the scenario of the check passes with the stated values";
+            attribute 'Frozen' = "G-IMPORT";
+            attribute 'Verified by' = "TC-IMP-015";
+            attribute 'Binding' = "fixed";
+            attribute 'Status' = "Approved";
+            attribute 'History' = "2026-12-27 drafted in Plan of G-IMPORT.PAIR; Approved in batch in Emacs on 2026-12-27";
+        }
+        dependency 'REQ-IMP-015:Parent:HR-016' from 'REQ-IMP-015' to 'HR-016';
+        dependency 'REQ-IMP-015:Verified by:TC-IMP-015' from 'REQ-IMP-015' to 'TC-IMP-015';
+        requirement def <'REQ-IMP-016'> ReqImp016 {
+            doc /* If any file of the set has an error, then the SnakeOILSystem shall write no result file. */
+            attribute '@Title' = "Nothing is written after a fault";
+            attribute 'Level' = "top";
+            attribute 'Subject' = "SnakeOILSystem"; // joined
+            attribute 'Group' = "Import faults";
+            attribute 'Text' = "@doc";
+            attribute 'Rationale' = "Half a set looks complete and is not (FR-19). Example: the car is correct and the engine is not: neither `car.sysml` nor `engine.sysml` is written.";
+            attribute 'Parent' = "HR-016";
+            attribute 'Priority' = "Must";
+            attribute 'Verification method' = "Test";
+            attribute 'Acceptance criterion' = "the scenario of the check passes with the stated values";
+            attribute 'Frozen' = "G-IMPORT";
+            attribute 'Verified by' = "TC-IMP-016";
+            attribute 'Binding' = "fixed";
+            attribute 'Status' = "Approved";
+            attribute 'History' = "2026-12-27 drafted in Plan of G-IMPORT.PAIR; Approved in batch in Emacs on 2026-12-27";
+        }
+        dependency 'REQ-IMP-016:Parent:HR-016' from 'REQ-IMP-016' to 'HR-016';
+        dependency 'REQ-IMP-016:Verified by:TC-IMP-016' from 'REQ-IMP-016' to 'TC-IMP-016';
+        requirement def <'REQ-IMP-017'> ReqImp017 {
+            doc /* If a model file defines a class or a requirement with a name that it also imports, or gives a requirement such a name as id, then the SnakeOILSystem shall report an error naming the name, the module and the line of the definition. */
+            attribute '@Title' = "Own class with an imported name";
+            attribute 'Level' = "top";
+            attribute 'Subject' = "SnakeOILSystem"; // joined
+            attribute 'Group' = "Names and checks of a set";
+            attribute 'Text' = "@doc";
+            attribute 'Rationale' = "The result would hold two things of one name. The prototype does this already. Example: `class Engine(Part)` below `from engine import Engine`.";
+            attribute 'Parent' = "HR-016";
+            attribute 'Priority' = "Must";
+            attribute 'Verification method' = "Test";
+            attribute 'Acceptance criterion' = "the scenario of the check passes with the stated values";
+            attribute 'Frozen' = "G-IMPORT";
+            attribute 'Verified by' = "TC-IMP-017";
+            attribute 'Binding' = "fixed";
+            attribute 'Status' = "Approved";
+            attribute 'History' = "2026-12-27 drafted in Plan of G-IMPORT.PAIR; Approved in batch in Emacs on 2026-12-27";
+        }
+        dependency 'REQ-IMP-017:Parent:HR-016' from 'REQ-IMP-017' to 'HR-016';
+        dependency 'REQ-IMP-017:Verified by:TC-IMP-017' from 'REQ-IMP-017' to 'TC-IMP-017';
+        requirement def <'REQ-IMP-018'> ReqImp018 {
+            doc /* If the class in a `redefines` value is another definition than every general type of the owner class, then the SnakeOILSystem shall report an error naming the member and its line. */
+            attribute '@Title' = "Redefinition across files";
+            attribute 'Level' = "top";
+            attribute 'Subject' = "SnakeOILSystem"; // joined
+            attribute 'Group' = "Names and checks of a set";
+            attribute 'Text' = "@doc";
+            attribute 'Rationale' = "FB-01: today only the names are compared, so the `Base` of `left.pyoil` passes for the `Base` of `right.pyoil`, and the pilot rejects the result. General types of general types count. Example: the three files of FB-01.";
+            attribute 'Parent' = "HR-017";
+            attribute 'Priority' = "Must";
+            attribute 'Verification method' = "Test";
+            attribute 'Acceptance criterion' = "the scenario of the check passes with the stated values";
+            attribute 'Frozen' = "G-IMPORT";
+            attribute 'Verified by' = "TC-IMP-018";
+            attribute 'Binding' = "fixed";
+            attribute 'Status' = "Approved";
+            attribute 'History' = "2026-12-27 drafted in Plan of G-IMPORT.PAIR; Approved in batch in Emacs on 2026-12-27";
+        }
+        dependency 'REQ-IMP-018:Parent:HR-017' from 'REQ-IMP-018' to 'HR-017';
+        dependency 'REQ-IMP-018:Verified by:TC-IMP-018' from 'REQ-IMP-018' to 'TC-IMP-018';
+        requirement def <'REQ-IMP-019'> ReqImp019 {
+            doc /* When a class redefines a member of a general type through a class of another file, the SnakeOILSystem shall accept it also if another file has a class of the same name. */
+            attribute '@Title' = "Valid redefinition across files";
+            attribute 'Level' = "top";
+            attribute 'Subject' = "SnakeOILSystem"; // joined
+            attribute 'Group' = "Names and checks of a set";
+            attribute 'Text' = "@doc";
+            attribute 'Rationale' = "FB-01: such a model is refused today. Example: `X` derives from `B`, `B` from the `Mid` of `right.pyoil`, `Mid` from `Root`; `left.pyoil` has another `Mid`; `redefines(Root.eng)` in `X` is right.";
+            attribute 'Parent' = "HR-017";
+            attribute 'Priority' = "Must";
+            attribute 'Verification method' = "Test";
+            attribute 'Acceptance criterion' = "the scenario of the check passes with the stated values";
+            attribute 'Frozen' = "G-IMPORT";
+            attribute 'Verified by' = "TC-IMP-019";
+            attribute 'Binding' = "fixed";
+            attribute 'Status' = "Approved";
+            attribute 'History' = "2026-12-27 drafted in Plan of G-IMPORT.PAIR; Approved in batch in Emacs on 2026-12-27";
+        }
+        dependency 'REQ-IMP-019:Parent:HR-017' from 'REQ-IMP-019' to 'HR-017';
+        dependency 'REQ-IMP-019:Verified by:TC-IMP-019' from 'REQ-IMP-019' to 'TC-IMP-019';
+        requirement def <'REQ-IMP-020'> ReqImp020 {
+            doc /* When a constraint or guard names a member through a part, the SnakeOILSystem shall look it up in the class that the file declaring the part means. */
+            attribute '@Title' = "Paths through parts of other files";
+            attribute 'Level' = "top";
+            attribute 'Subject' = "SnakeOILSystem"; // joined
+            attribute 'Group' = "Names and checks of a set";
+            attribute 'Text' = "@doc";
+            attribute 'Rationale' = "FB-01; right since A-87 as far as tried, but no check protects it. Example: `c.engine.power` with an `Engine` in `cars.pyoil` and another in `boats.pyoil`; `c.engine.mass` is an error.";
+            attribute 'Parent' = "HR-017";
+            attribute 'Priority' = "Must";
+            attribute 'Verification method' = "Test";
+            attribute 'Acceptance criterion' = "the scenario of the check passes with the stated values";
+            attribute 'Frozen' = "G-IMPORT";
+            attribute 'Verified by' = "TC-IMP-020";
+            attribute 'Binding' = "fixed";
+            attribute 'Status' = "Approved";
+            attribute 'History' = "2026-12-27 drafted in Plan of G-IMPORT.PAIR; Approved in batch in Emacs on 2026-12-27";
+        }
+        dependency 'REQ-IMP-020:Parent:HR-017' from 'REQ-IMP-020' to 'HR-017';
+        dependency 'REQ-IMP-020:Verified by:TC-IMP-020' from 'REQ-IMP-020' to 'TC-IMP-020';
+        requirement def <'REQ-IMP-021'> ReqImp021 {
+            doc /* When several files of a set import the same model file, the SnakeOILSystem shall treat its definitions as one and the same. */
+            attribute '@Title' = "File imported twice";
+            attribute 'Level' = "top";
+            attribute 'Subject' = "SnakeOILSystem"; // joined
+            attribute 'Group' = "Names and checks of a set";
+            attribute 'Text' = "@doc";
+            attribute 'Rationale' = "Python's rule (OQ-8). Example: `car` imports `gearbox` and `engine`, `gearbox` imports `engine`: one `Engine`, one `engine.sysml`.";
+            attribute 'Parent' = "HR-017";
+            attribute 'Priority' = "Must";
+            attribute 'Verification method' = "Test";
+            attribute 'Acceptance criterion' = "the scenario of the check passes with the stated values";
+            attribute 'Frozen' = "G-IMPORT";
+            attribute 'Verified by' = "TC-IMP-021";
+            attribute 'Binding' = "fixed";
+            attribute 'Status' = "Approved";
+            attribute 'History' = "2026-12-27 drafted in Plan of G-IMPORT.PAIR; Approved in batch in Emacs on 2026-12-27";
+        }
+        dependency 'REQ-IMP-021:Parent:HR-017' from 'REQ-IMP-021' to 'HR-017';
+        dependency 'REQ-IMP-021:Verified by:TC-IMP-021' from 'REQ-IMP-021' to 'TC-IMP-021';
+        requirement def <'REQ-IMP-022'> ReqImp022 {
+            doc /* The SnakeOILSystem shall write byte-identical results for copies of a set of model files in different folders. */
+            attribute '@Title' = "Same results in every folder";
+            attribute 'Level' = "top";
+            attribute 'Subject' = "SnakeOILSystem"; // joined
+            attribute 'Group' = "Names and checks of a set";
+            attribute 'Text' = "@doc";
+            attribute 'Rationale' = "NFR-8. Paths may appear in messages, never in results. Example: the engine and car pair in `a/` and in `other place/`.";
+            attribute 'Parent' = "HR-021";
+            attribute 'Priority' = "Must";
+            attribute 'Verification method' = "Test";
+            attribute 'Acceptance criterion' = "the scenario of the check passes with the stated values";
+            attribute 'Frozen' = "G-IMPORT";
+            attribute 'Verified by' = "TC-IMP-022";
+            attribute 'Binding' = "fixed";
+            attribute 'Status' = "Approved";
+            attribute 'History' = "2026-12-27 drafted in Plan of G-IMPORT.PAIR; Approved in batch in Emacs on 2026-12-27";
+        }
+        dependency 'REQ-IMP-022:Parent:HR-021' from 'REQ-IMP-022' to 'HR-021';
+        dependency 'REQ-IMP-022:Verified by:TC-IMP-022' from 'REQ-IMP-022' to 'TC-IMP-022';
+        requirement def <'REQ-IMP-023'> ReqImp023 {
+            doc /* When several SysML files are checked together, the SnakeOILSystem shall run the pilot on them in one session, every file after those it imports. */
+            attribute '@Title' = "Check files together";
+            attribute 'Level' = "top";
+            attribute 'Subject' = "SnakeOILSystem"; // joined
+            attribute 'Group' = "Names and checks of a set";
+            attribute 'Text' = "@doc";
+            attribute 'Rationale' = "The pilot rejects the car alone (R-14). The order is found from the import lines, not from the order of the arguments. Example: `check --together car.sysml engine.sysml`.";
+            attribute 'Parent' = "HR-018";
+            attribute 'Priority' = "Must";
+            attribute 'Verification method' = "Test";
+            attribute 'Acceptance criterion' = "the scenario of the check passes with the stated values";
+            attribute 'Frozen' = "G-IMPORT";
+            attribute 'Verified by' = "TC-IMP-023";
+            attribute 'Binding' = "fixed";
+            attribute 'Status' = "Approved";
+            attribute 'History' = "2026-12-27 drafted in Plan of G-IMPORT.PAIR; Approved in batch in Emacs on 2026-12-27";
+        }
+        dependency 'REQ-IMP-023:Parent:HR-018' from 'REQ-IMP-023' to 'HR-018';
+        dependency 'REQ-IMP-023:Verified by:TC-IMP-023' from 'REQ-IMP-023' to 'TC-IMP-023';
+        requirement def <'REQ-IMP-024'> ReqImp024 {
+            doc /* When several SysML files are checked together, the SnakeOILSystem shall report accepted or rejected for each file. */
+            attribute '@Title' = "Verdict for each file";
+            attribute 'Level' = "top";
+            attribute 'Subject' = "SnakeOILSystem"; // joined
+            attribute 'Group' = "Names and checks of a set";
+            attribute 'Text' = "@doc";
+            attribute 'Rationale' = "A single verdict would not say which file is wrong. Example: `engine.sysml: ACCEPTED`, `car.sysml: ACCEPTED`.";
+            attribute 'Parent' = "HR-018";
+            attribute 'Priority' = "Must";
+            attribute 'Verification method' = "Test";
+            attribute 'Acceptance criterion' = "the scenario of the check passes with the stated values";
+            attribute 'Frozen' = "G-IMPORT";
+            attribute 'Verified by' = "TC-IMP-024";
+            attribute 'Binding' = "fixed";
+            attribute 'Status' = "Approved";
+            attribute 'History' = "2026-12-27 drafted in Plan of G-IMPORT.PAIR; Approved in batch in Emacs on 2026-12-27";
+        }
+        dependency 'REQ-IMP-024:Parent:HR-018' from 'REQ-IMP-024' to 'HR-018';
+        dependency 'REQ-IMP-024:Verified by:TC-IMP-024' from 'REQ-IMP-024' to 'TC-IMP-024';
+        requirement def <'REQ-IMP-025'> ReqImp025 {
+            doc /* If a model file uses a definition of another file that it does not import, then the SnakeOILSystem shall report an error naming the name and its line. */
+            attribute '@Title' = "Name that is not imported";
+            attribute 'Level' = "top";
+            attribute 'Subject' = "SnakeOILSystem"; // joined
+            attribute 'Group' = "Names and checks of a set";
+            attribute 'Text' = "@doc";
+            attribute 'Rationale' = "Python does not know such a name either, and the result would name something it does not import. Found in the reuse review: subjects of requirements and state machines and the parameter of a requirement function are accepted today. Members reached by a path need no import. Example: `def strong(e: Engine)` with only `from cars import Car`, where `cars.pyoil` defines `Engine` too.";
+            attribute 'Parent' = "HR-017";
+            attribute 'Priority' = "Must";
+            attribute 'Verification method' = "Test";
+            attribute 'Acceptance criterion' = "the scenario of the check passes with the stated values";
+            attribute 'Frozen' = "G-IMPORT";
+            attribute 'Verified by' = "TC-IMP-027";
+            attribute 'Binding' = "fixed";
+            attribute 'Status' = "Approved";
+            attribute 'History' = "2026-12-27 added in Plan of G-IMPORT.PAIR, after the reuse review; Approved confirmed in Emacs on 2026-12-27";
+        }
+        dependency 'REQ-IMP-025:Parent:HR-017' from 'REQ-IMP-025' to 'HR-017';
+        dependency 'REQ-IMP-025:Verified by:TC-IMP-027' from 'REQ-IMP-025' to 'TC-IMP-027';
+        requirement def <'REQ-IMP-026'> ReqImp026 {
+            doc /* If a model file imports from a dotted module of Python itself, then the SnakeOILSystem shall report an error saying that this import needs the overlay. */
+            attribute '@Title' = "Dotted module of Python";
+            attribute 'Level' = "top";
+            attribute 'Subject' = "SnakeOILSystem"; // joined
+            attribute 'Group' = "Import faults";
+            attribute 'Text' = "@doc";
+            attribute 'Rationale' = "The core runs nothing, so it cannot use such a module (FR-27). Example: `from collections.abc import Sequence`.";
+            attribute 'Parent' = "HR-016";
+            attribute 'Priority' = "Must";
+            attribute 'Verification method' = "Test";
+            attribute 'Acceptance criterion' = "the scenario of the check passes with the stated values";
+            attribute 'Frozen' = "G-IMPORT";
+            attribute 'Verified by' = "TC-IMP-028";
+            attribute 'Binding' = "fixed";
+            attribute 'Status' = "Approved";
+            attribute 'History' = "2026-12-27 added by A-91; Approved confirmed in Emacs on 2026-12-27";
+        }
+        dependency 'REQ-IMP-026:Parent:HR-016' from 'REQ-IMP-026' to 'HR-016';
+        dependency 'REQ-IMP-026:Verified by:TC-IMP-028' from 'REQ-IMP-026' to 'TC-IMP-028';
         //| ## Assumptions
         //|
         requirement def <'REQ-SYN-076'> ReqSyn076 {
@@ -4546,7 +5068,8 @@ package Spec_snakeoil {
         //| | 13 | Demand checks | – | TR-DEM-001, TR-DEM-002, TR-DEM-003, TR-DEM-004, TR-DEM-005 |
         //| | 14 | Connecting checks | The checks of G-CONNECT.VALUE | TR-CON-001, TR-CON-002, TR-CON-003, TR-CON-004, TR-CON-005, TR-CON-006, TR-CON-007, TR-CON-008, TR-CON-009, TR-CON-010, TR-CON-011 |
         //| | 15 | Relation checks | The checks of variant 3 | TR-CON-012, TR-CON-013, TR-CON-014 |
-        //| | 16 | Replacement checks | The checks of A-92 | TR-RDF-001 |
+        //| | 16 | Import checks | The checks of G-IMPORT.PAIR | TR-IMP-001, TR-IMP-002, TR-IMP-003, TR-IMP-004, TR-IMP-005, TR-IMP-006 |
+        //| | 17 | Replacement checks | The checks of A-92 | TR-RDF-001 |
         //|
         //|
         requirement def <'TR-ENV-001'> TrEnv001 {
@@ -7321,6 +7844,147 @@ package Spec_snakeoil {
         dependency 'TR-DEM-005:Applies to:TC-LIB-038' from 'TR-DEM-005' to 'TC-LIB-038';
         dependency 'TR-DEM-005:Applies to:TC-LIB-039' from 'TR-DEM-005' to 'TC-LIB-039';
         dependency 'TR-DEM-005:Requirement:REQ-LIB-038' from 'TR-DEM-005' to 'REQ-LIB-038';
+        requirement def <'TR-IMP-001'> TrImp001 {
+            doc /* Each check shall write its files and results in a temporary folder of its own, use no network, and pass in any order and alone. */
+            attribute '@Title' = "Isolation of the import checks";
+            attribute 'Applies to' = "TC-IMP-001, TC-IMP-002, TC-IMP-003, TC-IMP-004, TC-IMP-005, TC-IMP-006, TC-IMP-007, TC-IMP-008, TC-IMP-009, TC-IMP-010, TC-IMP-011, TC-IMP-012, TC-IMP-013, TC-IMP-014, TC-IMP-015, TC-IMP-016, TC-IMP-017, TC-IMP-018, TC-IMP-019, TC-IMP-020, TC-IMP-021, TC-IMP-022, TC-IMP-023, TC-IMP-024, TC-IMP-025, TC-IMP-026, TC-IMP-027, TC-IMP-028";
+            attribute 'Requirement' = "REQ-IMP-001";
+            attribute 'Group' = "Import checks";
+            attribute 'Kind' = "setup";
+            attribute 'Text' = "@doc";
+            attribute 'Rationale' = "An imported file left by another check could be found in place of a missing one.";
+            attribute 'Credibility aspect' = "measurement conditions";
+            attribute 'Verified by' = "inspection";
+            attribute 'Status' = "Approved";
+        }
+        dependency 'TR-IMP-001:Applies to:TC-IMP-001' from 'TR-IMP-001' to 'TC-IMP-001';
+        dependency 'TR-IMP-001:Applies to:TC-IMP-002' from 'TR-IMP-001' to 'TC-IMP-002';
+        dependency 'TR-IMP-001:Applies to:TC-IMP-003' from 'TR-IMP-001' to 'TC-IMP-003';
+        dependency 'TR-IMP-001:Applies to:TC-IMP-004' from 'TR-IMP-001' to 'TC-IMP-004';
+        dependency 'TR-IMP-001:Applies to:TC-IMP-005' from 'TR-IMP-001' to 'TC-IMP-005';
+        dependency 'TR-IMP-001:Applies to:TC-IMP-006' from 'TR-IMP-001' to 'TC-IMP-006';
+        dependency 'TR-IMP-001:Applies to:TC-IMP-007' from 'TR-IMP-001' to 'TC-IMP-007';
+        dependency 'TR-IMP-001:Applies to:TC-IMP-008' from 'TR-IMP-001' to 'TC-IMP-008';
+        dependency 'TR-IMP-001:Applies to:TC-IMP-009' from 'TR-IMP-001' to 'TC-IMP-009';
+        dependency 'TR-IMP-001:Applies to:TC-IMP-010' from 'TR-IMP-001' to 'TC-IMP-010';
+        dependency 'TR-IMP-001:Applies to:TC-IMP-011' from 'TR-IMP-001' to 'TC-IMP-011';
+        dependency 'TR-IMP-001:Applies to:TC-IMP-012' from 'TR-IMP-001' to 'TC-IMP-012';
+        dependency 'TR-IMP-001:Applies to:TC-IMP-013' from 'TR-IMP-001' to 'TC-IMP-013';
+        dependency 'TR-IMP-001:Applies to:TC-IMP-014' from 'TR-IMP-001' to 'TC-IMP-014';
+        dependency 'TR-IMP-001:Applies to:TC-IMP-015' from 'TR-IMP-001' to 'TC-IMP-015';
+        dependency 'TR-IMP-001:Applies to:TC-IMP-016' from 'TR-IMP-001' to 'TC-IMP-016';
+        dependency 'TR-IMP-001:Applies to:TC-IMP-017' from 'TR-IMP-001' to 'TC-IMP-017';
+        dependency 'TR-IMP-001:Applies to:TC-IMP-018' from 'TR-IMP-001' to 'TC-IMP-018';
+        dependency 'TR-IMP-001:Applies to:TC-IMP-019' from 'TR-IMP-001' to 'TC-IMP-019';
+        dependency 'TR-IMP-001:Applies to:TC-IMP-020' from 'TR-IMP-001' to 'TC-IMP-020';
+        dependency 'TR-IMP-001:Applies to:TC-IMP-021' from 'TR-IMP-001' to 'TC-IMP-021';
+        dependency 'TR-IMP-001:Applies to:TC-IMP-022' from 'TR-IMP-001' to 'TC-IMP-022';
+        dependency 'TR-IMP-001:Applies to:TC-IMP-023' from 'TR-IMP-001' to 'TC-IMP-023';
+        dependency 'TR-IMP-001:Applies to:TC-IMP-024' from 'TR-IMP-001' to 'TC-IMP-024';
+        dependency 'TR-IMP-001:Applies to:TC-IMP-025' from 'TR-IMP-001' to 'TC-IMP-025';
+        dependency 'TR-IMP-001:Applies to:TC-IMP-026' from 'TR-IMP-001' to 'TC-IMP-026';
+        dependency 'TR-IMP-001:Applies to:TC-IMP-027' from 'TR-IMP-001' to 'TC-IMP-027';
+        dependency 'TR-IMP-001:Applies to:TC-IMP-028' from 'TR-IMP-001' to 'TC-IMP-028';
+        dependency 'TR-IMP-001:Requirement:REQ-IMP-001' from 'TR-IMP-001' to 'REQ-IMP-001';
+        requirement def <'TR-IMP-002'> TrImp002 {
+            doc /* Each set shall hold one fault; the check shall require exactly one error at the line counted in the source, exit code 1 and no new result file. */
+            attribute '@Title' = "One fault for each set";
+            attribute 'Applies to' = "TC-IMP-008, TC-IMP-009, TC-IMP-010, TC-IMP-011, TC-IMP-012, TC-IMP-013, TC-IMP-014, TC-IMP-015, TC-IMP-016, TC-IMP-017, TC-IMP-018, TC-IMP-027, TC-IMP-028";
+            attribute 'Requirement' = "REQ-IMP-008";
+            attribute 'Group' = "Import checks";
+            attribute 'Kind' = "unit";
+            attribute 'Text' = "@doc";
+            attribute 'Rationale' = "With two faults or an uncounted second message a wrong rule can still give the expected line. For TC-IMP-009, 012, 013, 015, 017 and 027 the same set without the fault is translated too.";
+            attribute 'Credibility aspect' = "reference accuracy";
+            attribute 'Verified by' = "known answer";
+            attribute 'Status' = "Approved";
+        }
+        dependency 'TR-IMP-002:Applies to:TC-IMP-008' from 'TR-IMP-002' to 'TC-IMP-008';
+        dependency 'TR-IMP-002:Applies to:TC-IMP-009' from 'TR-IMP-002' to 'TC-IMP-009';
+        dependency 'TR-IMP-002:Applies to:TC-IMP-010' from 'TR-IMP-002' to 'TC-IMP-010';
+        dependency 'TR-IMP-002:Applies to:TC-IMP-011' from 'TR-IMP-002' to 'TC-IMP-011';
+        dependency 'TR-IMP-002:Applies to:TC-IMP-012' from 'TR-IMP-002' to 'TC-IMP-012';
+        dependency 'TR-IMP-002:Applies to:TC-IMP-013' from 'TR-IMP-002' to 'TC-IMP-013';
+        dependency 'TR-IMP-002:Applies to:TC-IMP-014' from 'TR-IMP-002' to 'TC-IMP-014';
+        dependency 'TR-IMP-002:Applies to:TC-IMP-015' from 'TR-IMP-002' to 'TC-IMP-015';
+        dependency 'TR-IMP-002:Applies to:TC-IMP-016' from 'TR-IMP-002' to 'TC-IMP-016';
+        dependency 'TR-IMP-002:Applies to:TC-IMP-017' from 'TR-IMP-002' to 'TC-IMP-017';
+        dependency 'TR-IMP-002:Applies to:TC-IMP-018' from 'TR-IMP-002' to 'TC-IMP-018';
+        dependency 'TR-IMP-002:Applies to:TC-IMP-027' from 'TR-IMP-002' to 'TC-IMP-027';
+        dependency 'TR-IMP-002:Applies to:TC-IMP-028' from 'TR-IMP-002' to 'TC-IMP-028';
+        dependency 'TR-IMP-002:Requirement:REQ-IMP-008' from 'TR-IMP-002' to 'REQ-IMP-008';
+        requirement def <'TR-IMP-003'> TrImp003 {
+            doc /* The expected lines and golden files shall be written from the requirement texts and the SysML v2 forms, not copied from a run of the translator. */
+            attribute '@Title' = "Expected results are written by hand";
+            attribute 'Applies to' = "TC-IMP-001, TC-IMP-002, TC-IMP-003, TC-IMP-004, TC-IMP-005, TC-IMP-006, TC-IMP-019, TC-IMP-020, TC-IMP-021, TC-IMP-022, TC-IMP-026";
+            attribute 'Requirement' = "REQ-IMP-003";
+            attribute 'Group' = "Import checks";
+            attribute 'Kind' = "unit";
+            attribute 'Text' = "@doc";
+            attribute 'Rationale' = "A copied output passes whatever it says. TC-IMP-022 compares two results with each other and first requires that both exist.";
+            attribute 'Credibility aspect' = "reference accuracy";
+            attribute 'Verified by' = "known answer";
+            attribute 'Status' = "Approved";
+        }
+        dependency 'TR-IMP-003:Applies to:TC-IMP-001' from 'TR-IMP-003' to 'TC-IMP-001';
+        dependency 'TR-IMP-003:Applies to:TC-IMP-002' from 'TR-IMP-003' to 'TC-IMP-002';
+        dependency 'TR-IMP-003:Applies to:TC-IMP-003' from 'TR-IMP-003' to 'TC-IMP-003';
+        dependency 'TR-IMP-003:Applies to:TC-IMP-004' from 'TR-IMP-003' to 'TC-IMP-004';
+        dependency 'TR-IMP-003:Applies to:TC-IMP-005' from 'TR-IMP-003' to 'TC-IMP-005';
+        dependency 'TR-IMP-003:Applies to:TC-IMP-006' from 'TR-IMP-003' to 'TC-IMP-006';
+        dependency 'TR-IMP-003:Applies to:TC-IMP-019' from 'TR-IMP-003' to 'TC-IMP-019';
+        dependency 'TR-IMP-003:Applies to:TC-IMP-020' from 'TR-IMP-003' to 'TC-IMP-020';
+        dependency 'TR-IMP-003:Applies to:TC-IMP-021' from 'TR-IMP-003' to 'TC-IMP-021';
+        dependency 'TR-IMP-003:Applies to:TC-IMP-022' from 'TR-IMP-003' to 'TC-IMP-022';
+        dependency 'TR-IMP-003:Applies to:TC-IMP-026' from 'TR-IMP-003' to 'TC-IMP-026';
+        dependency 'TR-IMP-003:Requirement:REQ-IMP-003' from 'TR-IMP-003' to 'REQ-IMP-003';
+        requirement def <'TR-IMP-004'> TrImp004 {
+            doc /* The file in the other folder shall be no valid Python, and the check shall require that no syntax error is reported. */
+            attribute '@Title' = "A file that must not be read shows itself";
+            attribute 'Applies to' = "TC-IMP-007";
+            attribute 'Requirement' = "REQ-IMP-007";
+            attribute 'Group' = "Import checks";
+            attribute 'Kind' = "setup";
+            attribute 'Text' = "@doc";
+            attribute 'Rationale' = "A valid file could be read without a trace.";
+            attribute 'Credibility aspect' = "measurement conditions";
+            attribute 'Verified by' = "known answer";
+            attribute 'Status' = "Approved";
+        }
+        dependency 'TR-IMP-004:Applies to:TC-IMP-007' from 'TR-IMP-004' to 'TC-IMP-007';
+        dependency 'TR-IMP-004:Requirement:REQ-IMP-007' from 'TR-IMP-004' to 'REQ-IMP-007';
+        requirement def <'TR-IMP-005'> TrImp005 {
+            doc /* The stand-in shall record every session with its files in order and answer in the form of the recorded transcripts of the real pilot; every order of the arguments shall be tried. */
+            attribute '@Title' = "The stand-in for the pilot";
+            attribute 'Applies to' = "TC-IMP-023, TC-IMP-024";
+            attribute 'Requirement' = "REQ-IMP-023";
+            attribute 'Group' = "Import checks";
+            attribute 'Kind' = "setup";
+            attribute 'Text' = "@doc";
+            attribute 'Rationale' = "The real pilot does not say in which order it was given the files. TC-IMP-026 runs the same command with the real pilot.";
+            attribute 'Credibility aspect' = "stand-in fidelity";
+            attribute 'Verified by' = "known answer";
+            attribute 'Status' = "Approved";
+        }
+        dependency 'TR-IMP-005:Applies to:TC-IMP-023' from 'TR-IMP-005' to 'TC-IMP-023';
+        dependency 'TR-IMP-005:Applies to:TC-IMP-024' from 'TR-IMP-005' to 'TC-IMP-024';
+        dependency 'TR-IMP-005:Requirement:REQ-IMP-023' from 'TR-IMP-005' to 'REQ-IMP-023';
+        requirement def <'TR-IMP-006'> TrImp006 {
+            doc /* The checks shall use the pinned pilot and the development image; an unavailable pilot or container shall fail the check and not skip it; the pilot shall reject the importing file alone. */
+            attribute '@Title' = "The real pilot and the real container";
+            attribute 'Applies to' = "TC-IMP-025, TC-IMP-026";
+            attribute 'Requirement' = "REQ-IMP-022";
+            attribute 'Group' = "Import checks";
+            attribute 'Kind' = "setup";
+            attribute 'Text' = "@doc";
+            attribute 'Rationale' = "Only the pilot is an independent judge (HR-002); if it accepted the file alone, it would not look at the imports.";
+            attribute 'Credibility aspect' = "stand-in fidelity";
+            attribute 'Verified by' = "known answer";
+            attribute 'Status' = "Approved";
+        }
+        dependency 'TR-IMP-006:Applies to:TC-IMP-025' from 'TR-IMP-006' to 'TC-IMP-025';
+        dependency 'TR-IMP-006:Applies to:TC-IMP-026' from 'TR-IMP-006' to 'TC-IMP-026';
+        dependency 'TR-IMP-006:Requirement:REQ-IMP-022' from 'TR-IMP-006' to 'REQ-IMP-022';
         requirement def <'TR-RDF-001'> TrRdf001 {
             doc /* The check shall require that the pilot reports no warning. */
             attribute '@Title' = "Both sides of a replacement are seen";
@@ -10525,8 +11189,8 @@ package Spec_snakeoil {
             attribute 'c2' = "REQ-SRD-093";
             attribute 'c3' = "unit";
             attribute 'c4' = "1";
-            attribute 'c5' = "imports of `__future__`, typing, os and a relative import";
-            attribute 'c6' = "two warnings (os, relative)";
+            attribute 'c5' = "imports of `__future__`, typing and os";
+            attribute 'c6' = "one warning (os)";
             attribute 'c7' = "exact (stage 1)";
         }
         verification def <'TC-SRD-098'> TcSrd098 {
@@ -13296,6 +13960,347 @@ package Spec_snakeoil {
             objective { verify requirement : 'REQ-LIB-039'; }
         }
         //|
+        //| ## Test cases of G-IMPORT.PAIR
+        //|
+        //| | Test ID | Verifies | Level | Stage | Setup / inputs | Expected result | Limit / tolerance |
+        //| |---|---|---|---|---|---|---|
+        verification def <'TC-IMP-001'> TcImp001 {
+            // style: row
+            attribute 'Test ID' = "TC-IMP-001";
+            attribute 'Verifies' = "REQ-IMP-001";
+            attribute 'Level' = "end-to-end";
+            attribute 'Stage' = "1";
+            attribute 'Setup / inputs' = "`engine.pyoil` with the class `Engine`, `car.pyoil` with `from engine import Engine` and `motor: Engine` in `Car`; `car.pyoil` is translated";
+            attribute 'Expected result' = "exit code 0 and `part motor : Engine;` in the result of the car";
+            attribute 'Limit / tolerance' = "exact (stage 1)";
+            // derived
+            objective { verify requirement : 'REQ-IMP-001'; }
+        }
+        verification def <'TC-IMP-002'> TcImp002 {
+            // style: row
+            attribute 'Test ID' = "TC-IMP-002";
+            attribute 'Verifies' = "REQ-IMP-002";
+            attribute 'Level' = "end-to-end";
+            attribute 'Stage' = "1";
+            attribute 'Setup / inputs' = "`parts.pyoil` with a part class, an attribute definition, a port definition and a unit type, and a model that imports and uses each; the model is translated";
+            attribute 'Expected result' = "exit code 0, no message, and each use is in the result";
+            attribute 'Limit / tolerance' = "exact (stage 1)";
+            // derived
+            objective { verify requirement : 'REQ-IMP-002'; }
+        }
+        verification def <'TC-IMP-003'> TcImp003 {
+            // style: row
+            attribute 'Test ID' = "TC-IMP-003";
+            attribute 'Verifies' = "REQ-IMP-003";
+            attribute 'Level' = "end-to-end";
+            attribute 'Stage' = "1";
+            attribute 'Setup / inputs' = "a model that imports `Engine` and `Kilowatt` from `engine`; it is translated";
+            attribute 'Expected result' = "the result has exactly one line `private import engine::Engine;` and one line `private import engine::Kilowatt;`";
+            attribute 'Limit / tolerance' = "exact (stage 1)";
+            // derived
+            objective { verify requirement : 'REQ-IMP-003'; }
+        }
+        verification def <'TC-IMP-004'> TcImp004 {
+            // style: row
+            attribute 'Test ID' = "TC-IMP-004";
+            attribute 'Verifies' = "REQ-IMP-004";
+            attribute 'Level' = "end-to-end";
+            attribute 'Stage' = "1";
+            attribute 'Setup / inputs' = "the example pair (`examples/import_pair/singly`); `car.pyoil` is translated with `-o`";
+            attribute 'Expected result' = "`part def Engine` is in `engine.sysml` once and in `car.sysml` not at all";
+            attribute 'Limit / tolerance' = "exact (stage 1)";
+            // derived
+            objective { verify requirement : 'REQ-IMP-004'; }
+        }
+        verification def <'TC-IMP-005'> TcImp005 {
+            // style: row
+            attribute 'Test ID' = "TC-IMP-005";
+            attribute 'Verifies' = "REQ-IMP-005";
+            attribute 'Level' = "end-to-end";
+            attribute 'Stage' = "1";
+            attribute 'Setup / inputs' = "`car` imports `gearbox`, `gearbox` imports `engine`; the folder `out` holds an old `engine.sysml`; `car.pyoil` is translated with `-o out/vehicle.sysml`";
+            attribute 'Expected result' = "`out` holds `vehicle.sysml`, `gearbox.sysml` and a new `engine.sysml`, and nothing else";
+            attribute 'Limit / tolerance' = "exact (stage 1)";
+            // derived
+            objective { verify requirement : 'REQ-IMP-005'; }
+        }
+        verification def <'TC-IMP-006'> TcImp006 {
+            // style: row
+            attribute 'Test ID' = "TC-IMP-006";
+            attribute 'Verifies' = "REQ-IMP-006";
+            attribute 'Level' = "end-to-end";
+            attribute 'Stage' = "1";
+            attribute 'Setup / inputs' = "the example pair (`examples/import_pair/singly`); `car.pyoil` is translated without `-o`";
+            attribute 'Expected result' = "the standard output holds only `package car`, the error output has a note naming `engine.pyoil`, and no file is written";
+            attribute 'Limit / tolerance' = "exact (stage 1)";
+            // derived
+            objective { verify requirement : 'REQ-IMP-006'; }
+        }
+        verification def <'TC-IMP-007'> TcImp007 {
+            // style: row
+            attribute 'Test ID' = "TC-IMP-007";
+            attribute 'Verifies' = "REQ-IMP-007";
+            attribute 'Level' = "end-to-end";
+            attribute 'Stage' = "1";
+            attribute 'Setup / inputs' = "`car.pyoil` imports `engine`; the only `engine.pyoil` lies in the folder `elsewhere` below it and is no valid Python; the command runs once in the folder of the car and once in `elsewhere`; `car.pyoil` is translated";
+            attribute 'Expected result' = "both runs report that `engine.pyoil` was not found, and none reports a syntax error";
+            attribute 'Limit / tolerance' = "exact (stage 1)";
+            // derived
+            objective { verify requirement : 'REQ-IMP-007'; }
+        }
+        verification def <'TC-IMP-008'> TcImp008 {
+            // style: row
+            attribute 'Test ID' = "TC-IMP-008";
+            attribute 'Verifies' = "REQ-IMP-008";
+            attribute 'Level' = "end-to-end";
+            attribute 'Stage' = "1";
+            attribute 'Setup / inputs' = "`car.pyoil` with `from engine import Engine` in line 3 and no `engine.pyoil`; the same model with `import os` instead; each is translated";
+            attribute 'Expected result' = "the first: exit code 1 and an error at line 3 naming `engine.pyoil`; the second: exit code 0 and a warning naming `os`";
+            attribute 'Limit / tolerance' = "exact (stage 1)";
+            // derived
+            objective { verify requirement : 'REQ-IMP-008'; }
+        }
+        verification def <'TC-IMP-009'> TcImp009 {
+            // style: row
+            attribute 'Test ID' = "TC-IMP-009";
+            attribute 'Verifies' = "REQ-IMP-009";
+            attribute 'Level' = "end-to-end";
+            attribute 'Stage' = "1";
+            attribute 'Setup / inputs' = "`engine.pyoil` with `Engine`, a class `Valve` inside it and an action `Start`; one model each that imports `Motor`, `Valve` and `Start`; each is translated";
+            attribute 'Expected result' = "one error at the line of the import naming the module and the name; the message for `Motor` lists `Engine`, the one for `Valve` names the class `Engine`, the one for `Start` says that this kind cannot be imported";
+            attribute 'Limit / tolerance' = "exact (stage 1)";
+            // derived
+            objective { verify requirement : 'REQ-IMP-009'; }
+        }
+        verification def <'TC-IMP-010'> TcImp010 {
+            // style: row
+            attribute 'Test ID' = "TC-IMP-010";
+            attribute 'Verifies' = "REQ-IMP-010";
+            attribute 'Level' = "end-to-end";
+            attribute 'Stage' = "1";
+            attribute 'Setup / inputs' = "a cycle of `car` and `engine`; a cycle of three files; a file that imports itself; each is translated";
+            attribute 'Expected result' = "exit code 1, and one error names every file of the cycle with the line of its import";
+            attribute 'Limit / tolerance' = "exact (stage 1)";
+            // derived
+            objective { verify requirement : 'REQ-IMP-010'; }
+        }
+        verification def <'TC-IMP-011'> TcImp011 {
+            // style: row
+            attribute 'Test ID' = "TC-IMP-011";
+            attribute 'Verifies' = "REQ-IMP-011";
+            attribute 'Level' = "end-to-end";
+            attribute 'Stage' = "1";
+            attribute 'Setup / inputs' = "one model with `from my-engine import Engine` beside a file `my-engine.pyoil`, one with `from class import Engine`; each is translated";
+            attribute 'Expected result' = "an error at that line naming `my-engine` or `class`, and the allowed characters";
+            attribute 'Limit / tolerance' = "exact (stage 1)";
+            // derived
+            objective { verify requirement : 'REQ-IMP-011'; }
+        }
+        verification def <'TC-IMP-012'> TcImp012 {
+            // style: row
+            attribute 'Test ID' = "TC-IMP-012";
+            attribute 'Verifies' = "REQ-IMP-012";
+            attribute 'Level' = "end-to-end";
+            attribute 'Stage' = "1";
+            attribute 'Setup / inputs' = "`cars.pyoil` and `boats.pyoil`, both with a class `Engine`; one model imports `Engine` from both, another imports it twice from `cars`; each is translated";
+            attribute 'Expected result' = "the first: exit code 1 and an error at the second import naming `Engine`, `cars` and `boats`; the second: exit code 0";
+            attribute 'Limit / tolerance' = "exact (stage 1)";
+            // derived
+            objective { verify requirement : 'REQ-IMP-012'; }
+        }
+        verification def <'TC-IMP-013'> TcImp013 {
+            // style: row
+            attribute 'Test ID' = "TC-IMP-013";
+            attribute 'Verifies' = "REQ-IMP-013";
+            attribute 'Level' = "end-to-end";
+            attribute 'Stage' = "1";
+            attribute 'Setup / inputs' = "`from engine import Engine`, and in one model `engine = Engine()`, in another `class engine(Part)`, in a third a requirement function `engine`, in a fourth a requirement with the id `engine`; each is translated";
+            attribute 'Expected result' = "an error at the line of the usage, the class or the requirement naming `engine`";
+            attribute 'Limit / tolerance' = "exact (stage 1)";
+            // derived
+            objective { verify requirement : 'REQ-IMP-013'; }
+        }
+        verification def <'TC-IMP-014'> TcImp014 {
+            // style: row
+            attribute 'Test ID' = "TC-IMP-014";
+            attribute 'Verifies' = "REQ-IMP-014";
+            attribute 'Level' = "end-to-end";
+            attribute 'Stage' = "1";
+            attribute 'Setup / inputs' = "one model each with `from engine import *`, `from engine import Engine as E`, `from parts.engine import Engine` and `from .engine import Engine`; each is translated";
+            attribute 'Expected result' = "exit code 1 and an error at that line with the words `not supported yet`";
+            attribute 'Limit / tolerance' = "exact (stage 1)";
+            // derived
+            objective { verify requirement : 'REQ-IMP-014'; }
+        }
+        verification def <'TC-IMP-015'> TcImp015 {
+            // style: row
+            attribute 'Test ID' = "TC-IMP-015";
+            attribute 'Verifies' = "REQ-IMP-015";
+            attribute 'Level' = "end-to-end";
+            attribute 'Stage' = "1";
+            attribute 'Setup / inputs' = "`car` imports `gearbox` in line 2, `gearbox` imports `engine` in line 4; `engine.pyoil` has in one set a missing import and in the other an attribute of an unknown type; `car.pyoil` is translated";
+            attribute 'Expected result' = "the error names `engine.pyoil` and its line, and the messages name `gearbox.pyoil` line 4 and `car.pyoil` line 2";
+            attribute 'Limit / tolerance' = "exact (stage 1)";
+            // derived
+            objective { verify requirement : 'REQ-IMP-015'; }
+        }
+        verification def <'TC-IMP-016'> TcImp016 {
+            // style: row
+            attribute 'Test ID' = "TC-IMP-016";
+            attribute 'Verifies' = "REQ-IMP-016";
+            attribute 'Level' = "end-to-end";
+            attribute 'Stage' = "1";
+            attribute 'Setup / inputs' = "a correct `engine.pyoil` with a faulty `car.pyoil`; a correct `car.pyoil` with a faulty `engine.pyoil`; the output folder holds an old `car.sysml`; each is translated with `-o`";
+            attribute 'Expected result' = "exit code 1, no new file, and the old `car.sysml` is unchanged";
+            attribute 'Limit / tolerance' = "exact (stage 1)";
+            // derived
+            objective { verify requirement : 'REQ-IMP-016'; }
+        }
+        verification def <'TC-IMP-017'> TcImp017 {
+            // style: row
+            attribute 'Test ID' = "TC-IMP-017";
+            attribute 'Verifies' = "REQ-IMP-017";
+            attribute 'Level' = "end-to-end";
+            attribute 'Stage' = "1";
+            attribute 'Setup / inputs' = "`from engine import Engine`, and a class `Engine` in the same file, once above and once below its use; the same import with a requirement function `Engine`, and with a requirement with the id `Engine`; each is translated";
+            attribute 'Expected result' = "one error at the line of the class or the requirement naming `Engine` and `engine`";
+            attribute 'Limit / tolerance' = "exact (stage 1)";
+            // derived
+            objective { verify requirement : 'REQ-IMP-017'; }
+        }
+        verification def <'TC-IMP-018'> TcImp018 {
+            // style: row
+            attribute 'Test ID' = "TC-IMP-018";
+            attribute 'Verifies' = "REQ-IMP-018";
+            attribute 'Level' = "end-to-end";
+            attribute 'Stage' = "1";
+            attribute 'Setup / inputs' = "the three files of FB-01: `X` derives from `B` of `right`, whose `Base` has no `eng`; `redefines(Base.eng)` names the `Base` of `left`; `top.pyoil` is translated";
+            attribute 'Expected result' = "exit code 1 and an error at the line of `eng` naming it, no output";
+            attribute 'Limit / tolerance' = "exact (stage 1)";
+            // derived
+            objective { verify requirement : 'REQ-IMP-018'; }
+        }
+        verification def <'TC-IMP-019'> TcImp019 {
+            // style: row
+            attribute 'Test ID' = "TC-IMP-019";
+            attribute 'Verifies' = "REQ-IMP-019";
+            attribute 'Level' = "end-to-end";
+            attribute 'Stage' = "1";
+            attribute 'Setup / inputs' = "`left` with `Root` (member `eng`) and a class `Mid`; `right` with another `Mid(Root)` and `B(Mid)`; `top` imports `Root`, `Mid` and `B` and has `redefines(Root.eng)` in `X(B)`; `top.pyoil` is translated";
+            attribute 'Expected result' = "exit code 0 and `redefines eng` in `X`";
+            attribute 'Limit / tolerance' = "exact (stage 1)";
+            // derived
+            objective { verify requirement : 'REQ-IMP-019'; }
+        }
+        verification def <'TC-IMP-020'> TcImp020 {
+            // style: row
+            attribute 'Test ID' = "TC-IMP-020";
+            attribute 'Verifies' = "REQ-IMP-020";
+            attribute 'Level' = "end-to-end";
+            attribute 'Stage' = "1";
+            attribute 'Setup / inputs' = "`cars` with `Engine` (`power`) and `Car`, `boats` with `Engine` (`mass`) and `Boat`; models with `c.engine.power` and with `c.engine.mass`, each in a constraint and in a guard, each with both orders of the imports; each is translated";
+            attribute 'Expected result' = "`power`: exit code 0 and the path in the result; `mass`: exit code 1 and an error at its line naming `mass`";
+            attribute 'Limit / tolerance' = "exact (stage 1)";
+            // derived
+            objective { verify requirement : 'REQ-IMP-020'; }
+        }
+        verification def <'TC-IMP-021'> TcImp021 {
+            // style: row
+            attribute 'Test ID' = "TC-IMP-021";
+            attribute 'Verifies' = "REQ-IMP-021";
+            attribute 'Level' = "end-to-end";
+            attribute 'Stage' = "1";
+            attribute 'Setup / inputs' = "`car` imports `gearbox` and `engine`, `gearbox` imports `engine`; the speeds of the engine and of the gearbox have the unit type `Rpm` of `engine`, and the car binds them; `car.pyoil` is translated with `-o`";
+            attribute 'Expected result' = "exit code 0, no message about types, and one `engine.sysml`";
+            attribute 'Limit / tolerance' = "exact (stage 1)";
+            // derived
+            objective { verify requirement : 'REQ-IMP-021'; }
+        }
+        verification def <'TC-IMP-022'> TcImp022 {
+            // style: row
+            attribute 'Test ID' = "TC-IMP-022";
+            attribute 'Verifies' = "REQ-IMP-022";
+            attribute 'Level' = "end-to-end";
+            attribute 'Stage' = "1";
+            attribute 'Setup / inputs' = "copies of the example pair in `a` and in `other place`; both are translated, once from inside the folder and once with the full path";
+            attribute 'Expected result' = "all results of the same name are equal byte for byte";
+            attribute 'Limit / tolerance' = "exact (stage 1)";
+            // derived
+            objective { verify requirement : 'REQ-IMP-022'; }
+        }
+        verification def <'TC-IMP-023'> TcImp023 {
+            // style: row
+            attribute 'Test ID' = "TC-IMP-023";
+            attribute 'Verifies' = "REQ-IMP-023";
+            attribute 'Level' = "component";
+            attribute 'Stage' = "1";
+            attribute 'Setup / inputs' = "the three results of `car`, `gearbox` and `engine`, given in every order; a stand-in for the pilot that records its input; they are checked together";
+            attribute 'Expected result' = "one session, and every file comes after those it imports";
+            attribute 'Limit / tolerance' = "exact (stage 1)";
+            // derived
+            objective { verify requirement : 'REQ-IMP-023'; }
+        }
+        verification def <'TC-IMP-024'> TcImp024 {
+            // style: row
+            attribute 'Test ID' = "TC-IMP-024";
+            attribute 'Verifies' = "REQ-IMP-024";
+            attribute 'Level' = "component";
+            attribute 'Stage' = "1";
+            attribute 'Setup / inputs' = "a stand-in for the pilot that accepts `engine.sysml` and rejects `car.sysml`; both are checked together";
+            attribute 'Expected result' = "one line `ACCEPTED` for `engine.sysml` and one `REJECTED` for `car.sysml`, and the exit code of a rejected file";
+            attribute 'Limit / tolerance' = "exact (stage 1)";
+            // derived
+            objective { verify requirement : 'REQ-IMP-024'; }
+        }
+        verification def <'TC-IMP-025'> TcImp025 {
+            // style: row
+            attribute 'Test ID' = "TC-IMP-025";
+            attribute 'Verifies' = "REQ-IMP-022";
+            attribute 'Level' = "end-to-end";
+            attribute 'Stage' = "4";
+            attribute 'Setup / inputs' = "the example pair; it is translated on the host and in the development container";
+            attribute 'Expected result' = "all results are equal byte for byte";
+            attribute 'Limit / tolerance' = "exact (stage 4)";
+            // derived
+            objective { verify requirement : 'REQ-IMP-022'; }
+        }
+        verification def <'TC-IMP-026'> TcImp026 {
+            // style: row
+            attribute 'Test ID' = "TC-IMP-026";
+            attribute 'Verifies' = "REQ-IMP-003, REQ-IMP-019, REQ-IMP-023";
+            attribute 'Level' = "end-to-end";
+            attribute 'Stage' = "4";
+            attribute 'Setup / inputs' = "the example pair and the three files of TC-IMP-019, each with a golden file written by hand; they are translated and checked together by the pilot";
+            attribute 'Expected result' = "every result equals its golden file, and the pilot accepts each file without an error; `car.sysml` checked alone is rejected";
+            attribute 'Limit / tolerance' = "exact (stage 4)";
+            // derived
+            objective { verify requirement : 'REQ-IMP-003'; verify requirement : 'REQ-IMP-019'; verify requirement : 'REQ-IMP-023'; }
+        }
+        verification def <'TC-IMP-027'> TcImp027 {
+            // style: row
+            attribute 'Test ID' = "TC-IMP-027";
+            attribute 'Verifies' = "REQ-IMP-025";
+            attribute 'Level' = "end-to-end";
+            attribute 'Stage' = "1";
+            attribute 'Setup / inputs' = "`cars.pyoil` with `Engine` and `Car`; one model each that has only `from cars import Car` and uses `Engine` as the parameter of a requirement function, as the subject of a requirement class, as the subject of a state machine, as the type of a member and as a base class; the same five models with `from cars import Car, Engine`; each is translated";
+            attribute 'Expected result' = "the first five: exit code 1, one error at the line of the use naming `Engine`, no output; the other five: exit code 0; a model with only `from cars import Car` and the path `c.engine.power` is translated without an error";
+            attribute 'Limit / tolerance' = "exact (stage 1)";
+            // derived
+            objective { verify requirement : 'REQ-IMP-025'; }
+        }
+        verification def <'TC-IMP-028'> TcImp028 {
+            // style: row
+            attribute 'Test ID' = "TC-IMP-028";
+            attribute 'Verifies' = "REQ-IMP-026";
+            attribute 'Level' = "end-to-end";
+            attribute 'Stage' = "1";
+            attribute 'Setup / inputs' = "one model each with `import os.path` and `from collections.abc import Sequence` in line 3; each is translated";
+            attribute 'Expected result' = "exit code 1, one error at line 3 naming the module and the overlay, no result file";
+            attribute 'Limit / tolerance' = "exact (stage 1)";
+            // derived
+            objective { verify requirement : 'REQ-IMP-026'; }
+        }
+        //|
         //| ## Checks that change with G-BEHAVIOR.DEMAND
         //|
         //| Existing tests that expect the behavior from before the amendments. The protected ones change only through a staged change that maldun installs.
@@ -13477,6 +14482,14 @@ package Spec_snakeoil {
             attribute 'ID' = "VAL-005";
             attribute 'Criterion' = "A person can state in a model of their own that values are equal or that a part hands its port on, and the result says what they meant";
             attribute 'How we check' = "maldun writes a model that is not one of the examples: a reused closed part used twice, equal values, a shown value, a port handed on and a `connect` to one of the two; reads the SysML and judges each statement; then makes two mistakes on purpose and judges whether each message is enough to correct them without reading the documentation";
+            attribute 'Who' = "maldun";
+            attribute 'Agreement' = "descriptive";
+        }
+        requirement def <'VAL-006'> Val006 {
+            // style: row
+            attribute 'ID' = "VAL-006";
+            attribute 'Criterion' = "A person can split a model of their own into two files, and the results say where each definition comes from";
+            attribute 'How we check' = "maldun writes two files that are not one of the examples, one using a part and a value type of the other; translates them, reads both results and has the pilot check them together; changes a definition in the imported file and translates again; then makes two mistakes on purpose (a wrong name, a missing file) and judges whether each message is enough to correct them without reading the documentation";
             attribute 'Who' = "maldun";
             attribute 'Agreement' = "descriptive";
         }
@@ -16595,10 +17608,10 @@ package Spec_snakeoil {
         verification def <'TC-SRD-097#scenario'> TcSrd097Scenario {
             attribute '@Title' = "Foreign import";
             attribute 'Verifies' = "REQ-SRD-093";
-            attribute 'Note' = "amendment A-20 (findings of the slice 8 verification)";
-            attribute 'Given' = "`from __future__ import annotations`, `from typing import Literal`, `import os` and `from . import helper`";
+            attribute 'Note' = "amendment A-20 (findings of the slice 8 verification); A-90: without the relative import";
+            attribute 'Given' = "`from __future__ import annotations`, `from typing import Literal` and `import os`";
             attribute 'When' = "it is read";
-            attribute 'Then' = "two warnings, at `import os` naming os and at the relative import, and no error";
+            attribute 'Then' = "one warning, at `import os` naming os, and no error";
             // derived
             objective { verify requirement : 'REQ-SRD-093'; }
         }
@@ -18993,6 +20006,261 @@ package Spec_snakeoil {
             // derived
             objective { verify requirement : 'REQ-LIB-039'; }
         }
+        verification def <'TC-IMP-001#scenario'> TcImp001Scenario {
+            attribute '@Title' = "Import by name";
+            attribute 'Verifies' = "REQ-IMP-001";
+            attribute 'Given' = "`engine.pyoil` with the class `Engine`, `car.pyoil` with `from engine import Engine` and `motor: Engine` in `Car`";
+            attribute 'When' = "`car.pyoil` is translated";
+            attribute 'Then' = "exit code 0 and `part motor : Engine;` in the result of the car";
+            // derived
+            objective { verify requirement : 'REQ-IMP-001'; }
+        }
+        verification def <'TC-IMP-002#scenario'> TcImp002Scenario {
+            attribute '@Title' = "The four kinds";
+            attribute 'Verifies' = "REQ-IMP-002";
+            attribute 'Given' = "`parts.pyoil` with a part class, an attribute definition, a port definition and a unit type, and a model that imports and uses each";
+            attribute 'When' = "the model is translated";
+            attribute 'Then' = "exit code 0, no message, and each use is in the result";
+            // derived
+            objective { verify requirement : 'REQ-IMP-002'; }
+        }
+        verification def <'TC-IMP-003#scenario'> TcImp003Scenario {
+            attribute '@Title' = "The origin is visible";
+            attribute 'Verifies' = "REQ-IMP-003";
+            attribute 'Given' = "a model that imports `Engine` and `Kilowatt` from `engine`";
+            attribute 'When' = "it is translated";
+            attribute 'Then' = "the result has exactly one line `private import engine::Engine;` and one line `private import engine::Kilowatt;`";
+            // derived
+            objective { verify requirement : 'REQ-IMP-003'; }
+        }
+        verification def <'TC-IMP-004#scenario'> TcImp004Scenario {
+            attribute '@Title' = "No copies";
+            attribute 'Verifies' = "REQ-IMP-004";
+            attribute 'Given' = "the example pair (`examples/import_pair/singly`)";
+            attribute 'When' = "`car.pyoil` is translated with `-o`";
+            attribute 'Then' = "`part def Engine` is in `engine.sysml` once and in `car.sysml` not at all";
+            // derived
+            objective { verify requirement : 'REQ-IMP-004'; }
+        }
+        verification def <'TC-IMP-005#scenario'> TcImp005Scenario {
+            attribute '@Title' = "Results of all files";
+            attribute 'Verifies' = "REQ-IMP-005";
+            attribute 'Given' = "`car` imports `gearbox`, `gearbox` imports `engine`; the folder `out` holds an old `engine.sysml`";
+            attribute 'When' = "`car.pyoil` is translated with `-o out/vehicle.sysml`";
+            attribute 'Then' = "`out` holds `vehicle.sysml`, `gearbox.sysml` and a new `engine.sysml`, and nothing else";
+            // derived
+            objective { verify requirement : 'REQ-IMP-005'; }
+        }
+        verification def <'TC-IMP-006#scenario'> TcImp006Scenario {
+            attribute '@Title' = "Without an output file";
+            attribute 'Verifies' = "REQ-IMP-006";
+            attribute 'Given' = "the example pair (`examples/import_pair/singly`)";
+            attribute 'When' = "`car.pyoil` is translated without `-o`";
+            attribute 'Then' = "the standard output holds only `package car`, the error output has a note naming `engine.pyoil`, and no file is written";
+            // derived
+            objective { verify requirement : 'REQ-IMP-006'; }
+        }
+        verification def <'TC-IMP-007#scenario'> TcImp007Scenario {
+            attribute '@Title' = "Only the folder of the model";
+            attribute 'Verifies' = "REQ-IMP-007";
+            attribute 'Given' = "`car.pyoil` imports `engine`; the only `engine.pyoil` lies in the folder `elsewhere` below it and is no valid Python; the command runs once in the folder of the car and once in `elsewhere`";
+            attribute 'When' = "`car.pyoil` is translated";
+            attribute 'Then' = "both runs report that `engine.pyoil` was not found, and none reports a syntax error";
+            // derived
+            objective { verify requirement : 'REQ-IMP-007'; }
+        }
+        verification def <'TC-IMP-008#scenario'> TcImp008Scenario {
+            attribute '@Title' = "Missing file";
+            attribute 'Verifies' = "REQ-IMP-008";
+            attribute 'Given' = "`car.pyoil` with `from engine import Engine` in line 3 and no `engine.pyoil`; the same model with `import os` instead";
+            attribute 'When' = "each is translated";
+            attribute 'Then' = "the first: exit code 1 and an error at line 3 naming `engine.pyoil`; the second: exit code 0 and a warning naming `os`";
+            // derived
+            objective { verify requirement : 'REQ-IMP-008'; }
+        }
+        verification def <'TC-IMP-009#scenario'> TcImp009Scenario {
+            attribute '@Title' = "Missing name";
+            attribute 'Verifies' = "REQ-IMP-009";
+            attribute 'Given' = "`engine.pyoil` with `Engine`, a class `Valve` inside it and an action `Start`; one model each that imports `Motor`, `Valve` and `Start`";
+            attribute 'When' = "each is translated";
+            attribute 'Then' = "one error at the line of the import naming the module and the name";
+            attribute 'And' = "the message for `Motor` lists `Engine`, the one for `Valve` names the class `Engine`, the one for `Start` says that this kind cannot be imported";
+            // derived
+            objective { verify requirement : 'REQ-IMP-009'; }
+        }
+        verification def <'TC-IMP-010#scenario'> TcImp010Scenario {
+            attribute '@Title' = "Cycles";
+            attribute 'Verifies' = "REQ-IMP-010";
+            attribute 'Given' = "a cycle of `car` and `engine`; a cycle of three files; a file that imports itself";
+            attribute 'When' = "each is translated";
+            attribute 'Then' = "exit code 1, and one error names every file of the cycle with the line of its import";
+            // derived
+            objective { verify requirement : 'REQ-IMP-010'; }
+        }
+        verification def <'TC-IMP-011#scenario'> TcImp011Scenario {
+            attribute '@Title' = "No module name";
+            attribute 'Verifies' = "REQ-IMP-011";
+            attribute 'Given' = "one model with `from my-engine import Engine` beside a file `my-engine.pyoil`, one with `from class import Engine`";
+            attribute 'When' = "each is translated";
+            attribute 'Then' = "an error at that line naming `my-engine` or `class`, and the allowed characters";
+            // derived
+            objective { verify requirement : 'REQ-IMP-011'; }
+        }
+        verification def <'TC-IMP-012#scenario'> TcImp012Scenario {
+            attribute '@Title' = "One name from two modules";
+            attribute 'Verifies' = "REQ-IMP-012";
+            attribute 'Given' = "`cars.pyoil` and `boats.pyoil`, both with a class `Engine`; one model imports `Engine` from both, another imports it twice from `cars`";
+            attribute 'When' = "each is translated";
+            attribute 'Then' = "the first: exit code 1 and an error at the second import naming `Engine`, `cars` and `boats`; the second: exit code 0";
+            // derived
+            objective { verify requirement : 'REQ-IMP-012'; }
+        }
+        verification def <'TC-IMP-013#scenario'> TcImp013Scenario {
+            attribute '@Title' = "Name of a module used again";
+            attribute 'Verifies' = "REQ-IMP-013";
+            attribute 'Given' = "`from engine import Engine`, and in one model `engine = Engine()`, in another `class engine(Part)`, in a third a requirement function `engine`, in a fourth a requirement with the id `engine`";
+            attribute 'When' = "each is translated";
+            attribute 'Then' = "an error at the line of the usage, the class or the requirement naming `engine`";
+            // derived
+            objective { verify requirement : 'REQ-IMP-013'; }
+        }
+        verification def <'TC-IMP-014#scenario'> TcImp014Scenario {
+            attribute '@Title' = "Forms that come later";
+            attribute 'Verifies' = "REQ-IMP-014";
+            attribute 'Given' = "one model each with `from engine import *`, `from engine import Engine as E`, `from parts.engine import Engine` and `from .engine import Engine`";
+            attribute 'When' = "each is translated";
+            attribute 'Then' = "exit code 1 and an error at that line with the words `not supported yet`";
+            // derived
+            objective { verify requirement : 'REQ-IMP-014'; }
+        }
+        verification def <'TC-IMP-015#scenario'> TcImp015Scenario {
+            attribute '@Title' = "The chain";
+            attribute 'Verifies' = "REQ-IMP-015";
+            attribute 'Given' = "`car` imports `gearbox` in line 2, `gearbox` imports `engine` in line 4; `engine.pyoil` has in one set a missing import and in the other an attribute of an unknown type";
+            attribute 'When' = "`car.pyoil` is translated";
+            attribute 'Then' = "the error names `engine.pyoil` and its line, and the messages name `gearbox.pyoil` line 4 and `car.pyoil` line 2";
+            // derived
+            objective { verify requirement : 'REQ-IMP-015'; }
+        }
+        verification def <'TC-IMP-016#scenario'> TcImp016Scenario {
+            attribute '@Title' = "Nothing is written";
+            attribute 'Verifies' = "REQ-IMP-016";
+            attribute 'Given' = "a correct `engine.pyoil` with a faulty `car.pyoil`; a correct `car.pyoil` with a faulty `engine.pyoil`; the output folder holds an old `car.sysml`";
+            attribute 'When' = "each is translated with `-o`";
+            attribute 'Then' = "exit code 1, no new file, and the old `car.sysml` is unchanged";
+            // derived
+            objective { verify requirement : 'REQ-IMP-016'; }
+        }
+        verification def <'TC-IMP-017#scenario'> TcImp017Scenario {
+            attribute '@Title' = "Own class beside an import";
+            attribute 'Verifies' = "REQ-IMP-017";
+            attribute 'Given' = "`from engine import Engine`, and a class `Engine` in the same file, once above and once below its use; the same import with a requirement function `Engine`, and with a requirement with the id `Engine`";
+            attribute 'When' = "each is translated";
+            attribute 'Then' = "one error at the line of the class or the requirement naming `Engine` and `engine`";
+            // derived
+            objective { verify requirement : 'REQ-IMP-017'; }
+        }
+        verification def <'TC-IMP-018#scenario'> TcImp018Scenario {
+            attribute '@Title' = "Wrong redefinition";
+            attribute 'Verifies' = "REQ-IMP-018";
+            attribute 'Given' = "the three files of FB-01: `X` derives from `B` of `right`, whose `Base` has no `eng`; `redefines(Base.eng)` names the `Base` of `left`";
+            attribute 'When' = "`top.pyoil` is translated";
+            attribute 'Then' = "exit code 1 and an error at the line of `eng` naming it, no output";
+            // derived
+            objective { verify requirement : 'REQ-IMP-018'; }
+        }
+        verification def <'TC-IMP-019#scenario'> TcImp019Scenario {
+            attribute '@Title' = "Valid redefinition";
+            attribute 'Verifies' = "REQ-IMP-019";
+            attribute 'Given' = "`left` with `Root` (member `eng`) and a class `Mid`; `right` with another `Mid(Root)` and `B(Mid)`; `top` imports `Root`, `Mid` and `B` and has `redefines(Root.eng)` in `X(B)`";
+            attribute 'When' = "`top.pyoil` is translated";
+            attribute 'Then' = "exit code 0 and `redefines eng` in `X`";
+            // derived
+            objective { verify requirement : 'REQ-IMP-019'; }
+        }
+        verification def <'TC-IMP-020#scenario'> TcImp020Scenario {
+            attribute '@Title' = "Paths through parts";
+            attribute 'Verifies' = "REQ-IMP-020";
+            attribute 'Given' = "`cars` with `Engine` (`power`) and `Car`, `boats` with `Engine` (`mass`) and `Boat`; models with `c.engine.power` and with `c.engine.mass`, each in a constraint and in a guard, each with both orders of the imports";
+            attribute 'When' = "each is translated";
+            attribute 'Then' = "`power`: exit code 0 and the path in the result; `mass`: exit code 1 and an error at its line naming `mass`";
+            // derived
+            objective { verify requirement : 'REQ-IMP-020'; }
+        }
+        verification def <'TC-IMP-021#scenario'> TcImp021Scenario {
+            attribute '@Title' = "A file imported twice";
+            attribute 'Verifies' = "REQ-IMP-021";
+            attribute 'Given' = "`car` imports `gearbox` and `engine`, `gearbox` imports `engine`; the speeds of the engine and of the gearbox have the unit type `Rpm` of `engine`, and the car binds them";
+            attribute 'When' = "`car.pyoil` is translated with `-o`";
+            attribute 'Then' = "exit code 0, no message about types, and one `engine.sysml`";
+            // derived
+            objective { verify requirement : 'REQ-IMP-021'; }
+        }
+        verification def <'TC-IMP-022#scenario'> TcImp022Scenario {
+            attribute '@Title' = "Two folders";
+            attribute 'Verifies' = "REQ-IMP-022";
+            attribute 'Given' = "copies of the example pair in `a` and in `other place`";
+            attribute 'When' = "both are translated, once from inside the folder and once with the full path";
+            attribute 'Then' = "all results of the same name are equal byte for byte";
+            // derived
+            objective { verify requirement : 'REQ-IMP-022'; }
+        }
+        verification def <'TC-IMP-023#scenario'> TcImp023Scenario {
+            attribute '@Title' = "Order of the check";
+            attribute 'Verifies' = "REQ-IMP-023";
+            attribute 'Given' = "the three results of `car`, `gearbox` and `engine`, given in every order; a stand-in for the pilot that records its input";
+            attribute 'When' = "they are checked together";
+            attribute 'Then' = "one session, and every file comes after those it imports";
+            // derived
+            objective { verify requirement : 'REQ-IMP-023'; }
+        }
+        verification def <'TC-IMP-024#scenario'> TcImp024Scenario {
+            attribute '@Title' = "A verdict for each file";
+            attribute 'Verifies' = "REQ-IMP-024";
+            attribute 'Given' = "a stand-in for the pilot that accepts `engine.sysml` and rejects `car.sysml`";
+            attribute 'When' = "both are checked together";
+            attribute 'Then' = "one line `ACCEPTED` for `engine.sysml` and one `REJECTED` for `car.sysml`, and the exit code of a rejected file";
+            // derived
+            objective { verify requirement : 'REQ-IMP-024'; }
+        }
+        verification def <'TC-IMP-025#scenario'> TcImp025Scenario {
+            attribute '@Title' = "Host and container";
+            attribute 'Verifies' = "REQ-IMP-022";
+            attribute 'Given' = "the example pair";
+            attribute 'When' = "it is translated on the host and in the development container";
+            attribute 'Then' = "all results are equal byte for byte";
+            // derived
+            objective { verify requirement : 'REQ-IMP-022'; }
+        }
+        verification def <'TC-IMP-026#scenario'> TcImp026Scenario {
+            attribute '@Title' = "The real pilot";
+            attribute 'Verifies' = "REQ-IMP-003, REQ-IMP-019, REQ-IMP-023";
+            attribute 'Given' = "the example pair and the three files of TC-IMP-019, each with a golden file written by hand";
+            attribute 'When' = "they are translated and checked together by the pilot";
+            attribute 'Then' = "every result equals its golden file, and the pilot accepts each file without an error";
+            attribute 'And' = "`car.sysml` checked alone is rejected";
+            // derived
+            objective { verify requirement : 'REQ-IMP-003'; verify requirement : 'REQ-IMP-019'; verify requirement : 'REQ-IMP-023'; }
+        }
+        verification def <'TC-IMP-027#scenario'> TcImp027Scenario {
+            attribute '@Title' = "A name that is not imported";
+            attribute 'Verifies' = "REQ-IMP-025";
+            attribute 'Given' = "`cars.pyoil` with `Engine` and `Car`; one model each that has only `from cars import Car` and uses `Engine` as the parameter of a requirement function, as the subject of a requirement class, as the subject of a state machine, as the type of a member and as a base class; the same five models with `from cars import Car, Engine`";
+            attribute 'When' = "each is translated";
+            attribute 'Then' = "the first five: exit code 1, one error at the line of the use naming `Engine`, no output; the other five: exit code 0";
+            attribute 'And' = "a model with only `from cars import Car` and the path `c.engine.power` is translated without an error";
+            // derived
+            objective { verify requirement : 'REQ-IMP-025'; }
+        }
+        verification def <'TC-IMP-028#scenario'> TcImp028Scenario {
+            attribute '@Title' = "Dotted module of Python";
+            attribute 'Verifies' = "REQ-IMP-026";
+            attribute 'Given' = "one model each with `import os.path` and `from collections.abc import Sequence`, in line 3";
+            attribute 'When' = "each is translated";
+            attribute 'Then' = "exit code 1, one error at line 3 that names the module and the overlay, and no result file";
+            // derived
+            objective { verify requirement : 'REQ-IMP-026'; }
+        }
         verification def <'TC-STR-048#scenario'> TcStr048Scenario {
             attribute '@Title' = "A member declared again";
             attribute 'Verifies' = "REQ-STR-048";
@@ -19119,7 +20387,7 @@ package Spec_snakeoil {
         //| | G-SELF: the compiler as demo | The compiler's own model exists and the compiler is rebuilt from it | FR-11 (compiler) | Hardest completeness test, after the language is stable |
         //| | G-SKETCH: graphical app | Models can be sketched graphically and saved as models | FR-11 (graphical app) | Independent product; different supervision and environment |
         //| | G-REVERSE: reverse translation | SysML v2 text turns back into the language | FR-8 | Explicitly later per owner |
-        //| | G-IMPORT (subgoals below): models use other models | A programmer splits a model into files and uses definitions of one in another, with Python's rules; one checkable model set | FR-14 to FR-19, FR-23, NFR-8, NFR-9, STAB-1 | One subgoal per example; goal record `goals/G-IMPORT/goal.md`, draft items merged 2026-12-22 |
+        //| | G-IMPORT (subgoals below): models use other models | A programmer splits a model into files and uses definitions of one in another, with Python's rules; one checkable model set | FR-14 to FR-19, NFR-8, NFR-9, STAB-1 | One subgoal per example; goal record `goals/G-IMPORT/goal.md`, draft items merged 2026-12-22 |
         //| | G-IMPORT.PAIR (first) | `engine.pyoil` and `car.pyoil` in one folder: the car has an engine of the imported type. Translated, the pair gives a correct result that the reference tooling accepts together; a missing file, a wrong name and a cycle are each reported with file, line and reason | FR-14, FR-17 (same folder), FR-19, NFR-8 | The central risk: files that depend on each other pass the reference tooling in a stable order. Thin and end to end |
         //| | G-IMPORT.HIDING | The engine module with a private requirement and a private action: the car cannot name them, they still show in checks and traces | FR-15 | Own risk: what hidden means for each kind of element; maldun's decision on traces (OQ-11) is tested here |
         //| | G-IMPORT.PACKAGES | A `parts/` folder with a front-page file and a `piston` file below it, used by a model outside the folder; search folders named by the user | FR-16, FR-17 (search folders), NFR-9 | Folder and path rules, and the safety rule against reading outside the named places |
@@ -19472,7 +20740,7 @@ package Spec_snakeoil {
         //| | OQ-6: Scope of "executable behavior" | Medium: FR-5 | RESOLVED 2026-11-16 by owner: expressions and functions as well as loops are in scope of the language; the first goal restricts itself (see candidate goals). Guards and triggers are functions or lambdas like constraints. State machines are dedicated classes built with inheritance and decorators in the style of the Python standard library's context-manager tools (owner decision 2026-11-16) |
         //| | R-14: The reference tooling checks files only one at a time today and in a fixed order; files that depend on each other fail (spike) | High: FR-14, FR-18 | Plan: new check mode, files in dependency order; measured in the spike |
         //| | R-15: A rule of "everything importable" is large (requirements, actions, state machines each have their own hiding) | Medium | Thin first goal; fallback to whole modules with hidden contents (maldun's decision) |
-        //| | OQ-7: Does "from m import *" and a renamed import (`as`) belong to the first goal? | Low | Plan; default: only named imports in G-IMPORT.PAIR |
+        //| | OQ-7: Does "from m import *" and a renamed import (`as`) belong to the first goal? | Low | RESOLVED 2026-12-27 by maldun: wanted, but not in the first goal; both come with G-IMPORT.HIDING. Until then an error says "not supported yet" |
         //| | OQ-8: Names of the same module imported twice by different paths (a "diamond"): must be one thing | Medium | Plan; Python rule: the module counts once |
         //| | OQ-9: Cycles between files | Medium | RESOLVED 2026-12-21 by maldun: option A, any cycle is an error naming the files (FR-19). Allowing cycles is a possible later goal. |
         //| | OQ-10: Interplay with the reverse translation (G-REVERSE, amendment A-55): SysML result files must give back the files | Medium | Plan of G-REVERSE; keep one result per file as default |
@@ -19481,8 +20749,8 @@ package Spec_snakeoil {
         //| | OQ-13: Who may call a module verified, and what record proves it? | High: FR-22 | Plan of G-IMPORT.PROMISE; the record names the exact content of the module |
         //| | OQ-14: Is a promise that is only stated passed on through a chain of modules? | Medium: FR-22 | Yes, the report shows it through the whole chain |
         //| | OQ-15: Is a promise public although the inside of the definition is hidden (FR-15)? | Medium | Yes: whoever may name a definition sees its promise |
-        //| | OQ-16: Which subgoal of G-IMPORT builds FR-23? | Medium | RESOLVED 2026-12-22 by maldun: G-IMPORT.PAIR; so PAIR covers named imports and names through a module (changes the default of OQ-7) |
-        //| | OQ-17: Is renaming a single name (`from m import Engine as E`) also wanted? | Low | Not part of FR-23; stays with OQ-7 |
+        //| | OQ-16: Which subgoal of G-IMPORT builds FR-23? | Medium | RESOLVED 2026-12-27 by maldun: G-OVERLAY.PLAIN (replaces the decision of 2026-12-22, G-IMPORT.PAIR) |
+        //| | OQ-17: Is renaming a single name (`from m import Engine as E`) also wanted? | Low | RESOLVED 2026-12-27 by maldun: with G-IMPORT.HIDING, as OQ-7 |
         //| | R-16: A rule built by running code gives back only its source text, not the finished rule | High: FR-25 | Prototype of G-OVERLAY.BUILD |
         //| | R-17: Python cannot hold Python code to the rules of NFR-13; the operating system has to separate it | High: NFR-13 | Prototype of G-OVERLAY.RULES, Plan |
         //| | OQ-18: Which one does an import mean if a model and the plain model made from it both exist? | Medium: FR-24 | The plain one for the core; it is reported if it is outdated |
@@ -19535,6 +20803,8 @@ package Spec_snakeoil {
         //| The item FR-28 was merged from `tls-addendum-proved-calculations.md`, which maldun approved on 2026-12-23; the candidate goal G-CHECK names it. FR-2 and FR-24 have new texts from `tls-addendum-models-run-as-python.md`, which maldun approved on 2026-12-22; they waited for the end of prototype round 06. The other items are unchanged.
         //|
         //| The item NFR-14, the part Model checking in section 4.3, the scenario AC-6, the risks R-18 to R-21 and the questions OQ-20 and OQ-21 were merged from `tls-addendum-model-checking.md`, which maldun approved on 2026-12-24. The existing items are unchanged.
+        //|
+        //| The goal table (row G-IMPORT) and the questions OQ-7, OQ-16 and OQ-17 were changed as in `tls-addendum-import-scope.md`, which maldun approved on 2026-12-27. The existing items are unchanged.
     }
     // file: high-level-spec.md
     package high_level_spec {
@@ -19747,10 +21017,120 @@ package Spec_snakeoil {
             attribute 'Reference' = "`third_party/omg-examples`, release 2026-09.1, fetched, not committed.";
             attribute 'Status' = "Approved";
             attribute 'History' = "Approved in batch in Emacs on 2026-12-25";
+        }
+        dependency 'HR-012:Parent:FR-10' from 'HR-012' to 'FR-10';
+        requirement def <'HR-013'> Hr013 {
+            doc /* The language shall take definitions of another model file with `from <module> import <name>`, where the module is the file name without its ending. */
+            attribute '@Title' = "Form of an import between model files";
+            attribute 'Kind' = "design";
+            attribute 'Parent' = "FR-14";
+            attribute 'Text' = "@doc";
+            attribute 'Rationale' = "Python's own form (tried in round 04). Part classes, attribute definitions, port definitions and unit types can be imported; other kinds are refused until a later goal (R-15). `import *`, `as`, dotted and relative imports are wanted and come with later goals (maldun, 2026-12-27); until then they are an error that says so (OQ-7, OQ-17). Names through a module belong to G-OVERLAY.PLAIN.";
+            attribute 'Status' = "Approved";
+            attribute 'History' = "Approved in batch in Emacs on 2026-12-27";
+        }
+        dependency 'HR-013:Parent:FR-14' from 'HR-013' to 'FR-14';
+        requirement def <'HR-014'> Hr014 {
+            doc /* The translator shall write one SysML v2 package per model file and shall name an imported definition by a private import from the package of its file. */
+            attribute '@Title' = "One result per file, with visible origin";
+            attribute 'Kind' = "design";
+            attribute 'Parent' = "FR-14";
+            attribute 'Text' = "@doc";
+            attribute 'Rationale' = "The origin stays visible and nothing is copied. With `-o` the results of the imported files go beside the named one (agreed by maldun, 2026-12-22).";
+            attribute 'Status' = "Approved";
+            attribute 'History' = "Approved in batch in Emacs on 2026-12-27";
+        }
+        dependency 'HR-014:Parent:FR-14' from 'HR-014' to 'FR-14';
+        requirement def <'HR-015'> Hr015 {
+            doc /* The translator shall look for an imported model file only in the folder of the translated file. */
+            attribute '@Title' = "Where imported files are found";
+            attribute 'Kind' = "rule";
+            attribute 'Parent' = "FR-17";
+            attribute 'Text' = "@doc";
+            attribute 'Rationale' = "Search folders come with G-IMPORT.PACKAGES.";
+            attribute 'Status' = "Approved";
+            attribute 'History' = "Approved in batch in Emacs on 2026-12-27";
+        }
+        dependency 'HR-015:Parent:FR-17' from 'HR-015' to 'FR-17';
+        requirement def <'HR-016'> Hr016 {
+            doc /* The translator shall stop, naming file, line, reason and the chain of importing files, for a missing file, a missing name, a cycle, and a file name that is no module name. */
+            attribute '@Title' = "Faults of imports stop the run";
+            attribute 'Kind' = "rule";
+            attribute 'Parent' = "FR-19";
+            attribute 'Text' = "@doc";
+            attribute 'Rationale' = "The messages of round 04 were read one by one by maldun. An import of a module of Python itself (`import os`) stays a warning (REQ-SRD-093, TC-SYN-002) until G-OVERLAY.PLAIN (maldun, 2026-12-27).";
+            attribute 'Status' = "Approved";
+            attribute 'History' = "Approved in batch in Emacs on 2026-12-27";
+        }
+        dependency 'HR-016:Parent:FR-19' from 'HR-016' to 'FR-19';
+        requirement def <'HR-017'> Hr017 {
+            doc /* The translator shall look up every definition together with the file it comes from. */
+            attribute '@Title' = "A name means what its own file means";
+            attribute 'Kind' = "rule";
+            attribute 'Parent' = "FR-14";
+            attribute 'Text' = "@doc";
+            attribute 'Rationale' = "FB-01: `redefines` still compares bare names, so with two classes of the same name a wrong model is accepted and a valid one refused.";
+            attribute 'Status' = "Approved";
+            attribute 'History' = "Approved in batch in Emacs on 2026-12-27";
+        }
+        dependency 'HR-017:Parent:FR-14' from 'HR-017' to 'FR-14';
+        requirement def <'HR-018'> Hr018 {
+            doc /* The reference-check part shall check files that import each other in one session of the pilot implementation, every file after those it imports. */
+            attribute '@Title' = "Reference check of files that belong together";
+            attribute 'Kind' = "dependency";
+            attribute 'Parent' = "FR-14";
+            attribute 'Text' = "@doc";
+            attribute 'Rationale' = "R-14: the pilot rejects the car alone and accepts both in this order (round 04).";
+            attribute 'Depends on' = "DEP-5, DEP-6";
+            attribute 'Status' = "Approved";
+            attribute 'History' = "Approved in batch in Emacs on 2026-12-27";
+        }
+        dependency 'HR-018:Parent:FR-14' from 'HR-018' to 'FR-14';
+        requirement def <'HR-019'> Hr019 {
+            doc /* The engine and car example, and an example with definitions of the same name in two files, shall give the expected results. */
+            attribute '@Title' = "Measure: the pair of files";
+            attribute 'Kind' = "measure";
+            attribute 'Parent' = "FR-14";
+            attribute 'Text' = "@doc";
+            attribute 'Rationale' = "Golden files say what the meaning is; the pilot says that it is valid SysML.";
+            attribute 'Method' = "Translate each example, compare every result with its golden file, check the results together with the pilot.";
+            attribute 'Metric' = "Every result equal to its golden file; the pilot reports 0 errors.";
+            attribute 'Reference' = "Pinned pilot release 2026-09.1; examples in the repository.";
+            attribute 'Status' = "Approved";
+            attribute 'History' = "Approved in batch in Emacs on 2026-12-27";
+        }
+        dependency 'HR-019:Parent:FR-14' from 'HR-019' to 'FR-14';
+        requirement def <'HR-020'> Hr020 {
+            doc /* Each fault of HR-016, and an engine that lies in another folder, shall stop the run with a message that names its place. */
+            attribute '@Title' = "Measure: faults of imports";
+            attribute 'Kind' = "measure";
+            attribute 'Parent' = "FR-17, FR-19";
+            attribute 'Text' = "@doc";
+            attribute 'Rationale' = "One faulty set per fault makes the list checkable.";
+            attribute 'Method' = "One faulty set of files per fault, also one step further down the chain, translated by the command. The file in the other folder is no valid Python, so reading it would show.";
+            attribute 'Metric' = "All of them: exit code not 0; the message names file, line, reason and chain; 0 output files.";
+            attribute 'Reference' = "Python 3.12; fixtures in the tests.";
+            attribute 'Status' = "Approved";
+            attribute 'History' = "Approved in batch in Emacs on 2026-12-27";
+        }
+        dependency 'HR-020:Parent:FR-17' from 'HR-020' to 'FR-17';
+        dependency 'HR-020:Parent:FR-19' from 'HR-020' to 'FR-19';
+        requirement def <'HR-021'> Hr021 {
+            doc /* The results of the example pair shall not depend on the folder or the machine. */
+            attribute '@Title' = "Measure: same results everywhere";
+            attribute 'Kind' = "measure";
+            attribute 'Parent' = "NFR-8";
+            attribute 'Text' = "@doc";
+            attribute 'Rationale' = "Two folders are cheap to check always. A second machine was not tried in round 04.";
+            attribute 'Method' = "Translate copies of the pair in two folders with different names, and once in the development container; compare the files.";
+            attribute 'Metric' = "0 bytes differ.";
+            attribute 'Reference' = "Host and development container, Python 3.12.";
+            attribute 'Status' = "Approved";
+            attribute 'History' = "Approved in batch in Emacs on 2026-12-27";
             //|
             //| No hard performance bound: owner decision 2026-11-16. Translation time is detailed in the node requirements of the reader and writer.
         }
-        dependency 'HR-012:Parent:FR-10' from 'HR-012' to 'FR-10';
+        dependency 'HR-021:Parent:NFR-8' from 'HR-021' to 'NFR-8';
         //| ## 4. Split proposal
         //|
         //| ### Nodes (decomposition)

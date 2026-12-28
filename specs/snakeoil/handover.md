@@ -1,6 +1,6 @@
 # Handover: SnakeOIL
 
-## Start here for G-REDEFINE (2026-12-28): T-88 done, G-IMPORT.PAIR is closed: merge, then T-89
+## Start here for G-REDEFINE (2026-12-28): T-88 done, G-IMPORT.PAIR is closed: merged, T-89 next
 
 **Where.** Worktree `.claude/worktrees/redefine`, branch `goal/redefine`, never pushed. Start the session inside the worktree. No `.venv` and no `third_party` here: link them from the main checkout for the stages (`ln -s ../../../.venv .venv; ln -s ../../../third_party third_party`) and remove the links afterwards.
 
@@ -11,7 +11,7 @@
 - G-IMPORT.PAIR is closed (accepted by maldun) and merged into `goal/connect.value` (`e2ca677` when this was written). REQ-IMP-018 and 019, which T-89 waited for, are there.
 
 **Next, in this order.**
-1. Merge `goal/connect.value` into `goal/redefine`. A trial merge of `e2ca677` showed conflicts in `binding-map.md`, `implementation-log.md`, `plan.md`, `requirements.md`, `specification.sysml` (generated: regenerate with `model_sync.py --write`), `test-requirements.md` and `test-spec.md`, none in `src/` or the tests; this file will conflict too. Keep both sides. **`test-requirements.md` is denied to agent edits:** its conflict is maldun's, or goes through a staged script. Then run the stages: expected red are only the 13 tests of T-89 and T-90.
+1. `goal/connect.value` (`e2ca677`) is merged in. The conflict in `test-requirements.md` was resolved by maldun with `specs/snakeoil/staging/merge-connect/finish.sh`. Expected red after the merge: the 13 tests of T-89 and T-90.
 2. T-89 (IF-002 v14, the reader records what is replaced, the writer writes `:>>`). PAIR changes `reader/structure.py` and `support/inheritance.py`, so build on the merged code. It does not change `contracts/`.
 3. T-90 (the errors and the warning; README, CHANGELOG).
 4. T-91: maldun runs `specs/snakeoil/staging/a94/install.sh` (it refuses before the merge), then test first, then the condition in `_redefinable`. It does not depend on T-89 or T-90.
@@ -22,7 +22,42 @@
 - `specs/snakeoil/amendment-a94-redefine-an-inherited-member.md` still says "Status: proposed" although signed; its install script does not change that line.
 - FB-02 is a goal of its own.
 
-## Start here (2026-12-27, next piece of work): FB-04, a member declared again
+## Start here for G-IMPORT.PAIR (2026-12-28): the goal is closed
+
+**Where.** Worktree `.claude/worktrees/import-pair`, branch `goal/import.pair`. The code is in the parent `goal/connect.value` since `6b1ec35`, pushed. The newer commits (documents and three unit tests, no code) still have to be merged there.
+
+**State.**
+- All seven phases are recorded in `goals/G-IMPORT.PAIR/goal.md`. Verify: `verification-report-g-import-pair-2.md`, "verified with accepted deviations", signed by maldun; it accepts F-8 without an independent check.
+- The merge gate passed on `6b1ec35` with local runs (`--allow-local`), no CI.
+- Closed is not validated: VAL-006 is open. The suggested user tests are in `goals/G-IMPORT.PAIR/validation-tests.md`. A failed one becomes a feedback item and a new goal.
+
+**Next.**
+1. maldun: gate, merge into `goal/connect.value` and push of the newer commits.
+2. The FB-04 session (`goal/redefine`, goal G-REDEFINE, T-89) merges `goal/connect.value` into its branch: REQ-IMP-018 and 019, which it waited for, are there now. It takes F-3 (A-94). A trial merge of `6b1ec35` with `886b322` conflicts in seven spec documents (`requirements.md`, `plan.md`, `test-spec.md`, `test-requirements.md`, `binding-map.md`, `implementation-log.md`, `specification.sysml`; the last one is generated), not in code or tests.
+3. The next goal of G-IMPORT is maldun's choice (G-IMPORT.HIDING: `import *` and `as`; G-IMPORT.PACKAGES: dotted and relative imports).
+4. When maldun likes: the user tests.
+
+**Open, for the agent.** F-5 (faults that no test finds; three of the seven have a test now, with F-4), F-6 (three messages), the rest of F-7 (`review-log.md` and `prototype-tests.yaml` have no row for REQ-IMP-026 and TC-IMP-028, `review-log.md` none for the new texts of REQ-IMP-013 and 017; 26 errors of `decomp_check.py`; "not yet confirmed" in the rationales of REQ-IMP-006 and 012; "Status: proposed" in the signed A-90, A-91 and A-93). Details in the two reports.
+
+**Known and accepted.** 2 errors GL5 of `goal_check` for REQ-IMP-014 (open, shared). A warning GL11 (large scope). `trace_check`: 6 old errors of the overlay.
+
+**How to run the checks.**
+- The worktree has no `.venv` and no `third_party`. Work in a clean clone and link both from the main checkout `/home/maldun/prog/Skills/SnakeOIL`; the pilot needs podman and the image `snakeoil-dev`. Put both links into `.git/info/exclude` of the clone, or the runs count as dirty and the merge gate ignores them. Without `third_party`, TC-CON-025 fails.
+- `pyproject.toml` sets `pythonpath`, so `PYTHONPATH` does not switch pytest to other code: to see a test red on old code, replace `src` in a clone.
+- Times: stages 0 and 1 about a minute; stage 4 about 17 minutes in one run, 6.5 with its four steps side by side (one clone each), 5 to 7 in eight parts; the SysML parse 7 minutes or more.
+
+**Rules.** Verified is set by maldun only. Protected files are changed only through a staged install script that maldun runs. An agent whose session starts in the main checkout cannot edit this worktree (it lies below `.claude/`): it hands over patches for `git am`. Commit by path; maldun pushes.
+
+**Decided by maldun (2026-12-28).** The goal is accepted; FB-01 is Verified. F-4 (behaviour without a requirement) is moved: `private` definitions to G-IMPORT.HIDING, the two refused outputs to G-IMPORT.PACKAGES (a note in each goal record); three unit tests protect them until then. The hint to rename `my-engine.pyoil` gets no requirement. F-3: `redefines(Sport.engine)` is accepted if `Sport` inherits `engine`. Built with FB-04 on `goal/redefine` (A-94 is drafted there), not on this branch.
+
+**Decided by maldun (2026-12-27).**
+- FR-23 (names through a module) belongs to G-OVERLAY.PLAIN; `import engine as e` works today and stays.
+- `import *` and `from m import X as Y` come with G-IMPORT.HIDING, dotted and relative imports with G-IMPORT.PACKAGES. Until then: an error "not supported yet" (REQ-IMP-014).
+- `import os` stays a warning until G-OVERLAY.PLAIN; `import os.path` is an error that points to the overlay (A-91).
+
+## Start here (2026-12-27): FB-04, a member declared again
+
+**Started since:** worktree `.claude/worktrees/redefine`, branch `goal/redefine`; its own records are newer than this section.
 
 **What it is.** `feedback/FB-04.md`: a subclass declares an attribute, a part or a port of its general class again. Python replaces the old one; the SysML text holds a second member with the same name, and the pilot warns "Duplicate of inherited member name". Route and priority are maldun's; status of the item is `New`.
 

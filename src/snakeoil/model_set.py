@@ -1,5 +1,5 @@
 # SPDX-License-Identifier: MPL-2.0
-"""A model file and the files it imports (G-IMPORT.PAIR, prototype round 04).
+"""A model file and the files it imports (G-IMPORT.PAIR).
 
 Imported files are looked for in the folder of the translated file and nowhere else
 (FR-17). The first problem stops the run (FR-19). The set comes out in dependency
@@ -50,6 +50,7 @@ class ModelFile:
     requirements: RequirementModel
     imports: FileImports
     class_names: dict[str, str]  # every class -> the class it stands in, or ""
+    chain: str  # who imports it, ready for a message; "" for the named file
 
 
 class ImportProblem(Exception):
@@ -145,7 +146,9 @@ class ModelSet:
         if self.diagnostics.has_errors:
             return None
         imports = parsed.imports if parsed else FileImports()
-        loaded = ModelFile(path, model, requirements, imports, class_names)
+        loaded = ModelFile(
+            path, model, requirements, imports, class_names, self.chain()
+        )
         self.files[module_name(str(path))] = loaded
         self.steps.pop()
         return loaded
@@ -298,19 +301,24 @@ class ModelSet:
         return len(mine) == len(statement.names)
 
     def single(self, statement: ast.ImportFrom, found: _File) -> bool:
-        """`from engine import Engine`; True if the statement is done with."""
+        """`from engine import Engine`; True if the statement is done with.
+
+        Requirements: REQ-IMP-014 (the forms that come with later goals).
+        """
         module = statement.module or ""
         if statement.level:
             shown = "." * statement.level + module
-            message = f"the relative import '{shown}' is not supported: write `from <module> import <name>`"
+            message = (
+                f"the relative import '{shown}' is not supported yet: "
+                "write `from <module> import <name>`"
+            )
             raise self.stop(statement, shown, message)
         if not self.is_model(statement, module):
             return False
         self.follow(statement, module, found)
         for alias in statement.names:
             if alias.name == "*" or alias.asname:
-                message = f"import the names of '{module}' singly and as they are"
-                raise self.stop(statement, alias.name, message)
+                raise self.stop(statement, alias.name, _later_form(module, alias))
             self.note(statement, module, alias.name, found)
         return True
 
@@ -320,8 +328,7 @@ class ModelSet:
         if top == LANGUAGE or top in OTHER_MODULES:
             return False
         if "." in module:
-            message = f"'{module}' is in a folder: only files of the same folder can be imported"
-            raise self.stop(statement, module, message)
+            raise self.stop(statement, module, _dotted(module))
         # a Python module such as `os` stays what it is today: ignored with a warning
         return self.file_of(module).is_file() or module not in sys.stdlib_module_names
 
@@ -420,6 +427,24 @@ class ImportStopped(Exception):
     def __init__(self, chain: str) -> None:
         super().__init__(chain)
         self.chain = chain
+
+
+def _dotted(module: str) -> str:
+    """The message for a module with a dot in its name (REQ-IMP-014, REQ-IMP-026)."""
+    if module.split(".")[0] in sys.stdlib_module_names:
+        return f"'{module}' is a module of Python: importing it needs the overlay"
+    return (
+        f"the import of '{module}' from a folder is not supported yet: "
+        "only files of the same folder can be imported"
+    )
+
+
+def _later_form(module: str, alias: ast.alias) -> str:
+    """The message for `import *` and `import <name> as <other>` (REQ-IMP-014)."""
+    written = f"`from {module} import {ast.unparse(alias)}` is not supported yet: "
+    if alias.name == "*":
+        return written + "import the names one by one"
+    return written + f"write `from {module} import {alias.name}`"
 
 
 def _class_names(tree: ast.Module) -> dict[str, str]:

@@ -326,7 +326,7 @@
 | TC-SRD-094 | REQ-SRD-078 | unit | 1 | an alias whose target is an alias | two aliases, no problem | exact (stage 1) |
 | TC-SRD-095 | REQ-SRD-089 | unit | 1 | a late string in a part and a second module string | two warnings with the lines | exact (stage 1) |
 | TC-SRD-096 | REQ-SRD-090 | unit | 1 | two docs about one alias | one warning, the later text kept | exact (stage 1) |
-| TC-SRD-097 | REQ-SRD-093 | unit | 1 | imports of `__future__`, typing, os and a relative import | two warnings (os, relative) | exact (stage 1) |
+| TC-SRD-097 | REQ-SRD-093 | unit | 1 | imports of `__future__`, typing and os | one warning (os) | exact (stage 1) |
 | TC-SRD-098 | REQ-SRD-079 | unit | 1 | an alias target with two dots | one error naming Bad | exact (stage 1) |
 | TC-SRD-099 | REQ-SRD-080 | unit | 1 | docstrings on a unit type, nested part, action, nested action, state machine and state | each is the documentation of its element; a state without one has none | exact (stage 1) |
 | TC-WRT-010 | REQ-WRT-010 | component | 1 | the structure models of training 01 (built by hand as stand-ins for the reader) | each text equals the golden text of TC-TRN-008 byte for byte | exact (stage 1) |
@@ -606,6 +606,39 @@ All models use `class Clock(Part)` with `elapsed: attribute[float]`, `limit: att
 | TC-LIB-038 | REQ-LIB-038 | component | a model file using the forms of SYN-043 to SYN-046 | neither reports a finding | exact (stage 2) |
 | TC-LIB-039 | REQ-LIB-039 | component | a requirement function and a method that use `c.limt` for `c.limit` | it reports `limt` at both lines | exact (stage 2) |
 
+## Test cases of G-IMPORT.PAIR
+
+| Test ID | Verifies | Level | Stage | Setup / inputs | Expected result | Limit / tolerance |
+|---|---|---|---|---|---|---|
+| TC-IMP-001 | REQ-IMP-001 | end-to-end | 1 | `engine.pyoil` with the class `Engine`, `car.pyoil` with `from engine import Engine` and `motor: Engine` in `Car`; `car.pyoil` is translated | exit code 0 and `part motor : Engine;` in the result of the car | exact (stage 1) |
+| TC-IMP-002 | REQ-IMP-002 | end-to-end | 1 | `parts.pyoil` with a part class, an attribute definition, a port definition and a unit type, and a model that imports and uses each; the model is translated | exit code 0, no message, and each use is in the result | exact (stage 1) |
+| TC-IMP-003 | REQ-IMP-003 | end-to-end | 1 | a model that imports `Engine` and `Kilowatt` from `engine`; it is translated | the result has exactly one line `private import engine::Engine;` and one line `private import engine::Kilowatt;` | exact (stage 1) |
+| TC-IMP-004 | REQ-IMP-004 | end-to-end | 1 | the example pair (`examples/import_pair/singly`); `car.pyoil` is translated with `-o` | `part def Engine` is in `engine.sysml` once and in `car.sysml` not at all | exact (stage 1) |
+| TC-IMP-005 | REQ-IMP-005 | end-to-end | 1 | `car` imports `gearbox`, `gearbox` imports `engine`; the folder `out` holds an old `engine.sysml`; `car.pyoil` is translated with `-o out/vehicle.sysml` | `out` holds `vehicle.sysml`, `gearbox.sysml` and a new `engine.sysml`, and nothing else | exact (stage 1) |
+| TC-IMP-006 | REQ-IMP-006 | end-to-end | 1 | the example pair (`examples/import_pair/singly`); `car.pyoil` is translated without `-o` | the standard output holds only `package car`, the error output has a note naming `engine.pyoil`, and no file is written | exact (stage 1) |
+| TC-IMP-007 | REQ-IMP-007 | end-to-end | 1 | `car.pyoil` imports `engine`; the only `engine.pyoil` lies in the folder `elsewhere` below it and is no valid Python; the command runs once in the folder of the car and once in `elsewhere`; `car.pyoil` is translated | both runs report that `engine.pyoil` was not found, and none reports a syntax error | exact (stage 1) |
+| TC-IMP-008 | REQ-IMP-008 | end-to-end | 1 | `car.pyoil` with `from engine import Engine` in line 3 and no `engine.pyoil`; the same model with `import os` instead; each is translated | the first: exit code 1 and an error at line 3 naming `engine.pyoil`; the second: exit code 0 and a warning naming `os` | exact (stage 1) |
+| TC-IMP-009 | REQ-IMP-009 | end-to-end | 1 | `engine.pyoil` with `Engine`, a class `Valve` inside it and an action `Start`; one model each that imports `Motor`, `Valve` and `Start`; each is translated | one error at the line of the import naming the module and the name; the message for `Motor` lists `Engine`, the one for `Valve` names the class `Engine`, the one for `Start` says that this kind cannot be imported | exact (stage 1) |
+| TC-IMP-010 | REQ-IMP-010 | end-to-end | 1 | a cycle of `car` and `engine`; a cycle of three files; a file that imports itself; each is translated | exit code 1, and one error names every file of the cycle with the line of its import | exact (stage 1) |
+| TC-IMP-011 | REQ-IMP-011 | end-to-end | 1 | one model with `from my-engine import Engine` beside a file `my-engine.pyoil`, one with `from class import Engine`; each is translated | an error at that line naming `my-engine` or `class`, and the allowed characters | exact (stage 1) |
+| TC-IMP-012 | REQ-IMP-012 | end-to-end | 1 | `cars.pyoil` and `boats.pyoil`, both with a class `Engine`; one model imports `Engine` from both, another imports it twice from `cars`; each is translated | the first: exit code 1 and an error at the second import naming `Engine`, `cars` and `boats`; the second: exit code 0 | exact (stage 1) |
+| TC-IMP-013 | REQ-IMP-013 | end-to-end | 1 | `from engine import Engine`, and in one model `engine = Engine()`, in another `class engine(Part)`, in a third a requirement function `engine`, in a fourth a requirement with the id `engine`; each is translated | an error at the line of the usage, the class or the requirement naming `engine` | exact (stage 1) |
+| TC-IMP-014 | REQ-IMP-014 | end-to-end | 1 | one model each with `from engine import *`, `from engine import Engine as E`, `from parts.engine import Engine` and `from .engine import Engine`; each is translated | exit code 1 and an error at that line with the words `not supported yet` | exact (stage 1) |
+| TC-IMP-015 | REQ-IMP-015 | end-to-end | 1 | `car` imports `gearbox` in line 2, `gearbox` imports `engine` in line 4; `engine.pyoil` has in one set a missing import and in the other an attribute of an unknown type; `car.pyoil` is translated | the error names `engine.pyoil` and its line, and the messages name `gearbox.pyoil` line 4 and `car.pyoil` line 2 | exact (stage 1) |
+| TC-IMP-016 | REQ-IMP-016 | end-to-end | 1 | a correct `engine.pyoil` with a faulty `car.pyoil`; a correct `car.pyoil` with a faulty `engine.pyoil`; the output folder holds an old `car.sysml`; each is translated with `-o` | exit code 1, no new file, and the old `car.sysml` is unchanged | exact (stage 1) |
+| TC-IMP-017 | REQ-IMP-017 | end-to-end | 1 | `from engine import Engine`, and a class `Engine` in the same file, once above and once below its use; the same import with a requirement function `Engine`, and with a requirement with the id `Engine`; each is translated | one error at the line of the class or the requirement naming `Engine` and `engine` | exact (stage 1) |
+| TC-IMP-018 | REQ-IMP-018 | end-to-end | 1 | the three files of FB-01: `X` derives from `B` of `right`, whose `Base` has no `eng`; `redefines(Base.eng)` names the `Base` of `left`; `top.pyoil` is translated | exit code 1 and an error at the line of `eng` naming it, no output | exact (stage 1) |
+| TC-IMP-019 | REQ-IMP-019 | end-to-end | 1 | `left` with `Root` (member `eng`) and a class `Mid`; `right` with another `Mid(Root)` and `B(Mid)`; `top` imports `Root`, `Mid` and `B` and has `redefines(Root.eng)` in `X(B)`; `top.pyoil` is translated | exit code 0 and `redefines eng` in `X` | exact (stage 1) |
+| TC-IMP-020 | REQ-IMP-020 | end-to-end | 1 | `cars` with `Engine` (`power`) and `Car`, `boats` with `Engine` (`mass`) and `Boat`; models with `c.engine.power` and with `c.engine.mass`, each in a constraint and in a guard, each with both orders of the imports; each is translated | `power`: exit code 0 and the path in the result; `mass`: exit code 1 and an error at its line naming `mass` | exact (stage 1) |
+| TC-IMP-021 | REQ-IMP-021 | end-to-end | 1 | `car` imports `gearbox` and `engine`, `gearbox` imports `engine`; the speeds of the engine and of the gearbox have the unit type `Rpm` of `engine`, and the car binds them; `car.pyoil` is translated with `-o` | exit code 0, no message about types, and one `engine.sysml` | exact (stage 1) |
+| TC-IMP-022 | REQ-IMP-022 | end-to-end | 1 | copies of the example pair in `a` and in `other place`; both are translated, once from inside the folder and once with the full path | all results of the same name are equal byte for byte | exact (stage 1) |
+| TC-IMP-023 | REQ-IMP-023 | component | 1 | the three results of `car`, `gearbox` and `engine`, given in every order; a stand-in for the pilot that records its input; they are checked together | one session, and every file comes after those it imports | exact (stage 1) |
+| TC-IMP-024 | REQ-IMP-024 | component | 1 | a stand-in for the pilot that accepts `engine.sysml` and rejects `car.sysml`; both are checked together | one line `ACCEPTED` for `engine.sysml` and one `REJECTED` for `car.sysml`, and the exit code of a rejected file | exact (stage 1) |
+| TC-IMP-025 | REQ-IMP-022 | end-to-end | 4 | the example pair; it is translated on the host and in the development container | all results are equal byte for byte | exact (stage 4) |
+| TC-IMP-026 | REQ-IMP-003, REQ-IMP-019, REQ-IMP-023 | end-to-end | 4 | the example pair and the three files of TC-IMP-019, each with a golden file written by hand; they are translated and checked together by the pilot | every result equals its golden file, and the pilot accepts each file without an error; `car.sysml` checked alone is rejected | exact (stage 4) |
+| TC-IMP-027 | REQ-IMP-025 | end-to-end | 1 | `cars.pyoil` with `Engine` and `Car`; one model each that has only `from cars import Car` and uses `Engine` as the parameter of a requirement function, as the subject of a requirement class, as the subject of a state machine, as the type of a member and as a base class; the same five models with `from cars import Car, Engine`; each is translated | the first five: exit code 1, one error at the line of the use naming `Engine`, no output; the other five: exit code 0; a model with only `from cars import Car` and the path `c.engine.power` is translated without an error | exact (stage 1) |
+| TC-IMP-028 | REQ-IMP-026 | end-to-end | 1 | one model each with `import os.path` and `from collections.abc import Sequence` in line 3; each is translated | exit code 1, one error at line 3 naming the module and the overlay, no result file | exact (stage 1) |
+
 ## Checks that change with G-BEHAVIOR.DEMAND
 
 Existing tests that expect the behavior from before the amendments. The protected ones change only through a staged change that maldun installs.
@@ -657,6 +690,7 @@ none in slice 1 (no performance bound; HR decision).
 | VAL-001 | The owner can run `./dev check <file>`-style checks on a SysML file and trusts the verdict | Owner runs the pilot on two own SysML files and compares with the pilot's GUI | Stefan Reiterer | descriptive |
 | VAL-002 | The OMG ports (the Flashlight and the six further examples) and the Snake model say the same as the OMG originals or the intended model, and the pilot accepts them | Owner's review of the nine ports (M-A of `manual-tests.md`, A-49), the graph comparison `tools/model_graph.py` and the acceptance checks of the ports | Stefan Reiterer | descriptive |
 | VAL-005 | A person can state in a model of their own that values are equal or that a part hands its port on, and the result says what they meant | maldun writes a model that is not one of the examples: a reused closed part used twice, equal values, a shown value, a port handed on and a `connect` to one of the two; reads the SysML and judges each statement; then makes two mistakes on purpose and judges whether each message is enough to correct them without reading the documentation | maldun | descriptive |
+| VAL-006 | A person can split a model of their own into two files, and the results say where each definition comes from | maldun writes two files that are not one of the examples, one using a part and a value type of the other; translates them, reads both results and has the pilot check them together; changes a definition in the imported file and translates again; then makes two mistakes on purpose (a wrong name, a missing file) and judges whether each message is enough to correct them without reading the documentation | maldun | descriptive |
 
 ## Scenarios
 
@@ -2782,10 +2816,10 @@ package Snake {
 
 ### TC-SRD-097 – Foreign import
 - Verifies: REQ-SRD-093
-- Note: amendment A-20 (findings of the slice 8 verification)
-- Given: `from __future__ import annotations`, `from typing import Literal`, `import os` and `from . import helper`
+- Note: amendment A-20 (findings of the slice 8 verification); A-90: without the relative import
+- Given: `from __future__ import annotations`, `from typing import Literal` and `import os`
 - When: it is read
-- Then: two warnings, at `import os` naming os and at the relative import, and no error
+- Then: one warning, at `import os` naming os, and no error
 
 ### TC-SRD-098 – Dotted alias target
 - Verifies: REQ-SRD-079
@@ -4409,6 +4443,177 @@ package Snake {
 - Given: a requirement function and a method that use `c.limt` for `c.limit`
 - When: strict mypy checks the file
 - Then: it reports `limt` at both lines
+
+### TC-IMP-001 – Import by name
+- Verifies: REQ-IMP-001
+- Given: `engine.pyoil` with the class `Engine`, `car.pyoil` with `from engine import Engine` and `motor: Engine` in `Car`
+- When: `car.pyoil` is translated
+- Then: exit code 0 and `part motor : Engine;` in the result of the car
+
+### TC-IMP-002 – The four kinds
+- Verifies: REQ-IMP-002
+- Given: `parts.pyoil` with a part class, an attribute definition, a port definition and a unit type, and a model that imports and uses each
+- When: the model is translated
+- Then: exit code 0, no message, and each use is in the result
+
+### TC-IMP-003 – The origin is visible
+- Verifies: REQ-IMP-003
+- Given: a model that imports `Engine` and `Kilowatt` from `engine`
+- When: it is translated
+- Then: the result has exactly one line `private import engine::Engine;` and one line `private import engine::Kilowatt;`
+
+### TC-IMP-004 – No copies
+- Verifies: REQ-IMP-004
+- Given: the example pair (`examples/import_pair/singly`)
+- When: `car.pyoil` is translated with `-o`
+- Then: `part def Engine` is in `engine.sysml` once and in `car.sysml` not at all
+
+### TC-IMP-005 – Results of all files
+- Verifies: REQ-IMP-005
+- Given: `car` imports `gearbox`, `gearbox` imports `engine`; the folder `out` holds an old `engine.sysml`
+- When: `car.pyoil` is translated with `-o out/vehicle.sysml`
+- Then: `out` holds `vehicle.sysml`, `gearbox.sysml` and a new `engine.sysml`, and nothing else
+
+### TC-IMP-006 – Without an output file
+- Verifies: REQ-IMP-006
+- Given: the example pair (`examples/import_pair/singly`)
+- When: `car.pyoil` is translated without `-o`
+- Then: the standard output holds only `package car`, the error output has a note naming `engine.pyoil`, and no file is written
+
+### TC-IMP-007 – Only the folder of the model
+- Verifies: REQ-IMP-007
+- Given: `car.pyoil` imports `engine`; the only `engine.pyoil` lies in the folder `elsewhere` below it and is no valid Python; the command runs once in the folder of the car and once in `elsewhere`
+- When: `car.pyoil` is translated
+- Then: both runs report that `engine.pyoil` was not found, and none reports a syntax error
+
+### TC-IMP-008 – Missing file
+- Verifies: REQ-IMP-008
+- Given: `car.pyoil` with `from engine import Engine` in line 3 and no `engine.pyoil`; the same model with `import os` instead
+- When: each is translated
+- Then: the first: exit code 1 and an error at line 3 naming `engine.pyoil`; the second: exit code 0 and a warning naming `os`
+
+### TC-IMP-009 – Missing name
+- Verifies: REQ-IMP-009
+- Given: `engine.pyoil` with `Engine`, a class `Valve` inside it and an action `Start`; one model each that imports `Motor`, `Valve` and `Start`
+- When: each is translated
+- Then: one error at the line of the import naming the module and the name
+- And: the message for `Motor` lists `Engine`, the one for `Valve` names the class `Engine`, the one for `Start` says that this kind cannot be imported
+
+### TC-IMP-010 – Cycles
+- Verifies: REQ-IMP-010
+- Given: a cycle of `car` and `engine`; a cycle of three files; a file that imports itself
+- When: each is translated
+- Then: exit code 1, and one error names every file of the cycle with the line of its import
+
+### TC-IMP-011 – No module name
+- Verifies: REQ-IMP-011
+- Given: one model with `from my-engine import Engine` beside a file `my-engine.pyoil`, one with `from class import Engine`
+- When: each is translated
+- Then: an error at that line naming `my-engine` or `class`, and the allowed characters
+
+### TC-IMP-012 – One name from two modules
+- Verifies: REQ-IMP-012
+- Given: `cars.pyoil` and `boats.pyoil`, both with a class `Engine`; one model imports `Engine` from both, another imports it twice from `cars`
+- When: each is translated
+- Then: the first: exit code 1 and an error at the second import naming `Engine`, `cars` and `boats`; the second: exit code 0
+
+### TC-IMP-013 – Name of a module used again
+- Verifies: REQ-IMP-013
+- Given: `from engine import Engine`, and in one model `engine = Engine()`, in another `class engine(Part)`, in a third a requirement function `engine`, in a fourth a requirement with the id `engine`
+- When: each is translated
+- Then: an error at the line of the usage, the class or the requirement naming `engine`
+
+### TC-IMP-014 – Forms that come later
+- Verifies: REQ-IMP-014
+- Given: one model each with `from engine import *`, `from engine import Engine as E`, `from parts.engine import Engine` and `from .engine import Engine`
+- When: each is translated
+- Then: exit code 1 and an error at that line with the words `not supported yet`
+
+### TC-IMP-015 – The chain
+- Verifies: REQ-IMP-015
+- Given: `car` imports `gearbox` in line 2, `gearbox` imports `engine` in line 4; `engine.pyoil` has in one set a missing import and in the other an attribute of an unknown type
+- When: `car.pyoil` is translated
+- Then: the error names `engine.pyoil` and its line, and the messages name `gearbox.pyoil` line 4 and `car.pyoil` line 2
+
+### TC-IMP-016 – Nothing is written
+- Verifies: REQ-IMP-016
+- Given: a correct `engine.pyoil` with a faulty `car.pyoil`; a correct `car.pyoil` with a faulty `engine.pyoil`; the output folder holds an old `car.sysml`
+- When: each is translated with `-o`
+- Then: exit code 1, no new file, and the old `car.sysml` is unchanged
+
+### TC-IMP-017 – Own class beside an import
+- Verifies: REQ-IMP-017
+- Given: `from engine import Engine`, and a class `Engine` in the same file, once above and once below its use; the same import with a requirement function `Engine`, and with a requirement with the id `Engine`
+- When: each is translated
+- Then: one error at the line of the class or the requirement naming `Engine` and `engine`
+
+### TC-IMP-018 – Wrong redefinition
+- Verifies: REQ-IMP-018
+- Given: the three files of FB-01: `X` derives from `B` of `right`, whose `Base` has no `eng`; `redefines(Base.eng)` names the `Base` of `left`
+- When: `top.pyoil` is translated
+- Then: exit code 1 and an error at the line of `eng` naming it, no output
+
+### TC-IMP-019 – Valid redefinition
+- Verifies: REQ-IMP-019
+- Given: `left` with `Root` (member `eng`) and a class `Mid`; `right` with another `Mid(Root)` and `B(Mid)`; `top` imports `Root`, `Mid` and `B` and has `redefines(Root.eng)` in `X(B)`
+- When: `top.pyoil` is translated
+- Then: exit code 0 and `redefines eng` in `X`
+
+### TC-IMP-020 – Paths through parts
+- Verifies: REQ-IMP-020
+- Given: `cars` with `Engine` (`power`) and `Car`, `boats` with `Engine` (`mass`) and `Boat`; models with `c.engine.power` and with `c.engine.mass`, each in a constraint and in a guard, each with both orders of the imports
+- When: each is translated
+- Then: `power`: exit code 0 and the path in the result; `mass`: exit code 1 and an error at its line naming `mass`
+
+### TC-IMP-021 – A file imported twice
+- Verifies: REQ-IMP-021
+- Given: `car` imports `gearbox` and `engine`, `gearbox` imports `engine`; the speeds of the engine and of the gearbox have the unit type `Rpm` of `engine`, and the car binds them
+- When: `car.pyoil` is translated with `-o`
+- Then: exit code 0, no message about types, and one `engine.sysml`
+
+### TC-IMP-022 – Two folders
+- Verifies: REQ-IMP-022
+- Given: copies of the example pair in `a` and in `other place`
+- When: both are translated, once from inside the folder and once with the full path
+- Then: all results of the same name are equal byte for byte
+
+### TC-IMP-023 – Order of the check
+- Verifies: REQ-IMP-023
+- Given: the three results of `car`, `gearbox` and `engine`, given in every order; a stand-in for the pilot that records its input
+- When: they are checked together
+- Then: one session, and every file comes after those it imports
+
+### TC-IMP-024 – A verdict for each file
+- Verifies: REQ-IMP-024
+- Given: a stand-in for the pilot that accepts `engine.sysml` and rejects `car.sysml`
+- When: both are checked together
+- Then: one line `ACCEPTED` for `engine.sysml` and one `REJECTED` for `car.sysml`, and the exit code of a rejected file
+
+### TC-IMP-025 – Host and container
+- Verifies: REQ-IMP-022
+- Given: the example pair
+- When: it is translated on the host and in the development container
+- Then: all results are equal byte for byte
+
+### TC-IMP-026 – The real pilot
+- Verifies: REQ-IMP-003, REQ-IMP-019, REQ-IMP-023
+- Given: the example pair and the three files of TC-IMP-019, each with a golden file written by hand
+- When: they are translated and checked together by the pilot
+- Then: every result equals its golden file, and the pilot accepts each file without an error
+- And: `car.sysml` checked alone is rejected
+
+### TC-IMP-027 – A name that is not imported
+- Verifies: REQ-IMP-025
+- Given: `cars.pyoil` with `Engine` and `Car`; one model each that has only `from cars import Car` and uses `Engine` as the parameter of a requirement function, as the subject of a requirement class, as the subject of a state machine, as the type of a member and as a base class; the same five models with `from cars import Car, Engine`
+- When: each is translated
+- Then: the first five: exit code 1, one error at the line of the use naming `Engine`, no output; the other five: exit code 0
+- And: a model with only `from cars import Car` and the path `c.engine.power` is translated without an error
+
+### TC-IMP-028 – Dotted module of Python
+- Verifies: REQ-IMP-026
+- Given: one model each with `import os.path` and `from collections.abc import Sequence`, in line 3
+- When: each is translated
+- Then: exit code 1, one error at line 3 that names the module and the overlay, and no result file
 
 ### TC-STR-048 – A member declared again
 - Verifies: REQ-STR-048

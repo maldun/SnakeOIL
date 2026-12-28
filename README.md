@@ -41,6 +41,7 @@ A part class can say that two values or ports are the same, or connect the ports
 ## Documentation
 
 * [Writing requirements](docs/requirements.md)
+* [Splitting a model into files](docs/imports.md)
 
 ## License
 

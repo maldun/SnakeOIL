@@ -1443,6 +1443,72 @@ Approved by: maldun, 2026-11-2
 - F-34: a path to a relation, a nested part class or an interface says which it is, no longer "port".
 - LLS change log: no open requirement added, changed or dropped. No protected file changed.
 
+## T-84: forms of import that come later (G-IMPORT.PAIR), 2026-12-27
+- Status: done. REQ-IMP-014; TC-IMP-014 (4 forms) green, red before. Five own cases in `tests/unit/test_import_pair_round04.py` failed before the code.
+- `model_set.py`: `import *`, `as`, a dotted and a relative import say "not supported yet" and what to write instead. The docstrings no longer call the code a prototype. No other behavior changed.
+- **Question for maldun** (answered 2026-12-27: an error in the core, allowed in the overlay; draft A-91): `import os.path` and `from collections.abc import Sequence` (dotted modules of Python itself) are an error, as before. REQ-IMP-014 says so ("from a dotted module"); REQ-SRD-093 as changed by A-90 asks for a warning, as for `import os`. No check covers it. Proposal: the warning, with an amendment that limits REQ-IMP-014 to modules that are not Python's own.
+- LLS change log: no open requirement added, changed or dropped. No protected file changed.
+- Stages 0 and 1, in a copy, each step on its own: all pass except `accept` (1085 passed, 5 failed: TC-IMP-018, 019 and three cases of 027, which belong to T-85 and T-86). Stage 4 (pilot, container) not run.
+
+## T-85: a definition has to be imported to be named (G-IMPORT.PAIR), 2026-12-27
+- Status: done. REQ-IMP-025; TC-IMP-027 green (3 cases were red). Own tests first: `tests/unit/test_names_not_imported.py`, 6 of its cases were red.
+- `FileImports.named_parts` gives the parts a file can name; `parts` stays for paths and general types. Both readers use it. The message: "'Engine' is in another file: import it to use its name".
+- Found beyond the scenario: the parameter of a constraint method (`def constraint(self, e: Engine)`) accepted such a name too; it is refused now. `Ref[Engine]` and `Many[Engine]` were refused without naming `Engine`; they give the new message.
+- **Different from the plan:** the error of a state machine is at the line of `subject` only for a name that lacks its import. For a name that no file has it stays at the class, as REQ-SRD-052 demands.
+- `structure.MachineFactory` has a third argument (the parts that can be named). It is internal to N-2; no interface changed.
+- Amendment A-91 is drafted (`amendment-a91-python-modules-need-the-overlay.md`), not signed, not built on.
+- LLS change log: no open requirement added, changed or dropped. No protected file changed.
+- Stage 0 and 1, in a copy, each step on its own: all pass except `accept` (2 failed: TC-IMP-018 and 019, which belong to T-86). Stage 4 not run.
+
+## T-86: `redefines` compares definitions, not names (G-IMPORT.PAIR, FB-01), 2026-12-27
+- Status: done. REQ-IMP-018 and 019; TC-IMP-018, 019 and 026 green (red before). Own tests first: `tests/unit/test_redefines_definitions.py`, 2 of its cases were red.
+- `Hierarchy.derives` asks for the very class above a part; the walk over bare names is gone.
+- Found on the way: `redefines(Car.engine)` accepted a `Car` that is not imported (REQ-IMP-025); it now gives the message of T-85.
+- Not changed: the value has to name the class that declares the member; `redefines(Sport.engine)` with an inherited `engine` is refused, as before.
+- LLS change log: no open requirement added, changed or dropped. No protected file changed.
+- Stages 0 and 1, in a copy, the parts run on their own: all pass (1036 unit, 1090 acceptance, 21 integration). Of stage 4 only the three import tests with the real pilot and the container were run; they pass.
+
+## A-91: dotted modules of Python need the overlay (G-IMPORT.PAIR), 2026-12-27
+- Status: done. Signed and installed by maldun. REQ-IMP-026; TC-IMP-028 green. In a copy with the code of T-86 both of its cases were red; the own case in `tests/unit/test_import_pair_round04.py` was red before the code too.
+- `model_set.py`, `_dotted`: "'os.path' is a module of Python: importing it needs the overlay". The overlay is unchanged and still runs such a model.
+- Stages 0 and 1, in a copy with the amendment installed: all pass (1037 unit, 1092 acceptance, 21 integration). Stage 4 not run again.
+- LLS change log: no open requirement added, changed or dropped. Protected files changed only by maldun's install.
+
+## T-87: guide, record, all stages (G-IMPORT.PAIR), 2026-12-27
+- Status: done. New `docs/imports.md`, linked in `README.md`.
+- `tests/unit/test_guide_imports.py` ties the guide to the translator: the two example files give the result shown, and each of the nine messages of the table is one the translator gives. Outside the test: the examples pass `mypy --strict`, the pilot accepts both results together and rejects `car.sysml` alone, as the guide says.
+- Stages, in a copy, each step or part run on its own (not through `run_stages.py`): 0 and 1 pass (1047 unit, 1092 acceptance, 21 integration). The slow tests with the real pilot and container pass: 99, none skipped (`tools/no_skips.py`).
+- LLS change log: no open requirement added, changed or dropped. No protected file changed.
+
+**For Verify.** T-84 to T-87 and A-91 have not been checked by a fresh session. Look at:
+- `redefines(Sport.engine)` with an inherited `engine` is refused, as before this goal; no requirement says so.
+- REQ-IMP-014 is open and shared, with 2 accepted errors in `goal_check`.
+- The full SysML parse of `architecture.sysml` (pilot engine, state of `b757b45`) gives 0 errors and 0 warnings. It takes about 7 minutes (405 s): allow for that in a time limit.
+
+## F-1 and F-2 of Verify (G-IMPORT.PAIR), 2026-12-28
+- Status: done, ordered by maldun. Written by the session that did the Verify, so the fixes need a check by another one. Tests first: `tests/unit/test_import_pair_verify.py`, 7 of its 9 cases were red before the code; the other two guard against too much.
+- F-1 (REQ-IMP-015): `ModelFile.chain` keeps who imports a file; `translate._write` tells it if the writer finds an error in an imported file: "error in the imported file engine.pyoil (imported by car.pyoil line 1)".
+- F-2: a requirement function with the name of an imported definition, and an id equal to such a name or to its module, are an error at the requirement (`reader/requirements.py`, `free`). Only names in the import lines of the file count.
+- **Behaviour before its requirement:** REQ-IMP-013 and 017 speak of classes and usages. Amendment A-93 is drafted, not signed. If maldun declines it, F-2 has to be taken out again.
+- LLS change log: no open requirement added, changed or dropped. No protected file changed.
+
+## A-93: a requirement may not hide an import (G-IMPORT.PAIR), 2026-12-28
+- Status: done. Signed and installed by maldun. It gives F-2 its requirement: REQ-IMP-013 and 017 now cover requirements and their ids. The code is that of the entry above.
+- Two new protected tests with two cases each (TC-IMP-013, TC-IMP-017). Three cases fail on the code before F-2; the function named `engine` was refused already.
+- With A-93 installed, in a clone: 1096 acceptance tests, format and lint pass.
+- LLS change log: no open requirement added, changed or dropped. Protected files changed only by maldun's install.
+
+## F-8 of Verify 2 (G-IMPORT.PAIR), 2026-12-28
+- Status: done, ordered by maldun. Written by the session that did Verify 2, so the fix needs a look by another one. Test first: both cases of `test_f_8_a_too_deep_file_names_the_chain` were red before the code.
+- F-8 (REQ-IMP-015), the rest of F-1: if an imported file reaches the recursion limit, the message named that file and the translated one, but not the files between them and no line of an import. `translate._too_deep` now gets the chain, from the reader (`load`) and from the writer (`_write`).
+- LLS change log: no open requirement added, changed or dropped. No protected file changed.
+
+## F-9 of Verify 2 (G-IMPORT.PAIR), 2026-12-28
+- Status: done, ordered by maldun. Two unit tests: a correct file after a wrong one, and a file with a warning only, get no line about who imports them. No code changed; each test fails with its fault planted.
+
+## F-4 of Verify (G-IMPORT.PAIR), 2026-12-28
+- Status: moved, decided by maldun. The rule for `private` definitions goes to G-IMPORT.HIDING, the two refused outputs to G-IMPORT.PACKAGES (notes in the goal records). The hint to rename `my-engine.pyoil` gets no requirement.
+- Three unit tests (`test_f_4_...`) protect the first three behaviours until then. No code changed; each test fails if its check is taken out of the code. They also close three of the seven faults of F-5.
 
 ## T-88: a plain value is a default (A-92), 2026-12-28
 - Status: done. A-92 installed by maldun (`171b346`). Unit test `test_f6_...` changed first (red), then `writer/structure.py` `_value_text`.

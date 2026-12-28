@@ -28,7 +28,7 @@ from snakeoil.reader.demand import (
     too_large,
 )
 from snakeoil.support.expressions import Expressions, Stop, unsupported
-from snakeoil.support.imports import FileImports, ParsedFile
+from snakeoil.support.imports import FileImports, ParsedFile, not_imported
 from snakeoil.support.inheritance import Hierarchy
 from snakeoil.support.source import (
     decorator_text,
@@ -107,6 +107,16 @@ def _is_constraint(statement: ast.stmt) -> bool:
     )
 
 
+def _taken_by_imports(imports: FileImports) -> dict[str, str]:
+    """The names and modules in the import lines of the file -> the import, as told."""
+    told = [
+        (n.module, n.name, f"the import of {n.module}::{n.name} (line {n.line})")
+        for n in imports.names
+    ]
+    modules = {module: text for module, _, text in reversed(told)}
+    return modules | {name: text for _, name, text in told}
+
+
 class _Reader:
     def __init__(
         self,
@@ -118,6 +128,8 @@ class _Reader:
     ) -> None:
         self.file, self.max_parts = file, max_parts
         self.parts = imports.parts | {part.name: part for part in structure.parts}
+        self.named = imports.named_parts(structure.parts)
+        self.taken = _taken_by_imports(imports)
         self.hierarchy = Hierarchy(
             self.parts, imports.general_parts, imports.member_parts
         )
@@ -239,7 +251,10 @@ class _Reader:
         """The subject by `subject = Part`, else by the parameter's annotation."""
         declared, subject = self.subject(node)
         if not declared:
-            annotated = self.annotated_subject(node)
+            parameters = self.constraint_parameters(node)
+            if self.some_lack_import(parameters):
+                return True, None
+            annotated = self.part_of(parameters)
             if annotated is not None:
                 return True, annotated
         return declared, subject
@@ -424,18 +439,31 @@ class _Reader:
             found.append(RequirementValue(name, constant, statement.lineno))
         return found
 
-    def annotated_subject(self, node: ast.ClassDef) -> PartDef | None:
-        """The part the constraint's parameter is annotated with, if any."""
+    def constraint_parameters(self, node: ast.ClassDef) -> list[ast.arg]:
+        """The parameter of the constraint method, if there is one."""
         for member in node.body:
             if isinstance(member, ast.FunctionDef) and member.name == "constraint":
-                return self.part_of(member.args.args[-1:])
-        return None
+                return member.args.args[-1:]
+        return []
 
     def part_of(self, arguments: list[ast.arg]) -> PartDef | None:
+        """The part the first annotated parameter names, if any."""
         for argument in arguments:
             if isinstance(argument.annotation, ast.Name):
-                return self.parts.get(argument.annotation.id)
+                return self.named.get(argument.annotation.id)
         return None
+
+    def some_lack_import(self, arguments: list[ast.arg]) -> bool:
+        """An annotation names a part that is not imported; reported here."""
+        names = [a.annotation for a in arguments if isinstance(a.annotation, ast.Name)]
+        return any(self.lacks_import(name) for name in names)
+
+    def lacks_import(self, name: ast.Name) -> bool:
+        """The name is a part of another file that is not imported; reported here."""
+        lacking = name.id in self.parts and name.id not in self.named
+        if lacking:
+            self.report(name, name.id, not_imported(name.id))
+        return lacking
 
     def report_missing(
         self, node: ast.ClassDef, requirement_id: str | None, declared: bool
@@ -472,7 +500,17 @@ class _Reader:
                 f"requirement id '{requirement_id}' is already used at line {first}",
             )
             return False
-        return True
+        return self.free(node, requirement_id, f"the id '{requirement_id}'")
+
+    def free(self, node: ast.AST, name: str, shown: str) -> bool:
+        """The name or id hides no import: the pilot would look into the requirement.
+
+        Finding F-2 of the Verify of G-IMPORT.PAIR.
+        """
+        if name not in self.taken:
+            return True
+        self.report(node, name, f"{shown} is already taken by {self.taken[name]}")
+        return False
 
     def subject(self, node: ast.ClassDef) -> tuple[bool, PartDef | None]:
         """(a subject is declared, its part); an unknown part is reported here."""
@@ -492,8 +530,8 @@ class _Reader:
             and len(statement.targets) == 1
             and isinstance(statement.value, ast.Name)
         ):
-            part = self.parts.get(statement.value.id)
-            if part is None:
+            part = self.named.get(statement.value.id)
+            if part is None and not self.lacks_import(statement.value):
                 name = statement.value.id
                 self.report(statement, name, f"undefined type '{name}'")
             return True, part
@@ -626,6 +664,8 @@ class _Reader:
             return None
         if not self.unique(node, requirement_id):
             return None
+        if not self.free(node, node.name, f"'{node.name}'"):
+            return None
         if node.type_params:
             message = (
                 f"unsupported: '{node.name}' has type parameters, which are not read"
@@ -633,6 +673,8 @@ class _Reader:
             self.report(node, node.name, message)
             return None
         arguments = node.args
+        if self.some_lack_import(arguments.args):
+            return None
         subject = self.part_of(arguments.args)
         if len(arguments.args) != 1 or subject is None:
             message = f"the requirement function '{node.name}' needs exactly one parameter annotated with a part"
