@@ -87,7 +87,7 @@ Sign with: M-x requirement-agree-goal (agree the goal, point on its heading), M-
 | Phase | State | Record or reason |
 |---|---|---|
 | Explore | done | `feedback/FB-04.md` with its trials; no prototype: the goal is small (proposed) |
-| Plan | in progress | `amendment-a92-member-declared-again.md`, signed by maldun 2026-12-27; red tests and documents in `staging/a92/` |
+| Plan | done | A-92 (signed by maldun 2026-12-27), A-94 and A-95 (signed 2026-12-28); goal agreed and items approved 2026-12-28 |
 | Implement | done | T-88 to T-91 done, `implementation-log.md` |
 | Verify | open | |
 | Commit | open | |

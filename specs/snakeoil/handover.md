@@ -19,7 +19,7 @@
 
 **Open.**
 - A-95 (the exception in REQ-SWR-043) is signed and installed; no code. Nothing is left before Verify.
-- The Phases table of `goals/G-REDEFINE/goal.md` still says Plan "in progress"; the goal is Agreed and its items are Approved (`7de6f9e`).
+- Plan and Implement are done; the goal is Agreed and its items are Approved (`7de6f9e`).
 - The three questions of T-89 are decided (`implementation-log.md`); the third is FB-09, not part of this goal.
 - FB-02 is a goal of its own.
 
