@@ -12,6 +12,7 @@ Sign with: M-x requirement-agree-goal (agree the goal, point on its heading), M-
 - Subgoals: –
 - Status: Proposed
 - Note (maldun, 2026-12-21): example no. 3 of five, in this order. Living prototype: the next free round number (needs the approved TLS and a `run.md` filled by a person). Folder and path rules as in Python (`__init__.pyoil`, a path variable); exact names are decided in Plan.
+- Note (maldun, 2026-12-28, chat; recorded by the agent): from F-4 of `verification-report-g-import-pair.md`. An output (`-o`) that is also the result of an imported file, or that would overwrite an imported model file, is refused with exit code 2: built in G-IMPORT.PAIR, but no requirement says so. Plan states it together with where results go when two files of different folders have the same name. Until then two tests `test_f_4_the_output_...` (`tests/unit/test_import_pair_verify.py`) protect it.
 
 ## Outcome criteria
 | ID | Expected outcome | Derived from |

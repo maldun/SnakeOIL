@@ -2,23 +2,21 @@
 
 ## Start here for G-IMPORT.PAIR (2026-12-28, after the merge): Deploy and Validate
 
-**Where.** Worktree `.claude/worktrees/import-pair`, branch `goal/import.pair`. Merged into its parent `goal/connect.value` at `6b1ec35` (fast-forward), both pushed. Newer commits on this branch are documents only and are not in the parent yet.
+**Where.** Worktree `.claude/worktrees/import-pair`, branch `goal/import.pair`. Merged into its parent `goal/connect.value` at `6b1ec35` (fast-forward), both pushed. Newer commits on this branch (documents and unit tests, no code) are not in the parent yet.
 
 **State.**
 - Verify is done: `verification-report-g-import-pair-2.md`, "verified with accepted deviations", signed by maldun on 2026-12-28. The signature accepts F-8 without an independent check (the verifier wrote that fix) and F-4 to F-7 as open.
-- Commit is done: all 15 steps of the stage ladder and the merge gate pass on `6b1ec35`, with local runs (`--allow-local`), no CI. The log is in `.stages/log.jsonl` of this worktree (not in git).
+- Commit is done: all 15 steps of the stage ladder and the merge gate pass on `6b1ec35`, with local runs (`--allow-local`), no CI. After it only documents and three unit tests (F-4) changed, no code. The log is in `.stages/log.jsonl` of this worktree (not in git).
 
 **Next.**
-1. Agent: Deploy (probably empty: users get it with the release of the iteration goal) and Validate (the user test for VAL-006, skill `validate-phase`). `Accepted by` in the goal record is maldun's.
+1. Agent: Deploy (probably empty: users get it with the release of the iteration goal) and Validate (the user test for VAL-006, skill `validate-phase`).
 2. The FB-04 session (`goal/redefine`, goal G-REDEFINE, T-89) merges `goal/connect.value` into its branch: REQ-IMP-018 and 019, which it waited for, are there now. It takes F-3 (A-94). A trial merge with `886b322` conflicts in seven spec documents (`requirements.md`, `plan.md`, `test-spec.md`, `test-requirements.md`, `binding-map.md`, `implementation-log.md`, `specification.sysml`; the last one is generated), not in code or tests.
 3. The next goal of G-IMPORT is maldun's choice (G-IMPORT.HIDING: `import *` and `as`; G-IMPORT.PACKAGES: dotted and relative imports).
 
 **Open, for maldun.**
-- F-4: four sensible behaviours that no requirement states (for example, a `private` definition cannot be imported).
-- Set the status of `feedback/FB-01.md`: report 1 confirms the fix.
 - VAL-006 belongs to Validate.
 
-**Open, for the agent.** F-5 (faults that no test finds), F-6 (three messages), the rest of F-7 (`review-log.md` and `prototype-tests.yaml` have no row for REQ-IMP-026 and TC-IMP-028, `review-log.md` none for the new texts of REQ-IMP-013 and 017; 26 errors of `decomp_check.py`; "not yet confirmed" in the rationales of REQ-IMP-006 and 012; "Status: proposed" in the signed A-90, A-91 and A-93). Details in the two reports.
+**Open, for the agent.** F-5 (faults that no test finds; three of the seven have a test now, with F-4), F-6 (three messages), the rest of F-7 (`review-log.md` and `prototype-tests.yaml` have no row for REQ-IMP-026 and TC-IMP-028, `review-log.md` none for the new texts of REQ-IMP-013 and 017; 26 errors of `decomp_check.py`; "not yet confirmed" in the rationales of REQ-IMP-006 and 012; "Status: proposed" in the signed A-90, A-91 and A-93). Details in the two reports.
 
 **Known and accepted.** 2 errors GL5 of `goal_check` for REQ-IMP-014 (open, shared). A warning GL11 (large scope). `trace_check`: 6 old errors of the overlay.
 
@@ -29,7 +27,7 @@
 
 **Rules.** Verified is set by maldun only. Protected files are changed only through a staged install script that maldun runs. An agent whose session starts in the main checkout cannot edit this worktree (it lies below `.claude/`): it hands over patches for `git am`. Commit by path; maldun pushes.
 
-**Decided by maldun (2026-12-28).** F-3: `redefines(Sport.engine)` is accepted if `Sport` inherits `engine`. Built with FB-04 on `goal/redefine` (A-94 is drafted there), not on this branch.
+**Decided by maldun (2026-12-28).** The goal is accepted; FB-01 is Verified. F-4 (behaviour without a requirement) is moved: `private` definitions to G-IMPORT.HIDING, the two refused outputs to G-IMPORT.PACKAGES (a note in each goal record); three unit tests protect them until then. The hint to rename `my-engine.pyoil` gets no requirement. F-3: `redefines(Sport.engine)` is accepted if `Sport` inherits `engine`. Built with FB-04 on `goal/redefine` (A-94 is drafted there), not on this branch.
 
 **Decided by maldun (2026-12-27).**
 - FR-23 (names through a module) belongs to G-OVERLAY.PLAIN; `import engine as e` works today and stays.

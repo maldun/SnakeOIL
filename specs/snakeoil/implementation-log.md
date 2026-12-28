@@ -1505,3 +1505,7 @@ Approved by: maldun, 2026-11-2
 
 ## F-9 of Verify 2 (G-IMPORT.PAIR), 2026-12-28
 - Status: done, ordered by maldun. Two unit tests: a correct file after a wrong one, and a file with a warning only, get no line about who imports them. No code changed; each test fails with its fault planted.
+
+## F-4 of Verify (G-IMPORT.PAIR), 2026-12-28
+- Status: moved, decided by maldun. The rule for `private` definitions goes to G-IMPORT.HIDING, the two refused outputs to G-IMPORT.PACKAGES (notes in the goal records). The hint to rename `my-engine.pyoil` gets no requirement.
+- Three unit tests (`test_f_4_...`) protect the first three behaviours until then. No code changed; each test fails if its check is taken out of the code. They also close three of the seven faults of F-5.
