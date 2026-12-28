@@ -1140,6 +1140,7 @@ Ordered by maldun in the chat (2026-12-25).
 | T-88 | plain values written `default =`; golden files and expected texts | TC-SWR-006, the 10 tests above, all stages | A-92 |
 | T-89 | IF-002 v14, the reader records what is replaced, the writer writes `:>>` | TC-STR-048, -049, -050, TC-SRD-138, TC-SWR-091 | T-88 |
 | T-90 | the errors and the warning; README, CHANGELOG | TC-DGN-052 to -055, all stages | T-89 |
+| T-91 | `redefines(Class.member)` also for a member that the class inherits (F-3) | TC-SRD-070, all stages | A-94 signed, G-IMPORT.PAIR merged |
 
 G-IMPORT.PAIR also concerns redefined members (REQ-IMP-018, 019): T-89 is not built at the same time.
 

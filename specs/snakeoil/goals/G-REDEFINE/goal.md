@@ -15,6 +15,7 @@ Sign with: M-x requirement-agree-goal (agree the goal, point on its heading), M-
 - Decided (maldun, 2026-12-27, chat; recorded by the agent): a plain value is always written as a default, also if no class in the file replaces it. A formula or a bound end stays binding (`=`).
 - Decided (maldun, 2026-12-27, chat; recorded by the agent): a new member that does not fit the old one (another kind, or a type not derived from the old one) is an error; a name of two unrelated general classes, declared again, replaces both; a relation with the name of an inherited one stays a second relation, with a warning; FB-02 is a goal of its own.
 - Decided (the agent's proposal, maldun did not object): declaring a member with a formula or bound end again is an error.
+- Decided (maldun, 2026-12-28, chat; recorded by the agent): `redefines(Sport.engine)` is accepted if `Sport` inherits `engine` (finding F-3 of the Verify of G-IMPORT.PAIR). Drafted as A-94, not signed; task T-91.
 - Before Implement: G-IMPORT.PAIR also concerns redefined members (REQ-IMP-018, 019); the two are not built at the same time.
 
 ## Outcome criteria
