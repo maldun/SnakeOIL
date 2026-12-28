@@ -678,24 +678,25 @@ package Spec_snakeoil_nodes_N_3_writer_nodes_N_3_1_structure_writer {
         dependency 'REQ-SWR-042:Parent:REQ-WRT-009' from 'REQ-SWR-042' to 'REQ-WRT-009';
         dependency 'REQ-SWR-042:Verified by:TC-SWR-046' from 'REQ-SWR-042' to 'TC-SWR-046';
         requirement def <'REQ-SWR-043'> ReqSwr043 {
-            doc /* The StructureWriter shall write the redefined member of a part usage as the keyword redefines and its name as written after the type, unless the usage replaces a member of its own name from several general types (REQ-SWR-072). If the class named in the mark hands down the name no longer, then the StructureWriter shall write the name with the class that declares it. */
+            doc /* The StructureWriter shall write the redefined member of a part usage as the keyword redefines and its name as written after the type, unless the usage replaces a member of its own name from several general types (REQ-SWR-072). If no general type of the part that holds the mark hands down the name, then the StructureWriter shall write the name with the class that declares it, with the package in front if that class is defined in another file. */
             attribute '@Title' = "Redefines";
             attribute 'Level' = "low";
             attribute 'Subject' = "StructureWriter"; // joined
             attribute 'Group' = "Structure form elements";
             attribute 'Text' = "@doc";
-            attribute 'Rationale' = "Example: `part small_eng : SmallEngine redefines eng;`. Over several general types `redefines(A.e)` on a member `e` is written `part :>> A::e, B::e : E;`, because the keyword form leaves the pilot's warning about the other type (T-89).";
+            attribute 'Rationale' = "Example: `part small_eng : SmallEngine redefines eng;`. Over several general types `redefines(A.e)` on a member `e` is written `part :>> A::e, B::e : E;`, because the keyword form leaves the pilot's warning about the other type (T-89). Example: `y: F = redefines(Car.engine)` in `X(Sport)`, where `Sport` has `v8: F = redefines(Car.engine)`, is written `part y : F redefines Car::engine;` (A-97).";
             attribute 'Parent' = "REQ-WRT-009";
             attribute 'Priority' = "Must";
             attribute 'Verification method' = "Test";
             attribute 'Acceptance criterion' = "the scenario of the check passes with the stated values";
-            attribute 'Verified by' = "TC-SWR-047, TC-SWR-092";
+            attribute 'Verified by' = "TC-SWR-047, TC-SWR-092, TC-SWR-093";
             attribute 'Status' = "Approved";
-            attribute 'History' = "slice 7 draft, 2026-11-29; Approved in batch in Emacs on 2026-12-20; A-57 and A-58 proposed 2026-12-21 (maldun signed A-57); text and rationale changed by A-95, signed by maldun 2026-12-28; text changed by A-96, signed by maldun 2026-12-28";
+            attribute 'History' = "slice 7 draft, 2026-11-29; Approved in batch in Emacs on 2026-12-20; A-57 and A-58 proposed 2026-12-21 (maldun signed A-57); text and rationale changed by A-95, signed by maldun 2026-12-28; text changed by A-96, signed by maldun 2026-12-28; text and rationale changed by A-97, signed by maldun 2026-12-28";
         }
         dependency 'REQ-SWR-043:Parent:REQ-WRT-009' from 'REQ-SWR-043' to 'REQ-WRT-009';
         dependency 'REQ-SWR-043:Verified by:TC-SWR-047' from 'REQ-SWR-043' to 'TC-SWR-047';
         dependency 'REQ-SWR-043:Verified by:TC-SWR-092' from 'REQ-SWR-043' to 'TC-SWR-092';
+        dependency 'REQ-SWR-043:Verified by:TC-SWR-093' from 'REQ-SWR-043' to 'TC-SWR-093';
         requirement def <'REQ-SWR-044'> ReqSwr044 {
             doc /* The StructureWriter shall write the imports of the model after the standard import, in source order, as `private import <Package>::<Name>;`. */
             attribute '@Title' = "Imports";
@@ -1267,7 +1268,7 @@ package Spec_snakeoil_nodes_N_3_writer_nodes_N_3_1_structure_writer {
         //| | REQ-SWR-040 | low | REQ-WRT-009 | StructureWriter | – | – | TC-SWR-044 | Draft |
         //| | REQ-SWR-041 | low | REQ-WRT-009 | StructureWriter | – | – | TC-SWR-045 | Draft |
         //| | REQ-SWR-042 | low | REQ-WRT-009 | StructureWriter | – | – | TC-SWR-046 | Draft |
-        //| | REQ-SWR-043 | low | REQ-WRT-009 | StructureWriter | – | – | TC-SWR-047, TC-SWR-092 | Draft |
+        //| | REQ-SWR-043 | low | REQ-WRT-009 | StructureWriter | – | – | TC-SWR-047, TC-SWR-092, TC-SWR-093 | Draft |
         //| | REQ-SWR-044 | low | REQ-WRT-010 | StructureWriter | – | – | TC-SWR-048 | Draft |
         //| | REQ-SWR-045 | low | REQ-WRT-010 | StructureWriter | – | – | TC-SWR-049 | Draft |
         //| | REQ-SWR-046 | low | REQ-WRT-010 | StructureWriter | – | – | TC-SWR-050 | Draft |

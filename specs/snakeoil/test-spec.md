@@ -542,7 +542,7 @@
 | TC-STR-048 | REQ-STR-048 | end-to-end | 4 (pilot part), 1 | a general part with an attribute, a part and a conjugable port; a derived part declaring each again (a smaller value, a derived part class, the port conjugated) | exit code 0, no message; the three members of the derived part begin `attribute :>> `, `part :>> `, `port :>> `; the pilot accepts it without a warning | exact |
 | TC-STR-049 | REQ-STR-049 | end-to-end | 4 (pilot part), 1 | classes `A` and `B`, each with `m: attribute[float]`, and `class L(A, B)` declaring `m` again | exit code 0; `part def L` holds `attribute :>> A::m, B::m : Real default = 3.0;`; no warning from the translator or the pilot | exact |
 | TC-STR-050 | REQ-STR-050 | end-to-end | 4 (pilot part), 1 | in one file a class with a number and a bound end; in a second file a subclass declaring the number again | the number is written `default =`, the bound end `=`; the pilot accepts both without a warning | exact |
-| TC-STR-051 | REQ-STR-048 | end-to-end | 4 | the three models of TC-SWR-092 | the pilot accepts each result without an error or a warning | exact |
+| TC-STR-051 | REQ-STR-048 | end-to-end | 4 | the three models of TC-SWR-092 and the models of TC-SWR-093 | the pilot accepts each result without an error or a warning | exact |
 | TC-DGN-052 | REQ-DGN-052 | end-to-end | 1 | an attribute declared again as a port | exit code 1, no output, one error at the line of the new member naming the class, the member and the general class | exact |
 | TC-DGN-053 | REQ-DGN-053 | end-to-end | 1 | one model each: a part with an unrelated class; a `float` attribute declared `str`; a port with another definition; a `float` declared `int` (which fits) | the first three end with exit code 1, no output, one error naming the member and both types; the fourth ends with exit code 0 and no message | exact |
 | TC-DGN-054 | REQ-DGN-054 | end-to-end | 1 | a general part with an attribute bound to a part's value, and one with a formula; each declared again | exit code 1, no output, one error at the line naming the member and the general class | exact |
@@ -550,6 +550,7 @@
 | TC-SRD-138 | REQ-SRD-138 | contract | 1 | the model of the scenario | `replaces` as stated | exact |
 | TC-SWR-091 | REQ-SWR-072 | contract | 1 | a built structure model | both forms of `:>>` | exact |
 | TC-SWR-092 | REQ-SRD-138, REQ-SWR-072, REQ-SWR-043 | end-to-end | 1 | a class that redefines an inherited part under another name, and a class below it that declares the old name again: in one file, in two files, and with a mark | `part :>> G::e : F;`, `part :>> cars::G::e : F;` and `part y : F redefines G::e;`, no message | exact |
+| TC-SWR-093 | REQ-SWR-043 | end-to-end | 1 | a class `Sport` that redefines an inherited part under another name, and a class `X` below it with a mark that names the class above: in one file, in two files with the class not imported, and with it imported | `part y : F redefines Car::engine;`, `part y : F redefines cars::Car::engine;` and `part y : F redefines Car::engine;`, no message | exact |
 | TC-DGN-051 | REQ-DGN-051 | end-to-end | 1 | a relation that is `True`, one that is `False`, and an `assert False` in the longer form; each is translated | the first: one error naming the relation and no output; the others: exit code 0 and one warning naming it | exact (stage 1) |
 
 ## Test cases of G-BEHAVIOR.DEMAND
@@ -4637,7 +4638,7 @@ package Snake {
 
 ### TC-STR-051 – The old name below a class that renamed it
 - Verifies: REQ-STR-048
-- Given: the three models of TC-SWR-092
+- Given: the three models of TC-SWR-092 and the models of TC-SWR-093 (the two files together)
 - When: each is translated and the result is checked with the pilot, the two files together
 - Then: exit code 0; the pilot accepts each without an error or a warning
 
@@ -4682,3 +4683,9 @@ package Snake {
 - Given: `class G(Part)` with `e: E`, `class L(G)` with `h: F = redefines(G.e)`, and `class N(L)`: with `e: F` in the same file; with `e: F` in a second file that imports only `F` and `L` from `cars`; with `y: F = redefines(L.e)` in the same file
 - When: each is translated
 - Then: exit code 0 and no message; `part def N` holds `part :>> G::e : F;`, `part :>> cars::G::e : F;` and `part y : F redefines G::e;`
+
+### TC-SWR-093 – A mark above the class that renamed the member
+- Verifies: REQ-SWR-043
+- Given: `class Car(Part)` with `engine: E`, `class Sport(Car)` with `v8: F = redefines(Car.engine)`, and `class X(Sport)` with `y: F = redefines(Car.engine)`: in one file; `Car` and `Sport` in `cars.pyoil` and `X` in a second file that imports only `F` and `Sport` (the mark is `redefines(Sport.engine)`); the same, but the file of `X` also imports `Car` and names it in the mark
+- When: each is translated
+- Then: exit code 0 and no message; `part def X` holds `part y : F redefines Car::engine;`, `part y : F redefines cars::Car::engine;` and `part y : F redefines Car::engine;`

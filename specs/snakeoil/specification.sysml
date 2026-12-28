@@ -13353,7 +13353,7 @@ package Spec_snakeoil {
             attribute 'c2' = "REQ-STR-048";
             attribute 'c3' = "end-to-end";
             attribute 'c4' = "4";
-            attribute 'c5' = "the three models of TC-SWR-092";
+            attribute 'c5' = "the three models of TC-SWR-092 and the models of TC-SWR-093";
             attribute 'c6' = "the pilot accepts each result without an error or a warning";
             attribute 'c7' = "exact";
         }
@@ -13425,6 +13425,16 @@ package Spec_snakeoil {
             attribute 'c4' = "1";
             attribute 'c5' = "a class that redefines an inherited part under another name, and a class below it that declares the old name again: in one file, in two files, and with a mark";
             attribute 'c6' = "`part :>> G::e : F;`, `part :>> cars::G::e : F;` and `part y : F redefines G::e;`, no message";
+            attribute 'c7' = "exact";
+        }
+        verification def <'TC-SWR-093'> TcSwr093 {
+            // style: row
+            attribute 'c1' = "TC-SWR-093";
+            attribute 'c2' = "REQ-SWR-043";
+            attribute 'c3' = "end-to-end";
+            attribute 'c4' = "1";
+            attribute 'c5' = "a class `Sport` that redefines an inherited part under another name, and a class `X` below it with a mark that names the class above: in one file, in two files with the class not imported, and with it imported";
+            attribute 'c6' = "`part y : F redefines Car::engine;`, `part y : F redefines cars::Car::engine;` and `part y : F redefines Car::engine;`, no message";
             attribute 'c7' = "exact";
         }
         verification def <'TC-DGN-051'> TcDgn051 {
@@ -20315,7 +20325,7 @@ package Spec_snakeoil {
         verification def <'TC-STR-051#scenario'> TcStr051Scenario {
             attribute '@Title' = "The old name below a class that renamed it";
             attribute 'Verifies' = "REQ-STR-048";
-            attribute 'Given' = "the three models of TC-SWR-092";
+            attribute 'Given' = "the three models of TC-SWR-092 and the models of TC-SWR-093 (the two files together)";
             attribute 'When' = "each is translated and the result is checked with the pilot, the two files together";
             attribute 'Then' = "exit code 0; the pilot accepts each without an error or a warning";
             // derived
@@ -20381,9 +20391,18 @@ package Spec_snakeoil {
             attribute 'Given' = "`class G(Part)` with `e: E`, `class L(G)` with `h: F = redefines(G.e)`, and `class N(L)`: with `e: F` in the same file; with `e: F` in a second file that imports only `F` and `L` from `cars`; with `y: F = redefines(L.e)` in the same file";
             attribute 'When' = "each is translated";
             attribute 'Then' = "exit code 0 and no message; `part def N` holds `part :>> G::e : F;`, `part :>> cars::G::e : F;` and `part y : F redefines G::e;`";
-            // blank-after: 0
             // derived
             objective { verify requirement : 'REQ-SRD-138'; verify requirement : 'REQ-SWR-072'; verify requirement : 'REQ-SWR-043'; }
+        }
+        verification def <'TC-SWR-093#scenario'> TcSwr093Scenario {
+            attribute '@Title' = "A mark above the class that renamed the member";
+            attribute 'Verifies' = "REQ-SWR-043";
+            attribute 'Given' = "`class Car(Part)` with `engine: E`, `class Sport(Car)` with `v8: F = redefines(Car.engine)`, and `class X(Sport)` with `y: F = redefines(Car.engine)`: in one file; `Car` and `Sport` in `cars.pyoil` and `X` in a second file that imports only `F` and `Sport` (the mark is `redefines(Sport.engine)`); the same, but the file of `X` also imports `Car` and names it in the mark";
+            attribute 'When' = "each is translated";
+            attribute 'Then' = "exit code 0 and no message; `part def X` holds `part y : F redefines Car::engine;`, `part y : F redefines cars::Car::engine;` and `part y : F redefines Car::engine;`";
+            // blank-after: 0
+            // derived
+            objective { verify requirement : 'REQ-SWR-043'; }
         }
     }
     // file: top-level-spec.md
