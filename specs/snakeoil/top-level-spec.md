@@ -279,7 +279,7 @@ The package `SnakeOILArchitecture` in `architecture.sysml` is the detailed node 
 | Overlay (FR-24 to FR-27, NFR-13) | accepted | maldun 2026-12-22: prototype first, starting with G-OVERLAY.BUILD; each round needs its own authorized `run.md`. Report: `prototype/rounds/05/prototype-report.md` |
 | Overlay, rules for running code (NFR-13) | accepted | maldun 2026-12-22: round 06 (G-OVERLAY.RULES), authorized in its `run.md`. Report: `prototype/rounds/06/prototype-report.md` |
 | Claims with proofs (FR-28, NFR-14) | accepted | maldun 2026-12-24: round 08 (G-CHECK.NEWTON), authorized in its `run.md`; the report follows with the run |
-| Start values, fixed choices with values, calls between steps (R-22, FR-2) | proposed | Proposed by the agent 2026-12-28; maldun decides and authorizes round 09 in its `run.md` |
+| Start values, fixed choices with values, calls between steps (R-22, FR-2) | accepted | maldun 2026-12-28 (chat): round 09 (G-BEHAVIOR.EFFECT, EO-1), authorized in its `run.md`; the report follows with the run |
 
 ## 7. References
 - Research notes: specs/snakeoil/research.md
