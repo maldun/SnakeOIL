@@ -13,7 +13,7 @@
 **Next, in this order.**
 1. Done: `goal/connect.value` (`e2ca677`) is merged in (`fe3bb3b`).
 2. Done: T-89. Entry in `implementation-log.md`, with three open questions for maldun.
-3. Done: T-90. Entry in `implementation-log.md`, with two open questions for maldun. No test is red.
+3. Done: T-90 (`6a3ac38`). Entry in `implementation-log.md`; its two questions are decided by maldun. No test is red.
 4. T-91: maldun runs `specs/snakeoil/staging/a94/install.sh` (it refuses before the merge), then test first, then the condition in `_redefinable`. It does not depend on T-89 or T-90.
 5. Verify of G-REDEFINE in a fresh session, with all stages in this worktree.
 

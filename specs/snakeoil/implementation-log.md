@@ -1536,5 +1536,5 @@ Approved by: maldun, 2026-11-2
 - Decision: a nested part class counts as a part. Over a part member it is no fault and replaces nothing (limit of A-92); over another kind it is an error. An interface over an interface is written as before.
 - Decision: a member whose part class was refused gets no second error about its type.
 - Effect: a model with a port written `Port[...]` or `@port` in a general class and again below it was accepted before and is an error now (the reading of A-92, "never fits").
-- Open for maldun: (1) `y: Banana = redefines(G.x)` with `x: Engine` is accepted: A-92 speaks of a member that declares an inherited *name*, and REQ-SRD-070 does not ask for the type. Should the type fit here too? (2) `x: Banana = redefines(G.x)` with `x` a port in `G` gets two errors, one for the mark and one for the kind.
+- Decided by maldun (2026-12-28): (1) `y: Banana = redefines(G.x)` with `x: Engine`, a member of another name, stays accepted although the type does not fit; a user may want it. (2) `x: Banana = redefines(G.x)` with `x` a port in `G` may get two errors, one for the mark and one for the kind: at least one is what is demanded.
 - LLS change log: no open requirement added, changed or dropped. No protected file changed.
