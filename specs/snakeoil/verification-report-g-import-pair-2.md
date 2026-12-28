@@ -10,7 +10,7 @@ Sign with: M-x requirement-sign
 ## Verdict
 **Proposed: verified with accepted deviations.** F-1 and F-2 are fixed, and A-93 is installed as signed. All 26 requirements are met, REQ-IMP-015 only with the fix of F-8.
 
-- **F-8 is new:** a small rest of F-1. maldun ordered the fix during this Verify, so **the verifier wrote it (`6f4de6d`) and nobody else has checked it**. It is 5 changed lines of code. Signing accepts that, or another session looks at that commit first.
+- **F-8 is new:** a small rest of F-1. maldun ordered the fix during this Verify, so **the verifier wrote it (`57629f3`) and nobody else has checked it**. It is 5 changed lines of code. Signing accepts that, or another session looks at that commit first.
 - To accept as deviations: F-4 to F-7 of report 1. F-9 is closed by two tests, also written by the verifier. F-3 is decided and goes to `goal/redefine`.
 
 Proposed by: Claude Opus 5.6, 2026-12-28.
@@ -40,7 +40,7 @@ So the new check refuses what the pilot rejects, and none of the valid models tr
 ## New findings
 | # | Finding | Severity | State |
 |---|---|---|---|
-| F-8 | **An imported file that is nested too deeply does not say who imported it** (REQ-IMP-015: "every file that led to this file with the line of its import") | minor | fixed in `6f4de6d`, not checked by another session |
+| F-8 | **An imported file that is nested too deeply does not say who imported it** (REQ-IMP-015: "every file that led to this file with the line of its import") | minor | fixed in `57629f3`, not checked by another session |
 | F-9 | Four planted faults in the fixes survive the import tests; two are worth a test | minor (tests) | closed: both have a test now |
 
 ### F-8
@@ -70,7 +70,7 @@ The two tests (`test_f_9_...`) pass on the code, and each fails with its fault p
 ## Checks
 Clean clones, environment of the main checkout, local, no CI. Stages 0 and 1 of `e68fdb5` ran through `run_stages.py`. Stage 4 ran in eight parts side by side with `no_skips.py`, not through `run_stages.py`; so there is no stage log for the merge gate.
 
-| Check | `e68fdb5` | with F-8 (`6f4de6d`) |
+| Check | `e68fdb5` | with F-8 (`57629f3`) |
 |---|---|---|
 | Stages 0 and 1 | all 11 pass; unit 1057, acceptance 1096, integration 21 | all pass; unit 1059, acceptance 1096, integration 21 |
 | Stage 4, 99 tests | 99 pass, no skip | 99 pass, no skip |
