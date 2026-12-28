@@ -1,6 +1,6 @@
 # Handover: SnakeOIL
 
-## Start here for G-REDEFINE (2026-12-28): not verified yet, F-1 is open
+## Start here for G-REDEFINE (2026-12-28): not verified yet, F-7 is open; A-97 waits for maldun's signature
 
 **Where.** Worktree `.claude/worktrees/redefine`, branch `goal/redefine`, never pushed. Start the session inside the worktree. No `.venv` and no `third_party` here: link them from the main checkout for the stages (`ln -s ../../../.venv .venv; ln -s ../../../third_party third_party`) and remove the links afterwards.
 
@@ -18,7 +18,13 @@
 5. Done: first Verify, `verification-report-g-redefine.md`: **not verified yet**. F-1 (major): a name declared again below a class that renamed it gives a text the pilot rejects.
 6. Done: maldun signed A-96 (`amendment-a96-old-name-below-another-name.md`); TC-SWR-092 and TC-STR-051 are installed (`d672b65`).
 7. Done: T-92. F-1 and F-2 by A-96, F-3 (contract file IF-002 v14), F-4 (skill `read-pyoil`), F-5 (three unit tests). Entry in `implementation-log.md`. Stages 0 and 1 pass, TC-STR-051 with the pilot passes; stage 4 as a whole was not run. F-6 (records) is still maldun's.
-8. A second, short Verify in a fresh session.
+8. Done: second Verify (`617b03f`, section "Second run" of `verification-report-g-redefine.md`): **not verified yet**. F-1 to F-5 are fixed except F-7 (major, not a regression): `y: F = redefines(Car.engine)` below `Sport`, where `Sport` renamed `engine`, still gives `redefines engine` and the pilot rejects it. F-8 (three gaps in the tests), F-9 (records).
+9. maldun: read and sign A-97 (`amendment-a97-mark-above-the-renaming-class.md`, `6c378e4`) with `M-x requirement-sign`.
+10. **Next session, on Sonnet** (`/model sonnet`), after the signature:
+    - Stage the protected tests of A-97 in `specs/snakeoil/staging/a97/` with an install script that maldun runs from the repository root, as for A-96 (`staging/a96/`): TC-SWR-093 in `tests/acceptance/translate/`, TC-STR-051 extended in `tests/acceptance/reference/test_declared_again_renamed_pilot.py`, the models in `tests/helpers/renamed_models.py`, and TC-SWR-093 in the `Applies to` of TR-CON-010 (and TR-RDF-001 if TC-STR-051 grows). These files are denied to agent edits: only the staged copy and the script.
+    - Change, as A-97 says: the text and rationale of REQ-SWR-043 (`nodes/N-3-writer/nodes/N-3.1-structure-writer/requirements.md`, History line "text changed by A-97"), `Verified by` with TC-SWR-093, the rows and sections of TC-SWR-093 and TC-STR-051 in `test-spec.md`; then the generated `specification.sysml` and `binding-map.md` as for A-96.
+    - After maldun's install (TC-SWR-093 red): T-93 test-first (implement-phase). `Hierarchy.mark_target` in `support/inheritance.py` also gets the part that holds the mark (`owner` in `resolve_marks`, `reader/structure.py`) and asks `hands_down` of that part's direct general types; `owner` None behaves as today. With it the three F-8 unit tests in `tests/unit/test_renamed_replacements.py` (both general types renamed: `:>> A::e, B::e`; the diamond where `B(A)` still hands down `e`: `:>> e`; `e: F = redefines(L.e)` below `L`: no second `redefines`). Run stage 4 as a whole, not only `-k`. Entry in `implementation-log.md`.
+11. A third Verify in a fresh session on Opus, of F-7 and F-8 only.
 
 **Open.**
 - A-95 (the exception in REQ-SWR-043) is signed and installed; no code.
