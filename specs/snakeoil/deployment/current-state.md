@@ -34,7 +34,13 @@ Exit codes of `translate`: 0 no error, 1 the model has an error (nothing written
 - Real run on 2026-12-26 (G-CONNECT.VALUE, T-70): a `bind` of a `str` with a `float` and a `bind` of `Conjugate[P]` with `P` stop with exit code 1 and name both types or both ports (checks TC-CON-018 to 020, stage 1; pilot not run on them).
 - Real run on 2026-12-26 (G-CONNECT.VALUE, T-71): `examples/irrigation.pyoil` translates and the real pilot accepts the result. All stages of `stages.yaml` pass locally.
 
-## From G-IMPORT.PAIR (its own record, before the merge)
+## G-IMPORT.PAIR (2026-12-28)
+- **Commit:** `53a4566` on `goal/import.pair`; its code is that of `6b1ec35`, merged into `goal/connect.value`. Not a release, not merged into `main`, not validated.
+- **Checked:** all 15 stage steps on `6b1ec35`, among them 18 smoke tests with the real pilot (local, no CI). On `53a4566`, in a clean clone: the two files of the guide translate with its commands, and the pilot accepts both results together.
+- **Rollback:** check out `12e37c9`, the parent before the merge.
+- **User tests:** `../goals/G-IMPORT.PAIR/validation-tests.md`.
+
+### Earlier (its own record, before the merge)
 - Real run on 2026-12-27 (T-87, on `b757b45` plus the guide): the two files of `docs/imports.md` translate with the commands shown there, and the pilot accepts `car.sysml` and `engine.sysml` together. Guide for users: `docs/imports.md`.
 - Try it: `mkdir -p /tmp/pair && PYTHONPATH=src <venv>/bin/python -m snakeoil translate examples/import_pair/singly/car.pyoil -o /tmp/pair/car.sysml`
 - Known gap: if the disk is full in the middle of writing, results already written stay.

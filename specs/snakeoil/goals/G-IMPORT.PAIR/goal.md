@@ -10,7 +10,7 @@ Sign with: M-x requirement-agree-goal (agree the goal, point on its heading), M-
 - Accepted by: Mal'Dun Finsterschreck, 2026-12-28
 - Line of work: goal/import.pair
 - Subgoals: –
-- Status: Agreed
+- Status: Closed
 - History: Agreed confirmed in Emacs on 2026-12-27
 - Note (maldun, 2026-12-21): example no. 1 of five, in this order. Living prototype: round 04 (authorized by maldun on 2026-12-22, level MVP, `prototype/rounds/04/run.md`). First and thinnest: it needs nothing but the core and settles the central risk, dependent files in the reference check.
 - Change (maldun, 2026-12-27, chat; recorded by the agent): FR-23 (names through a module) moves to G-OVERLAY.PLAIN, so OC-4 is dropped and its number is not used again. `feedback/FB-01.md` (definitions of the same name in two files) is part of this goal; OC-5 is the agent's draft for it.
@@ -105,8 +105,8 @@ Sign with: M-x requirement-agree-goal (agree the goal, point on its heading), M-
 | Implement | done | T-84 to T-87 and A-91 done, 2026-12-27 (`implementation-log.md`) |
 | Verify | done | First run of 2026-12-28 at `1d23d45`: not verified (`verification-report-g-import-pair.md`). Second run at `e68fdb5`: F-1 and F-2 fixed, F-8 fixed by the verifier (`57629f3`); verified with accepted deviations, signed by maldun 2026-12-28 (`verification-report-g-import-pair-2.md`) |
 | Commit | done | Merged into `goal/connect.value` at `6b1ec35` (fast-forward) and pushed, 2026-12-28, by the agent at maldun's request; merge gate passed on that commit with local runs, no CI, approval of maldun executed by the agent at their request |
-| Deploy | open | |
-| Validate | open | |
+| Deploy | done | Current-state deployment of `53a4566`, no release: `deployment/current-state.md`; user documentation `docs/imports.md` |
+| Validate | done | User tests suggested in `validation-tests.md`; closed at maldun's request (chat, 2026-12-28; recorded by the agent) without waiting for them. Not validated: VAL-006 is open |
 
 ## Joint amendments
 | ID | Requirement | Agreed by | Date |

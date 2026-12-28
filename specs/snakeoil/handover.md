@@ -1,20 +1,19 @@
 # Handover: SnakeOIL
 
-## Start here for G-IMPORT.PAIR (2026-12-28, after the merge): Deploy and Validate
+## Start here for G-IMPORT.PAIR (2026-12-28): the goal is closed
 
-**Where.** Worktree `.claude/worktrees/import-pair`, branch `goal/import.pair`. Merged into its parent `goal/connect.value` at `6b1ec35` (fast-forward), both pushed. Newer commits on this branch (documents and unit tests, no code) are not in the parent yet.
+**Where.** Worktree `.claude/worktrees/import-pair`, branch `goal/import.pair`. The code is in the parent `goal/connect.value` since `6b1ec35`, pushed. The newer commits (documents and three unit tests, no code) still have to be merged there.
 
 **State.**
-- Verify is done: `verification-report-g-import-pair-2.md`, "verified with accepted deviations", signed by maldun on 2026-12-28. The signature accepts F-8 without an independent check (the verifier wrote that fix) and F-4 to F-7 as open.
-- Commit is done: all 15 steps of the stage ladder and the merge gate pass on `6b1ec35`, with local runs (`--allow-local`), no CI. After it only documents and three unit tests (F-4) changed, no code. The log is in `.stages/log.jsonl` of this worktree (not in git).
+- All seven phases are recorded in `goals/G-IMPORT.PAIR/goal.md`. Verify: `verification-report-g-import-pair-2.md`, "verified with accepted deviations", signed by maldun; it accepts F-8 without an independent check.
+- The merge gate passed on `6b1ec35` with local runs (`--allow-local`), no CI.
+- Closed is not validated: VAL-006 is open. The suggested user tests are in `goals/G-IMPORT.PAIR/validation-tests.md`. A failed one becomes a feedback item and a new goal.
 
 **Next.**
-1. Agent: Deploy (probably empty: users get it with the release of the iteration goal) and Validate (the user test for VAL-006, skill `validate-phase`).
-2. The FB-04 session (`goal/redefine`, goal G-REDEFINE, T-89) merges `goal/connect.value` into its branch: REQ-IMP-018 and 019, which it waited for, are there now. It takes F-3 (A-94). A trial merge with `886b322` conflicts in seven spec documents (`requirements.md`, `plan.md`, `test-spec.md`, `test-requirements.md`, `binding-map.md`, `implementation-log.md`, `specification.sysml`; the last one is generated), not in code or tests.
+1. maldun: gate, merge into `goal/connect.value` and push of the newer commits.
+2. The FB-04 session (`goal/redefine`, goal G-REDEFINE, T-89) merges `goal/connect.value` into its branch: REQ-IMP-018 and 019, which it waited for, are there now. It takes F-3 (A-94). A trial merge of `6b1ec35` with `886b322` conflicts in seven spec documents (`requirements.md`, `plan.md`, `test-spec.md`, `test-requirements.md`, `binding-map.md`, `implementation-log.md`, `specification.sysml`; the last one is generated), not in code or tests.
 3. The next goal of G-IMPORT is maldun's choice (G-IMPORT.HIDING: `import *` and `as`; G-IMPORT.PACKAGES: dotted and relative imports).
-
-**Open, for maldun.**
-- VAL-006 belongs to Validate.
+4. When maldun likes: the user tests.
 
 **Open, for the agent.** F-5 (faults that no test finds; three of the seven have a test now, with F-4), F-6 (three messages), the rest of F-7 (`review-log.md` and `prototype-tests.yaml` have no row for REQ-IMP-026 and TC-IMP-028, `review-log.md` none for the new texts of REQ-IMP-013 and 017; 26 errors of `decomp_check.py`; "not yet confirmed" in the rationales of REQ-IMP-006 and 012; "Status: proposed" in the signed A-90, A-91 and A-93). Details in the two reports.
 
