@@ -98,7 +98,7 @@
 - Verification method: Test
 - Acceptance criterion: the scenario of the check passes with the stated values
 - Verified by: TC-SWR-006
-- Status: Approved
+- Status: Implemented
 - History: Approved in batch in Emacs on 2026-11-27; changed by A-92, signed by maldun 2026-12-27
 
 ### REQ-SWR-007 – Member names
@@ -488,7 +488,7 @@
 - Verification method: Test
 - Acceptance criterion: the scenario of the check passes with the stated values
 - Verified by: TC-SWR-047, TC-SWR-092, TC-SWR-093, TC-SWR-094, TC-SWR-095
-- Status: Approved
+- Status: Implemented
 - History: slice 7 draft, 2026-11-29; Approved in batch in Emacs on 2026-12-20; A-57 and A-58 proposed 2026-12-21 (maldun signed A-57); text and rationale changed by A-95, signed by maldun 2026-12-28; text changed by A-96, signed by maldun 2026-12-28; text and rationale changed by A-97, signed by maldun 2026-12-28; text and rationale changed by A-98, signed by maldun 2026-12-28; text and rationale changed by A-99, signed by maldun 2026-12-29
 
 ### REQ-SWR-044 – Imports
@@ -956,5 +956,5 @@ none
 - Acceptance criterion: the scenario of the check passes with the stated values
 - Verified by: TC-SWR-091, TC-SWR-092
 - Binding: fixed
-- Status: Approved
+- Status: Implemented
 - History: new by A-92, signed by maldun 2026-12-27; Approved in batch in Emacs on 2026-12-28; text and rationale changed by A-96, signed by maldun 2026-12-28; feedback FB-04 (link recorded 2026-12-29, F-9 of the G-REDEFINE Verify)
