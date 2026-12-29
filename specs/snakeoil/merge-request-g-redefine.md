@@ -86,7 +86,7 @@ The history is not rewritten. Proposal of the agent: keep it and merge with a me
 
 | Choice | maldun |
 |---|---|
-| Keep the history, merge commit (proposed) | [ ] |
+| Keep the history, merge commit (proposed) | [x] Mal'Dun Finsterschreck |
 | Squash into one commit | [ ] |
 
 ### For the person who merges
@@ -97,5 +97,5 @@ cd /home/maldun/prog/Skills/SnakeOIL && git switch main && git merge --no-ff goa
 ```
 G-BEHAVIOR.EFFECT waits for this merge.
 
-Approved by:
-Date:
+Approved by: Mal'Dun Finsterschreck
+Date: 2026-12-29
