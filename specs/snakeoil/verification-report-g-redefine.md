@@ -16,6 +16,7 @@ Sign with: M-x requirement-sign
 
 ### Findings
 #### F-16 (low): the class of a package-qualified mark is not tested
+**Closed (test added):** `test_a_class_that_renamed_by_a_mark_with_a_package_leaves_the_other_one` in `tests/unit/test_renamed_replacements.py` passes on `6a8c886` and fails with the M1 fault. Not verified by a second session.
 The mutant `_class_of_mark` taking `names[0]` instead of `names[-2]` passes every unit, acceptance and pilot test (40 of the T-95 tests, large ones included). It changes the output: `Sport3(Car, Truck)` in the importing file marks an imported `Car` (written `cars::Car::engine`), and `Z(Sport3)` with `redefines(Truck.engine)` is then written `redefines cars::Truck::engine` instead of `engine`. The code is right today; add a test with a renaming class whose mark is written with a package.
 
 #### Notes (no finding)

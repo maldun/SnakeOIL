@@ -13,7 +13,7 @@ from snakeoil.model import Member
 from snakeoil.reader import read_source
 from snakeoil.support.inheritance import Hierarchy
 from snakeoil.support.names import qualified
-from tests.helpers.connect_models import clean, line_of, only_error
+from tests.helpers.connect_models import clean, line_of, only_error, translate
 
 HEADER = "from snakeoil import Conjugate, Out, Part, Port, PortDef, attribute, redefines\n\n\n"
 NUMBER = "x: attribute[float]"
@@ -556,6 +556,41 @@ def test_a_class_of_another_file_is_written_from_the_root_with_its_own_package()
         "other::Car::engine",
         "engine",
     )
+
+
+@pytest.mark.req("REQ-SWR-043")
+def test_a_class_that_renamed_by_a_mark_with_a_package_leaves_the_other_one(
+    tmp_path: Path,
+) -> None:
+    """F-16: the class of `cars::Car::engine` is `Car`, not the package.
+
+    Example: `Sport3(Car, Truck)` with `h: F = redefines(Car.engine)`, `Car` imported.
+    """
+    # Given cars with Car and Truck that both have an engine
+    cars = (
+        HEADER
+        + ENGINES
+        + part("Car(Part)", "engine: E")
+        + part("Truck(Part)", "engine: E")
+    )
+    # And a model whose Sport3 renamed the engine of the imported Car, written with
+    # the package because Truck has an engine too
+    model = (
+        "from cars import Car, E, F, Truck\n"
+        "from snakeoil import Part, redefines\n\n\n"
+        + part("Sport3(Car, Truck)", "h: F = redefines(Car.engine)")
+        + part("Z(Sport3)", "w: F = redefines(Truck.engine)")
+    )
+    translate(tmp_path, cars, "cars")
+
+    # When the model is translated
+    result = translate(tmp_path, model)
+    text = result.text or ""
+
+    # Then Sport3 still hands down the engine of Truck, so the name stays plain
+    assert result.code == 0, result.err
+    assert "        part h : F redefines cars::Car::engine;" in text
+    assert "        part w : F redefines engine;" in text
 
 
 @pytest.mark.req("REQ-SWR-043")
