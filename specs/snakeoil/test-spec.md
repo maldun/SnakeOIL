@@ -696,8 +696,8 @@ Draft. Every check translates a small model by the command, as TC-IMP does, and 
 | TC-EFF-044 | REQ-EFF-044 | end-to-end | 1 | the pomodoro model (`Status` with OPEN and CLOSED, `Task` with `title` and `status`, `Pomodoro` with `current: Task | None = None` and `rounds: attribute[int] = 0`) and a step with a member to `status`, a whole number to a decimal value, `None` to `current` and a `Task` to `current`; it is translated | exit code 0 for all four | exact (stage 1) |
 | TC-EFF-045 | REQ-EFF-045 | end-to-end | 1 | the pomodoro model (`Status` with OPEN and CLOSED, `Task` with `title` and `status`, `Pomodoro` with `current: Task | None = None` and `rounds: attribute[int] = 0`) and four steps: a text to `rounds`, a member of another `Enum` to `status`, `None` to a value that cannot be missing, a `Pomodoro` to `current`; translated with `-o`; each is translated | each: exit code not 0; the message names the file, the line, the value and the kind that is needed; no file is written | exact (stage 1) |
 | TC-EFF-046 | REQ-EFF-046 | end-to-end | 1 | the pomodoro model (`Status` with OPEN and CLOSED, `Task` with `title` and `status`, `Pomodoro` with `current: Task | None = None` and `rounds: attribute[int] = 0`) and a step `def mark(self, s: Status)` that sets `self.current.status = s`; it is translated | exit code 0 and `action mark` holds `in attribute s : Status;` | exact (stage 1) |
-| TC-EFF-047 | HR-035 | integration (pilot) | 2 | the models `close_method`, `close_function` and `close_machine` of `prototype/effect`, one with a call, a start value redefined by a subclass, a fixed choice with texts and with numbers, and a getter; each is translated, compared with its golden file, and checked with the pilot; the names are resolved with the dump of the pilot | each result equals its golden file; the pilot reports 0 errors; every checked name resolves to the element named in the check (HR-035) | exact (stage 2) |
-| TC-EFF-048 | HR-036 | end-to-end | 1 | one model per fault of HR-034 (the cases of TC-EFF-014, 015, 020, 021, 028, 029, 031, 034, 036, 037, 040, 043, 045), and one fault in an imported file; each is translated | each: exit code not 0; the message names file and line; no output file (HR-036) | exact (stage 1) |
+| TC-EFF-047 | REQ-EFF-001, REQ-EFF-016, REQ-EFF-017, REQ-EFF-023, REQ-EFF-033 | integration (pilot) | 2 | the models `close_method`, `close_function` and `close_machine` of `prototype/effect`, one with a call, a start value redefined by a subclass, a fixed choice with texts and with numbers, and a getter; each is translated, compared with its golden file, and checked with the pilot; the names are resolved with the dump of the pilot | each result equals its golden file; the pilot reports 0 errors; every checked name resolves to the element named in the check (HR-035) | exact (stage 2) |
+| TC-EFF-048 | REQ-EFF-014, REQ-EFF-040, REQ-EFF-043 | end-to-end | 1 | one model per fault of HR-034 (the cases of TC-EFF-014, 015, 020, 021, 028, 029, 031, 034, 036, 037, 040, 043, 045), and one fault in an imported file; each is translated | each: exit code not 0; the message names file and line; no output file (HR-036) | exact (stage 1) |
 
 ## Checks that change with G-BEHAVIOR.DEMAND
 
@@ -5043,13 +5043,13 @@ package Snake {
 - Then: exit code 0 and `action mark` holds `in attribute s : Status;`
 
 ### TC-EFF-047 – The forms of a step in the pilot
-- Verifies: HR-035
+- Verifies: REQ-EFF-001, REQ-EFF-016, REQ-EFF-017, REQ-EFF-023, REQ-EFF-033 (measure HR-035)
 - Given: the models `close_method`, `close_function` and `close_machine` of `prototype/effect`, one with a call, a start value redefined by a subclass, a fixed choice with texts and with numbers, and a getter
 - When: each is translated, compared with its golden file, and checked with the pilot; the names are resolved with the dump of the pilot
 - Then: each result equals its golden file; the pilot reports 0 errors; every checked name resolves to the element named in the check (HR-035)
 
 ### TC-EFF-048 – The faults of a step
-- Verifies: HR-036
+- Verifies: REQ-EFF-014, REQ-EFF-040, REQ-EFF-043 (measure HR-036)
 - Given: one model per fault of HR-034 (the cases of TC-EFF-014, 015, 020, 021, 028, 029, 031, 034, 036, 037, 040, 043, 045), and one fault in an imported file
 - When: each is translated
 - Then: each: exit code not 0; the message names file and line; no output file (HR-036)

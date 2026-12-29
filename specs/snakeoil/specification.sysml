@@ -15852,26 +15852,26 @@ package Spec_snakeoil {
         verification def <'TC-EFF-047'> TcEff047 {
             // style: row
             attribute 'Test ID' = "TC-EFF-047";
-            attribute 'Verifies' = "HR-035";
+            attribute 'Verifies' = "REQ-EFF-001, REQ-EFF-016, REQ-EFF-017, REQ-EFF-023, REQ-EFF-033";
             attribute 'Level' = "integration (pilot)";
             attribute 'Stage' = "2";
             attribute 'Setup / inputs' = "the models `close_method`, `close_function` and `close_machine` of `prototype/effect`, one with a call, a start value redefined by a subclass, a fixed choice with texts and with numbers, and a getter; each is translated, compared with its golden file, and checked with the pilot; the names are resolved with the dump of the pilot";
             attribute 'Expected result' = "each result equals its golden file; the pilot reports 0 errors; every checked name resolves to the element named in the check (HR-035)";
             attribute 'Limit / tolerance' = "exact (stage 2)";
             // derived
-            objective { verify requirement : 'HR-035'; }
+            objective { verify requirement : 'REQ-EFF-001'; verify requirement : 'REQ-EFF-016'; verify requirement : 'REQ-EFF-017'; verify requirement : 'REQ-EFF-023'; verify requirement : 'REQ-EFF-033'; }
         }
         verification def <'TC-EFF-048'> TcEff048 {
             // style: row
             attribute 'Test ID' = "TC-EFF-048";
-            attribute 'Verifies' = "HR-036";
+            attribute 'Verifies' = "REQ-EFF-014, REQ-EFF-040, REQ-EFF-043";
             attribute 'Level' = "end-to-end";
             attribute 'Stage' = "1";
             attribute 'Setup / inputs' = "one model per fault of HR-034 (the cases of TC-EFF-014, 015, 020, 021, 028, 029, 031, 034, 036, 037, 040, 043, 045), and one fault in an imported file; each is translated";
             attribute 'Expected result' = "each: exit code not 0; the message names file and line; no output file (HR-036)";
             attribute 'Limit / tolerance' = "exact (stage 1)";
             // derived
-            objective { verify requirement : 'HR-036'; }
+            objective { verify requirement : 'REQ-EFF-014'; verify requirement : 'REQ-EFF-040'; verify requirement : 'REQ-EFF-043'; }
         }
         //|
         //| ## Checks that change with G-BEHAVIOR.DEMAND
@@ -22377,21 +22377,21 @@ package Spec_snakeoil {
         }
         verification def <'TC-EFF-047#scenario'> TcEff047Scenario {
             attribute '@Title' = "The forms of a step in the pilot";
-            attribute 'Verifies' = "HR-035";
+            attribute 'Verifies' = "REQ-EFF-001, REQ-EFF-016, REQ-EFF-017, REQ-EFF-023, REQ-EFF-033 (measure HR-035)";
             attribute 'Given' = "the models `close_method`, `close_function` and `close_machine` of `prototype/effect`, one with a call, a start value redefined by a subclass, a fixed choice with texts and with numbers, and a getter";
             attribute 'When' = "each is translated, compared with its golden file, and checked with the pilot; the names are resolved with the dump of the pilot";
             attribute 'Then' = "each result equals its golden file; the pilot reports 0 errors; every checked name resolves to the element named in the check (HR-035)";
             // derived
-            objective { verify requirement : 'HR-035'; }
+            objective { verify requirement : 'REQ-EFF-001'; verify requirement : 'REQ-EFF-016'; verify requirement : 'REQ-EFF-017'; verify requirement : 'REQ-EFF-023'; verify requirement : 'REQ-EFF-033'; verify requirement : 'HR-035'; }
         }
         verification def <'TC-EFF-048#scenario'> TcEff048Scenario {
             attribute '@Title' = "The faults of a step";
-            attribute 'Verifies' = "HR-036";
+            attribute 'Verifies' = "REQ-EFF-014, REQ-EFF-040, REQ-EFF-043 (measure HR-036)";
             attribute 'Given' = "one model per fault of HR-034 (the cases of TC-EFF-014, 015, 020, 021, 028, 029, 031, 034, 036, 037, 040, 043, 045), and one fault in an imported file";
             attribute 'When' = "each is translated";
             attribute 'Then' = "each: exit code not 0; the message names file and line; no output file (HR-036)";
             // derived
-            objective { verify requirement : 'HR-036'; }
+            objective { verify requirement : 'REQ-EFF-014'; verify requirement : 'REQ-EFF-040'; verify requirement : 'REQ-EFF-043'; verify requirement : 'HR-036'; }
         }
         verification def <'TC-SWR-094#scenario'> TcSwr094Scenario {
             attribute '@Title' = "A mark whose plain name would reach another member";
