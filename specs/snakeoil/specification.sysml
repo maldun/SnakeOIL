@@ -6017,6 +6017,7 @@ package Spec_snakeoil {
         //| | 15 | Relation checks | The checks of variant 3 | TR-CON-012, TR-CON-013, TR-CON-014 |
         //| | 16 | Import checks | The checks of G-IMPORT.PAIR | TR-IMP-001, TR-IMP-002, TR-IMP-003, TR-IMP-004, TR-IMP-005, TR-IMP-006 |
         //| | 17 | Replacement checks | The checks of A-92 | TR-RDF-001 |
+        //| | 18 | Effect checks | The checks of G-BEHAVIOR.EFFECT | TR-EFF-001, TR-EFF-002, TR-EFF-003, TR-EFF-004, TR-EFF-005, TR-EFF-006, TR-EFF-007, TR-EFF-008, TR-EFF-009 |
         //|
         //|
         requirement def <'TR-ENV-001'> TrEnv001 {
@@ -8949,7 +8950,6 @@ package Spec_snakeoil {
             attribute 'Credibility aspect' = "reference accuracy";
             attribute 'Verified by' = "known answer";
             attribute 'Status' = "Approved";
-            // blank-after: 0
         }
         dependency 'TR-RDF-001:Applies to:TC-STR-048' from 'TR-RDF-001' to 'TC-STR-048';
         dependency 'TR-RDF-001:Applies to:TC-STR-049' from 'TR-RDF-001' to 'TC-STR-049';
@@ -8958,6 +8958,317 @@ package Spec_snakeoil {
         dependency 'TR-RDF-001:Requirement:REQ-STR-048' from 'TR-RDF-001' to 'REQ-STR-048';
         dependency 'TR-RDF-001:Requirement:REQ-STR-049' from 'TR-RDF-001' to 'REQ-STR-049';
         dependency 'TR-RDF-001:Requirement:REQ-STR-050' from 'TR-RDF-001' to 'REQ-STR-050';
+        requirement def <'TR-EFF-001'> TrEff001 {
+            doc /* Each check shall write its models and results in a temporary folder of its own, use no network, and pass in any order and alone. */
+            attribute '@Title' = "Isolation of the effect checks";
+            attribute 'Applies to' = "TC-EFF-001, TC-EFF-002, TC-EFF-003, TC-EFF-004, TC-EFF-005, TC-EFF-006, TC-EFF-007, TC-EFF-008, TC-EFF-009, TC-EFF-010, TC-EFF-011, TC-EFF-012, TC-EFF-013, TC-EFF-014, TC-EFF-015, TC-EFF-016, TC-EFF-017, TC-EFF-018, TC-EFF-019, TC-EFF-020, TC-EFF-021, TC-EFF-022, TC-EFF-023, TC-EFF-024, TC-EFF-025, TC-EFF-026, TC-EFF-027, TC-EFF-028, TC-EFF-029, TC-EFF-030, TC-EFF-031, TC-EFF-032, TC-EFF-033, TC-EFF-034, TC-EFF-035, TC-EFF-036, TC-EFF-037, TC-EFF-038, TC-EFF-039, TC-EFF-040, TC-EFF-041, TC-EFF-042, TC-EFF-043, TC-EFF-044, TC-EFF-045, TC-EFF-046, TC-EFF-048, TC-EFF-047";
+            attribute 'Requirement' = "REQ-EFF-001";
+            attribute 'Group' = "Effect checks";
+            attribute 'Kind' = "setup";
+            attribute 'Text' = "@doc";
+            attribute 'Rationale' = "A model or a result left by another check could give a pass for a check that has not run its own translation.";
+            attribute 'Credibility aspect' = "measurement conditions";
+            attribute 'Verified by' = "inspection";
+            attribute 'Status' = "Draft";
+        }
+        dependency 'TR-EFF-001:Applies to:TC-EFF-001' from 'TR-EFF-001' to 'TC-EFF-001';
+        dependency 'TR-EFF-001:Applies to:TC-EFF-002' from 'TR-EFF-001' to 'TC-EFF-002';
+        dependency 'TR-EFF-001:Applies to:TC-EFF-003' from 'TR-EFF-001' to 'TC-EFF-003';
+        dependency 'TR-EFF-001:Applies to:TC-EFF-004' from 'TR-EFF-001' to 'TC-EFF-004';
+        dependency 'TR-EFF-001:Applies to:TC-EFF-005' from 'TR-EFF-001' to 'TC-EFF-005';
+        dependency 'TR-EFF-001:Applies to:TC-EFF-006' from 'TR-EFF-001' to 'TC-EFF-006';
+        dependency 'TR-EFF-001:Applies to:TC-EFF-007' from 'TR-EFF-001' to 'TC-EFF-007';
+        dependency 'TR-EFF-001:Applies to:TC-EFF-008' from 'TR-EFF-001' to 'TC-EFF-008';
+        dependency 'TR-EFF-001:Applies to:TC-EFF-009' from 'TR-EFF-001' to 'TC-EFF-009';
+        dependency 'TR-EFF-001:Applies to:TC-EFF-010' from 'TR-EFF-001' to 'TC-EFF-010';
+        dependency 'TR-EFF-001:Applies to:TC-EFF-011' from 'TR-EFF-001' to 'TC-EFF-011';
+        dependency 'TR-EFF-001:Applies to:TC-EFF-012' from 'TR-EFF-001' to 'TC-EFF-012';
+        dependency 'TR-EFF-001:Applies to:TC-EFF-013' from 'TR-EFF-001' to 'TC-EFF-013';
+        dependency 'TR-EFF-001:Applies to:TC-EFF-014' from 'TR-EFF-001' to 'TC-EFF-014';
+        dependency 'TR-EFF-001:Applies to:TC-EFF-015' from 'TR-EFF-001' to 'TC-EFF-015';
+        dependency 'TR-EFF-001:Applies to:TC-EFF-016' from 'TR-EFF-001' to 'TC-EFF-016';
+        dependency 'TR-EFF-001:Applies to:TC-EFF-017' from 'TR-EFF-001' to 'TC-EFF-017';
+        dependency 'TR-EFF-001:Applies to:TC-EFF-018' from 'TR-EFF-001' to 'TC-EFF-018';
+        dependency 'TR-EFF-001:Applies to:TC-EFF-019' from 'TR-EFF-001' to 'TC-EFF-019';
+        dependency 'TR-EFF-001:Applies to:TC-EFF-020' from 'TR-EFF-001' to 'TC-EFF-020';
+        dependency 'TR-EFF-001:Applies to:TC-EFF-021' from 'TR-EFF-001' to 'TC-EFF-021';
+        dependency 'TR-EFF-001:Applies to:TC-EFF-022' from 'TR-EFF-001' to 'TC-EFF-022';
+        dependency 'TR-EFF-001:Applies to:TC-EFF-023' from 'TR-EFF-001' to 'TC-EFF-023';
+        dependency 'TR-EFF-001:Applies to:TC-EFF-024' from 'TR-EFF-001' to 'TC-EFF-024';
+        dependency 'TR-EFF-001:Applies to:TC-EFF-025' from 'TR-EFF-001' to 'TC-EFF-025';
+        dependency 'TR-EFF-001:Applies to:TC-EFF-026' from 'TR-EFF-001' to 'TC-EFF-026';
+        dependency 'TR-EFF-001:Applies to:TC-EFF-027' from 'TR-EFF-001' to 'TC-EFF-027';
+        dependency 'TR-EFF-001:Applies to:TC-EFF-028' from 'TR-EFF-001' to 'TC-EFF-028';
+        dependency 'TR-EFF-001:Applies to:TC-EFF-029' from 'TR-EFF-001' to 'TC-EFF-029';
+        dependency 'TR-EFF-001:Applies to:TC-EFF-030' from 'TR-EFF-001' to 'TC-EFF-030';
+        dependency 'TR-EFF-001:Applies to:TC-EFF-031' from 'TR-EFF-001' to 'TC-EFF-031';
+        dependency 'TR-EFF-001:Applies to:TC-EFF-032' from 'TR-EFF-001' to 'TC-EFF-032';
+        dependency 'TR-EFF-001:Applies to:TC-EFF-033' from 'TR-EFF-001' to 'TC-EFF-033';
+        dependency 'TR-EFF-001:Applies to:TC-EFF-034' from 'TR-EFF-001' to 'TC-EFF-034';
+        dependency 'TR-EFF-001:Applies to:TC-EFF-035' from 'TR-EFF-001' to 'TC-EFF-035';
+        dependency 'TR-EFF-001:Applies to:TC-EFF-036' from 'TR-EFF-001' to 'TC-EFF-036';
+        dependency 'TR-EFF-001:Applies to:TC-EFF-037' from 'TR-EFF-001' to 'TC-EFF-037';
+        dependency 'TR-EFF-001:Applies to:TC-EFF-038' from 'TR-EFF-001' to 'TC-EFF-038';
+        dependency 'TR-EFF-001:Applies to:TC-EFF-039' from 'TR-EFF-001' to 'TC-EFF-039';
+        dependency 'TR-EFF-001:Applies to:TC-EFF-040' from 'TR-EFF-001' to 'TC-EFF-040';
+        dependency 'TR-EFF-001:Applies to:TC-EFF-041' from 'TR-EFF-001' to 'TC-EFF-041';
+        dependency 'TR-EFF-001:Applies to:TC-EFF-042' from 'TR-EFF-001' to 'TC-EFF-042';
+        dependency 'TR-EFF-001:Applies to:TC-EFF-043' from 'TR-EFF-001' to 'TC-EFF-043';
+        dependency 'TR-EFF-001:Applies to:TC-EFF-044' from 'TR-EFF-001' to 'TC-EFF-044';
+        dependency 'TR-EFF-001:Applies to:TC-EFF-045' from 'TR-EFF-001' to 'TC-EFF-045';
+        dependency 'TR-EFF-001:Applies to:TC-EFF-046' from 'TR-EFF-001' to 'TC-EFF-046';
+        dependency 'TR-EFF-001:Applies to:TC-EFF-048' from 'TR-EFF-001' to 'TC-EFF-048';
+        dependency 'TR-EFF-001:Applies to:TC-EFF-047' from 'TR-EFF-001' to 'TC-EFF-047';
+        dependency 'TR-EFF-001:Requirement:REQ-EFF-001' from 'TR-EFF-001' to 'REQ-EFF-001';
+        requirement def <'TR-EFF-002'> TrEff002 {
+            doc /* Each faulty model shall differ from a model that translates without a message only by the one fault under test, shall be translated with `-o` to a path that does not exist before, and the check shall assert that the path still does not exist and that the message names the line of the fault as it stands in the model text. */
+            attribute '@Title' = "One fault in each faulty model";
+            attribute 'Applies to' = "TC-EFF-014, TC-EFF-015, TC-EFF-020, TC-EFF-021, TC-EFF-028, TC-EFF-029, TC-EFF-031, TC-EFF-034, TC-EFF-036, TC-EFF-037, TC-EFF-038, TC-EFF-040, TC-EFF-043, TC-EFF-045, TC-EFF-048";
+            attribute 'Requirement' = "REQ-EFF-014";
+            attribute 'Group' = "Effect checks";
+            attribute 'Kind' = "setup";
+            attribute 'Text' = "@doc";
+            attribute 'Rationale' = "A model with a second fault would pass for the wrong reason; \"no file is written\" can only be seen if the file was absent before.";
+            attribute 'Credibility aspect' = "measurement conditions";
+            attribute 'Verified by' = "known answer";
+            attribute 'Status' = "Draft";
+        }
+        dependency 'TR-EFF-002:Applies to:TC-EFF-014' from 'TR-EFF-002' to 'TC-EFF-014';
+        dependency 'TR-EFF-002:Applies to:TC-EFF-015' from 'TR-EFF-002' to 'TC-EFF-015';
+        dependency 'TR-EFF-002:Applies to:TC-EFF-020' from 'TR-EFF-002' to 'TC-EFF-020';
+        dependency 'TR-EFF-002:Applies to:TC-EFF-021' from 'TR-EFF-002' to 'TC-EFF-021';
+        dependency 'TR-EFF-002:Applies to:TC-EFF-028' from 'TR-EFF-002' to 'TC-EFF-028';
+        dependency 'TR-EFF-002:Applies to:TC-EFF-029' from 'TR-EFF-002' to 'TC-EFF-029';
+        dependency 'TR-EFF-002:Applies to:TC-EFF-031' from 'TR-EFF-002' to 'TC-EFF-031';
+        dependency 'TR-EFF-002:Applies to:TC-EFF-034' from 'TR-EFF-002' to 'TC-EFF-034';
+        dependency 'TR-EFF-002:Applies to:TC-EFF-036' from 'TR-EFF-002' to 'TC-EFF-036';
+        dependency 'TR-EFF-002:Applies to:TC-EFF-037' from 'TR-EFF-002' to 'TC-EFF-037';
+        dependency 'TR-EFF-002:Applies to:TC-EFF-038' from 'TR-EFF-002' to 'TC-EFF-038';
+        dependency 'TR-EFF-002:Applies to:TC-EFF-040' from 'TR-EFF-002' to 'TC-EFF-040';
+        dependency 'TR-EFF-002:Applies to:TC-EFF-043' from 'TR-EFF-002' to 'TC-EFF-043';
+        dependency 'TR-EFF-002:Applies to:TC-EFF-045' from 'TR-EFF-002' to 'TC-EFF-045';
+        dependency 'TR-EFF-002:Applies to:TC-EFF-048' from 'TR-EFF-002' to 'TC-EFF-048';
+        dependency 'TR-EFF-002:Requirement:REQ-EFF-014' from 'TR-EFF-002' to 'REQ-EFF-014';
+        requirement def <'TR-EFF-003'> TrEff003 {
+            doc /* The check shall run the pinned pilot release (2026-09.1) on the result, shall require 0 errors and no warning, and where the check names a reference (REQ-EFF-016, REQ-EFF-017, REQ-EFF-047) shall resolve it with the dump of the pilot. */
+            attribute '@Title' = "The pilot judges and resolves";
+            attribute 'Applies to' = "TC-EFF-010, TC-EFF-018, TC-EFF-023, TC-EFF-024, TC-EFF-033, TC-EFF-047";
+            attribute 'Requirement' = "REQ-EFF-023";
+            attribute 'Group' = "Effect checks";
+            attribute 'Kind' = "setup";
+            attribute 'Text' = "@doc";
+            attribute 'Rationale' = "The pilot accepts a wrong kind with a warning and accepts a plain argument name that means the wrong parameter (round 09); acceptance alone passes without the intended meaning.";
+            attribute 'Credibility aspect' = "reference accuracy";
+            attribute 'Verified by' = "known answer";
+            attribute 'Status' = "Draft";
+        }
+        dependency 'TR-EFF-003:Applies to:TC-EFF-010' from 'TR-EFF-003' to 'TC-EFF-010';
+        dependency 'TR-EFF-003:Applies to:TC-EFF-018' from 'TR-EFF-003' to 'TC-EFF-018';
+        dependency 'TR-EFF-003:Applies to:TC-EFF-023' from 'TR-EFF-003' to 'TC-EFF-023';
+        dependency 'TR-EFF-003:Applies to:TC-EFF-024' from 'TR-EFF-003' to 'TC-EFF-024';
+        dependency 'TR-EFF-003:Applies to:TC-EFF-033' from 'TR-EFF-003' to 'TC-EFF-033';
+        dependency 'TR-EFF-003:Applies to:TC-EFF-047' from 'TR-EFF-003' to 'TC-EFF-047';
+        dependency 'TR-EFF-003:Requirement:REQ-EFF-023' from 'TR-EFF-003' to 'REQ-EFF-023';
+        requirement def <'TR-EFF-004'> TrEff004 {
+            doc /* The golden files shall be written by hand from text that the pilot has accepted and resolved, shall not be written by the translator under test, and no run shall rewrite them. */
+            attribute '@Title' = "Golden files of the pilot forms";
+            attribute 'Applies to' = "TC-EFF-047";
+            attribute 'Requirement' = "HR-035";
+            attribute 'Group' = "Effect checks";
+            attribute 'Kind' = "setup";
+            attribute 'Text' = "@doc";
+            attribute 'Rationale' = "A golden file made by the translator agrees with it by construction.";
+            attribute 'Credibility aspect' = "reference accuracy";
+            attribute 'Verified by' = "inspection";
+            attribute 'Status' = "Draft";
+        }
+        dependency 'TR-EFF-004:Applies to:TC-EFF-047' from 'TR-EFF-004' to 'TC-EFF-047';
+        dependency 'TR-EFF-004:Requirement:HR-035' from 'TR-EFF-004' to 'HR-035';
+        requirement def <'TR-EFF-005'> TrEff005 {
+            doc /* The check shall decide order by the line positions of the elements in the result, and for each order it checks it shall also translate the model with the source lines swapped and require a different result. */
+            attribute '@Title' = "Order of the changes is seen";
+            attribute 'Applies to' = "TC-EFF-005, TC-EFF-009, TC-EFF-010, TC-EFF-018";
+            attribute 'Requirement' = "REQ-EFF-005";
+            attribute 'Group' = "Effect checks";
+            attribute 'Kind' = "setup";
+            attribute 'Text' = "@doc";
+            attribute 'Rationale' = "A check that holds for both orders is no check of the order.";
+            attribute 'Credibility aspect' = "measurement conditions";
+            attribute 'Verified by' = "known answer";
+            attribute 'Status' = "Draft";
+        }
+        dependency 'TR-EFF-005:Applies to:TC-EFF-005' from 'TR-EFF-005' to 'TC-EFF-005';
+        dependency 'TR-EFF-005:Applies to:TC-EFF-009' from 'TR-EFF-005' to 'TC-EFF-009';
+        dependency 'TR-EFF-005:Applies to:TC-EFF-010' from 'TR-EFF-005' to 'TC-EFF-010';
+        dependency 'TR-EFF-005:Applies to:TC-EFF-018' from 'TR-EFF-005' to 'TC-EFF-018';
+        dependency 'TR-EFF-005:Requirement:REQ-EFF-005' from 'TR-EFF-005' to 'REQ-EFF-005';
+        requirement def <'TR-EFF-006'> TrEff006 {
+            doc /* The models shall be built from one helper in `tests/helpers` that holds the pomodoro model and the fixed choice, so that a check names only what differs from it. */
+            attribute '@Title' = "The models of the checks";
+            attribute 'Applies to' = "TC-EFF-001, TC-EFF-002, TC-EFF-003, TC-EFF-004, TC-EFF-005, TC-EFF-006, TC-EFF-007, TC-EFF-008, TC-EFF-009, TC-EFF-010, TC-EFF-011, TC-EFF-012, TC-EFF-013, TC-EFF-014, TC-EFF-015, TC-EFF-016, TC-EFF-017, TC-EFF-018, TC-EFF-019, TC-EFF-020, TC-EFF-021, TC-EFF-022, TC-EFF-023, TC-EFF-024, TC-EFF-025, TC-EFF-026, TC-EFF-027, TC-EFF-028, TC-EFF-029, TC-EFF-030, TC-EFF-031, TC-EFF-032, TC-EFF-033, TC-EFF-034, TC-EFF-035, TC-EFF-036, TC-EFF-037, TC-EFF-038, TC-EFF-039, TC-EFF-040, TC-EFF-041, TC-EFF-042, TC-EFF-043, TC-EFF-044, TC-EFF-045, TC-EFF-046";
+            attribute 'Requirement' = "REQ-EFF-001";
+            attribute 'Group' = "Effect checks";
+            attribute 'Kind' = "setup";
+            attribute 'Text' = "@doc";
+            attribute 'Rationale' = "One copy of the base model keeps the checks comparable; a copy that drifts changes what a check proves.";
+            attribute 'Credibility aspect' = "stand-in fidelity";
+            attribute 'Verified by' = "inspection";
+            attribute 'Status' = "Draft";
+        }
+        dependency 'TR-EFF-006:Applies to:TC-EFF-001' from 'TR-EFF-006' to 'TC-EFF-001';
+        dependency 'TR-EFF-006:Applies to:TC-EFF-002' from 'TR-EFF-006' to 'TC-EFF-002';
+        dependency 'TR-EFF-006:Applies to:TC-EFF-003' from 'TR-EFF-006' to 'TC-EFF-003';
+        dependency 'TR-EFF-006:Applies to:TC-EFF-004' from 'TR-EFF-006' to 'TC-EFF-004';
+        dependency 'TR-EFF-006:Applies to:TC-EFF-005' from 'TR-EFF-006' to 'TC-EFF-005';
+        dependency 'TR-EFF-006:Applies to:TC-EFF-006' from 'TR-EFF-006' to 'TC-EFF-006';
+        dependency 'TR-EFF-006:Applies to:TC-EFF-007' from 'TR-EFF-006' to 'TC-EFF-007';
+        dependency 'TR-EFF-006:Applies to:TC-EFF-008' from 'TR-EFF-006' to 'TC-EFF-008';
+        dependency 'TR-EFF-006:Applies to:TC-EFF-009' from 'TR-EFF-006' to 'TC-EFF-009';
+        dependency 'TR-EFF-006:Applies to:TC-EFF-010' from 'TR-EFF-006' to 'TC-EFF-010';
+        dependency 'TR-EFF-006:Applies to:TC-EFF-011' from 'TR-EFF-006' to 'TC-EFF-011';
+        dependency 'TR-EFF-006:Applies to:TC-EFF-012' from 'TR-EFF-006' to 'TC-EFF-012';
+        dependency 'TR-EFF-006:Applies to:TC-EFF-013' from 'TR-EFF-006' to 'TC-EFF-013';
+        dependency 'TR-EFF-006:Applies to:TC-EFF-014' from 'TR-EFF-006' to 'TC-EFF-014';
+        dependency 'TR-EFF-006:Applies to:TC-EFF-015' from 'TR-EFF-006' to 'TC-EFF-015';
+        dependency 'TR-EFF-006:Applies to:TC-EFF-016' from 'TR-EFF-006' to 'TC-EFF-016';
+        dependency 'TR-EFF-006:Applies to:TC-EFF-017' from 'TR-EFF-006' to 'TC-EFF-017';
+        dependency 'TR-EFF-006:Applies to:TC-EFF-018' from 'TR-EFF-006' to 'TC-EFF-018';
+        dependency 'TR-EFF-006:Applies to:TC-EFF-019' from 'TR-EFF-006' to 'TC-EFF-019';
+        dependency 'TR-EFF-006:Applies to:TC-EFF-020' from 'TR-EFF-006' to 'TC-EFF-020';
+        dependency 'TR-EFF-006:Applies to:TC-EFF-021' from 'TR-EFF-006' to 'TC-EFF-021';
+        dependency 'TR-EFF-006:Applies to:TC-EFF-022' from 'TR-EFF-006' to 'TC-EFF-022';
+        dependency 'TR-EFF-006:Applies to:TC-EFF-023' from 'TR-EFF-006' to 'TC-EFF-023';
+        dependency 'TR-EFF-006:Applies to:TC-EFF-024' from 'TR-EFF-006' to 'TC-EFF-024';
+        dependency 'TR-EFF-006:Applies to:TC-EFF-025' from 'TR-EFF-006' to 'TC-EFF-025';
+        dependency 'TR-EFF-006:Applies to:TC-EFF-026' from 'TR-EFF-006' to 'TC-EFF-026';
+        dependency 'TR-EFF-006:Applies to:TC-EFF-027' from 'TR-EFF-006' to 'TC-EFF-027';
+        dependency 'TR-EFF-006:Applies to:TC-EFF-028' from 'TR-EFF-006' to 'TC-EFF-028';
+        dependency 'TR-EFF-006:Applies to:TC-EFF-029' from 'TR-EFF-006' to 'TC-EFF-029';
+        dependency 'TR-EFF-006:Applies to:TC-EFF-030' from 'TR-EFF-006' to 'TC-EFF-030';
+        dependency 'TR-EFF-006:Applies to:TC-EFF-031' from 'TR-EFF-006' to 'TC-EFF-031';
+        dependency 'TR-EFF-006:Applies to:TC-EFF-032' from 'TR-EFF-006' to 'TC-EFF-032';
+        dependency 'TR-EFF-006:Applies to:TC-EFF-033' from 'TR-EFF-006' to 'TC-EFF-033';
+        dependency 'TR-EFF-006:Applies to:TC-EFF-034' from 'TR-EFF-006' to 'TC-EFF-034';
+        dependency 'TR-EFF-006:Applies to:TC-EFF-035' from 'TR-EFF-006' to 'TC-EFF-035';
+        dependency 'TR-EFF-006:Applies to:TC-EFF-036' from 'TR-EFF-006' to 'TC-EFF-036';
+        dependency 'TR-EFF-006:Applies to:TC-EFF-037' from 'TR-EFF-006' to 'TC-EFF-037';
+        dependency 'TR-EFF-006:Applies to:TC-EFF-038' from 'TR-EFF-006' to 'TC-EFF-038';
+        dependency 'TR-EFF-006:Applies to:TC-EFF-039' from 'TR-EFF-006' to 'TC-EFF-039';
+        dependency 'TR-EFF-006:Applies to:TC-EFF-040' from 'TR-EFF-006' to 'TC-EFF-040';
+        dependency 'TR-EFF-006:Applies to:TC-EFF-041' from 'TR-EFF-006' to 'TC-EFF-041';
+        dependency 'TR-EFF-006:Applies to:TC-EFF-042' from 'TR-EFF-006' to 'TC-EFF-042';
+        dependency 'TR-EFF-006:Applies to:TC-EFF-043' from 'TR-EFF-006' to 'TC-EFF-043';
+        dependency 'TR-EFF-006:Applies to:TC-EFF-044' from 'TR-EFF-006' to 'TC-EFF-044';
+        dependency 'TR-EFF-006:Applies to:TC-EFF-045' from 'TR-EFF-006' to 'TC-EFF-045';
+        dependency 'TR-EFF-006:Applies to:TC-EFF-046' from 'TR-EFF-006' to 'TC-EFF-046';
+        dependency 'TR-EFF-006:Requirement:REQ-EFF-001' from 'TR-EFF-006' to 'REQ-EFF-001';
+        requirement def <'TR-EFF-007'> TrEff007 {
+            doc /* An expected text of a result shall be compared as a whole line of the result, with its indentation stripped, and not as a part of a line. */
+            attribute '@Title' = "Exact lines";
+            attribute 'Applies to' = "TC-EFF-001, TC-EFF-002, TC-EFF-003, TC-EFF-004, TC-EFF-005, TC-EFF-006, TC-EFF-007, TC-EFF-008, TC-EFF-009, TC-EFF-010, TC-EFF-011, TC-EFF-012, TC-EFF-013, TC-EFF-014, TC-EFF-015, TC-EFF-016, TC-EFF-017, TC-EFF-018, TC-EFF-019, TC-EFF-020, TC-EFF-021, TC-EFF-022, TC-EFF-023, TC-EFF-024, TC-EFF-025, TC-EFF-026, TC-EFF-027, TC-EFF-028, TC-EFF-029, TC-EFF-030, TC-EFF-031, TC-EFF-032, TC-EFF-033, TC-EFF-034, TC-EFF-035, TC-EFF-036, TC-EFF-037, TC-EFF-038, TC-EFF-039, TC-EFF-040, TC-EFF-041, TC-EFF-042, TC-EFF-043, TC-EFF-044, TC-EFF-045, TC-EFF-046";
+            attribute 'Requirement' = "REQ-EFF-001";
+            attribute 'Group' = "Effect checks";
+            attribute 'Kind' = "unit";
+            attribute 'Text' = "@doc";
+            attribute 'Rationale' = "A part of a line also matches `default =` inside `default :=` and a name inside a longer name.";
+            attribute 'Credibility aspect' = "measurement conditions";
+            attribute 'Verified by' = "inspection";
+            attribute 'Status' = "Draft";
+        }
+        dependency 'TR-EFF-007:Applies to:TC-EFF-001' from 'TR-EFF-007' to 'TC-EFF-001';
+        dependency 'TR-EFF-007:Applies to:TC-EFF-002' from 'TR-EFF-007' to 'TC-EFF-002';
+        dependency 'TR-EFF-007:Applies to:TC-EFF-003' from 'TR-EFF-007' to 'TC-EFF-003';
+        dependency 'TR-EFF-007:Applies to:TC-EFF-004' from 'TR-EFF-007' to 'TC-EFF-004';
+        dependency 'TR-EFF-007:Applies to:TC-EFF-005' from 'TR-EFF-007' to 'TC-EFF-005';
+        dependency 'TR-EFF-007:Applies to:TC-EFF-006' from 'TR-EFF-007' to 'TC-EFF-006';
+        dependency 'TR-EFF-007:Applies to:TC-EFF-007' from 'TR-EFF-007' to 'TC-EFF-007';
+        dependency 'TR-EFF-007:Applies to:TC-EFF-008' from 'TR-EFF-007' to 'TC-EFF-008';
+        dependency 'TR-EFF-007:Applies to:TC-EFF-009' from 'TR-EFF-007' to 'TC-EFF-009';
+        dependency 'TR-EFF-007:Applies to:TC-EFF-010' from 'TR-EFF-007' to 'TC-EFF-010';
+        dependency 'TR-EFF-007:Applies to:TC-EFF-011' from 'TR-EFF-007' to 'TC-EFF-011';
+        dependency 'TR-EFF-007:Applies to:TC-EFF-012' from 'TR-EFF-007' to 'TC-EFF-012';
+        dependency 'TR-EFF-007:Applies to:TC-EFF-013' from 'TR-EFF-007' to 'TC-EFF-013';
+        dependency 'TR-EFF-007:Applies to:TC-EFF-014' from 'TR-EFF-007' to 'TC-EFF-014';
+        dependency 'TR-EFF-007:Applies to:TC-EFF-015' from 'TR-EFF-007' to 'TC-EFF-015';
+        dependency 'TR-EFF-007:Applies to:TC-EFF-016' from 'TR-EFF-007' to 'TC-EFF-016';
+        dependency 'TR-EFF-007:Applies to:TC-EFF-017' from 'TR-EFF-007' to 'TC-EFF-017';
+        dependency 'TR-EFF-007:Applies to:TC-EFF-018' from 'TR-EFF-007' to 'TC-EFF-018';
+        dependency 'TR-EFF-007:Applies to:TC-EFF-019' from 'TR-EFF-007' to 'TC-EFF-019';
+        dependency 'TR-EFF-007:Applies to:TC-EFF-020' from 'TR-EFF-007' to 'TC-EFF-020';
+        dependency 'TR-EFF-007:Applies to:TC-EFF-021' from 'TR-EFF-007' to 'TC-EFF-021';
+        dependency 'TR-EFF-007:Applies to:TC-EFF-022' from 'TR-EFF-007' to 'TC-EFF-022';
+        dependency 'TR-EFF-007:Applies to:TC-EFF-023' from 'TR-EFF-007' to 'TC-EFF-023';
+        dependency 'TR-EFF-007:Applies to:TC-EFF-024' from 'TR-EFF-007' to 'TC-EFF-024';
+        dependency 'TR-EFF-007:Applies to:TC-EFF-025' from 'TR-EFF-007' to 'TC-EFF-025';
+        dependency 'TR-EFF-007:Applies to:TC-EFF-026' from 'TR-EFF-007' to 'TC-EFF-026';
+        dependency 'TR-EFF-007:Applies to:TC-EFF-027' from 'TR-EFF-007' to 'TC-EFF-027';
+        dependency 'TR-EFF-007:Applies to:TC-EFF-028' from 'TR-EFF-007' to 'TC-EFF-028';
+        dependency 'TR-EFF-007:Applies to:TC-EFF-029' from 'TR-EFF-007' to 'TC-EFF-029';
+        dependency 'TR-EFF-007:Applies to:TC-EFF-030' from 'TR-EFF-007' to 'TC-EFF-030';
+        dependency 'TR-EFF-007:Applies to:TC-EFF-031' from 'TR-EFF-007' to 'TC-EFF-031';
+        dependency 'TR-EFF-007:Applies to:TC-EFF-032' from 'TR-EFF-007' to 'TC-EFF-032';
+        dependency 'TR-EFF-007:Applies to:TC-EFF-033' from 'TR-EFF-007' to 'TC-EFF-033';
+        dependency 'TR-EFF-007:Applies to:TC-EFF-034' from 'TR-EFF-007' to 'TC-EFF-034';
+        dependency 'TR-EFF-007:Applies to:TC-EFF-035' from 'TR-EFF-007' to 'TC-EFF-035';
+        dependency 'TR-EFF-007:Applies to:TC-EFF-036' from 'TR-EFF-007' to 'TC-EFF-036';
+        dependency 'TR-EFF-007:Applies to:TC-EFF-037' from 'TR-EFF-007' to 'TC-EFF-037';
+        dependency 'TR-EFF-007:Applies to:TC-EFF-038' from 'TR-EFF-007' to 'TC-EFF-038';
+        dependency 'TR-EFF-007:Applies to:TC-EFF-039' from 'TR-EFF-007' to 'TC-EFF-039';
+        dependency 'TR-EFF-007:Applies to:TC-EFF-040' from 'TR-EFF-007' to 'TC-EFF-040';
+        dependency 'TR-EFF-007:Applies to:TC-EFF-041' from 'TR-EFF-007' to 'TC-EFF-041';
+        dependency 'TR-EFF-007:Applies to:TC-EFF-042' from 'TR-EFF-007' to 'TC-EFF-042';
+        dependency 'TR-EFF-007:Applies to:TC-EFF-043' from 'TR-EFF-007' to 'TC-EFF-043';
+        dependency 'TR-EFF-007:Applies to:TC-EFF-044' from 'TR-EFF-007' to 'TC-EFF-044';
+        dependency 'TR-EFF-007:Applies to:TC-EFF-045' from 'TR-EFF-007' to 'TC-EFF-045';
+        dependency 'TR-EFF-007:Applies to:TC-EFF-046' from 'TR-EFF-007' to 'TC-EFF-046';
+        dependency 'TR-EFF-007:Requirement:REQ-EFF-001' from 'TR-EFF-007' to 'REQ-EFF-001';
+        requirement def <'TR-EFF-008'> TrEff008 {
+            doc /* Before the task that implements the requirement, the form that the check expects shall be tried once with the pilot (two constraints in one `needs`, a call inside an `if`, an `action` usage with an `inout ref part` parameter in a `state def`), and the result shall be in the notes of the plan. */
+            attribute '@Title' = "Open prototype tests are run once";
+            attribute 'Applies to' = "TC-EFF-002, TC-EFF-010, TC-EFF-018";
+            attribute 'Requirement' = "REQ-EFF-010";
+            attribute 'Group' = "Effect checks";
+            attribute 'Kind' = "setup";
+            attribute 'Text' = "@doc";
+            attribute 'Rationale' = "Round 09 did not try these forms; a red test for a form that the pilot refuses can never turn green.";
+            attribute 'Credibility aspect' = "reference accuracy";
+            attribute 'Verified by' = "demonstration";
+            attribute 'Status' = "Draft";
+        }
+        dependency 'TR-EFF-008:Applies to:TC-EFF-002' from 'TR-EFF-008' to 'TC-EFF-002';
+        dependency 'TR-EFF-008:Applies to:TC-EFF-010' from 'TR-EFF-008' to 'TC-EFF-010';
+        dependency 'TR-EFF-008:Applies to:TC-EFF-018' from 'TR-EFF-008' to 'TC-EFF-018';
+        dependency 'TR-EFF-008:Requirement:REQ-EFF-010' from 'TR-EFF-008' to 'REQ-EFF-010';
+        requirement def <'TR-EFF-009'> TrEff009 {
+            doc /* A message of a fault shall hold the name of the file and the number of the line, in the form of the existing messages, and the name of the form or the member where the requirement says so. */
+            attribute '@Title' = "Messages name the place";
+            attribute 'Applies to' = "TC-EFF-014, TC-EFF-015, TC-EFF-020, TC-EFF-021, TC-EFF-028, TC-EFF-029, TC-EFF-031, TC-EFF-034, TC-EFF-036, TC-EFF-037, TC-EFF-038, TC-EFF-040, TC-EFF-043, TC-EFF-045, TC-EFF-048";
+            attribute 'Requirement' = "REQ-EFF-014";
+            attribute 'Group' = "Effect checks";
+            attribute 'Kind' = "unit";
+            attribute 'Text' = "@doc";
+            attribute 'Rationale' = "OC-3: the author is told where; a message without a place is a different result.";
+            attribute 'Credibility aspect' = "measurement conditions";
+            attribute 'Verified by' = "inspection";
+            attribute 'Status' = "Draft";
+            // blank-after: 0
+        }
+        dependency 'TR-EFF-009:Applies to:TC-EFF-014' from 'TR-EFF-009' to 'TC-EFF-014';
+        dependency 'TR-EFF-009:Applies to:TC-EFF-015' from 'TR-EFF-009' to 'TC-EFF-015';
+        dependency 'TR-EFF-009:Applies to:TC-EFF-020' from 'TR-EFF-009' to 'TC-EFF-020';
+        dependency 'TR-EFF-009:Applies to:TC-EFF-021' from 'TR-EFF-009' to 'TC-EFF-021';
+        dependency 'TR-EFF-009:Applies to:TC-EFF-028' from 'TR-EFF-009' to 'TC-EFF-028';
+        dependency 'TR-EFF-009:Applies to:TC-EFF-029' from 'TR-EFF-009' to 'TC-EFF-029';
+        dependency 'TR-EFF-009:Applies to:TC-EFF-031' from 'TR-EFF-009' to 'TC-EFF-031';
+        dependency 'TR-EFF-009:Applies to:TC-EFF-034' from 'TR-EFF-009' to 'TC-EFF-034';
+        dependency 'TR-EFF-009:Applies to:TC-EFF-036' from 'TR-EFF-009' to 'TC-EFF-036';
+        dependency 'TR-EFF-009:Applies to:TC-EFF-037' from 'TR-EFF-009' to 'TC-EFF-037';
+        dependency 'TR-EFF-009:Applies to:TC-EFF-038' from 'TR-EFF-009' to 'TC-EFF-038';
+        dependency 'TR-EFF-009:Applies to:TC-EFF-040' from 'TR-EFF-009' to 'TC-EFF-040';
+        dependency 'TR-EFF-009:Applies to:TC-EFF-043' from 'TR-EFF-009' to 'TC-EFF-043';
+        dependency 'TR-EFF-009:Applies to:TC-EFF-045' from 'TR-EFF-009' to 'TC-EFF-045';
+        dependency 'TR-EFF-009:Applies to:TC-EFF-048' from 'TR-EFF-009' to 'TC-EFF-048';
+        dependency 'TR-EFF-009:Requirement:REQ-EFF-014' from 'TR-EFF-009' to 'REQ-EFF-014';
     }
     // file: test-spec.md
     package test_spec {
