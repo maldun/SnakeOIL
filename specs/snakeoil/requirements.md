@@ -48,6 +48,7 @@
 | 39 | Preconditions | What a step requires of whoever calls it, how it is written, and what stops the run. Suggestion: discuss 009, 010 and 013 – 010 is not yet tried with the pilot; accept the rest | REQ-EFF-009, REQ-EFF-010, REQ-EFF-011, REQ-EFF-012, REQ-EFF-013, REQ-EFF-014, REQ-EFF-015 |
 | 40 | Calls between steps | How a step calls another, in which place and order, and what stops the run. Suggestion: discuss 016, 017 and 018 – 018 is not yet tried with the pilot; accept the rest | REQ-EFF-016, REQ-EFF-017, REQ-EFF-018, REQ-EFF-019, REQ-EFF-020, REQ-EFF-021, REQ-EFF-022 |
 | 41 | Fixed choice | How an `Enum` is written with its values, which kinds are accepted, and what stops the run. Suggestion: discuss 023, 024 and 029 – users see the values and the refusals; accept the rest | REQ-EFF-023, REQ-EFF-024, REQ-EFF-025, REQ-EFF-026, REQ-EFF-027, REQ-EFF-028, REQ-EFF-029, REQ-EFF-030, REQ-EFF-031, REQ-EFF-032 |
+| 42 | Calculated values | How a getter is written, what it may contain, and what stops the run. Suggestion: discuss 033 and 037 – users see the formula, and an assignment to it is refused; accept the rest | REQ-EFF-033, REQ-EFF-034, REQ-EFF-035, REQ-EFF-036, REQ-EFF-037, REQ-EFF-038 |
 
 ## Requirements
 
@@ -3698,6 +3699,96 @@
 - Acceptance criterion: the scenario of the check passes with the stated values
 - Frozen: G-BEHAVIOR
 - Verified by: TC-EFF-032
+- Binding: fixed
+- Status: Draft
+- History: 2026-12-29 drafted in Plan of G-BEHAVIOR.EFFECT
+
+### REQ-EFF-033 – A getter
+- Level: top   Subject: SnakeOILSystem
+- Group: Calculated values
+- Text: When a method of a part is marked `@property`, the SnakeOILSystem shall write it as `attribute <name> : <type> = <expression>;`.
+- Rationale: E-17, OC-4. `=` and not `:=`, as for every formula: the value follows from the others at all times. Example: `attribute remaining : Integer = limit - rounds;`.
+- Parent: HR-033
+- Priority: Must
+- Verification method: Test
+- Acceptance criterion: the scenario of the check passes with the stated values
+- Frozen: G-BEHAVIOR
+- Verified by: TC-EFF-033
+- Binding: fixed
+- Status: Draft
+- History: 2026-12-29 drafted in Plan of G-BEHAVIOR.EFFECT
+
+### REQ-EFF-034 – The type of a getter
+- Level: top   Subject: SnakeOILSystem
+- Group: Calculated values
+- Text: If a `@property` method has no return type, then the SnakeOILSystem shall stop with a message that names file, line and the method, and write no output.
+- Rationale: E-17: the attribute needs a type, and the translator does not guess it (NFR-3).
+- Parent: HR-034, HR-036
+- Priority: Must
+- Verification method: Test
+- Acceptance criterion: the scenario of the check passes with the stated values
+- Frozen: G-BEHAVIOR
+- Verified by: TC-EFF-034
+- Binding: fixed
+- Status: Draft
+- History: 2026-12-29 drafted in Plan of G-BEHAVIOR.EFFECT
+
+### REQ-EFF-035 – What a getter may contain
+- Level: top   Subject: SnakeOILSystem
+- Group: Calculated values
+- Text: The SnakeOILSystem shall accept in a `@property` method one `return` of an expression with the forms of a step and `a if c else b`, and a docstring.
+- Rationale: E-17. The forms are those of the guards and conditions that the reader reads today.
+- Parent: HR-033, HR-034
+- Priority: Must
+- Verification method: Test
+- Acceptance criterion: the scenario of the check passes with the stated values
+- Frozen: G-BEHAVIOR
+- Verified by: TC-EFF-035
+- Binding: fixed
+- Status: Draft
+- History: 2026-12-29 drafted in Plan of G-BEHAVIOR.EFFECT
+
+### REQ-EFF-036 – A getter of another form
+- Level: top   Subject: SnakeOILSystem
+- Group: Calculated values
+- Text: If a `@property` method has any other statement, then the SnakeOILSystem shall stop with a message that names file, line and the form, and write no output.
+- Rationale: E-17, E-20 (a local variable, a loop, a second `return`).
+- Parent: HR-034, HR-036
+- Priority: Must
+- Verification method: Test
+- Acceptance criterion: the scenario of the check passes with the stated values
+- Frozen: G-BEHAVIOR
+- Verified by: TC-EFF-036
+- Binding: fixed
+- Status: Draft
+- History: 2026-12-29 drafted in Plan of G-BEHAVIOR.EFFECT
+
+### REQ-EFF-037 – A step changes a calculated value
+- Level: top   Subject: SnakeOILSystem
+- Group: Calculated values
+- Text: If a step assigns to a `@property`, to a formula or to a bound end, then the SnakeOILSystem shall stop with a message that names file, line and the value, and write no output.
+- Rationale: E-6, OC-4. The pilot accepts such an assignment (round 09), so the translator alone refuses it.
+- Parent: HR-034, HR-036
+- Priority: Must
+- Verification method: Test
+- Acceptance criterion: the scenario of the check passes with the stated values
+- Frozen: G-BEHAVIOR
+- Verified by: TC-EFF-037
+- Binding: fixed
+- Status: Draft
+- History: 2026-12-29 drafted in Plan of G-BEHAVIOR.EFFECT
+
+### REQ-EFF-038 – A kind of data without a counterpart
+- Level: top   Subject: SnakeOILSystem
+- Group: Calculated values
+- Text: If a model uses a kind of data without a counterpart in SysML v2, then the SnakeOILSystem shall stop with a message that names file, line and the kind, and the overlay.
+- Rationale: E-18, FR-2: the core does not guess. Examples: a dictionary, a set, a tuple. OQ-22 decides what the overlay makes of them.
+- Parent: HR-033, HR-034
+- Priority: Must
+- Verification method: Test
+- Acceptance criterion: the scenario of the check passes with the stated values
+- Frozen: G-BEHAVIOR
+- Verified by: TC-EFF-038
 - Binding: fixed
 - Status: Draft
 - History: 2026-12-29 drafted in Plan of G-BEHAVIOR.EFFECT
