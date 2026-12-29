@@ -1,5 +1,55 @@
 # Handover: SnakeOIL
 
+## Start here for Plan of G-BEHAVIOR.EFFECT (2026-12-29, later): Explore is complete, Plan runs on Sonnet
+
+**Where.** Worktree `.claude/worktrees/behavior-effect`, branch `goal/behavior.effect` (tip `1e89574` and this handover, never pushed). Start the session inside the worktree: `claude --model sonnet`. First message: "Plan of G-BEHAVIOR.EFFECT (skill plan-phase): read the first section of specs/snakeoil/handover.md and the goal record." No `.venv` and no `third_party` here: link them from the main checkout for the stages and the pilot (`ln -s ../../../.venv .venv; ln -s ../../../third_party third_party`), and remove the links at the end.
+
+**State.**
+- Explore is complete:
+  - the interview (E-1 to E-22);
+  - the goal is Agreed and `tls-addendum-effect.md` is signed and merged (FR-2, R-22, OQ-22, OQ-23);
+  - round 09 is closed and validated by maldun;
+  - the two "SysML reader" questions of round 09 are answered in `goals/G-BEHAVIOR.EFFECT/goal.md`, section "Reading of the two forms" (`1e89574`).
+- Open: maldun marks Explore as done in the phase table of the goal record, and says whether that reading settles the two rows of `prototype/rounds/09/validation.md` (in `.claude/worktrees/prototype-effect`). Plan may start before that; if maldun disagrees with the reading, the call form below is to be checked again.
+- No code and no protected file has changed on this branch.
+
+**Read first, in this order.**
+1. `goals/G-BEHAVIOR.EFFECT/goal.md`: statement, OC-1 to OC-4, scope, decisions E-1 to E-22, open points EO-1 to EO-6, and the section "Reading of the two forms".
+2. `top-level-spec.md`: FR-2 (principle E-18), R-22, OQ-22, OQ-23, and the row of EFFECT in `goals/G-BEHAVIOR/goal.md`.
+3. The round 09 report, `prototype/rounds/09/prototype-report.md` in `.claude/worktrees/prototype-effect` (read with `Read`; no git there). The proven forms are in its `try/*.sysml`, with the pilot's answers in `try/pilot-output.txt` and the resolved names in `try/references.txt`.
+4. `prototype/effect/README.md` with `close_method.*`, `close_machine.*`: the forms of 2026-12-22.
+5. `goals/G-BEHAVIOR.SELF/alarm_clock.pyoil` and `ideas/pomodoro-sketch.pyoil`: the example models.
+
+**SysML forms that Plan builds on (proven by the pilot, meaning read).**
+- Start value: `attribute x : Integer default := 0;`. A subclass may redefine it, also over three levels; a third override after the initial one is refused (Q-1). This replaces T-88's `default =` (E-4).
+- Fixed choice: `enum def Status :> String { enum OPEN = "active"; ... }`. The pilot also accepts a wrong kind and duplicate values, so the translator checks them (E-14, E-16, E-21).
+- A step: `action close { ... }` in the `part def`, and in the machine also `action close` (a usage) with `inout ref part` parameters in the `state def`. An `action def` there cannot assign a machine value (E-1).
+- A call: `then perform action <name> references ac.set { in time = go::time; }`. Every argument is qualified with the calling step (`go::`), because a plain `time` finds the called step's own parameter. Calls of one step need distinct names: two unnamed calls give "Duplicate of other owned member name"; how the names are made is for Plan (compare A-58).
+  - The pilot accepts wrong parameter names and kinds. Tests must check the resolved names (`tools/Dump.java`, `tools/model_compare.py`), not only acceptance.
+  - `perform` is a reference to a performance owned by the called part, ordered inside the caller by the succession (reading in the goal record).
+- A declared `action` says neither when nor how often it is performed. Order comes only from successions and `perform`, and triggers only from transitions (EVENT).
+- Calculated value: `attribute x : Integer = a + 1;`. The pilot accepts an assignment to it, so E-6 is the translator's check alone.
+
+**Plan, in this order.**
+1. EO-5 first: run the translator of this branch on a part with an unmarked function, a method without a mark, and the same in a machine. Write down what happens today: dropped silently, an error, or written. E-19 makes it an error; list the models in `examples/`, `third_party/omg-examples` and the tests that relied on a silent drop.
+2. High-level and low-level requirements of EFFECT in EARS form, from E-1 to E-22 and OC-1 to OC-4, grouped: steps, start values, preconditions, calls, fixed choice, getter, allowed forms, kind checks, errors. Every error message names the form and the later goal or the overlay (E-12, E-20).
+3. Architecture and behaviour model in SysML together with the requirements (specification text is the source). Node borders: reader and writer modules in `support/`, constants in constants modules (CLAUDE.md, A-54).
+4. Test spec with scenarios and separate test requirements; red acceptance tests are written before code. The two examples, "close" of the pomodoro and `ac.set(time)` of the alarm clock, are the end-to-end cases, each with the pilot and with a check of the resolved names.
+5. E-4 changes every literal value in the approved expected files (`tests/helpers/golden`, protected) from `default =` to `default :=`. These and every other protected file (`tests/acceptance`, `tests/helpers`, `test-requirements.md`, `decomposition.yaml`, `plausibility.yaml`, `deferred.md`, `stages.yaml`) change only through a staging folder `specs/snakeoil/staging/<name>/` with an install script that maldun runs from the worktree root, given to maldun as one line `! ...`.
+6. Task plan with the deploy command early. Batched review with maldun; maldun approves.
+
+**Numbers.** Several lines of work run at once; look again for free numbers right before using one.
+- On 2026-12-29: `goal/redefine` uses up to A-99 and T-95, and may take A-100 for its fifth Verify.
+- This branch has up to A-97 and T-91 (it was cut from `goal/redefine` at `fd850b6`).
+- Proposal: start EFFECT's amendments at A-101 and its tasks at T-96, unless maldun gives a range.
+- Requirement IDs: check `requirements.md` and the node files on all three branches (`goal/redefine`, `goal/import.pair`, this one).
+
+**Careful.**
+- EFFECT merges only after G-REDEFINE (fifth Verify running on `goal/redefine` on 2026-12-29). The T-88 code (`default =`) on this branch is not yet verified there; Plan describes the change to `default :=` against T-88 as it is, and a later merge of `goal/redefine` may bring fixes. Do not merge `goal/redefine` in during Plan without maldun.
+- Out of scope, owned by other goals: `@on`, `@after`, time, transitions that refer to steps (EVENT, EO-2, EO-6); `self` for guards and entry and exit actions (OQ-23, EO-3); lists (LIST); dict, set, tuple, dataclass, helpers (overlay, EO-4); `ensures` (UNSAFE); example runs (REPLAY).
+- Approved, Verified and Validated are set by maldun only. Commit by path; messages end with the Co-Authored-By line. No `git stash`, no `git checkout` in the working tree.
+- The other worktrees are out of reach of git from a session; give maldun commands as one line `! ...`.
+
 ## Start here for G-BEHAVIOR.EFFECT (2026-12-29): round 09 is closed and validated; Plan of EFFECT (Sonnet) is next, its merge waits for G-REDEFINE
 
 **Where.** Worktree `.claude/worktrees/behavior-effect`, branch `goal/behavior.effect` (tip `40654ae`, never pushed). Start the session inside it (`claude --model sonnet`). The prototype worktree `.claude/worktrees/prototype-effect` (branch `prototype/effect`, merge commit `176a8dd`) has round 09 (`aa8322e`) and the goal edit `4c854f4`, not yet `40654ae`; a session cannot run git on the other worktree, so maldun merges between them in a plain terminal.
