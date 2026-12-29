@@ -1613,4 +1613,4 @@ none
 - Verified by: TC-SRD-138, TC-SWR-092
 - Binding: fixed
 - Status: Approved
-- History: new by A-92, signed by maldun 2026-12-27; Approved in batch in Emacs on 2026-12-28; text changed by A-96, signed by maldun 2026-12-28
+- History: new by A-92, signed by maldun 2026-12-27; Approved in batch in Emacs on 2026-12-28; text changed by A-96, signed by maldun 2026-12-28; feedback FB-04 (link recorded 2026-12-29, F-9 of the G-REDEFINE Verify)

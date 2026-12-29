@@ -68,3 +68,14 @@ Green when: TC-SWR-093, TC-STR-051 with the new models, the three F-8 tests, all
 
 Approved by: Mal'Dun Finsterschreck
 Date: 2026-12-28
+
+## Record after the signature (F-12, 2026-12-29)
+The installed TC-SWR-093 has a third model that is not named above. It was added by the builder of T-93 and installed by maldun with A-97 (`9333a5b`):
+- **The model:** `Car` and `Sport` in `cars.pyoil`, and `X` in a second file that imports `F`, `Sport` and also `Car`, and names `Car` in the mark.
+- **Expected:** `part y : F redefines cars::Car::engine;`.
+- **Correction:** its first expected line was `Car::engine`. It was corrected to `cars::Car::engine` in `staging/a97b` (`9a6d763`, installed by maldun).
+
+The third model only makes the check stricter. Its expected line follows from the text of REQ-SWR-043 ("with the package in front if that class is defined in another file") and from the table above. The pilot accepts it (third run of `verification-report-g-redefine.md`, F-12).
+
+Decided by:
+Date:

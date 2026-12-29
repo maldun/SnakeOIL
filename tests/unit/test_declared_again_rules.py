@@ -63,12 +63,14 @@ def test_a_diamond_replaces_what_no_other_class_replaced(
 
     Example: `L(K, M)` over `G`, where only `M` declares `x` again: `["M"]`.
     """
+    # Given a diamond over G, with x declared again on the left, the right, both or none
     source = (
         part("G(Part)", NUMBER)
         + part("K(G)", left)
         + part("M(G)", right)
         + part("L(K, M)", NUMBER)
     )
+    # Then L replaces x of every side that declared it, else of K
     assert replaced(source, "L") == expected
 
 
@@ -88,11 +90,16 @@ def test_a_member_of_a_nested_part_replaces_nothing() -> None:
 
     Example: `x` inside `class inner` of `L(G)`.
     """
+    # Given a nested part inside L(G) that declares x
     source = part("G(Part)", NUMBER) + part(
         "L(G)", "class inner(Part):", "    x: attribute[float]"
     )
+
+    # When it is read
     diagnostics = Diagnostics()
     read = read_source(HEADER + source, "m.pyoil", diagnostics)
+
+    # Then there is no problem, and the x of the nested part replaces nothing
     assert not diagnostics.problems
     (nested,) = read.parts[1].members
     assert isinstance(nested, model.NestedPart)
@@ -107,11 +114,15 @@ def test_a_general_class_of_another_file_is_replaced(tmp_path: Path) -> None:
 
     Example: `attribute :>> x : Real;`.
     """
+    # Given G in g.pyoil, K(G) in k.pyoil, and L(K) that imports only K
     header = "from snakeoil import Part, attribute\n\n\n"
     (tmp_path / "g.pyoil").write_text(header + part("G(Part)", NUMBER))
     (tmp_path / "k.pyoil").write_text("from g import G\n\n\n" + part("K(G)"))
     source = "from k import K\nfrom snakeoil import attribute\n\n\n"
+    # When L is translated
     result = translate(tmp_path, source + part("L(K)", NUMBER))
+
+    # Then x is written as a redefinition
     assert result.code == 0, result.err
     assert result.text is not None
     assert "        attribute :>> x : Real;" in result.text.splitlines()
@@ -123,13 +134,17 @@ def test_redefines_of_the_same_name_is_written_once(tmp_path: Path) -> None:
 
     Example: `part e : E redefines e;`, without `:>>`.
     """
+    # Given e of G, declared again in L(G) with redefines(G.e)
     source = part("E(Part)") + part("G(Part)", "e: E")
+
+    # When it is translated
     text = clean(
         tmp_path,
         "from snakeoil import Part, redefines\n\n\n"
         + source
         + part("L(G)", "e: E = redefines(G.e)"),
     )
+    # Then the redefinition is written once, without :>>
     assert "        part e : E redefines e;" in text.splitlines()
 
 
@@ -139,6 +154,8 @@ def test_redefines_of_one_of_two_general_types_replaces_both(tmp_path: Path) -> 
 
     Example: `part :>> A::e, B::e : E;` for `e: E = redefines(A.e)` in `L(A, B)`.
     """
+    # Given e in A and in B, and L(A, B) with redefines(A.e)
+    # When it is translated
     text = clean(
         tmp_path,
         "from snakeoil import Part, redefines\n\n\n"
@@ -147,6 +164,7 @@ def test_redefines_of_one_of_two_general_types_replaces_both(tmp_path: Path) -> 
         + part("B(Part)", "e: E")
         + part("L(A, B)", "e: E = redefines(A.e)"),
     )
+    # Then e replaces both
     assert "        part :>> A::e, B::e : E;" in text.splitlines()
 
 
@@ -157,12 +175,15 @@ def test_a_mark_with_another_name_stays_beside_the_replacement(tmp_path: Path) -
     Example: `part :>> e : E subsets f;`.
     """
     source = part("E(Part)") + part("G(Part)", "e: E")
+    # Given e of G declared again in L(G), marked subsets("f")
+    # When it is translated
     text = clean(
         tmp_path,
         "from snakeoil import Part, subsets\n\n\n"
         + source
         + part("L(G)", "f: E", 'e: E = subsets("f")'),
     )
+    # Then e redefines its own name and subsets f
     assert "        part :>> e : E subsets f;" in text.splitlines()
 
 
@@ -172,14 +193,18 @@ def test_the_writer_writes_every_kind_and_quotes_the_names() -> None:
 
     Example: `attribute :>> 'in' : Real;`, `port :>> p : L_p_Port;`.
     """
+    # Given an attribute, a port and a port declared in place that replace members of A and part
     members: list[model.Member] = [
         model.AttributeDef("in", "float", None, 3, replaces=["A"]),
         model.PortDecl("p", "out", "float", 4, replaces=["A"]),
         model.SignaturePort("s", [("v", "float")], None, 5, replaces=["A", "part"]),
     ]
     part_def = model.PartDef("L", 2, members, general_types=["A", "part"])
+    # When the part is written
     text = write_structure(model.StructureModel("m", [], [part_def]), Diagnostics())
     lines = text.splitlines()
+
+    # Then every kind is written :>>, and the names that need it are quoted
     assert "        attribute :>> 'in' : Real;" in lines
     assert "        port :>> p : L_p_Port;" in lines
     assert "        port :>> A::s, 'part'::s : L_s_Port;" in lines
@@ -191,11 +216,13 @@ def test_a_member_named_like_a_replaced_type_is_reported(tmp_path: Path) -> None
 
     Example: `L(A, B)` with `x` and a member `A: attribute[float]`.
     """
+    # Given L(A, B) declares x again and has a member named A
     source = (
         "from snakeoil import Part, attribute\n\n\n"
         + part("A(Part)", NUMBER)
         + part("B(Part)", NUMBER)
         + part("L(A, B)", NUMBER, "A: attribute[float]")
     )
+    # When it is translated / Then the only error is at the member A and says it hides A
     message = only_error(tmp_path, source, line_of(source, "A: attribute[float]"))
     assert "hides 'A'" in message

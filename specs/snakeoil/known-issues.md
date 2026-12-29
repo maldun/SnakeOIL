@@ -47,3 +47,18 @@ Date:
 
 Fixed, checked by:
 Date:
+
+## KI-04 – Requirements of G-REDEFINE without a place in the node tree (F-6)
+- Found in: first run of the Verify of G-REDEFINE (`65e5353`), `verification-report-g-redefine.md`, F-6; still there on 2026-12-29
+- Requirement: REQ-STR-048 to 050, REQ-DGN-052 to 055 (N-0); REQ-SRD-138 (N-2.1), REQ-SWR-072 (N-3.1)
+- Severity: low (records, no defect of the code)
+- Gap: `decomp_check.py --record specs/snakeoil/decomposition.yaml` gives 9 errors for these requirements:
+  - The seven of N-0 are neither refined in a child of N-0 nor marked `Whole-node: <reason>`.
+  - REQ-SRD-138 and REQ-SWR-072 name `REQ-STR-048` as their parent, which is two levels up; the check wants a parent in N-2 or N-3.
+  - G-IMPORT.PAIR has open errors of the same kind (F-7 of its report).
+- Fix (proposal): per requirement, either a refinement one level down (a requirement in N-2 or N-3 that refines it, and the parents of SRD-138 and SWR-072 moved to it), or a `Whole-node` line with a reason, decided by an integration step in `decomposition.yaml` (protected: staged for maldun's install).
+- Status: open
+- Fixed in: 
+
+Fixed, checked by:
+Date:

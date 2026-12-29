@@ -2,7 +2,7 @@
 
 Single source for what the demonstrator can show. Updated with every task, plan amendment and merge.
 
-Demonstrator deployed at: specs/snakeoil/deployment/current-state.md · Last updated: T-47 (slice 9), 2026-12-01
+Demonstrator deployed at: specs/snakeoil/deployment/current-state.md · Last updated: T-95 (G-REDEFINE), 2026-12-29
 
 | Part / feature | Requirement IDs | State (mock / real / not yet / retired) | Made real by task | Commit | Date | Notes |
 |---|---|---|---|---|---|---|
@@ -39,6 +39,11 @@ Demonstrator deployed at: specs/snakeoil/deployment/current-state.md · Last upd
 | Import forms that come later (G-IMPORT.PAIR) | REQ-IMP-014 | real | T-84 | see git log | 2026-12-27 | `import *`, `as`, dotted and relative imports: error "not supported yet" with what to write instead |
 | Names that are not imported (G-IMPORT.PAIR) | REQ-IMP-025 | real | T-85 | see git log | 2026-12-27 | a definition of another file has to be imported to be named; paths need no import |
 | `redefines` across files (G-IMPORT.PAIR) | REQ-IMP-018, REQ-IMP-019 | real | T-86 | see git log | 2026-12-27 | the class named must be the very class above; FB-01 |
+| A plain value is a default (G-REDEFINE) | REQ-STR-050, REQ-SWR-006 | real | T-88 | `f5cd574` | 2026-12-28 | every plain value is written `default =`, so a subclass can replace it; G-BEHAVIOR.EFFECT turns it into `default :=` |
+| A member declared again (G-REDEFINE, FB-04) | REQ-STR-048, REQ-STR-049, REQ-SRD-138, REQ-SWR-072 | real | T-89 | `1ad68d9` | 2026-12-28 | an attribute, part or port that replaces an inherited one is written `:>>`; IF-002 v14 (`replaces`) |
+| What cannot replace an inherited member (G-REDEFINE) | REQ-DGN-052 to 055 | real | T-90 | `6a3ac38` | 2026-12-28 | another kind, an unfit type, a port in place, a formula or bound end: error; a relation of the same name: warning |
+| `redefines` names a class that inherits the member (G-REDEFINE) | REQ-SRD-070 | real | T-91 | `34aa812` | 2026-12-28 | A-94; F-3 of the Verify of G-IMPORT.PAIR |
+| Marks and declarations below a class that renamed the member (G-REDEFINE) | REQ-SWR-043, REQ-SWR-072, REQ-SRD-138 | real | T-92 to T-95 | `77d5f13`, `776c9d9`, `cba3db3`, `8f59bb7` | 2026-12-29 | A-96 to A-99: the declaring class is named, with its package from another file, or from the root (`$::`) when a member hides it; verified with accepted deviations, known issues KI-01 to KI-03 (`known-issues.md`) |
 | Models that build definitions with Python (G-OVERLAY.BUILD, round 05) | FR-25, FR-24 (part), FR-2, FR-13, NFR-3 | working | – | branch `prototype/overlay` | 2026-12-22 | `overlay/`, `examples/overlay_sensors/`; accepted by the real pilot; running code is not restricted (NFR-13); gaps in `rounds/05/prototype-report.md` |
 | Code of a model runs by the rules (G-OVERLAY.RULES, round 06) | NFR-13, NFR-2, NFR-3, NFR-7, NFR-9, FR-13 | working | – | branch `prototype/overlay` | 2026-12-22 | `overlay/sandbox.py`, `child.py`, `guard.py`, `support/stamp.py`; bubblewrap box; time and chance allowed (maldun), refused with `--strict`; `--seed`, `-o`; validation: all items met (signed); gaps in `rounds/06/prototype-report.md` |
 | Requirement formal part | FR-3 | not yet | – | – | – | |

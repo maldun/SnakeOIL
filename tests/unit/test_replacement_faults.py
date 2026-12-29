@@ -71,9 +71,11 @@ def test_every_other_kind_is_an_error(
 
     Example: `x: P` in `G`, `x: attribute[float]` in `L(G)`.
     """
+    # Given x of G declared again in L(G) as a member of another kind
     source = pair(general, special)
     first = special.splitlines()[0]
     line = source[: source.rindex(f"    {first}\n")].count("\n") + 1
+    # When it is translated / Then the only error, at that line, names both kinds
     message = only_error(tmp_path, source, line)
     assert old in message
     assert new in message
@@ -85,6 +87,7 @@ def test_the_nearest_general_class_is_named(tmp_path: Path) -> None:
 
     Example: `x: P` in `L(K)`, with `x` in `K(G)` and in `G`.
     """
+    # Given x in G, a value again in K(G), and a port in L(K)
     source = (
         HEADER
         + TYPES
@@ -92,6 +95,8 @@ def test_the_nearest_general_class_is_named(tmp_path: Path) -> None:
         + part("K(G)", "x: attribute[int]")
         + part("L(K)", "x: P")
     )
+
+    # When it is translated / Then the error names K, which L meets first, and not G
     message = only_error(tmp_path, source, line_of(source, "    x: P\n"))
     assert "'K'" in message
     assert "'G'" not in message
@@ -104,6 +109,7 @@ def test_the_member_fits_every_general_class(tmp_path: Path, order: str) -> None
 
     Example: `x` a value in `A` and a part in `B`, a value in `L(A, B)`.
     """
+    # Given x a value in A, a part in B, and a value in L over both, in either order
     source = (
         HEADER
         + TYPES
@@ -111,6 +117,8 @@ def test_the_member_fits_every_general_class(tmp_path: Path, order: str) -> None
         + part("B(Part)", "x: Engine")
         + part(f"L({order})", "x: attribute[int]")
     )
+
+    # When it is translated / Then the error names B, the class it does not fit
     message = only_error(tmp_path, source, line_of(source, "x: attribute[int]"))
     assert "'B'" in message
 
@@ -158,7 +166,10 @@ def test_a_wider_type_or_a_port_in_place_does_not_fit(
 
     Example: `x: attribute[float]` over `x: attribute[int]`.
     """
+    # Given x declared again with a wider type, or a port declared in place
     source = pair(general, special)
+
+    # When it is translated / Then the only error, at that line, names both types
     message = only_error(tmp_path, source, line_of(source, f"    {special}\n"))
     assert old in message
     assert new in message
@@ -170,6 +181,7 @@ def test_a_class_of_the_same_name_in_another_file_does_not_fit(tmp_path: Path) -
 
     Example: `E` of `base.pyoil` and `E` of the model.
     """
+    # Given E, U and Q in base.pyoil and again in the model, with G(base) and L(G) using them
     own = (
         "class E(Part): ...\n\n\n"
         "class U(Attribute):\n    pass\n\n\n"
@@ -179,8 +191,11 @@ def test_a_class_of_the_same_name_in_another_file_does_not_fit(tmp_path: Path) -
     header = "from snakeoil import Attribute, Out, Part, Port, PortDef, attribute\n\n\n"
     (tmp_path / "base.pyoil").write_text(header + own + part("G(Part)", *members))
     source = "from base import G\n" + header + own + part("L(G)", *members)
+    # When the model is translated
     result = translate(tmp_path, source)
     found = problems(result.err)
+
+    # Then there are three errors: the part, the value and the port do not fit
     assert (result.code, [kind for _, kind, _ in found]) == (1, ["error"] * 3)
     assert "another file" in found[0][2]
     assert all("'base'" in message for _, _, message in found[1:])
@@ -192,12 +207,14 @@ def test_a_type_that_is_faulty_itself_gets_no_second_error(tmp_path: Path) -> No
 
     Example: `class Odd(Part, Part)` marked as a requirement.
     """
+    # Given x: Odd replaces x: Engine, and the class Odd is refused itself
     source = HEADER.replace("redefines,", "redefines, requirement,") + (
         "class Engine(Part): ...\n\n\n"
         '@requirement(id="R")\nclass Odd(Part, Part): ...\n\n\n'
         + part("G(Part)", "x: Engine")
         + part("L(G)", "x: Odd")
     )
+    # When it is translated / Then it fails, but without a second error about the fit
     result = translate(tmp_path, source)
     assert result.code == 1
     assert "does not fit" not in result.err
@@ -209,10 +226,12 @@ def test_a_formula_replaced_further_up_counts_only_there(tmp_path: Path) -> None
 
     Example: one error, at `K`.
     """
+    # Given x a formula in G, a plain value in K(G), and another plain value in L(K)
     formula = f"{NUMBER} = Expression(lambda g: g.a + 3.0)"
     source = HEADER + part("G(Part)", "a: attribute[float]", formula)
     source += part("K(G)", "x: attribute[float] = 1.0")
     source += part("L(K)", "x: attribute[float] = 2.0")
+    # When it is translated / Then the only error is at K and names G
     message = only_error(tmp_path, source, line_of(source, "= 1.0"))
     assert "'G'" in message
 
@@ -234,12 +253,17 @@ def test_a_relation_written_as_a_method_is_warned_about_too(tmp_path: Path) -> N
 
     Example: `same` in `G`, `K(G)` and `L(K)`: two warnings.
     """
+    # Given the relation same in G, again in K(G), and as a method in L(K)
     method = (
         "@assert_constraint\n    def same(self) -> bool:\n        return self.x > 2.0"
     )
     source = HEADER + part("G(Part)", NUMBER, RELATION)
     source += part("K(G)", RELATION.replace("0.0", "1.0")) + part("L(K)", method)
+
+    # When it is translated
     result = translate(tmp_path, source)
+
+    # Then it succeeds with two warnings, at K naming G and at L naming K
     assert result.code == 0, result.err
     found = problems(result.err)
     assert [(line, kind) for line, kind, _ in found] == [
@@ -267,12 +291,15 @@ def test_nested_parts_and_interfaces_are_written_as_before(tmp_path: Path) -> No
 
     Example: `class n(Part)` and `c = connect(...)` in `G` and in `L(G)`.
     """
+    # Given nested parts and a connection in G, the same again in L(G)
     body = (
         "class m(Part):\n        p: P",
         "class n(Part):\n        q: Conjugate[P]",
         "c = connect(m.p, n.q)",
     )
     source = HEADER + TYPES + part("G(Part)", *body) + part("L(G)", *body)
+
+    # When it is translated / Then it succeeds without a message
     result = translate(tmp_path, source)
     assert (result.code, result.err) == (0, "")
 
