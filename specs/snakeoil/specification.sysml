@@ -62,6 +62,12 @@ package Spec_snakeoil {
         //| | 35 | Names and checks of a set | Which definition a name means when files share names, and how the results are checked together. Suggestion: discuss 017 to 020 and 025 – they decide which models are refused; accept the rest | REQ-IMP-017, REQ-IMP-018, REQ-IMP-019, REQ-IMP-020, REQ-IMP-021, REQ-IMP-022, REQ-IMP-023, REQ-IMP-024, REQ-IMP-025 |
         //| | 36 | Members declared again | What is written for them, and plain values as defaults | REQ-STR-048, REQ-STR-049, REQ-STR-050 |
         //| | 37 | Replacement faults | What cannot replace an inherited member | REQ-DGN-052, REQ-DGN-053, REQ-DGN-054, REQ-DGN-055 |
+        //| | 38 | Steps and start values | How a step is written in SysML, which changes it makes in which order, and how start values are written. Suggestion: discuss – this is what the result of a model holds | REQ-EFF-001, REQ-EFF-002, REQ-EFF-003, REQ-EFF-004, REQ-EFF-005, REQ-EFF-006, REQ-EFF-007, REQ-EFF-008 |
+        //| | 39 | Preconditions | What a step requires of whoever calls it, how it is written, and what stops the run. Suggestion: discuss 009, 010 and 013 – 010 is not yet tried with the pilot; accept the rest | REQ-EFF-009, REQ-EFF-010, REQ-EFF-011, REQ-EFF-012, REQ-EFF-013, REQ-EFF-014, REQ-EFF-015 |
+        //| | 40 | Calls between steps | How a step calls another, in which place and order, and what stops the run. Suggestion: discuss 016, 017 and 018 – 018 is not yet tried with the pilot; accept the rest | REQ-EFF-016, REQ-EFF-017, REQ-EFF-018, REQ-EFF-019, REQ-EFF-020, REQ-EFF-021, REQ-EFF-022 |
+        //| | 41 | Fixed choice | How an `Enum` is written with its values, which kinds are accepted, and what stops the run. Suggestion: discuss 023, 024 and 029 – users see the values and the refusals; accept the rest | REQ-EFF-023, REQ-EFF-024, REQ-EFF-025, REQ-EFF-026, REQ-EFF-027, REQ-EFF-028, REQ-EFF-029, REQ-EFF-030, REQ-EFF-031, REQ-EFF-032 |
+        //| | 42 | Calculated values | How a getter is written, what it may contain, and what stops the run. Suggestion: discuss 033 and 037 – users see the formula, and an assignment to it is refused; accept the rest | REQ-EFF-033, REQ-EFF-034, REQ-EFF-035, REQ-EFF-036, REQ-EFF-037, REQ-EFF-038 |
+        //| | 43 | Allowed forms and errors | Which functions are read, what a step may contain, and what stops the run. Suggestion: discuss 040, 043 and 045 – they are the messages the author sees; accept the rest | REQ-EFF-039, REQ-EFF-040, REQ-EFF-041, REQ-EFF-042, REQ-EFF-043, REQ-EFF-044, REQ-EFF-045, REQ-EFF-046 |
         //|
         //| ## Requirements
         //|
@@ -4516,6 +4522,946 @@ package Spec_snakeoil {
         }
         dependency 'REQ-IMP-026:Parent:HR-016' from 'REQ-IMP-026' to 'HR-016';
         dependency 'REQ-IMP-026:Verified by:TC-IMP-028' from 'REQ-IMP-026' to 'TC-IMP-028';
+        requirement def <'REQ-EFF-001'> ReqEff001 {
+            doc /* When a method of a part class carries the mark `@effect`, the SnakeOILSystem shall write it as an `action` usage with the name of the method inside the `part def` of that class. */
+            attribute '@Title' = "A step of a part";
+            attribute 'Level' = "top";
+            attribute 'Subject' = "SnakeOILSystem"; // joined
+            attribute 'Group' = "Steps and start values";
+            attribute 'Text' = "@doc";
+            attribute 'Rationale' = "E-1. The Python of the method does not change. Example: `@effect def close(self)` in `Pomodoro` gives `action close { ... }` in `part def Pomodoro`.";
+            attribute 'Parent' = "HR-031";
+            attribute 'Priority' = "Must";
+            attribute 'Verification method' = "Test";
+            attribute 'Acceptance criterion' = "the scenario of the check passes with the stated values";
+            attribute 'Frozen' = "G-BEHAVIOR";
+            attribute 'Verified by' = "TC-EFF-001";
+            attribute 'Binding' = "fixed";
+            attribute 'Status' = "Draft";
+            attribute 'History' = "2026-12-29 drafted in Plan of G-BEHAVIOR.EFFECT";
+        }
+        dependency 'REQ-EFF-001:Parent:HR-031' from 'REQ-EFF-001' to 'HR-031';
+        dependency 'REQ-EFF-001:Verified by:TC-EFF-001' from 'REQ-EFF-001' to 'TC-EFF-001';
+        requirement def <'REQ-EFF-002'> ReqEff002 {
+            doc /* When a function of a state machine class is marked `@effect` and takes `self` and a part, the SnakeOILSystem shall write an `action` usage inside the `state def` with an `inout ref part` parameter. */
+            attribute '@Title' = "A step of a machine, written with self";
+            attribute 'Level' = "top";
+            attribute 'Subject' = "SnakeOILSystem"; // joined
+            attribute 'Group' = "Steps and start values";
+            attribute 'Text' = "@doc";
+            attribute 'Rationale' = "E-1, E-2. The action has the name of the function. An `action def` in a `state def` cannot assign a value of the machine (round 09). Example: `@effect def close(self, p: Pomodoro)`.";
+            attribute 'Parent' = "HR-031";
+            attribute 'Priority' = "Must";
+            attribute 'Verification method' = "Test";
+            attribute 'Acceptance criterion' = "the scenario of the check passes with the stated values";
+            attribute 'Frozen' = "G-BEHAVIOR";
+            attribute 'Verified by' = "TC-EFF-002";
+            attribute 'Binding' = "fixed";
+            attribute 'Status' = "Draft";
+            attribute 'History' = "2026-12-29 drafted in Plan of G-BEHAVIOR.EFFECT";
+        }
+        dependency 'REQ-EFF-002:Parent:HR-031' from 'REQ-EFF-002' to 'HR-031';
+        dependency 'REQ-EFF-002:Verified by:TC-EFF-002' from 'REQ-EFF-002' to 'TC-EFF-002';
+        requirement def <'REQ-EFF-003'> ReqEff003 {
+            doc /* When a function in the body of a state machine class carries the marks `@effect` and `@staticmethod` and takes the part as its parameter, the SnakeOILSystem shall write it exactly as the step of REQ-EFF-002. */
+            attribute '@Title' = "A step of a machine, written as a static method";
+            attribute 'Level' = "top";
+            attribute 'Subject' = "SnakeOILSystem"; // joined
+            attribute 'Group' = "Steps and start values";
+            attribute 'Text' = "@doc";
+            attribute 'Rationale' = "E-2: both forms have the same meaning; D-10 stays valid as a choice. Example: `@staticmethod @effect def close(p: Pomodoro)`.";
+            attribute 'Parent' = "HR-031";
+            attribute 'Priority' = "Must";
+            attribute 'Verification method' = "Test";
+            attribute 'Acceptance criterion' = "the scenario of the check passes with the stated values";
+            attribute 'Frozen' = "G-BEHAVIOR";
+            attribute 'Verified by' = "TC-EFF-003";
+            attribute 'Binding' = "fixed";
+            attribute 'Status' = "Draft";
+            attribute 'History' = "2026-12-29 drafted in Plan of G-BEHAVIOR.EFFECT";
+        }
+        dependency 'REQ-EFF-003:Parent:HR-031' from 'REQ-EFF-003' to 'HR-031';
+        dependency 'REQ-EFF-003:Verified by:TC-EFF-003' from 'REQ-EFF-003' to 'TC-EFF-003';
+        requirement def <'REQ-EFF-004'> ReqEff004 {
+            doc /* When a state machine class has values of its own, the SnakeOILSystem shall let its steps read and change them by the rules of a part's values. */
+            attribute '@Title' = "Values of a machine";
+            attribute 'Level' = "top";
+            attribute 'Subject' = "SnakeOILSystem"; // joined
+            attribute 'Group' = "Steps and start values";
+            attribute 'Text' = "@doc";
+            attribute 'Rationale' = "E-3. A step in the machine changes the machine's own values, which only an `action` usage can do (round 09, Q-4).";
+            attribute 'Parent' = "HR-031";
+            attribute 'Priority' = "Must";
+            attribute 'Verification method' = "Test";
+            attribute 'Acceptance criterion' = "the scenario of the check passes with the stated values";
+            attribute 'Frozen' = "G-BEHAVIOR";
+            attribute 'Verified by' = "TC-EFF-004";
+            attribute 'Binding' = "fixed";
+            attribute 'Status' = "Draft";
+            attribute 'History' = "2026-12-29 drafted in Plan of G-BEHAVIOR.EFFECT";
+        }
+        dependency 'REQ-EFF-004:Parent:HR-031' from 'REQ-EFF-004' to 'HR-031';
+        dependency 'REQ-EFF-004:Verified by:TC-EFF-004' from 'REQ-EFF-004' to 'TC-EFF-004';
+        requirement def <'REQ-EFF-005'> ReqEff005 {
+            doc /* When a step assigns to several values, the SnakeOILSystem shall write the assignments as elements of the action in the order of the step. */
+            attribute '@Title' = "The order of the changes of a step";
+            attribute 'Level' = "top";
+            attribute 'Subject' = "SnakeOILSystem"; // joined
+            attribute 'Group' = "Steps and start values";
+            attribute 'Text' = "@doc";
+            attribute 'Rationale' = "OC-1 of G-BEHAVIOR.EFFECT, no assignment stays only a comment; the order matters, as in \"close\" (the condition of the task first, then \"no current task\"). Swapped lines give a different result.";
+            attribute 'Parent' = "HR-031, HR-035";
+            attribute 'Priority' = "Must";
+            attribute 'Verification method' = "Test";
+            attribute 'Acceptance criterion' = "the scenario of the check passes with the stated values";
+            attribute 'Frozen' = "G-BEHAVIOR";
+            attribute 'Verified by' = "TC-EFF-005";
+            attribute 'Binding' = "fixed";
+            attribute 'Status' = "Draft";
+            attribute 'History' = "2026-12-29 drafted in Plan of G-BEHAVIOR.EFFECT";
+        }
+        dependency 'REQ-EFF-005:Parent:HR-031' from 'REQ-EFF-005' to 'HR-031';
+        dependency 'REQ-EFF-005:Parent:HR-035' from 'REQ-EFF-005' to 'HR-035';
+        dependency 'REQ-EFF-005:Verified by:TC-EFF-005' from 'REQ-EFF-005' to 'TC-EFF-005';
+        requirement def <'REQ-EFF-006'> ReqEff006 {
+            doc /* The SnakeOILSystem shall write no element for a value that a step does not assign. */
+            attribute '@Title' = "What a step does not mention";
+            attribute 'Level' = "top";
+            attribute 'Subject' = "SnakeOILSystem"; // joined
+            attribute 'Group' = "Steps and start values";
+            attribute 'Text' = "@doc";
+            attribute 'Rationale' = "E-4: \"not mentioned is unchanged\". The action then changes exactly the values it names.";
+            attribute 'Parent' = "HR-031";
+            attribute 'Priority' = "Must";
+            attribute 'Verification method' = "Test";
+            attribute 'Acceptance criterion' = "the scenario of the check passes with the stated values";
+            attribute 'Frozen' = "G-BEHAVIOR";
+            attribute 'Verified by' = "TC-EFF-006";
+            attribute 'Binding' = "fixed";
+            attribute 'Status' = "Draft";
+            attribute 'History' = "2026-12-29 drafted in Plan of G-BEHAVIOR.EFFECT";
+        }
+        dependency 'REQ-EFF-006:Parent:HR-031' from 'REQ-EFF-006' to 'HR-031';
+        dependency 'REQ-EFF-006:Verified by:TC-EFF-006' from 'REQ-EFF-006' to 'TC-EFF-006';
+        requirement def <'REQ-EFF-007'> ReqEff007 {
+            doc /* When an attribute of a part or of a machine has a literal value, the SnakeOILSystem shall write it as `default := <value>`. */
+            attribute '@Title' = "Start value of an attribute";
+            attribute 'Level' = "top";
+            attribute 'Subject' = "SnakeOILSystem"; // joined
+            attribute 'Group' = "Steps and start values";
+            attribute 'Text' = "@doc";
+            attribute 'Rationale' = "E-4, OC-2. Never `default =`. One rule for every literal value, also if a step in another file changes it. A subclass may redefine the value. The approved golden files change (staging, after G-REDEFINE has merged).";
+            attribute 'Parent' = "HR-030";
+            attribute 'Priority' = "Must";
+            attribute 'Verification method' = "Test";
+            attribute 'Acceptance criterion' = "the scenario of the check passes with the stated values";
+            attribute 'Frozen' = "G-BEHAVIOR";
+            attribute 'Verified by' = "TC-EFF-007";
+            attribute 'Binding' = "fixed";
+            attribute 'Status' = "Draft";
+            attribute 'History' = "2026-12-29 drafted in Plan of G-BEHAVIOR.EFFECT";
+        }
+        dependency 'REQ-EFF-007:Parent:HR-030' from 'REQ-EFF-007' to 'HR-030';
+        dependency 'REQ-EFF-007:Verified by:TC-EFF-007' from 'REQ-EFF-007' to 'TC-EFF-007';
+        requirement def <'REQ-EFF-008'> ReqEff008 {
+            doc /* When an attribute has no value and a step assigns to it, the SnakeOILSystem shall write the attribute without a start value. */
+            attribute '@Title' = "An attribute without a value that a step changes";
+            attribute 'Level' = "top";
+            attribute 'Subject' = "SnakeOILSystem"; // joined
+            attribute 'Group' = "Steps and start values";
+            attribute 'Text' = "@doc";
+            attribute 'Rationale' = "E-5. The value is given when the part is created.";
+            attribute 'Parent' = "HR-030";
+            attribute 'Priority' = "Must";
+            attribute 'Verification method' = "Test";
+            attribute 'Acceptance criterion' = "the scenario of the check passes with the stated values";
+            attribute 'Frozen' = "G-BEHAVIOR";
+            attribute 'Verified by' = "TC-EFF-008";
+            attribute 'Binding' = "fixed";
+            attribute 'Status' = "Draft";
+            attribute 'History' = "2026-12-29 drafted in Plan of G-BEHAVIOR.EFFECT";
+        }
+        dependency 'REQ-EFF-008:Parent:HR-030' from 'REQ-EFF-008' to 'HR-030';
+        dependency 'REQ-EFF-008:Verified by:TC-EFF-008' from 'REQ-EFF-008' to 'TC-EFF-008';
+        requirement def <'REQ-EFF-009'> ReqEff009 {
+            doc /* When a step begins with an `assert`, the SnakeOILSystem shall write the condition as an `assert constraint` inside an action `needs`, which is the first action of the step. */
+            attribute '@Title' = "A precondition of a step";
+            attribute 'Level' = "top";
+            attribute 'Subject' = "SnakeOILSystem"; // joined
+            attribute 'Group' = "Preconditions";
+            attribute 'Text' = "@doc";
+            attribute 'Rationale' = "E-7, E-9. The prototype of round 09 wrote `then action needs { assert constraint { current != null } }` and the pilot accepted it. Example: `assert self.current is not None` in \"close\".";
+            attribute 'Parent' = "HR-031";
+            attribute 'Priority' = "Must";
+            attribute 'Verification method' = "Test";
+            attribute 'Acceptance criterion' = "the scenario of the check passes with the stated values";
+            attribute 'Frozen' = "G-BEHAVIOR";
+            attribute 'Verified by' = "TC-EFF-009";
+            attribute 'Binding' = "fixed";
+            attribute 'Status' = "Draft";
+            attribute 'History' = "2026-12-29 drafted in Plan of G-BEHAVIOR.EFFECT";
+        }
+        dependency 'REQ-EFF-009:Parent:HR-031' from 'REQ-EFF-009' to 'HR-031';
+        dependency 'REQ-EFF-009:Verified by:TC-EFF-009' from 'REQ-EFF-009' to 'TC-EFF-009';
+        requirement def <'REQ-EFF-010'> ReqEff010 {
+            doc /* When a step begins with several `assert` statements, the SnakeOILSystem shall write one `assert constraint` for each, in the order of the step, in the same action `needs`. */
+            attribute '@Title' = "Several preconditions";
+            attribute 'Level' = "top";
+            attribute 'Subject' = "SnakeOILSystem"; // joined
+            attribute 'Group' = "Preconditions";
+            attribute 'Text' = "@doc";
+            attribute 'Rationale' = "E-8: all of them must hold. Not tried with the pilot (round 09 had one): a prototype test is open, see the plan.";
+            attribute 'Parent' = "HR-031";
+            attribute 'Priority' = "Must";
+            attribute 'Verification method' = "Test";
+            attribute 'Acceptance criterion' = "the scenario of the check passes with the stated values";
+            attribute 'Frozen' = "G-BEHAVIOR";
+            attribute 'Verified by' = "TC-EFF-010";
+            attribute 'Binding' = "fixed";
+            attribute 'Status' = "Draft";
+            attribute 'History' = "2026-12-29 drafted in Plan of G-BEHAVIOR.EFFECT";
+        }
+        dependency 'REQ-EFF-010:Parent:HR-031' from 'REQ-EFF-010' to 'HR-031';
+        dependency 'REQ-EFF-010:Verified by:TC-EFF-010' from 'REQ-EFF-010' to 'TC-EFF-010';
+        requirement def <'REQ-EFF-011'> ReqEff011 {
+            doc /* When a step has no `assert`, the SnakeOILSystem shall write no action `needs` for it. */
+            attribute '@Title' = "A step without a precondition";
+            attribute 'Level' = "top";
+            attribute 'Subject' = "SnakeOILSystem"; // joined
+            attribute 'Group' = "Preconditions";
+            attribute 'Text' = "@doc";
+            attribute 'Rationale' = "E-7: nothing is promised, so nothing is written (a first action that is empty would read as a promise).";
+            attribute 'Parent' = "HR-031";
+            attribute 'Priority' = "Must";
+            attribute 'Verification method' = "Test";
+            attribute 'Acceptance criterion' = "the scenario of the check passes with the stated values";
+            attribute 'Frozen' = "G-BEHAVIOR";
+            attribute 'Verified by' = "TC-EFF-011";
+            attribute 'Binding' = "fixed";
+            attribute 'Status' = "Draft";
+            attribute 'History' = "2026-12-29 drafted in Plan of G-BEHAVIOR.EFFECT";
+        }
+        dependency 'REQ-EFF-011:Parent:HR-031' from 'REQ-EFF-011' to 'HR-031';
+        dependency 'REQ-EFF-011:Verified by:TC-EFF-011' from 'REQ-EFF-011' to 'TC-EFF-011';
+        requirement def <'REQ-EFF-012'> ReqEff012 {
+            doc /* The SnakeOILSystem shall write a precondition of a step only in that step and in no transition. */
+            attribute '@Title' = "A precondition is no guard";
+            attribute 'Level' = "top";
+            attribute 'Subject' = "SnakeOILSystem"; // joined
+            attribute 'Group' = "Preconditions";
+            attribute 'Text' = "@doc";
+            attribute 'Rationale' = "E-7: the precondition is a promise of whoever calls the step; a guard on the transition is G-BEHAVIOR.EVENT.";
+            attribute 'Parent' = "HR-031";
+            attribute 'Priority' = "Must";
+            attribute 'Verification method' = "Test";
+            attribute 'Acceptance criterion' = "the scenario of the check passes with the stated values";
+            attribute 'Frozen' = "G-BEHAVIOR";
+            attribute 'Verified by' = "TC-EFF-012";
+            attribute 'Binding' = "fixed";
+            attribute 'Status' = "Draft";
+            attribute 'History' = "2026-12-29 drafted in Plan of G-BEHAVIOR.EFFECT";
+        }
+        dependency 'REQ-EFF-012:Parent:HR-031' from 'REQ-EFF-012' to 'HR-031';
+        dependency 'REQ-EFF-012:Verified by:TC-EFF-012' from 'REQ-EFF-012' to 'TC-EFF-012';
+        requirement def <'REQ-EFF-013'> ReqEff013 {
+            doc /* The SnakeOILSystem shall accept as a precondition the forms of a requirement of DEMAND over the parameters of the step and the values of its part or machine. */
+            attribute '@Title' = "What a precondition may contain";
+            attribute 'Level' = "top";
+            attribute 'Subject' = "SnakeOILSystem"; // joined
+            attribute 'Group' = "Preconditions";
+            attribute 'Text' = "@doc";
+            attribute 'Rationale' = "E-9. The forms are comparisons, `and`, `or`, `not`, `is None`, `is <Enum>.<MEMBER>` and `if a: assert b`. One set of forms for conditions, so a model learns it once.";
+            attribute 'Parent' = "HR-031, HR-034";
+            attribute 'Priority' = "Must";
+            attribute 'Verification method' = "Test";
+            attribute 'Acceptance criterion' = "the scenario of the check passes with the stated values";
+            attribute 'Frozen' = "G-BEHAVIOR";
+            attribute 'Verified by' = "TC-EFF-013";
+            attribute 'Binding' = "fixed";
+            attribute 'Status' = "Draft";
+            attribute 'History' = "2026-12-29 drafted in Plan of G-BEHAVIOR.EFFECT";
+        }
+        dependency 'REQ-EFF-013:Parent:HR-031' from 'REQ-EFF-013' to 'HR-031';
+        dependency 'REQ-EFF-013:Parent:HR-034' from 'REQ-EFF-013' to 'HR-034';
+        dependency 'REQ-EFF-013:Verified by:TC-EFF-013' from 'REQ-EFF-013' to 'TC-EFF-013';
+        requirement def <'REQ-EFF-014'> ReqEff014 {
+            doc /* If the condition of a precondition uses another form, then the SnakeOILSystem shall stop with a message that names file, line and the form, and write no output. */
+            attribute '@Title' = "A precondition of another form";
+            attribute 'Level' = "top";
+            attribute 'Subject' = "SnakeOILSystem"; // joined
+            attribute 'Group' = "Preconditions";
+            attribute 'Text' = "@doc";
+            attribute 'Rationale' = "E-9, OC-3, NFR-3: nothing that looks valid is written for a form that cannot be checked.";
+            attribute 'Parent' = "HR-034, HR-036";
+            attribute 'Priority' = "Must";
+            attribute 'Verification method' = "Test";
+            attribute 'Acceptance criterion' = "the scenario of the check passes with the stated values";
+            attribute 'Frozen' = "G-BEHAVIOR";
+            attribute 'Verified by' = "TC-EFF-014";
+            attribute 'Binding' = "fixed";
+            attribute 'Status' = "Draft";
+            attribute 'History' = "2026-12-29 drafted in Plan of G-BEHAVIOR.EFFECT";
+        }
+        dependency 'REQ-EFF-014:Parent:HR-034' from 'REQ-EFF-014' to 'HR-034';
+        dependency 'REQ-EFF-014:Parent:HR-036' from 'REQ-EFF-014' to 'HR-036';
+        dependency 'REQ-EFF-014:Verified by:TC-EFF-014' from 'REQ-EFF-014' to 'TC-EFF-014';
+        requirement def <'REQ-EFF-015'> ReqEff015 {
+            doc /* If an `assert` stands after the first change of a step, then the SnakeOILSystem shall stop with a message that names file and line of the `assert`, and write no output. */
+            attribute '@Title' = "A precondition after a change";
+            attribute 'Level' = "top";
+            attribute 'Subject' = "SnakeOILSystem"; // joined
+            attribute 'Group' = "Preconditions";
+            attribute 'Text' = "@doc";
+            attribute 'Rationale' = "E-8: a promise about the result is UNSAFE (`ensures`), not EFFECT. The message names that goal.";
+            attribute 'Parent' = "HR-034, HR-036";
+            attribute 'Priority' = "Must";
+            attribute 'Verification method' = "Test";
+            attribute 'Acceptance criterion' = "the scenario of the check passes with the stated values";
+            attribute 'Frozen' = "G-BEHAVIOR";
+            attribute 'Verified by' = "TC-EFF-015";
+            attribute 'Binding' = "fixed";
+            attribute 'Status' = "Draft";
+            attribute 'History' = "2026-12-29 drafted in Plan of G-BEHAVIOR.EFFECT";
+        }
+        dependency 'REQ-EFF-015:Parent:HR-034' from 'REQ-EFF-015' to 'HR-034';
+        dependency 'REQ-EFF-015:Parent:HR-036' from 'REQ-EFF-015' to 'HR-036';
+        dependency 'REQ-EFF-015:Verified by:TC-EFF-015' from 'REQ-EFF-015' to 'TC-EFF-015';
+        requirement def <'REQ-EFF-016'> ReqEff016 {
+            doc /* When an `@effect` step of a part or machine calls another `@effect` step of it, the SnakeOILSystem shall write the call as `then perform action <name> references <step>`. */
+            attribute '@Title' = "A call of a step";
+            attribute 'Level' = "top";
+            attribute 'Subject' = "SnakeOILSystem"; // joined
+            attribute 'Group' = "Calls between steps";
+            attribute 'Text' = "@doc";
+            attribute 'Rationale' = "E-10, E-11. Round 09, Q-3: the performed action belongs to the part, so its assignments change that part. Example: `self.set(time)` in \"go\".";
+            attribute 'Parent' = "HR-032";
+            attribute 'Priority' = "Must";
+            attribute 'Verification method' = "Test";
+            attribute 'Acceptance criterion' = "the scenario of the check passes with the stated values";
+            attribute 'Frozen' = "G-BEHAVIOR";
+            attribute 'Verified by' = "TC-EFF-016";
+            attribute 'Binding' = "fixed";
+            attribute 'Status' = "Draft";
+            attribute 'History' = "2026-12-29 drafted in Plan of G-BEHAVIOR.EFFECT";
+        }
+        dependency 'REQ-EFF-016:Parent:HR-032' from 'REQ-EFF-016' to 'HR-032';
+        dependency 'REQ-EFF-016:Verified by:TC-EFF-016' from 'REQ-EFF-016' to 'TC-EFF-016';
+        requirement def <'REQ-EFF-017'> ReqEff017 {
+            doc /* When a call has arguments, the SnakeOILSystem shall write each as `in <parameter> = <calling step>::<argument>`. */
+            attribute '@Title' = "The arguments of a call";
+            attribute 'Level' = "top";
+            attribute 'Subject' = "SnakeOILSystem"; // joined
+            attribute 'Group' = "Calls between steps";
+            attribute 'Text' = "@doc";
+            attribute 'Rationale' = "Round 09, Q-3: a plain name is accepted but is read as the parameter of the called step. The tests check resolved names.";
+            attribute 'Parent' = "HR-032";
+            attribute 'Priority' = "Must";
+            attribute 'Verification method' = "Test";
+            attribute 'Acceptance criterion' = "the scenario of the check passes with the stated values";
+            attribute 'Frozen' = "G-BEHAVIOR";
+            attribute 'Verified by' = "TC-EFF-017";
+            attribute 'Binding' = "fixed";
+            attribute 'Status' = "Draft";
+            attribute 'History' = "2026-12-29 drafted in Plan of G-BEHAVIOR.EFFECT";
+        }
+        dependency 'REQ-EFF-017:Parent:HR-032' from 'REQ-EFF-017' to 'HR-032';
+        dependency 'REQ-EFF-017:Verified by:TC-EFF-017' from 'REQ-EFF-017' to 'TC-EFF-017';
+        requirement def <'REQ-EFF-018'> ReqEff018 {
+            doc /* The SnakeOILSystem shall write a call at its place in the step, in the order of the step, also inside an `if`. */
+            attribute '@Title' = "The place of a call";
+            attribute 'Level' = "top";
+            attribute 'Subject' = "SnakeOILSystem"; // joined
+            attribute 'Group' = "Calls between steps";
+            attribute 'Text' = "@doc";
+            attribute 'Rationale' = "E-11. Round 09 tried a call in the order of a step; a call inside an `if` was not tried: a prototype test is open, see the plan.";
+            attribute 'Parent' = "HR-032";
+            attribute 'Priority' = "Must";
+            attribute 'Verification method' = "Test";
+            attribute 'Acceptance criterion' = "the scenario of the check passes with the stated values";
+            attribute 'Frozen' = "G-BEHAVIOR";
+            attribute 'Verified by' = "TC-EFF-018";
+            attribute 'Binding' = "fixed";
+            attribute 'Status' = "Draft";
+            attribute 'History' = "2026-12-29 drafted in Plan of G-BEHAVIOR.EFFECT";
+        }
+        dependency 'REQ-EFF-018:Parent:HR-032' from 'REQ-EFF-018' to 'HR-032';
+        dependency 'REQ-EFF-018:Verified by:TC-EFF-018' from 'REQ-EFF-018' to 'TC-EFF-018';
+        requirement def <'REQ-EFF-019'> ReqEff019 {
+            doc /* The SnakeOILSystem shall write no copy of the precondition of a called step at the place of the call. */
+            attribute '@Title' = "The precondition of a called step";
+            attribute 'Level' = "top";
+            attribute 'Subject' = "SnakeOILSystem"; // joined
+            attribute 'Group' = "Calls between steps";
+            attribute 'Text' = "@doc";
+            attribute 'Rationale' = "E-11: the precondition is a promise of the caller at that place; whether the caller keeps it is for a checker (G-CHECK).";
+            attribute 'Parent' = "HR-032";
+            attribute 'Priority' = "Must";
+            attribute 'Verification method' = "Test";
+            attribute 'Acceptance criterion' = "the scenario of the check passes with the stated values";
+            attribute 'Frozen' = "G-BEHAVIOR";
+            attribute 'Verified by' = "TC-EFF-019";
+            attribute 'Binding' = "fixed";
+            attribute 'Status' = "Draft";
+            attribute 'History' = "2026-12-29 drafted in Plan of G-BEHAVIOR.EFFECT";
+        }
+        dependency 'REQ-EFF-019:Parent:HR-032' from 'REQ-EFF-019' to 'HR-032';
+        dependency 'REQ-EFF-019:Verified by:TC-EFF-019' from 'REQ-EFF-019' to 'TC-EFF-019';
+        requirement def <'REQ-EFF-020'> ReqEff020 {
+            doc /* If calls form a circle, directly or through other steps, then the SnakeOILSystem shall stop with a message that names every step of the circle, with file and line, and write no output. */
+            attribute '@Title' = "A circle of calls";
+            attribute 'Level' = "top";
+            attribute 'Subject' = "SnakeOILSystem"; // joined
+            attribute 'Group' = "Calls between steps";
+            attribute 'Text' = "@doc";
+            attribute 'Rationale' = "E-10: a circle would never end. NFR-3.";
+            attribute 'Parent' = "HR-034, HR-036";
+            attribute 'Priority' = "Must";
+            attribute 'Verification method' = "Test";
+            attribute 'Acceptance criterion' = "the scenario of the check passes with the stated values";
+            attribute 'Frozen' = "G-BEHAVIOR";
+            attribute 'Verified by' = "TC-EFF-020";
+            attribute 'Binding' = "fixed";
+            attribute 'Status' = "Draft";
+            attribute 'History' = "2026-12-29 drafted in Plan of G-BEHAVIOR.EFFECT";
+        }
+        dependency 'REQ-EFF-020:Parent:HR-034' from 'REQ-EFF-020' to 'HR-034';
+        dependency 'REQ-EFF-020:Parent:HR-036' from 'REQ-EFF-020' to 'HR-036';
+        dependency 'REQ-EFF-020:Verified by:TC-EFF-020' from 'REQ-EFF-020' to 'TC-EFF-020';
+        requirement def <'REQ-EFF-021'> ReqEff021 {
+            doc /* If a step calls anything that is not an `@effect` step, then the SnakeOILSystem shall stop with a message that names the call, file and line, and the goal that is to take it. */
+            attribute '@Title' = "A call of something else";
+            attribute 'Level' = "top";
+            attribute 'Subject' = "SnakeOILSystem"; // joined
+            attribute 'Group' = "Calls between steps";
+            attribute 'Text' = "@doc";
+            attribute 'Rationale' = "E-12. Examples: `len`, `print`, a helper. The message points to the later goal or to the overlay.";
+            attribute 'Parent' = "HR-034, HR-036";
+            attribute 'Priority' = "Must";
+            attribute 'Verification method' = "Test";
+            attribute 'Acceptance criterion' = "the scenario of the check passes with the stated values";
+            attribute 'Frozen' = "G-BEHAVIOR";
+            attribute 'Verified by' = "TC-EFF-021";
+            attribute 'Binding' = "fixed";
+            attribute 'Status' = "Draft";
+            attribute 'History' = "2026-12-29 drafted in Plan of G-BEHAVIOR.EFFECT";
+        }
+        dependency 'REQ-EFF-021:Parent:HR-034' from 'REQ-EFF-021' to 'HR-034';
+        dependency 'REQ-EFF-021:Parent:HR-036' from 'REQ-EFF-021' to 'HR-036';
+        dependency 'REQ-EFF-021:Verified by:TC-EFF-021' from 'REQ-EFF-021' to 'TC-EFF-021';
+        requirement def <'REQ-EFF-022'> ReqEff022 {
+            doc /* When a step reads a `@property`, the SnakeOILSystem shall treat it as a read of that value and not as a call. */
+            attribute '@Title' = "Reading a calculated value";
+            attribute 'Level' = "top";
+            attribute 'Subject' = "SnakeOILSystem"; // joined
+            attribute 'Group' = "Calls between steps";
+            attribute 'Text' = "@doc";
+            attribute 'Rationale' = "E-12. Without it every read of a getter would be refused by REQ-EFF-021.";
+            attribute 'Parent' = "HR-033, HR-034";
+            attribute 'Priority' = "Must";
+            attribute 'Verification method' = "Test";
+            attribute 'Acceptance criterion' = "the scenario of the check passes with the stated values";
+            attribute 'Frozen' = "G-BEHAVIOR";
+            attribute 'Verified by' = "TC-EFF-022";
+            attribute 'Binding' = "fixed";
+            attribute 'Status' = "Draft";
+            attribute 'History' = "2026-12-29 drafted in Plan of G-BEHAVIOR.EFFECT";
+        }
+        dependency 'REQ-EFF-022:Parent:HR-033' from 'REQ-EFF-022' to 'HR-033';
+        dependency 'REQ-EFF-022:Parent:HR-034' from 'REQ-EFF-022' to 'HR-034';
+        dependency 'REQ-EFF-022:Verified by:TC-EFF-022' from 'REQ-EFF-022' to 'TC-EFF-022';
+        requirement def <'REQ-EFF-023'> ReqEff023 {
+            doc /* When a fixed choice has only texts as values, the SnakeOILSystem shall write `enum def <Name> :> String` with one `enum <NAME> = "<text>";` for each member, in the order of the class. */
+            attribute '@Title' = "A fixed choice with text values";
+            attribute 'Level' = "top";
+            attribute 'Subject' = "SnakeOILSystem"; // joined
+            attribute 'Group' = "Fixed choice";
+            attribute 'Text' = "@doc";
+            attribute 'Rationale' = "E-13, E-14. Round 09, Q-2: the pilot accepts it. Example: `OPEN = \"active\"` gives `enum OPEN = \"active\";`. The fallback of E-13 (names alone and a warning) was not needed.";
+            attribute 'Parent' = "HR-033";
+            attribute 'Priority' = "Must";
+            attribute 'Verification method' = "Test";
+            attribute 'Acceptance criterion' = "the scenario of the check passes with the stated values";
+            attribute 'Frozen' = "G-BEHAVIOR";
+            attribute 'Verified by' = "TC-EFF-023";
+            attribute 'Binding' = "fixed";
+            attribute 'Status' = "Draft";
+            attribute 'History' = "2026-12-29 drafted in Plan of G-BEHAVIOR.EFFECT";
+        }
+        dependency 'REQ-EFF-023:Parent:HR-033' from 'REQ-EFF-023' to 'HR-033';
+        dependency 'REQ-EFF-023:Verified by:TC-EFF-023' from 'REQ-EFF-023' to 'TC-EFF-023';
+        requirement def <'REQ-EFF-024'> ReqEff024 {
+            doc /* When a fixed choice has only whole numbers as values, the SnakeOILSystem shall write `enum def <Name> :> Integer` with one `enum <NAME> = <number>;` for each member, in the order of the class. */
+            attribute '@Title' = "A fixed choice with whole numbers";
+            attribute 'Level' = "top";
+            attribute 'Subject' = "SnakeOILSystem"; // joined
+            attribute 'Group' = "Fixed choice";
+            attribute 'Text' = "@doc";
+            attribute 'Rationale' = "E-14. Round 09, Q-2: accepted.";
+            attribute 'Parent' = "HR-033";
+            attribute 'Priority' = "Must";
+            attribute 'Verification method' = "Test";
+            attribute 'Acceptance criterion' = "the scenario of the check passes with the stated values";
+            attribute 'Frozen' = "G-BEHAVIOR";
+            attribute 'Verified by' = "TC-EFF-024";
+            attribute 'Binding' = "fixed";
+            attribute 'Status' = "Draft";
+            attribute 'History' = "2026-12-29 drafted in Plan of G-BEHAVIOR.EFFECT";
+        }
+        dependency 'REQ-EFF-024:Parent:HR-033' from 'REQ-EFF-024' to 'HR-033';
+        dependency 'REQ-EFF-024:Verified by:TC-EFF-024' from 'REQ-EFF-024' to 'TC-EFF-024';
+        requirement def <'REQ-EFF-025'> ReqEff025 {
+            doc /* When all values of a fixed choice are `auto()`, the SnakeOILSystem shall write `enum def <Name>` with one `enum <NAME>;` for each member. */
+            attribute '@Title' = "A fixed choice with auto";
+            attribute 'Level' = "top";
+            attribute 'Subject' = "SnakeOILSystem"; // joined
+            attribute 'Group' = "Fixed choice";
+            attribute 'Text' = "@doc";
+            attribute 'Rationale' = "E-14: a number that Python hands out has no meaning in the model, so the names stand alone.";
+            attribute 'Parent' = "HR-033";
+            attribute 'Priority' = "Must";
+            attribute 'Verification method' = "Test";
+            attribute 'Acceptance criterion' = "the scenario of the check passes with the stated values";
+            attribute 'Frozen' = "G-BEHAVIOR";
+            attribute 'Verified by' = "TC-EFF-025";
+            attribute 'Binding' = "fixed";
+            attribute 'Status' = "Draft";
+            attribute 'History' = "2026-12-29 drafted in Plan of G-BEHAVIOR.EFFECT";
+        }
+        dependency 'REQ-EFF-025:Parent:HR-033' from 'REQ-EFF-025' to 'HR-033';
+        dependency 'REQ-EFF-025:Verified by:TC-EFF-025' from 'REQ-EFF-025' to 'TC-EFF-025';
+        requirement def <'REQ-EFF-026'> ReqEff026 {
+            doc /* The SnakeOILSystem shall accept the classes `Enum`, `StrEnum` and `IntEnum` as a fixed choice. */
+            attribute '@Title' = "Kinds of fixed choice";
+            attribute 'Level' = "top";
+            attribute 'Subject' = "SnakeOILSystem"; // joined
+            attribute 'Group' = "Fixed choice";
+            attribute 'Text' = "@doc";
+            attribute 'Rationale' = "E-15. Example: `class Status(StrEnum)`.";
+            attribute 'Parent' = "HR-033";
+            attribute 'Priority' = "Must";
+            attribute 'Verification method' = "Test";
+            attribute 'Acceptance criterion' = "the scenario of the check passes with the stated values";
+            attribute 'Frozen' = "G-BEHAVIOR";
+            attribute 'Verified by' = "TC-EFF-026";
+            attribute 'Binding' = "fixed";
+            attribute 'Status' = "Draft";
+            attribute 'History' = "2026-12-29 drafted in Plan of G-BEHAVIOR.EFFECT";
+        }
+        dependency 'REQ-EFF-026:Parent:HR-033' from 'REQ-EFF-026' to 'HR-033';
+        dependency 'REQ-EFF-026:Verified by:TC-EFF-026' from 'REQ-EFF-026' to 'TC-EFF-026';
+        requirement def <'REQ-EFF-027'> ReqEff027 {
+            doc /* When a fixed choice has a docstring, the SnakeOILSystem shall write it as `doc` of the `enum def`. */
+            attribute '@Title' = "The docstring of a fixed choice";
+            attribute 'Level' = "top";
+            attribute 'Subject' = "SnakeOILSystem"; // joined
+            attribute 'Group' = "Fixed choice";
+            attribute 'Text' = "@doc";
+            attribute 'Rationale' = "E-15.";
+            attribute 'Parent' = "HR-033";
+            attribute 'Priority' = "Must";
+            attribute 'Verification method' = "Test";
+            attribute 'Acceptance criterion' = "the scenario of the check passes with the stated values";
+            attribute 'Frozen' = "G-BEHAVIOR";
+            attribute 'Verified by' = "TC-EFF-027";
+            attribute 'Binding' = "fixed";
+            attribute 'Status' = "Draft";
+            attribute 'History' = "2026-12-29 drafted in Plan of G-BEHAVIOR.EFFECT";
+        }
+        dependency 'REQ-EFF-027:Parent:HR-033' from 'REQ-EFF-027' to 'HR-033';
+        dependency 'REQ-EFF-027:Verified by:TC-EFF-027' from 'REQ-EFF-027' to 'TC-EFF-027';
+        requirement def <'REQ-EFF-028'> ReqEff028 {
+            doc /* If a fixed choice is a `Flag` or an `IntFlag`, or has a method, then the SnakeOILSystem shall stop with a message that names file, line and the form, and write no output. */
+            attribute '@Title' = "A kind of Enum that is refused";
+            attribute 'Level' = "top";
+            attribute 'Subject' = "SnakeOILSystem"; // joined
+            attribute 'Group' = "Fixed choice";
+            attribute 'Text' = "@doc";
+            attribute 'Rationale' = "E-15. Flags combine values and a method is behavior: no counterpart in SysML (E-18).";
+            attribute 'Parent' = "HR-034, HR-036";
+            attribute 'Priority' = "Must";
+            attribute 'Verification method' = "Test";
+            attribute 'Acceptance criterion' = "the scenario of the check passes with the stated values";
+            attribute 'Frozen' = "G-BEHAVIOR";
+            attribute 'Verified by' = "TC-EFF-028";
+            attribute 'Binding' = "fixed";
+            attribute 'Status' = "Draft";
+            attribute 'History' = "2026-12-29 drafted in Plan of G-BEHAVIOR.EFFECT";
+        }
+        dependency 'REQ-EFF-028:Parent:HR-034' from 'REQ-EFF-028' to 'HR-034';
+        dependency 'REQ-EFF-028:Parent:HR-036' from 'REQ-EFF-028' to 'HR-036';
+        dependency 'REQ-EFF-028:Verified by:TC-EFF-028' from 'REQ-EFF-028' to 'TC-EFF-028';
+        requirement def <'REQ-EFF-029'> ReqEff029 {
+            doc /* If a fixed choice has values of mixed kinds, a calculated value or two equal values, then the SnakeOILSystem shall stop with a message that names file, line and member, and write no output. */
+            attribute '@Title' = "Values that are refused";
+            attribute 'Level' = "top";
+            attribute 'Subject' = "SnakeOILSystem"; // joined
+            attribute 'Group' = "Fixed choice";
+            attribute 'Text' = "@doc";
+            attribute 'Rationale' = "E-14. The pilot accepts two members of the same value, so the translator checks it itself (round 09).";
+            attribute 'Parent' = "HR-034, HR-036";
+            attribute 'Priority' = "Must";
+            attribute 'Verification method' = "Test";
+            attribute 'Acceptance criterion' = "the scenario of the check passes with the stated values";
+            attribute 'Frozen' = "G-BEHAVIOR";
+            attribute 'Verified by' = "TC-EFF-029";
+            attribute 'Binding' = "fixed";
+            attribute 'Status' = "Draft";
+            attribute 'History' = "2026-12-29 drafted in Plan of G-BEHAVIOR.EFFECT";
+        }
+        dependency 'REQ-EFF-029:Parent:HR-034' from 'REQ-EFF-029' to 'HR-034';
+        dependency 'REQ-EFF-029:Parent:HR-036' from 'REQ-EFF-029' to 'HR-036';
+        dependency 'REQ-EFF-029:Verified by:TC-EFF-029' from 'REQ-EFF-029' to 'TC-EFF-029';
+        requirement def <'REQ-EFF-030'> ReqEff030 {
+            doc /* When an attribute has a member of a fixed choice as its value, the SnakeOILSystem shall write `default := <Name>::<MEMBER>`. */
+            attribute '@Title' = "A member as a start value";
+            attribute 'Level' = "top";
+            attribute 'Subject' = "SnakeOILSystem"; // joined
+            attribute 'Group' = "Fixed choice";
+            attribute 'Text' = "@doc";
+            attribute 'Rationale' = "E-4, E-16. Example: `status: attribute[Status] = Status.OPEN`.";
+            attribute 'Parent' = "HR-030, HR-033";
+            attribute 'Priority' = "Must";
+            attribute 'Verification method' = "Test";
+            attribute 'Acceptance criterion' = "the scenario of the check passes with the stated values";
+            attribute 'Frozen' = "G-BEHAVIOR";
+            attribute 'Verified by' = "TC-EFF-030";
+            attribute 'Binding' = "fixed";
+            attribute 'Status' = "Draft";
+            attribute 'History' = "2026-12-29 drafted in Plan of G-BEHAVIOR.EFFECT";
+        }
+        dependency 'REQ-EFF-030:Parent:HR-030' from 'REQ-EFF-030' to 'HR-030';
+        dependency 'REQ-EFF-030:Parent:HR-033' from 'REQ-EFF-030' to 'HR-033';
+        dependency 'REQ-EFF-030:Verified by:TC-EFF-030' from 'REQ-EFF-030' to 'TC-EFF-030';
+        requirement def <'REQ-EFF-031'> ReqEff031 {
+            doc /* If an attribute of a fixed choice has a value that is not a member of it, then the SnakeOILSystem shall stop with a message that names file and line, and write no output. */
+            attribute '@Title' = "A start value of the wrong kind";
+            attribute 'Level' = "top";
+            attribute 'Subject' = "SnakeOILSystem"; // joined
+            attribute 'Group' = "Fixed choice";
+            attribute 'Text' = "@doc";
+            attribute 'Rationale' = "E-16: no silent conversion. The pilot accepts such a value with a warning at most (round 09), so the translator checks it itself.";
+            attribute 'Parent' = "HR-034, HR-036";
+            attribute 'Priority' = "Must";
+            attribute 'Verification method' = "Test";
+            attribute 'Acceptance criterion' = "the scenario of the check passes with the stated values";
+            attribute 'Frozen' = "G-BEHAVIOR";
+            attribute 'Verified by' = "TC-EFF-031";
+            attribute 'Binding' = "fixed";
+            attribute 'Status' = "Draft";
+            attribute 'History' = "2026-12-29 drafted in Plan of G-BEHAVIOR.EFFECT";
+        }
+        dependency 'REQ-EFF-031:Parent:HR-034' from 'REQ-EFF-031' to 'HR-034';
+        dependency 'REQ-EFF-031:Parent:HR-036' from 'REQ-EFF-031' to 'HR-036';
+        dependency 'REQ-EFF-031:Verified by:TC-EFF-031' from 'REQ-EFF-031' to 'TC-EFF-031';
+        requirement def <'REQ-EFF-032'> ReqEff032 {
+            doc /* When a condition compares a value with a member of a fixed choice by `==` or by `is`, the SnakeOILSystem shall write `==` in both cases. */
+            attribute '@Title' = "Comparison with a member";
+            attribute 'Level' = "top";
+            attribute 'Subject' = "SnakeOILSystem"; // joined
+            attribute 'Group' = "Fixed choice";
+            attribute 'Text' = "@doc";
+            attribute 'Rationale' = "E-16: both mean the same.";
+            attribute 'Parent' = "HR-033";
+            attribute 'Priority' = "Must";
+            attribute 'Verification method' = "Test";
+            attribute 'Acceptance criterion' = "the scenario of the check passes with the stated values";
+            attribute 'Frozen' = "G-BEHAVIOR";
+            attribute 'Verified by' = "TC-EFF-032";
+            attribute 'Binding' = "fixed";
+            attribute 'Status' = "Draft";
+            attribute 'History' = "2026-12-29 drafted in Plan of G-BEHAVIOR.EFFECT";
+        }
+        dependency 'REQ-EFF-032:Parent:HR-033' from 'REQ-EFF-032' to 'HR-033';
+        dependency 'REQ-EFF-032:Verified by:TC-EFF-032' from 'REQ-EFF-032' to 'TC-EFF-032';
+        requirement def <'REQ-EFF-033'> ReqEff033 {
+            doc /* When a method of a part is marked `@property`, the SnakeOILSystem shall write it as `attribute <name> : <type> = <expression>;`. */
+            attribute '@Title' = "A getter";
+            attribute 'Level' = "top";
+            attribute 'Subject' = "SnakeOILSystem"; // joined
+            attribute 'Group' = "Calculated values";
+            attribute 'Text' = "@doc";
+            attribute 'Rationale' = "E-17, OC-4. `=` and not `:=`, as for every formula: the value follows from the others at all times. Example: `attribute remaining : Integer = limit - rounds;`.";
+            attribute 'Parent' = "HR-033";
+            attribute 'Priority' = "Must";
+            attribute 'Verification method' = "Test";
+            attribute 'Acceptance criterion' = "the scenario of the check passes with the stated values";
+            attribute 'Frozen' = "G-BEHAVIOR";
+            attribute 'Verified by' = "TC-EFF-033";
+            attribute 'Binding' = "fixed";
+            attribute 'Status' = "Draft";
+            attribute 'History' = "2026-12-29 drafted in Plan of G-BEHAVIOR.EFFECT";
+        }
+        dependency 'REQ-EFF-033:Parent:HR-033' from 'REQ-EFF-033' to 'HR-033';
+        dependency 'REQ-EFF-033:Verified by:TC-EFF-033' from 'REQ-EFF-033' to 'TC-EFF-033';
+        requirement def <'REQ-EFF-034'> ReqEff034 {
+            doc /* If a `@property` method has no return type, then the SnakeOILSystem shall stop with a message that names file, line and the method, and write no output. */
+            attribute '@Title' = "The type of a getter";
+            attribute 'Level' = "top";
+            attribute 'Subject' = "SnakeOILSystem"; // joined
+            attribute 'Group' = "Calculated values";
+            attribute 'Text' = "@doc";
+            attribute 'Rationale' = "E-17: the attribute needs a type, and the translator does not guess it (NFR-3).";
+            attribute 'Parent' = "HR-034, HR-036";
+            attribute 'Priority' = "Must";
+            attribute 'Verification method' = "Test";
+            attribute 'Acceptance criterion' = "the scenario of the check passes with the stated values";
+            attribute 'Frozen' = "G-BEHAVIOR";
+            attribute 'Verified by' = "TC-EFF-034";
+            attribute 'Binding' = "fixed";
+            attribute 'Status' = "Draft";
+            attribute 'History' = "2026-12-29 drafted in Plan of G-BEHAVIOR.EFFECT";
+        }
+        dependency 'REQ-EFF-034:Parent:HR-034' from 'REQ-EFF-034' to 'HR-034';
+        dependency 'REQ-EFF-034:Parent:HR-036' from 'REQ-EFF-034' to 'HR-036';
+        dependency 'REQ-EFF-034:Verified by:TC-EFF-034' from 'REQ-EFF-034' to 'TC-EFF-034';
+        requirement def <'REQ-EFF-035'> ReqEff035 {
+            doc /* The SnakeOILSystem shall accept in a `@property` method one `return` of an expression with the forms of a step and `a if c else b`, and a docstring. */
+            attribute '@Title' = "What a getter may contain";
+            attribute 'Level' = "top";
+            attribute 'Subject' = "SnakeOILSystem"; // joined
+            attribute 'Group' = "Calculated values";
+            attribute 'Text' = "@doc";
+            attribute 'Rationale' = "E-17. The forms are those of the guards and conditions that the reader reads today.";
+            attribute 'Parent' = "HR-033, HR-034";
+            attribute 'Priority' = "Must";
+            attribute 'Verification method' = "Test";
+            attribute 'Acceptance criterion' = "the scenario of the check passes with the stated values";
+            attribute 'Frozen' = "G-BEHAVIOR";
+            attribute 'Verified by' = "TC-EFF-035";
+            attribute 'Binding' = "fixed";
+            attribute 'Status' = "Draft";
+            attribute 'History' = "2026-12-29 drafted in Plan of G-BEHAVIOR.EFFECT";
+        }
+        dependency 'REQ-EFF-035:Parent:HR-033' from 'REQ-EFF-035' to 'HR-033';
+        dependency 'REQ-EFF-035:Parent:HR-034' from 'REQ-EFF-035' to 'HR-034';
+        dependency 'REQ-EFF-035:Verified by:TC-EFF-035' from 'REQ-EFF-035' to 'TC-EFF-035';
+        requirement def <'REQ-EFF-036'> ReqEff036 {
+            doc /* If a `@property` method has any other statement, then the SnakeOILSystem shall stop with a message that names file, line and the form, and write no output. */
+            attribute '@Title' = "A getter of another form";
+            attribute 'Level' = "top";
+            attribute 'Subject' = "SnakeOILSystem"; // joined
+            attribute 'Group' = "Calculated values";
+            attribute 'Text' = "@doc";
+            attribute 'Rationale' = "E-17, E-20 (a local variable, a loop, a second `return`).";
+            attribute 'Parent' = "HR-034, HR-036";
+            attribute 'Priority' = "Must";
+            attribute 'Verification method' = "Test";
+            attribute 'Acceptance criterion' = "the scenario of the check passes with the stated values";
+            attribute 'Frozen' = "G-BEHAVIOR";
+            attribute 'Verified by' = "TC-EFF-036";
+            attribute 'Binding' = "fixed";
+            attribute 'Status' = "Draft";
+            attribute 'History' = "2026-12-29 drafted in Plan of G-BEHAVIOR.EFFECT";
+        }
+        dependency 'REQ-EFF-036:Parent:HR-034' from 'REQ-EFF-036' to 'HR-034';
+        dependency 'REQ-EFF-036:Parent:HR-036' from 'REQ-EFF-036' to 'HR-036';
+        dependency 'REQ-EFF-036:Verified by:TC-EFF-036' from 'REQ-EFF-036' to 'TC-EFF-036';
+        requirement def <'REQ-EFF-037'> ReqEff037 {
+            doc /* If a step assigns to a `@property`, to a formula or to a bound end, then the SnakeOILSystem shall stop with a message that names file, line and the value, and write no output. */
+            attribute '@Title' = "A step changes a calculated value";
+            attribute 'Level' = "top";
+            attribute 'Subject' = "SnakeOILSystem"; // joined
+            attribute 'Group' = "Calculated values";
+            attribute 'Text' = "@doc";
+            attribute 'Rationale' = "E-6, OC-4. The pilot accepts such an assignment (round 09), so the translator alone refuses it.";
+            attribute 'Parent' = "HR-034, HR-036";
+            attribute 'Priority' = "Must";
+            attribute 'Verification method' = "Test";
+            attribute 'Acceptance criterion' = "the scenario of the check passes with the stated values";
+            attribute 'Frozen' = "G-BEHAVIOR";
+            attribute 'Verified by' = "TC-EFF-037";
+            attribute 'Binding' = "fixed";
+            attribute 'Status' = "Draft";
+            attribute 'History' = "2026-12-29 drafted in Plan of G-BEHAVIOR.EFFECT";
+        }
+        dependency 'REQ-EFF-037:Parent:HR-034' from 'REQ-EFF-037' to 'HR-034';
+        dependency 'REQ-EFF-037:Parent:HR-036' from 'REQ-EFF-037' to 'HR-036';
+        dependency 'REQ-EFF-037:Verified by:TC-EFF-037' from 'REQ-EFF-037' to 'TC-EFF-037';
+        requirement def <'REQ-EFF-038'> ReqEff038 {
+            doc /* If a model uses a kind of data without a counterpart in SysML v2, then the SnakeOILSystem shall stop with a message that names file, line and the kind, and the overlay. */
+            attribute '@Title' = "A kind of data without a counterpart";
+            attribute 'Level' = "top";
+            attribute 'Subject' = "SnakeOILSystem"; // joined
+            attribute 'Group' = "Calculated values";
+            attribute 'Text' = "@doc";
+            attribute 'Rationale' = "E-18, FR-2: the core does not guess. Examples: a dictionary, a set, a tuple. OQ-22 decides what the overlay makes of them.";
+            attribute 'Parent' = "HR-033, HR-034";
+            attribute 'Priority' = "Must";
+            attribute 'Verification method' = "Test";
+            attribute 'Acceptance criterion' = "the scenario of the check passes with the stated values";
+            attribute 'Frozen' = "G-BEHAVIOR";
+            attribute 'Verified by' = "TC-EFF-038";
+            attribute 'Binding' = "fixed";
+            attribute 'Status' = "Draft";
+            attribute 'History' = "2026-12-29 drafted in Plan of G-BEHAVIOR.EFFECT";
+        }
+        dependency 'REQ-EFF-038:Parent:HR-033' from 'REQ-EFF-038' to 'HR-033';
+        dependency 'REQ-EFF-038:Parent:HR-034' from 'REQ-EFF-038' to 'HR-034';
+        dependency 'REQ-EFF-038:Verified by:TC-EFF-038' from 'REQ-EFF-038' to 'TC-EFF-038';
+        requirement def <'REQ-EFF-039'> ReqEff039 {
+            doc /* The SnakeOILSystem shall read a function in the body of a part, a state or a machine only if it carries one of the marks `@effect`, `@property`, `@port`, `@assert_constraint`, `@transition`, `@on_entry` or `@on_exit`. */
+            attribute '@Title' = "The marks of a function";
+            attribute 'Level' = "top";
+            attribute 'Subject' = "SnakeOILSystem"; // joined
+            attribute 'Group' = "Allowed forms and errors";
+            attribute 'Text' = "@doc";
+            attribute 'Rationale' = "E-19, HR-034. `@effect` and `@property` are new in a part; the others are read today.";
+            attribute 'Parent' = "HR-034";
+            attribute 'Priority' = "Must";
+            attribute 'Verification method' = "Test";
+            attribute 'Acceptance criterion' = "the scenario of the check passes with the stated values";
+            attribute 'Frozen' = "G-BEHAVIOR";
+            attribute 'Verified by' = "TC-EFF-039";
+            attribute 'Binding' = "fixed";
+            attribute 'Status' = "Draft";
+            attribute 'History' = "2026-12-29 drafted in Plan of G-BEHAVIOR.EFFECT";
+        }
+        dependency 'REQ-EFF-039:Parent:HR-034' from 'REQ-EFF-039' to 'HR-034';
+        dependency 'REQ-EFF-039:Verified by:TC-EFF-039' from 'REQ-EFF-039' to 'TC-EFF-039';
+        requirement def <'REQ-EFF-040'> ReqEff040 {
+            doc /* If a function in a part, a state or a machine has none of these marks, then the SnakeOILSystem shall stop with a message that names file, line and function, and write no output. */
+            attribute '@Title' = "A function without a mark";
+            attribute 'Level' = "top";
+            attribute 'Subject' = "SnakeOILSystem"; // joined
+            attribute 'Group' = "Allowed forms and errors";
+            attribute 'Text' = "@doc";
+            attribute 'Rationale' = "E-19, NFR-3: also if the function changes nothing. EO-5: this is an error today, with another text (`unsupported construct in part`).";
+            attribute 'Parent' = "HR-034, HR-036";
+            attribute 'Priority' = "Must";
+            attribute 'Verification method' = "Test";
+            attribute 'Acceptance criterion' = "the scenario of the check passes with the stated values";
+            attribute 'Frozen' = "G-BEHAVIOR";
+            attribute 'Verified by' = "TC-EFF-040";
+            attribute 'Binding' = "fixed";
+            attribute 'Status' = "Draft";
+            attribute 'History' = "2026-12-29 drafted in Plan of G-BEHAVIOR.EFFECT";
+        }
+        dependency 'REQ-EFF-040:Parent:HR-034' from 'REQ-EFF-040' to 'HR-034';
+        dependency 'REQ-EFF-040:Parent:HR-036' from 'REQ-EFF-040' to 'HR-036';
+        dependency 'REQ-EFF-040:Verified by:TC-EFF-040' from 'REQ-EFF-040' to 'TC-EFF-040';
+        requirement def <'REQ-EFF-041'> ReqEff041 {
+            doc /* The SnakeOILSystem shall accept in a step an assignment to a value of the part, of the machine or of a part reached through them, and `+=`, `-=` and `*=` on numbers. */
+            attribute '@Title' = "Changes that a step may make";
+            attribute 'Level' = "top";
+            attribute 'Subject' = "SnakeOILSystem"; // joined
+            attribute 'Group' = "Allowed forms and errors";
+            attribute 'Text' = "@doc";
+            attribute 'Rationale' = "E-20.";
+            attribute 'Parent' = "HR-034";
+            attribute 'Priority' = "Must";
+            attribute 'Verification method' = "Test";
+            attribute 'Acceptance criterion' = "the scenario of the check passes with the stated values";
+            attribute 'Frozen' = "G-BEHAVIOR";
+            attribute 'Verified by' = "TC-EFF-041";
+            attribute 'Binding' = "fixed";
+            attribute 'Status' = "Draft";
+            attribute 'History' = "2026-12-29 drafted in Plan of G-BEHAVIOR.EFFECT";
+        }
+        dependency 'REQ-EFF-041:Parent:HR-034' from 'REQ-EFF-041' to 'HR-034';
+        dependency 'REQ-EFF-041:Verified by:TC-EFF-041' from 'REQ-EFF-041' to 'TC-EFF-041';
+        requirement def <'REQ-EFF-042'> ReqEff042 {
+            doc /* The SnakeOILSystem shall accept in a step `if`, `elif` and `else`, an `assert` at the start, a call of an `@effect` step, a docstring and `pass`. */
+            attribute '@Title' = "Other forms that a step may use";
+            attribute 'Level' = "top";
+            attribute 'Subject' = "SnakeOILSystem"; // joined
+            attribute 'Group' = "Allowed forms and errors";
+            attribute 'Text' = "@doc";
+            attribute 'Rationale' = "E-20. The call is REQ-EFF-016, the `assert` REQ-EFF-009.";
+            attribute 'Parent' = "HR-034";
+            attribute 'Priority' = "Must";
+            attribute 'Verification method' = "Test";
+            attribute 'Acceptance criterion' = "the scenario of the check passes with the stated values";
+            attribute 'Frozen' = "G-BEHAVIOR";
+            attribute 'Verified by' = "TC-EFF-042";
+            attribute 'Binding' = "fixed";
+            attribute 'Status' = "Draft";
+            attribute 'History' = "2026-12-29 drafted in Plan of G-BEHAVIOR.EFFECT";
+        }
+        dependency 'REQ-EFF-042:Parent:HR-034' from 'REQ-EFF-042' to 'HR-034';
+        dependency 'REQ-EFF-042:Verified by:TC-EFF-042' from 'REQ-EFF-042' to 'TC-EFF-042';
+        requirement def <'REQ-EFF-043'> ReqEff043 {
+            doc /* If a step uses any other form, then the SnakeOILSystem shall stop with a message that names file, line and the form, and write no output. */
+            attribute '@Title' = "A form that a step may not use";
+            attribute 'Level' = "top";
+            attribute 'Subject' = "SnakeOILSystem"; // joined
+            attribute 'Group' = "Allowed forms and errors";
+            attribute 'Text' = "@doc";
+            attribute 'Rationale' = "E-20, OC-3. Examples: `for`, `while`, a local variable, `try`, `with`, a returned value, `del`, `lambda`, a comprehension, an assignment to a parameter. The message names the goal that is to take it (LIST, UNSAFE, overlay).";
+            attribute 'Parent' = "HR-034, HR-036";
+            attribute 'Priority' = "Must";
+            attribute 'Verification method' = "Test";
+            attribute 'Acceptance criterion' = "the scenario of the check passes with the stated values";
+            attribute 'Frozen' = "G-BEHAVIOR";
+            attribute 'Verified by' = "TC-EFF-043";
+            attribute 'Binding' = "fixed";
+            attribute 'Status' = "Draft";
+            attribute 'History' = "2026-12-29 drafted in Plan of G-BEHAVIOR.EFFECT";
+        }
+        dependency 'REQ-EFF-043:Parent:HR-034' from 'REQ-EFF-043' to 'HR-034';
+        dependency 'REQ-EFF-043:Parent:HR-036' from 'REQ-EFF-043' to 'HR-036';
+        dependency 'REQ-EFF-043:Verified by:TC-EFF-043' from 'REQ-EFF-043' to 'TC-EFF-043';
+        requirement def <'REQ-EFF-044'> ReqEff044 {
+            doc /* The SnakeOILSystem shall accept an assignment only if the value has the kind of its target. */
+            attribute '@Title' = "The kind of an assigned value";
+            attribute 'Level' = "top";
+            attribute 'Subject' = "SnakeOILSystem"; // joined
+            attribute 'Group' = "Allowed forms and errors";
+            attribute 'Text' = "@doc";
+            attribute 'Rationale' = "E-21. The kinds: a member only to its fixed choice, a whole number to a whole or a decimal number, `None` to a part that may be missing, a part to a member of its type. The translator checks it itself and does not rely on mypy, which stays recommended.";
+            attribute 'Parent' = "HR-034";
+            attribute 'Priority' = "Must";
+            attribute 'Verification method' = "Test";
+            attribute 'Acceptance criterion' = "the scenario of the check passes with the stated values";
+            attribute 'Frozen' = "G-BEHAVIOR";
+            attribute 'Verified by' = "TC-EFF-044";
+            attribute 'Binding' = "fixed";
+            attribute 'Status' = "Draft";
+            attribute 'History' = "2026-12-29 drafted in Plan of G-BEHAVIOR.EFFECT";
+        }
+        dependency 'REQ-EFF-044:Parent:HR-034' from 'REQ-EFF-044' to 'HR-034';
+        dependency 'REQ-EFF-044:Verified by:TC-EFF-044' from 'REQ-EFF-044' to 'TC-EFF-044';
+        requirement def <'REQ-EFF-045'> ReqEff045 {
+            doc /* If a step assigns a value of the wrong kind, then the SnakeOILSystem shall stop with a message that names file, line, the value and the kind that is needed, and write no output. */
+            attribute '@Title' = "A value of the wrong kind";
+            attribute 'Level' = "top";
+            attribute 'Subject' = "SnakeOILSystem"; // joined
+            attribute 'Group' = "Allowed forms and errors";
+            attribute 'Text' = "@doc";
+            attribute 'Rationale' = "E-21, OC-3. Round 09: the pilot accepts `assign status := 42;`.";
+            attribute 'Parent' = "HR-034, HR-036";
+            attribute 'Priority' = "Must";
+            attribute 'Verification method' = "Test";
+            attribute 'Acceptance criterion' = "the scenario of the check passes with the stated values";
+            attribute 'Frozen' = "G-BEHAVIOR";
+            attribute 'Verified by' = "TC-EFF-045";
+            attribute 'Binding' = "fixed";
+            attribute 'Status' = "Draft";
+            attribute 'History' = "2026-12-29 drafted in Plan of G-BEHAVIOR.EFFECT";
+        }
+        dependency 'REQ-EFF-045:Parent:HR-034' from 'REQ-EFF-045' to 'HR-034';
+        dependency 'REQ-EFF-045:Parent:HR-036' from 'REQ-EFF-045' to 'HR-036';
+        dependency 'REQ-EFF-045:Verified by:TC-EFF-045' from 'REQ-EFF-045' to 'TC-EFF-045';
+        requirement def <'REQ-EFF-046'> ReqEff046 {
+            doc /* When a parameter of a step has a fixed choice as its type, the SnakeOILSystem shall write it as `in <parameter> : <Name>`. */
+            attribute '@Title' = "A fixed choice as parameter";
+            attribute 'Level' = "top";
+            attribute 'Subject' = "SnakeOILSystem"; // joined
+            attribute 'Group' = "Allowed forms and errors";
+            attribute 'Text' = "@doc";
+            attribute 'Rationale' = "E-16.";
+            attribute 'Parent' = "HR-033, HR-031";
+            attribute 'Priority' = "Must";
+            attribute 'Verification method' = "Test";
+            attribute 'Acceptance criterion' = "the scenario of the check passes with the stated values";
+            attribute 'Frozen' = "G-BEHAVIOR";
+            attribute 'Verified by' = "TC-EFF-046";
+            attribute 'Binding' = "fixed";
+            attribute 'Status' = "Draft";
+            attribute 'History' = "2026-12-29 drafted in Plan of G-BEHAVIOR.EFFECT";
+        }
+        dependency 'REQ-EFF-046:Parent:HR-033' from 'REQ-EFF-046' to 'HR-033';
+        dependency 'REQ-EFF-046:Parent:HR-031' from 'REQ-EFF-046' to 'HR-031';
+        dependency 'REQ-EFF-046:Verified by:TC-EFF-046' from 'REQ-EFF-046' to 'TC-EFF-046';
         //| ## Assumptions
         //|
         requirement def <'REQ-SYN-076'> ReqSyn076 {
@@ -20472,8 +21418,8 @@ package Spec_snakeoil {
         }
         requirement def <'FR-2'> Fr2 {
             // style: bullet
-            doc /* The system shall translate a model written in the language into SysML v2 textual notation with the same meaning. A rule takes the values it has at the moment its requirement is declared. */
-            attribute 'Outcome' = "Given a valid model, when it is translated, then the result is accepted by the official SysML v2 reference tooling and a SysML-literate reviewer confirms it expresses the same structure, requirements and behavior. Given a limit of 80 that a rule uses, and a later line of the model that changes the limit to 90, when the model is processed, then the rule in the result says 80.";
+            doc /* The system shall translate a model written in the language into SysML v2 textual notation with the same meaning. A rule takes the values it has at the moment its requirement is declared. A kind of data that has a counterpart in SysML v2 belongs to the language itself and is translated into that counterpart. Any other kind of data is first turned into such forms by the overlay (FR-24), by a transformation of its own. */
+            attribute 'Outcome' = "Given a valid model, when it is translated, then the result is accepted by the official SysML v2 reference tooling and a SysML-literate reviewer confirms it expresses the same structure, requirements and behavior. Given a limit of 80 that a rule uses, and a later line of the model that changes the limit to 90, when the model is processed, then the rule in the result says 80. Given a model with a fixed choice of values, when it is translated, then the result holds a fixed choice with the same values. Given a model that uses a kind of data without a counterpart in SysML v2, when the language itself translates it, then the user is told, with file and line, that the overlay has to turn it into one first, and nothing is written.";
         }
         requirement def <'FR-3'> Fr3 {
             // style: bullet
@@ -20823,6 +21769,9 @@ package Spec_snakeoil {
         //| | R-21: The official tool calls every requirement true, also a wrong one (seen 2026-12-24) | Medium: NFR-3 | Its answer about a requirement is never shown as a finding |
         //| | OQ-20: What is the output called in the result, where `result` already has a meaning? | Low | RESOLVED 2026-12-24 by maldun: the author gives it a name. Open for Plan: how the author marks it, and the message when the name is taken |
         //| | OQ-21: Where does the evidence lie, and how does it name its model? | Medium | Plan |
+        //| | R-22: Four forms that G-BEHAVIOR.EFFECT needs have not been tried with the reference tooling: a start value that a subclass may still redefine, a fixed choice with values, one step that calls another, and a step that changes a value of the state machine itself | High: OC-2 of EFFECT | A short prototype round (09) before Plan of EFFECT; a refusal comes back to maldun |
+        //| | OQ-22: Which kinds of data without a counterpart (a dictionary, a set, a tuple, a helper that calculates a value) does the overlay turn into which forms? | Medium: FR-2, FR-24 | Proposal of maldun: a helper is worked out and only its value reaches the plain model, guided by its type hints. Owner: G-OVERLAY; lists are G-BEHAVIOR.LIST |
+        //| | OQ-23: A step in a state machine may take the machine as `self` (maldun, 2026-12-28). Should guards and entry and exit actions get the same choice, which would make D-10 optional for them too? | Low | Open, not EFFECT |
         //|
         //| ### Prototype decisions
         //| | Item | Decision | Report or reason |
@@ -20836,6 +21785,7 @@ package Spec_snakeoil {
         //| | Overlay (FR-24 to FR-27, NFR-13) | accepted | maldun 2026-12-22: prototype first, starting with G-OVERLAY.BUILD; each round needs its own authorized `run.md`. Report: `prototype/rounds/05/prototype-report.md` |
         //| | Overlay, rules for running code (NFR-13) | accepted | maldun 2026-12-22: round 06 (G-OVERLAY.RULES), authorized in its `run.md`. Report: `prototype/rounds/06/prototype-report.md` |
         //| | Claims with proofs (FR-28, NFR-14) | accepted | maldun 2026-12-24: round 08 (G-CHECK.NEWTON), authorized in its `run.md`; the report follows with the run |
+        //| | Start values, fixed choices with values, calls between steps (R-22, FR-2) | accepted | maldun 2026-12-28 (chat): round 09 (G-BEHAVIOR.EFFECT, EO-1), authorized in its `run.md`; the report follows with the run |
         //|
         //| ## 7. References
         //| - Research notes: specs/snakeoil/research.md
@@ -20867,6 +21817,8 @@ package Spec_snakeoil {
         //| The item NFR-14, the part Model checking in section 4.3, the scenario AC-6, the risks R-18 to R-21 and the questions OQ-20 and OQ-21 were merged from `tls-addendum-model-checking.md`, which maldun approved on 2026-12-24. The existing items are unchanged.
         //|
         //| The goal table (row G-IMPORT) and the questions OQ-7, OQ-16 and OQ-17 were changed as in `tls-addendum-import-scope.md`, which maldun approved on 2026-12-27. The existing items are unchanged.
+        //|
+        //| FR-2 has a new sentence and two more outcome sentences, and the rows R-22, OQ-22, OQ-23 and a prototype decision are new, merged from `tls-addendum-effect.md`, which maldun approved on 2026-12-28 (Explore of G-BEHAVIOR.EFFECT). The addendum's R-22 says "Three forms" but lists four; the agent wrote "Four" here. The other items are unchanged.
     }
     // file: high-level-spec.md
     package high_level_spec {
@@ -21189,10 +22141,98 @@ package Spec_snakeoil {
             attribute 'Reference' = "Host and development container, Python 3.12.";
             attribute 'Status' = "Approved";
             attribute 'History' = "Approved in batch in Emacs on 2026-12-27";
+        }
+        dependency 'HR-021:Parent:NFR-8' from 'HR-021' to 'NFR-8';
+        requirement def <'HR-030'> Hr030 {
+            doc /* The translator shall write the value that a part gives to an attribute as an initial value (`default :=`), so that a subclass may redefine it, and shall write no start value for an attribute that has none. */
+            attribute '@Title' = "Start values and subclasses";
+            attribute 'Kind' = "design";
+            attribute 'Parent' = "FR-2";
+            attribute 'Text' = "@doc";
+            attribute 'Rationale' = "E-4, E-5 (maldun, 2026-12-28). A fixed value (`default =`) cannot be redefined by a subclass; round 09, Q-1: the pilot accepts `default :=` also over three levels.";
+            attribute 'Status' = "Draft";
+            attribute 'History' = "Drafted by the agent in Plan of G-BEHAVIOR.EFFECT, 2026-12-29";
+        }
+        dependency 'HR-030:Parent:FR-2' from 'HR-030' to 'FR-2';
+        requirement def <'HR-031'> Hr031 {
+            doc /* The translator shall write a step of a part as an `action` usage inside the `part def`, and a step of a state machine as an `action` usage with `inout ref part` parameters inside the `state def`; every assignment of the step is an assignment inside that action, in the order written. */
+            attribute '@Title' = "A step is an action of the part or of the machine";
+            attribute 'Kind' = "design";
+            attribute 'Parent' = "FR-2";
+            attribute 'Text' = "@doc";
+            attribute 'Rationale' = "E-1, E-2, E-3. An `action def` in a `state def` cannot assign a value of the machine (round 09). The meaning of \"not mentioned is unchanged\" is the meaning of a SysML action that assigns only what it names.";
+            attribute 'Status' = "Draft";
+            attribute 'History' = "Drafted by the agent in Plan of G-BEHAVIOR.EFFECT, 2026-12-29";
+        }
+        dependency 'HR-031:Parent:FR-2' from 'HR-031' to 'FR-2';
+        requirement def <'HR-032'> Hr032 {
+            doc /* The translator shall write a call of a step as `then perform action <name> references <step> { in <parameter> = <calling step>::<argument>; }`, with each argument qualified by the calling step, at the place where the call stands. */
+            attribute '@Title' = "A call of a step";
+            attribute 'Kind' = "design";
+            attribute 'Parent' = "FR-2";
+            attribute 'Text' = "@doc";
+            attribute 'Rationale' = "E-10, E-11. Round 09, Q-3: the performed action is owned by the part, so its assignments change that part; a plain argument name is accepted but read as the called step's own parameter, so the translator qualifies it.";
+            attribute 'Status' = "Draft";
+            attribute 'History' = "Drafted by the agent in Plan of G-BEHAVIOR.EFFECT, 2026-12-29";
+        }
+        dependency 'HR-032:Parent:FR-2' from 'HR-032' to 'FR-2';
+        requirement def <'HR-033'> Hr033 {
+            doc /* The translator shall write a fixed choice (`Enum`, `StrEnum`, `IntEnum`) as `enum def <Name> :> String` or `:> Integer` with its values, and a value calculated from others (`@property`) as `attribute <name> : <type> = <expression>;`. */
+            attribute '@Title' = "Fixed choice and calculated value";
+            attribute 'Kind' = "design";
+            attribute 'Parent' = "FR-2";
+            attribute 'Text' = "@doc";
+            attribute 'Rationale' = "E-13 to E-17, E-18. Round 09, Q-2: texts and whole numbers are accepted. The translator checks the kind of each value itself, since the pilot accepts a wrong kind with a warning and accepts two members of the same value.";
+            attribute 'Status' = "Draft";
+            attribute 'History' = "Drafted by the agent in Plan of G-BEHAVIOR.EFFECT, 2026-12-29";
+        }
+        dependency 'HR-033:Parent:FR-2' from 'HR-033' to 'FR-2';
+        requirement def <'HR-034'> Hr034 {
+            doc /* The translator shall accept in a function in the body of a part, a state or a machine only a known mark (`@effect`, `@property`, `@port`, `@assert_constraint`, `@transition`, `@on_entry`, `@on_exit`), and in a step only the forms of E-20; anything else shall stop the run with a message that names file, line and the form, and write no output. */
+            attribute '@Title' = "What a step may contain";
+            attribute 'Kind' = "design";
+            attribute 'Parent' = "FR-13, FR-27, NFR-3";
+            attribute 'Text' = "@doc";
+            attribute 'Rationale' = "E-6, E-8, E-12, E-19, E-20, E-21, E-22 and EO-5 (`plan-notes.md`): today every unmarked function is already an error, so this changes which marks are accepted and what the message says, not whether it stops. A function at module level (a guard, a helper) is not in the body of a class: today it only gets a warning, \"has no mark and is left out\", and this item does not change that. Requirements are classes, not functions.";
+            attribute 'Status' = "Draft";
+            attribute 'History' = "Drafted by the agent in Plan of G-BEHAVIOR.EFFECT, 2026-12-29";
+        }
+        dependency 'HR-034:Parent:FR-13' from 'HR-034' to 'FR-13';
+        dependency 'HR-034:Parent:FR-27' from 'HR-034' to 'FR-27';
+        dependency 'HR-034:Parent:NFR-3' from 'HR-034' to 'NFR-3';
+        requirement def <'HR-035'> Hr035 {
+            doc /* The step "close" of the pomodoro (as a method of the part, as a function in the machine, and as a machine with a value of its own), a call between two steps, a start value redefined by a subclass, a fixed choice with texts and with whole numbers, and a calculated value shall translate into text that the pilot accepts, and every name in it shall resolve to the intended element. */
+            attribute '@Title' = "Measure: the forms of a step in the pilot";
+            attribute 'Kind' = "measure";
+            attribute 'Parent' = "FR-2, FR-10";
+            attribute 'Text' = "@doc";
+            attribute 'Rationale' = "The pilot accepts text that reads wrongly (plain argument names, a wrong kind), so acceptance alone proves little; round 09 checked resolved names with `Dump.java`.";
+            attribute 'Method' = "Translate each model, compare with its golden file, check with the pilot, and resolve the names of the call, the assignments and the start values with the pilot's own model dump.";
+            attribute 'Metric' = "Every result equal to its golden file; the pilot reports 0 errors; every checked name resolves to the element named in the test.";
+            attribute 'Reference' = "Pinned pilot release 2026-09.1; models of `prototype/effect/` (branch `prototype/effect`) and the examples of the plan.";
+            attribute 'Status' = "Draft";
+            attribute 'History' = "Drafted by the agent in Plan of G-BEHAVIOR.EFFECT, 2026-12-29";
+        }
+        dependency 'HR-035:Parent:FR-2' from 'HR-035' to 'FR-2';
+        dependency 'HR-035:Parent:FR-10' from 'HR-035' to 'FR-10';
+        requirement def <'HR-036'> Hr036 {
+            doc /* Each fault of HR-034 (an unmarked function, a form that a step may not contain, an assignment to a calculated value, a precondition after a change, a call that is not a step, a circle of calls, a value of the wrong kind, a fixed choice that is mixed, calculated or has equal values, or is a `Flag`, an `IntFlag` or has a method) shall stop the run with a message that names its place. */
+            attribute '@Title' = "Measure: faults of a step";
+            attribute 'Kind' = "measure";
+            attribute 'Parent' = "FR-13, FR-27, NFR-3";
+            attribute 'Text' = "@doc";
+            attribute 'Rationale' = "One faulty model per fault makes the list checkable.";
+            attribute 'Method' = "One faulty model per fault, translated by the command; for a fault in an imported file also one step further down the chain.";
+            attribute 'Metric' = "All of them: exit code not 0; the message names file, line and the form; 0 output files.";
+            attribute 'Reference' = "Python 3.12; fixtures in the tests.";
+            attribute 'Status' = "Draft";
+            attribute 'History' = "Drafted by the agent in Plan of G-BEHAVIOR.EFFECT, 2026-12-29";
             //|
             //| No hard performance bound: owner decision 2026-11-16. Translation time is detailed in the node requirements of the reader and writer.
         }
-        dependency 'HR-021:Parent:NFR-8' from 'HR-021' to 'NFR-8';
+        dependency 'HR-036:Parent:FR-13' from 'HR-036' to 'FR-13';
+        dependency 'HR-036:Parent:FR-27' from 'HR-036' to 'FR-27';
+        dependency 'HR-036:Parent:NFR-3' from 'HR-036' to 'NFR-3';
         //| ## 4. Split proposal
         //|
         //| ### Nodes (decomposition)

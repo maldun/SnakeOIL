@@ -2,6 +2,8 @@
 
 G-BEHAVIOR.EFFECT, take-over mode: HLS review; LLS review; reuse review as usual – recorded by the agent, 2026-12-29 (answers of maldun in chat)
 
+Group 43 "Allowed forms and errors" (REQ-EFF-039 to 046, `requirements.md`): approved by maldun in chat, 2026-12-29; recorded by the agent; Status is set by maldun in Emacs.
+
 Group 42 "Calculated values" (REQ-EFF-033 to 038, `requirements.md`): approved by maldun in chat, 2026-12-29; recorded by the agent; Status is set by maldun in Emacs.
 
 Group 41 "Fixed choice" (REQ-EFF-023 to 032, `requirements.md`): approved by maldun in chat, 2026-12-29; recorded by the agent; Status is set by maldun in Emacs.
