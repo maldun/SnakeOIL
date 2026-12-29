@@ -5442,7 +5442,7 @@ package Spec_snakeoil {
         dependency 'REQ-EFF-045:Parent:HR-036' from 'REQ-EFF-045' to 'HR-036';
         dependency 'REQ-EFF-045:Verified by:TC-EFF-045' from 'REQ-EFF-045' to 'TC-EFF-045';
         requirement def <'REQ-EFF-046'> ReqEff046 {
-            doc /* When a parameter of a step has a fixed choice as its type, the SnakeOILSystem shall write it as `in <parameter> : <Name>`. */
+            doc /* When a parameter of a step has a fixed choice as its type, the SnakeOILSystem shall write it as `in attribute <parameter> : <Name>;`. */
             attribute '@Title' = "A fixed choice as parameter";
             attribute 'Level' = "top";
             attribute 'Subject' = "SnakeOILSystem"; // joined
@@ -15282,6 +15282,576 @@ package Spec_snakeoil {
             objective { verify requirement : 'REQ-IMP-026'; }
         }
         //|
+        //| ## Test cases of G-BEHAVIOR.EFFECT
+        //|
+        //| Draft. Every check translates a small model by the command, as TC-IMP does, and looks at the exit code, the text and the files. The step files of `prototype/effect/` are the base of the models. Faults are always translated with `-o`, so that "no file is written" can be seen.
+        //|
+        //| | Test ID | Verifies | Level | Stage | Setup / inputs | Expected result | Limit / tolerance |
+        //| |---|---|---|---|---|---|---|
+        verification def <'TC-EFF-001'> TcEff001 {
+            // style: row
+            attribute 'c1' = "TC-EFF-001";
+            attribute 'c2' = "REQ-EFF-001";
+            attribute 'c3' = "end-to-end";
+            attribute 'c4' = "1";
+            attribute 'c5' = "the pomodoro model (`Status` with OPEN and CLOSED, `Task` with `title` and `status`, `Pomodoro` with `current: Task";
+            attribute 'c6' = "None = None` and `rounds: attribute[int] = 0`) and in `Pomodoro` `@effect def close(self) -> None` that sets `self.rounds = 0`; it is translated";
+            attribute 'c7' = "exit code 0 and `action close` stands inside `part def Pomodoro`, with `assign rounds := 0;` in it";
+            attribute 'c8' = "exact (stage 1)";
+        }
+        verification def <'TC-EFF-002'> TcEff002 {
+            // style: row
+            attribute 'c1' = "TC-EFF-002";
+            attribute 'c2' = "REQ-EFF-002";
+            attribute 'c3' = "end-to-end";
+            attribute 'c4' = "1";
+            attribute 'c5' = "the pomodoro model (`Status` with OPEN and CLOSED, `Task` with `title` and `status`, `Pomodoro` with `current: Task";
+            attribute 'c6' = "None = None` and `rounds: attribute[int] = 0`) and `class Session(StateMachine)` with `subject = Pomodoro` and `@effect def close(self, p: Pomodoro)` that sets `p.rounds = 0`; it is translated";
+            attribute 'c7' = "exit code 0; `action close` stands inside `state def Session` with the line `inout ref part p : Pomodoro;`, and no `action def close` is written";
+            attribute 'c8' = "exact (stage 1)";
+        }
+        verification def <'TC-EFF-003'> TcEff003 {
+            // style: row
+            attribute 'Test ID' = "TC-EFF-003";
+            attribute 'Verifies' = "REQ-EFF-003";
+            attribute 'Level' = "end-to-end";
+            attribute 'Stage' = "1";
+            attribute 'Setup / inputs' = "the model of TC-EFF-002 with `@staticmethod @effect def close(p: Pomodoro)`; it is translated";
+            attribute 'Expected result' = "exit code 0 and the text of `state def Session` equals the one of TC-EFF-002";
+            attribute 'Limit / tolerance' = "exact (stage 1)";
+            // derived
+            objective { verify requirement : 'REQ-EFF-003'; }
+        }
+        verification def <'TC-EFF-004'> TcEff004 {
+            // style: row
+            attribute 'c1' = "TC-EFF-004";
+            attribute 'c2' = "REQ-EFF-004";
+            attribute 'c3' = "end-to-end";
+            attribute 'c4' = "1";
+            attribute 'c5' = "the pomodoro model (`Status` with OPEN and CLOSED, `Task` with `title` and `status`, `Pomodoro` with `current: Task";
+            attribute 'c6' = "None = None` and `rounds: attribute[int] = 0`) and a `Session` machine with `count: attribute[int] = 0` and a step `@effect def tick(self, p: Pomodoro)` with `self.count += 1`; it is translated";
+            attribute 'c7' = "exit code 0; `state def Session` holds `attribute count : Integer default := 0;` and `action tick` holds `assign count := count + 1;`";
+            attribute 'c8' = "exact (stage 1)";
+        }
+        verification def <'TC-EFF-005'> TcEff005 {
+            // style: row
+            attribute 'c1' = "TC-EFF-005";
+            attribute 'c2' = "REQ-EFF-005";
+            attribute 'c3' = "end-to-end";
+            attribute 'c4' = "1";
+            attribute 'c5' = "the pomodoro model (`Status` with OPEN and CLOSED, `Task` with `title` and `status`, `Pomodoro` with `current: Task";
+            attribute 'c6' = "None = None` and `rounds: attribute[int] = 0`) and a step that sets `self.current.status = Status.CLOSED` and then `self.current = None`; then the same step with the two lines swapped; each is translated";
+            attribute 'c7' = "each result holds the two `assign` lines in the order of its source, and the two results differ";
+            attribute 'c8' = "exact (stage 1)";
+        }
+        verification def <'TC-EFF-006'> TcEff006 {
+            // style: row
+            attribute 'c1' = "TC-EFF-006";
+            attribute 'c2' = "REQ-EFF-006";
+            attribute 'c3' = "end-to-end";
+            attribute 'c4' = "1";
+            attribute 'c5' = "the pomodoro model (`Status` with OPEN and CLOSED, `Task` with `title` and `status`, `Pomodoro` with `current: Task";
+            attribute 'c6' = "None = None` and `rounds: attribute[int] = 0`) and a step that assigns only `self.rounds`; it is translated";
+            attribute 'c7' = "`action` of the step holds exactly one `assign`, and neither `title`, `status` nor `current` is named in it";
+            attribute 'c8' = "exact (stage 1)";
+        }
+        verification def <'TC-EFF-007'> TcEff007 {
+            // style: row
+            attribute 'c1' = "TC-EFF-007";
+            attribute 'c2' = "REQ-EFF-007";
+            attribute 'c3' = "end-to-end";
+            attribute 'c4' = "1";
+            attribute 'c5' = "the pomodoro model (`Status` with OPEN and CLOSED, `Task` with `title` and `status`, `Pomodoro` with `current: Task";
+            attribute 'c6' = "None = None` and `rounds: attribute[int] = 0`); it is translated";
+            attribute 'c7' = "`attribute rounds : Integer default := 0;` and `attribute status : Status default := Status::OPEN;` are in the result, and the text `default =` is not";
+            attribute 'c8' = "exact (stage 1)";
+        }
+        verification def <'TC-EFF-008'> TcEff008 {
+            // style: row
+            attribute 'Test ID' = "TC-EFF-008";
+            attribute 'Verifies' = "REQ-EFF-008";
+            attribute 'Level' = "end-to-end";
+            attribute 'Stage' = "1";
+            attribute 'Setup / inputs' = "a part with `limit: attribute[int]` and a step that sets `self.limit = 5`; it is translated";
+            attribute 'Expected result' = "exit code 0; `attribute limit : Integer;` has no `default` and the step holds `assign limit := 5;`";
+            attribute 'Limit / tolerance' = "exact (stage 1)";
+            // derived
+            objective { verify requirement : 'REQ-EFF-008'; }
+        }
+        verification def <'TC-EFF-009'> TcEff009 {
+            // style: row
+            attribute 'c1' = "TC-EFF-009";
+            attribute 'c2' = "REQ-EFF-009";
+            attribute 'c3' = "end-to-end";
+            attribute 'c4' = "1";
+            attribute 'c5' = "the pomodoro model (`Status` with OPEN and CLOSED, `Task` with `title` and `status`, `Pomodoro` with `current: Task";
+            attribute 'c6' = "None = None` and `rounds: attribute[int] = 0`) and the step `close` with `assert self.current is not None` before its changes; it is translated";
+            attribute 'c7' = "exit code 0; the first element of `action close` is `action needs { assert constraint { current != null } }`";
+            attribute 'c8' = "exact (stage 1)";
+        }
+        verification def <'TC-EFF-010'> TcEff010 {
+            // style: row
+            attribute 'Test ID' = "TC-EFF-010";
+            attribute 'Verifies' = "REQ-EFF-010";
+            attribute 'Level' = "end-to-end";
+            attribute 'Stage' = "1";
+            attribute 'Setup / inputs' = "a step with `assert self.rounds >= 0` and `assert self.rounds < 10` before its changes; it is translated, and the result is checked with the pilot";
+            attribute 'Expected result' = "one `action needs` holds both `assert constraint` elements in this order, and the pilot reports 0 errors (prototype test open: round 09 tried one)";
+            attribute 'Limit / tolerance' = "exact (stage 1)";
+            // derived
+            objective { verify requirement : 'REQ-EFF-010'; }
+        }
+        verification def <'TC-EFF-011'> TcEff011 {
+            // style: row
+            attribute 'Test ID' = "TC-EFF-011";
+            attribute 'Verifies' = "REQ-EFF-011";
+            attribute 'Level' = "end-to-end";
+            attribute 'Stage' = "1";
+            attribute 'Setup / inputs' = "a step with no `assert`; it is translated";
+            attribute 'Expected result' = "`needs` is not in the result";
+            attribute 'Limit / tolerance' = "exact (stage 1)";
+            // derived
+            objective { verify requirement : 'REQ-EFF-011'; }
+        }
+        verification def <'TC-EFF-012'> TcEff012 {
+            // style: row
+            attribute 'c1' = "TC-EFF-012";
+            attribute 'c2' = "REQ-EFF-012";
+            attribute 'c3' = "end-to-end";
+            attribute 'c4' = "1";
+            attribute 'c5' = "the pomodoro model (`Status` with OPEN and CLOSED, `Task` with `title` and `status`, `Pomodoro` with `current: Task";
+            attribute 'c6' = "None = None` and `rounds: attribute[int] = 0`), a machine `Session` with a transition, and a step with `assert self.rounds > 0`; it is translated";
+            attribute 'c7' = "the condition `rounds > 0` is in the result once, inside the step, and not in any transition";
+            attribute 'c8' = "exact (stage 1)";
+        }
+        verification def <'TC-EFF-013'> TcEff013 {
+            // style: row
+            attribute 'Test ID' = "TC-EFF-013";
+            attribute 'Verifies' = "REQ-EFF-013";
+            attribute 'Level' = "end-to-end";
+            attribute 'Stage' = "1";
+            attribute 'Setup / inputs' = "one step per form: a comparison, `and`, `or`, `not`, `is None`, `is Status.OPEN`, `if a: assert b`; each is translated";
+            attribute 'Expected result' = "exit code 0 for each, and the result holds the condition of the form";
+            attribute 'Limit / tolerance' = "exact (stage 1)";
+            // derived
+            objective { verify requirement : 'REQ-EFF-013'; }
+        }
+        verification def <'TC-EFF-014'> TcEff014 {
+            // style: row
+            attribute 'Test ID' = "TC-EFF-014";
+            attribute 'Verifies' = "REQ-EFF-014";
+            attribute 'Level' = "end-to-end";
+            attribute 'Stage' = "1";
+            attribute 'Setup / inputs' = "a step with `assert self.title.upper() == \"A\"`, translated with `-o out.sysml`; it is translated";
+            attribute 'Expected result' = "exit code not 0; the message names the file, the line and the form (a call); `out.sysml` is not written";
+            attribute 'Limit / tolerance' = "exact (stage 1)";
+            // derived
+            objective { verify requirement : 'REQ-EFF-014'; }
+        }
+        verification def <'TC-EFF-015'> TcEff015 {
+            // style: row
+            attribute 'Test ID' = "TC-EFF-015";
+            attribute 'Verifies' = "REQ-EFF-015";
+            attribute 'Level' = "end-to-end";
+            attribute 'Stage' = "1";
+            attribute 'Setup / inputs' = "a step that sets `self.rounds = 0` and then has `assert self.rounds == 0`, translated with `-o out.sysml`; it is translated";
+            attribute 'Expected result' = "exit code not 0; the message names the file and the line of the `assert`; `out.sysml` is not written";
+            attribute 'Limit / tolerance' = "exact (stage 1)";
+            // derived
+            objective { verify requirement : 'REQ-EFF-015'; }
+        }
+        verification def <'TC-EFF-016'> TcEff016 {
+            // style: row
+            attribute 'Test ID' = "TC-EFF-016";
+            attribute 'Verifies' = "REQ-EFF-016";
+            attribute 'Level' = "end-to-end";
+            attribute 'Stage' = "1";
+            attribute 'Setup / inputs' = "a part with `@effect def set(self, time: int)` and `@effect def go(self, time: int)` that calls `self.set(time)`; it is translated";
+            attribute 'Expected result' = "exit code 0 and `action go` holds a line that starts `then perform action` and contains `references` and `set`";
+            attribute 'Limit / tolerance' = "exact (stage 1)";
+            // derived
+            objective { verify requirement : 'REQ-EFF-016'; }
+        }
+        verification def <'TC-EFF-017'> TcEff017 {
+            // style: row
+            attribute 'Test ID' = "TC-EFF-017";
+            attribute 'Verifies' = "REQ-EFF-017";
+            attribute 'Level' = "end-to-end";
+            attribute 'Stage' = "1";
+            attribute 'Setup / inputs' = "the model of TC-EFF-016; it is translated";
+            attribute 'Expected result' = "the line of the call holds `in time = go::time;`";
+            attribute 'Limit / tolerance' = "exact (stage 1)";
+            // derived
+            objective { verify requirement : 'REQ-EFF-017'; }
+        }
+        verification def <'TC-EFF-018'> TcEff018 {
+            // style: row
+            attribute 'Test ID' = "TC-EFF-018";
+            attribute 'Verifies' = "REQ-EFF-018";
+            attribute 'Level' = "end-to-end";
+            attribute 'Stage' = "1";
+            attribute 'Setup / inputs' = "a step `go` that sets `self.rounds = 1`, then `if self.rounds > 0:` calls `self.set(3)`, then sets `self.rounds = 2`; it is translated and checked with the pilot";
+            attribute 'Expected result' = "the call stands inside the `if` branch, between the two `assign` lines, and the pilot reports 0 errors (prototype test open: round 09 tried no call in an `if`)";
+            attribute 'Limit / tolerance' = "exact (stage 1)";
+            // derived
+            objective { verify requirement : 'REQ-EFF-018'; }
+        }
+        verification def <'TC-EFF-019'> TcEff019 {
+            // style: row
+            attribute 'Test ID' = "TC-EFF-019";
+            attribute 'Verifies' = "REQ-EFF-019";
+            attribute 'Level' = "end-to-end";
+            attribute 'Stage' = "1";
+            attribute 'Setup / inputs' = "a step `set` with an `assert`, and a step `go` without one that calls `set`; it is translated";
+            attribute 'Expected result' = "`action go` holds no `needs`; `needs` stands once, in `action set`";
+            attribute 'Limit / tolerance' = "exact (stage 1)";
+            // derived
+            objective { verify requirement : 'REQ-EFF-019'; }
+        }
+        verification def <'TC-EFF-020'> TcEff020 {
+            // style: row
+            attribute 'Test ID' = "TC-EFF-020";
+            attribute 'Verifies' = "REQ-EFF-020";
+            attribute 'Level' = "end-to-end";
+            attribute 'Stage' = "1";
+            attribute 'Setup / inputs' = "three models: `a` calls `a`; `a` calls `b` and `b` calls `a`; `a` calls `b`, `b` calls `c`, `c` calls `a`; translated with `-o`; each is translated";
+            attribute 'Expected result' = "each: exit code not 0; the message names every step of the circle, the file and the line; no file is written";
+            attribute 'Limit / tolerance' = "exact (stage 1)";
+            // derived
+            objective { verify requirement : 'REQ-EFF-020'; }
+        }
+        verification def <'TC-EFF-021'> TcEff021 {
+            // style: row
+            attribute 'Test ID' = "TC-EFF-021";
+            attribute 'Verifies' = "REQ-EFF-021";
+            attribute 'Level' = "end-to-end";
+            attribute 'Stage' = "1";
+            attribute 'Setup / inputs' = "two steps, one that calls `len(self.title)` and one that calls a helper function of the model; translated with `-o`; each is translated";
+            attribute 'Expected result' = "each: exit code not 0; the message names the call, the file and the line, and a goal or the overlay; no file is written";
+            attribute 'Limit / tolerance' = "exact (stage 1)";
+            // derived
+            objective { verify requirement : 'REQ-EFF-021'; }
+        }
+        verification def <'TC-EFF-022'> TcEff022 {
+            // style: row
+            attribute 'Test ID' = "TC-EFF-022";
+            attribute 'Verifies' = "REQ-EFF-022";
+            attribute 'Level' = "end-to-end";
+            attribute 'Stage' = "1";
+            attribute 'Setup / inputs' = "a part with a `@property remaining` and a step with `assert self.remaining > 0`; it is translated";
+            attribute 'Expected result' = "exit code 0; the result holds `remaining > 0` and no `perform`";
+            attribute 'Limit / tolerance' = "exact (stage 1)";
+            // derived
+            objective { verify requirement : 'REQ-EFF-022'; }
+        }
+        verification def <'TC-EFF-023'> TcEff023 {
+            // style: row
+            attribute 'Test ID' = "TC-EFF-023";
+            attribute 'Verifies' = "REQ-EFF-023";
+            attribute 'Level' = "end-to-end";
+            attribute 'Stage' = "1";
+            attribute 'Setup / inputs' = "`class Status(Enum)` with `OPEN = \"active\"` and `CLOSED = \"inactive\"`; it is translated and checked with the pilot";
+            attribute 'Expected result' = "`enum def Status :> String {` holds `enum OPEN = \"active\";` and `enum CLOSED = \"inactive\";` in this order; the pilot reports 0 errors";
+            attribute 'Limit / tolerance' = "exact (stage 1)";
+            // derived
+            objective { verify requirement : 'REQ-EFF-023'; }
+        }
+        verification def <'TC-EFF-024'> TcEff024 {
+            // style: row
+            attribute 'Test ID' = "TC-EFF-024";
+            attribute 'Verifies' = "REQ-EFF-024";
+            attribute 'Level' = "end-to-end";
+            attribute 'Stage' = "1";
+            attribute 'Setup / inputs' = "`class Level(IntEnum)` with `LOW = 1` and `HIGH = 2`; it is translated and checked with the pilot";
+            attribute 'Expected result' = "`enum def Level :> Integer {` holds `enum LOW = 1;` and `enum HIGH = 2;`; the pilot reports 0 errors";
+            attribute 'Limit / tolerance' = "exact (stage 1)";
+            // derived
+            objective { verify requirement : 'REQ-EFF-024'; }
+        }
+        verification def <'TC-EFF-025'> TcEff025 {
+            // style: row
+            attribute 'Test ID' = "TC-EFF-025";
+            attribute 'Verifies' = "REQ-EFF-025";
+            attribute 'Level' = "end-to-end";
+            attribute 'Stage' = "1";
+            attribute 'Setup / inputs' = "`class Mode(Enum)` with `A = auto()` and `B = auto()`; it is translated";
+            attribute 'Expected result' = "`enum def Mode {` holds `enum A;` and `enum B;`, and no `:>` and no value";
+            attribute 'Limit / tolerance' = "exact (stage 1)";
+            // derived
+            objective { verify requirement : 'REQ-EFF-025'; }
+        }
+        verification def <'TC-EFF-026'> TcEff026 {
+            // style: row
+            attribute 'Test ID' = "TC-EFF-026";
+            attribute 'Verifies' = "REQ-EFF-026";
+            attribute 'Level' = "end-to-end";
+            attribute 'Stage' = "1";
+            attribute 'Setup / inputs' = "one model each with `Enum`, `StrEnum` and `IntEnum`; each is translated";
+            attribute 'Expected result' = "exit code 0 and one `enum def` for each";
+            attribute 'Limit / tolerance' = "exact (stage 1)";
+            // derived
+            objective { verify requirement : 'REQ-EFF-026'; }
+        }
+        verification def <'TC-EFF-027'> TcEff027 {
+            // style: row
+            attribute 'Test ID' = "TC-EFF-027";
+            attribute 'Verifies' = "REQ-EFF-027";
+            attribute 'Level' = "end-to-end";
+            attribute 'Stage' = "1";
+            attribute 'Setup / inputs' = "a `Status` with a docstring `\"\"\"State of a task.\"\"\"`; it is translated";
+            attribute 'Expected result' = "`enum def Status` holds `doc /* State of a task. */`";
+            attribute 'Limit / tolerance' = "exact (stage 1)";
+            // derived
+            objective { verify requirement : 'REQ-EFF-027'; }
+        }
+        verification def <'TC-EFF-028'> TcEff028 {
+            // style: row
+            attribute 'Test ID' = "TC-EFF-028";
+            attribute 'Verifies' = "REQ-EFF-028";
+            attribute 'Level' = "end-to-end";
+            attribute 'Stage' = "1";
+            attribute 'Setup / inputs' = "three models: a `Flag`, an `IntFlag`, and an `Enum` with a method; translated with `-o`; each is translated";
+            attribute 'Expected result' = "each: exit code not 0; the message names the file, the line and the form; no file is written";
+            attribute 'Limit / tolerance' = "exact (stage 1)";
+            // derived
+            objective { verify requirement : 'REQ-EFF-028'; }
+        }
+        verification def <'TC-EFF-029'> TcEff029 {
+            // style: row
+            attribute 'Test ID' = "TC-EFF-029";
+            attribute 'Verifies' = "REQ-EFF-029";
+            attribute 'Level' = "end-to-end";
+            attribute 'Stage' = "1";
+            attribute 'Setup / inputs' = "three models: an `Enum` with a text and a number, one with `B = A.value + 1`, one with two members of value 1; translated with `-o`; each is translated";
+            attribute 'Expected result' = "each: exit code not 0; the message names the file, the line and the member; no file is written";
+            attribute 'Limit / tolerance' = "exact (stage 1)";
+            // derived
+            objective { verify requirement : 'REQ-EFF-029'; }
+        }
+        verification def <'TC-EFF-030'> TcEff030 {
+            // style: row
+            attribute 'c1' = "TC-EFF-030";
+            attribute 'c2' = "REQ-EFF-030";
+            attribute 'c3' = "end-to-end";
+            attribute 'c4' = "1";
+            attribute 'c5' = "the pomodoro model (`Status` with OPEN and CLOSED, `Task` with `title` and `status`, `Pomodoro` with `current: Task";
+            attribute 'c6' = "None = None` and `rounds: attribute[int] = 0`) with `status: attribute[Status] = Status.CLOSED`; it is translated";
+            attribute 'c7' = "`attribute status : Status default := Status::CLOSED;`";
+            attribute 'c8' = "exact (stage 1)";
+        }
+        verification def <'TC-EFF-031'> TcEff031 {
+            // style: row
+            attribute 'Test ID' = "TC-EFF-031";
+            attribute 'Verifies' = "REQ-EFF-031";
+            attribute 'Level' = "end-to-end";
+            attribute 'Stage' = "1";
+            attribute 'Setup / inputs' = "a part with `status: attribute[Status] = 42`, and one with a member of another `Enum`; translated with `-o`; each is translated";
+            attribute 'Expected result' = "each: exit code not 0; the message names the file and the line; no file is written";
+            attribute 'Limit / tolerance' = "exact (stage 1)";
+            // derived
+            objective { verify requirement : 'REQ-EFF-031'; }
+        }
+        verification def <'TC-EFF-032'> TcEff032 {
+            // style: row
+            attribute 'Test ID' = "TC-EFF-032";
+            attribute 'Verifies' = "REQ-EFF-032";
+            attribute 'Level' = "end-to-end";
+            attribute 'Stage' = "1";
+            attribute 'Setup / inputs' = "two steps, one with `assert self.status is Status.OPEN`, one with `assert self.status == Status.OPEN`; each is translated";
+            attribute 'Expected result' = "both results hold `status == Status::OPEN` and no other comparison";
+            attribute 'Limit / tolerance' = "exact (stage 1)";
+            // derived
+            objective { verify requirement : 'REQ-EFF-032'; }
+        }
+        verification def <'TC-EFF-033'> TcEff033 {
+            // style: row
+            attribute 'Test ID' = "TC-EFF-033";
+            attribute 'Verifies' = "REQ-EFF-033";
+            attribute 'Level' = "end-to-end";
+            attribute 'Stage' = "1";
+            attribute 'Setup / inputs' = "a part with `limit` and `rounds` and `@property def remaining(self) -> int: return self.limit - self.rounds`; it is translated and checked with the pilot";
+            attribute 'Expected result' = "`attribute remaining : Integer = limit - rounds;` (with `=`, not `:=`); the pilot reports 0 errors";
+            attribute 'Limit / tolerance' = "exact (stage 1)";
+            // derived
+            objective { verify requirement : 'REQ-EFF-033'; }
+        }
+        verification def <'TC-EFF-034'> TcEff034 {
+            // style: row
+            attribute 'Test ID' = "TC-EFF-034";
+            attribute 'Verifies' = "REQ-EFF-034";
+            attribute 'Level' = "end-to-end";
+            attribute 'Stage' = "1";
+            attribute 'Setup / inputs' = "a `@property` without a return type, translated with `-o`; it is translated";
+            attribute 'Expected result' = "exit code not 0; the message names the file, the line and the method; no file is written";
+            attribute 'Limit / tolerance' = "exact (stage 1)";
+            // derived
+            objective { verify requirement : 'REQ-EFF-034'; }
+        }
+        verification def <'TC-EFF-035'> TcEff035 {
+            // style: row
+            attribute 'Test ID' = "TC-EFF-035";
+            attribute 'Verifies' = "REQ-EFF-035";
+            attribute 'Level' = "end-to-end";
+            attribute 'Stage' = "1";
+            attribute 'Setup / inputs' = "a getter with a docstring and `return self.limit if self.limit > 0 else 1`; it is translated";
+            attribute 'Expected result' = "exit code 0 and the conditional expression is in the attribute";
+            attribute 'Limit / tolerance' = "exact (stage 1)";
+            // derived
+            objective { verify requirement : 'REQ-EFF-035'; }
+        }
+        verification def <'TC-EFF-036'> TcEff036 {
+            // style: row
+            attribute 'Test ID' = "TC-EFF-036";
+            attribute 'Verifies' = "REQ-EFF-036";
+            attribute 'Level' = "end-to-end";
+            attribute 'Stage' = "1";
+            attribute 'Setup / inputs' = "three getters: with a local variable, with a `for` loop, with two `return` statements; translated with `-o`; each is translated";
+            attribute 'Expected result' = "each: exit code not 0; the message names the file, the line and the form; no file is written";
+            attribute 'Limit / tolerance' = "exact (stage 1)";
+            // derived
+            objective { verify requirement : 'REQ-EFF-036'; }
+        }
+        verification def <'TC-EFF-037'> TcEff037 {
+            // style: row
+            attribute 'Test ID' = "TC-EFF-037";
+            attribute 'Verifies' = "REQ-EFF-037";
+            attribute 'Level' = "end-to-end";
+            attribute 'Stage' = "1";
+            attribute 'Setup / inputs' = "three steps: one assigns to a `@property`, one to a calculated attribute, one to a bound end; translated with `-o`; each is translated";
+            attribute 'Expected result' = "each: exit code not 0; the message names the file, the line and the value; no file is written";
+            attribute 'Limit / tolerance' = "exact (stage 1)";
+            // derived
+            objective { verify requirement : 'REQ-EFF-037'; }
+        }
+        verification def <'TC-EFF-038'> TcEff038 {
+            // style: row
+            attribute 'Test ID' = "TC-EFF-038";
+            attribute 'Verifies' = "REQ-EFF-038";
+            attribute 'Level' = "end-to-end";
+            attribute 'Stage' = "1";
+            attribute 'Setup / inputs' = "a part with `table: attribute[dict[str, int]]`, translated with `-o`; it is translated";
+            attribute 'Expected result' = "exit code not 0; the message names the file, the line, the kind and the overlay; no file is written";
+            attribute 'Limit / tolerance' = "exact (stage 1)";
+            // derived
+            objective { verify requirement : 'REQ-EFF-038'; }
+        }
+        verification def <'TC-EFF-039'> TcEff039 {
+            // style: row
+            attribute 'Test ID' = "TC-EFF-039";
+            attribute 'Verifies' = "REQ-EFF-039";
+            attribute 'Level' = "end-to-end";
+            attribute 'Stage' = "1";
+            attribute 'Setup / inputs' = "one model with a method of each mark in the place where it belongs: `@effect`, `@property`, `@port`, `@assert_constraint` in a part; `@transition`, `@on_entry`, `@on_exit` in a machine; it is translated";
+            attribute 'Expected result' = "exit code 0 and no message that a function is not read";
+            attribute 'Limit / tolerance' = "exact (stage 1)";
+            // derived
+            objective { verify requirement : 'REQ-EFF-039'; }
+        }
+        verification def <'TC-EFF-040'> TcEff040 {
+            // style: row
+            attribute 'Test ID' = "TC-EFF-040";
+            attribute 'Verifies' = "REQ-EFF-040";
+            attribute 'Level' = "end-to-end";
+            attribute 'Stage' = "1";
+            attribute 'Setup / inputs' = "three models: an unmarked method in a part, in a state, in a machine; translated with `-o`; each is translated";
+            attribute 'Expected result' = "each: exit code not 0; the message names the file, the line and the function; no file is written";
+            attribute 'Limit / tolerance' = "exact (stage 1)";
+            // derived
+            objective { verify requirement : 'REQ-EFF-040'; }
+        }
+        verification def <'TC-EFF-041'> TcEff041 {
+            // style: row
+            attribute 'c1' = "TC-EFF-041";
+            attribute 'c2' = "REQ-EFF-041";
+            attribute 'c3' = "end-to-end";
+            attribute 'c4' = "1";
+            attribute 'c5' = "the pomodoro model (`Status` with OPEN and CLOSED, `Task` with `title` and `status`, `Pomodoro` with `current: Task";
+            attribute 'c6' = "None = None` and `rounds: attribute[int] = 0`) and a step with `self.rounds += 1`, `self.rounds -= 1`, `self.rounds *= 2`, `self.current = None` and `self.current.status = Status.CLOSED`; it is translated";
+            attribute 'c7' = "exit code 0 and one `assign` for each change";
+            attribute 'c8' = "exact (stage 1)";
+        }
+        verification def <'TC-EFF-042'> TcEff042 {
+            // style: row
+            attribute 'Test ID' = "TC-EFF-042";
+            attribute 'Verifies' = "REQ-EFF-042";
+            attribute 'Level' = "end-to-end";
+            attribute 'Stage' = "1";
+            attribute 'Setup / inputs' = "a step with a docstring, an `assert`, `if`/`elif`/`else`, a call of an `@effect` step and `pass`; it is translated";
+            attribute 'Expected result' = "exit code 0 and each form is in the result (`pass` writes nothing)";
+            attribute 'Limit / tolerance' = "exact (stage 1)";
+            // derived
+            objective { verify requirement : 'REQ-EFF-042'; }
+        }
+        verification def <'TC-EFF-043'> TcEff043 {
+            // style: row
+            attribute 'Test ID' = "TC-EFF-043";
+            attribute 'Verifies' = "REQ-EFF-043";
+            attribute 'Level' = "end-to-end";
+            attribute 'Stage' = "1";
+            attribute 'Setup / inputs' = "one step each with `for`, `while`, a local variable, `try`, `with`, `return 1`, `del`, `lambda`, a comprehension and an assignment to a parameter; translated with `-o`; each is translated";
+            attribute 'Expected result' = "each: exit code not 0; the message names the file, the line and the form; no file is written";
+            attribute 'Limit / tolerance' = "exact (stage 1)";
+            // derived
+            objective { verify requirement : 'REQ-EFF-043'; }
+        }
+        verification def <'TC-EFF-044'> TcEff044 {
+            // style: row
+            attribute 'c1' = "TC-EFF-044";
+            attribute 'c2' = "REQ-EFF-044";
+            attribute 'c3' = "end-to-end";
+            attribute 'c4' = "1";
+            attribute 'c5' = "the pomodoro model (`Status` with OPEN and CLOSED, `Task` with `title` and `status`, `Pomodoro` with `current: Task";
+            attribute 'c6' = "None = None` and `rounds: attribute[int] = 0`) and a step with a member to `status`, a whole number to a decimal value, `None` to `current` and a `Task` to `current`; it is translated";
+            attribute 'c7' = "exit code 0 for all four";
+            attribute 'c8' = "exact (stage 1)";
+        }
+        verification def <'TC-EFF-045'> TcEff045 {
+            // style: row
+            attribute 'c1' = "TC-EFF-045";
+            attribute 'c2' = "REQ-EFF-045";
+            attribute 'c3' = "end-to-end";
+            attribute 'c4' = "1";
+            attribute 'c5' = "the pomodoro model (`Status` with OPEN and CLOSED, `Task` with `title` and `status`, `Pomodoro` with `current: Task";
+            attribute 'c6' = "None = None` and `rounds: attribute[int] = 0`) and four steps: a text to `rounds`, a member of another `Enum` to `status`, `None` to a value that cannot be missing, a `Pomodoro` to `current`; translated with `-o`; each is translated";
+            attribute 'c7' = "each: exit code not 0; the message names the file, the line, the value and the kind that is needed; no file is written";
+            attribute 'c8' = "exact (stage 1)";
+        }
+        verification def <'TC-EFF-046'> TcEff046 {
+            // style: row
+            attribute 'c1' = "TC-EFF-046";
+            attribute 'c2' = "REQ-EFF-046";
+            attribute 'c3' = "end-to-end";
+            attribute 'c4' = "1";
+            attribute 'c5' = "the pomodoro model (`Status` with OPEN and CLOSED, `Task` with `title` and `status`, `Pomodoro` with `current: Task";
+            attribute 'c6' = "None = None` and `rounds: attribute[int] = 0`) and a step `def mark(self, s: Status)` that sets `self.current.status = s`; it is translated";
+            attribute 'c7' = "exit code 0 and `action mark` holds `in attribute s : Status;`";
+            attribute 'c8' = "exact (stage 1)";
+        }
+        verification def <'TC-EFF-047'> TcEff047 {
+            // style: row
+            attribute 'Test ID' = "TC-EFF-047";
+            attribute 'Verifies' = "HR-035";
+            attribute 'Level' = "integration (pilot)";
+            attribute 'Stage' = "2";
+            attribute 'Setup / inputs' = "the models `close_method`, `close_function` and `close_machine` of `prototype/effect`, one with a call, a start value redefined by a subclass, a fixed choice with texts and with numbers, and a getter; each is translated, compared with its golden file, and checked with the pilot; the names are resolved with the dump of the pilot";
+            attribute 'Expected result' = "each result equals its golden file; the pilot reports 0 errors; every checked name resolves to the element named in the check (HR-035)";
+            attribute 'Limit / tolerance' = "exact (stage 2)";
+            // derived
+            objective { verify requirement : 'HR-035'; }
+        }
+        verification def <'TC-EFF-048'> TcEff048 {
+            // style: row
+            attribute 'Test ID' = "TC-EFF-048";
+            attribute 'Verifies' = "HR-036";
+            attribute 'Level' = "end-to-end";
+            attribute 'Stage' = "1";
+            attribute 'Setup / inputs' = "one model per fault of HR-034 (the cases of TC-EFF-014, 015, 020, 021, 028, 029, 031, 034, 036, 037, 040, 043, 045), and one fault in an imported file; each is translated";
+            attribute 'Expected result' = "each: exit code not 0; the message names file and line; no output file (HR-036)";
+            attribute 'Limit / tolerance' = "exact (stage 1)";
+            // derived
+            objective { verify requirement : 'HR-036'; }
+        }
+        //|
         //| ## Checks that change with G-BEHAVIOR.DEMAND
         //|
         //| Existing tests that expect the behavior from before the amendments. The protected ones change only through a staged change that maldun installs.
@@ -15334,6 +15904,17 @@ package Spec_snakeoil {
         //| | TC-DGN-023 (counter case) | `test_translate_demand_problems.py` | yes | the version gives `d = 4.0`, a value of its base; the new value `e = 3.0` would get the warning of REQ-DGN-026 | A-75 |
         //| | test_f6_other_top_level_statements_give_a_warning | `tests/unit/test_f6_decisions_slice4.py` | no | the unmarked function adds one warning | A-67 |
         //|
+        //| ## Checks that change with G-BEHAVIOR.EFFECT
+        //|
+        //| Existing tests that expect the behavior from before. The protected ones change only through a staged change that maldun installs. The change of the start value waits until G-REDEFINE has merged (decision of maldun, 2026-12-29), because T-88 of that goal writes `default =` first.
+        //|
+        //| | Check | File | Protected | New expectation | Requirement |
+        //| |---|---|---|---|---|
+        //| | golden files `thermostat.sysml`, `thermostat_structure.sysml` | `tests/helpers/golden/` | yes | `default :=` for `default =` | REQ-EFF-007 |
+        //| | tests that name `default =` in an expected text | `tests/acceptance/translate/test_declared_again.py`, `test_translate_demand.py`, `test_translate_demand_problems.py`, `test_demand_pilot.py`, `tests/acceptance/reference/test_declared_again_pilot.py`, `tests/acceptance/writer/test_write_structure.py`, `tests/helpers/redeclared_models.py` | yes | `default :=` for `default =` | REQ-EFF-007 |
+        //| | same | `tests/unit/test_demand_writing.py`, `tests/unit/test_verification_findings_slice7.py` | no | as above | REQ-EFF-007 |
+        //| | the method in a machine without a mark | `tests/unit/test_lost_constructs_f6.py` | no | the text of the problem may change; the problem stays (REQ-EFF-040) | REQ-EFF-040 |
+        //|
         //| ## Edge inputs
         //| | Rule (REQ) | Edge or pair | Test ID | Expected result |
         //| |---|---|---|---|
@@ -15342,6 +15923,14 @@ package Spec_snakeoil {
         //| | REQ-CHK-002, REQ-CHK-003 | warning only, no error | TC-CHK-002 | ACCEPTED, warning listed |
         //| | REQ-CHK-004, REQ-CHK-002 | rejected and failing pilot together | TC-CHK-004 | failing pilot wins: exit 2 |
         //| | REQ-ENV-005 to 007 | tool missing from PATH in local mode | TC-ENV-005 | non-zero exit and a message naming the tool |
+        //| | REQ-EFF-009, REQ-EFF-015 | an `assert` directly before the first change, and one directly after it | TC-EFF-009, TC-EFF-015 | the first is a precondition, the second stops the run |
+        //| | REQ-EFF-009, REQ-EFF-011 | a step that has only an `assert` and no change | TC-EFF-009 | `needs` and no `assign` (prototype test open) |
+        //| | REQ-EFF-016, REQ-EFF-017 | a call without an argument | TC-EFF-016 | no `in` line |
+        //| | REQ-EFF-020 | a step that calls itself | TC-EFF-020 | the circle names the one step |
+        //| | REQ-EFF-023, REQ-EFF-029 | a fixed choice with one member, and with two members of the same text | TC-EFF-023, TC-EFF-029 | the first is written, the second stops the run |
+        //| | REQ-EFF-007, REQ-EFF-008 | a value of 0 and of the empty text | TC-EFF-007 | `default := 0` and `default := ""` are written, and no start value is dropped |
+        //| | REQ-EFF-013, REQ-EFF-032 | `is` and `==` with a member in one condition | TC-EFF-032 | both written `==` |
+        //| | REQ-EFF-016, REQ-EFF-022 | a step that reads a getter and calls a step in one condition | TC-EFF-022 | the read is no `perform`, the call is one |
         //|
         //| ## Statistical checks
         //| none: all checks are deterministic.
@@ -21347,9 +21936,441 @@ package Spec_snakeoil {
             attribute 'Given' = "`class Car(Part)` with `engine: E`, `class Sport(Car)` with `v8: F = redefines(Car.engine)`, and `class X(Sport)` with `y: F = redefines(Car.engine)`: in one file; `Car` and `Sport` in `cars.pyoil` and `X` in a second file that imports only `F` and `Sport` (the mark is `redefines(Sport.engine)`); the same, but the file of `X` also imports `Car` and names it in the mark";
             attribute 'When' = "each is translated";
             attribute 'Then' = "exit code 0 and no message; `part def X` holds `part y : F redefines Car::engine;` in one file, and `part y : F redefines cars::Car::engine;` in two files, whether or not `X` imports `Car`";
-            // blank-after: 0
             // derived
             objective { verify requirement : 'REQ-SWR-043'; }
+        }
+        verification def <'TC-EFF-001#scenario'> TcEff001Scenario {
+            attribute '@Title' = "A step of a part";
+            attribute 'Verifies' = "REQ-EFF-001";
+            attribute 'Given' = "the pomodoro model (`Status` with OPEN and CLOSED, `Task` with `title` and `status`, `Pomodoro` with `current: Task | None = None` and `rounds: attribute[int] = 0`) and in `Pomodoro` `@effect def close(self) -> None` that sets `self.rounds = 0`";
+            attribute 'When' = "it is translated";
+            attribute 'Then' = "exit code 0 and `action close` stands inside `part def Pomodoro`, with `assign rounds := 0;` in it";
+            // derived
+            objective { verify requirement : 'REQ-EFF-001'; }
+        }
+        verification def <'TC-EFF-002#scenario'> TcEff002Scenario {
+            attribute '@Title' = "A step of a machine, written with self";
+            attribute 'Verifies' = "REQ-EFF-002";
+            attribute 'Given' = "the pomodoro model (`Status` with OPEN and CLOSED, `Task` with `title` and `status`, `Pomodoro` with `current: Task | None = None` and `rounds: attribute[int] = 0`) and `class Session(StateMachine)` with `subject = Pomodoro` and `@effect def close(self, p: Pomodoro)` that sets `p.rounds = 0`";
+            attribute 'When' = "it is translated";
+            attribute 'Then' = "exit code 0; `action close` stands inside `state def Session` with the line `inout ref part p : Pomodoro;`, and no `action def close` is written";
+            // derived
+            objective { verify requirement : 'REQ-EFF-002'; }
+        }
+        verification def <'TC-EFF-003#scenario'> TcEff003Scenario {
+            attribute '@Title' = "A step of a machine, written as a static method";
+            attribute 'Verifies' = "REQ-EFF-003";
+            attribute 'Given' = "the model of TC-EFF-002 with `@staticmethod @effect def close(p: Pomodoro)`";
+            attribute 'When' = "it is translated";
+            attribute 'Then' = "exit code 0 and the text of `state def Session` equals the one of TC-EFF-002";
+            // derived
+            objective { verify requirement : 'REQ-EFF-003'; }
+        }
+        verification def <'TC-EFF-004#scenario'> TcEff004Scenario {
+            attribute '@Title' = "Values of a machine";
+            attribute 'Verifies' = "REQ-EFF-004";
+            attribute 'Given' = "the pomodoro model (`Status` with OPEN and CLOSED, `Task` with `title` and `status`, `Pomodoro` with `current: Task | None = None` and `rounds: attribute[int] = 0`) and a `Session` machine with `count: attribute[int] = 0` and a step `@effect def tick(self, p: Pomodoro)` with `self.count += 1`";
+            attribute 'When' = "it is translated";
+            attribute 'Then' = "exit code 0; `state def Session` holds `attribute count : Integer default := 0;` and `action tick` holds `assign count := count + 1;`";
+            // derived
+            objective { verify requirement : 'REQ-EFF-004'; }
+        }
+        verification def <'TC-EFF-005#scenario'> TcEff005Scenario {
+            attribute '@Title' = "The order of the changes";
+            attribute 'Verifies' = "REQ-EFF-005";
+            attribute 'Given' = "the pomodoro model (`Status` with OPEN and CLOSED, `Task` with `title` and `status`, `Pomodoro` with `current: Task | None = None` and `rounds: attribute[int] = 0`) and a step that sets `self.current.status = Status.CLOSED` and then `self.current = None`; then the same step with the two lines swapped";
+            attribute 'When' = "each is translated";
+            attribute 'Then' = "each result holds the two `assign` lines in the order of its source, and the two results differ";
+            // derived
+            objective { verify requirement : 'REQ-EFF-005'; }
+        }
+        verification def <'TC-EFF-006#scenario'> TcEff006Scenario {
+            attribute '@Title' = "What a step does not mention";
+            attribute 'Verifies' = "REQ-EFF-006";
+            attribute 'Given' = "the pomodoro model (`Status` with OPEN and CLOSED, `Task` with `title` and `status`, `Pomodoro` with `current: Task | None = None` and `rounds: attribute[int] = 0`) and a step that assigns only `self.rounds`";
+            attribute 'When' = "it is translated";
+            attribute 'Then' = "`action` of the step holds exactly one `assign`, and neither `title`, `status` nor `current` is named in it";
+            // derived
+            objective { verify requirement : 'REQ-EFF-006'; }
+        }
+        verification def <'TC-EFF-007#scenario'> TcEff007Scenario {
+            attribute '@Title' = "Start value of an attribute";
+            attribute 'Verifies' = "REQ-EFF-007";
+            attribute 'Given' = "the pomodoro model (`Status` with OPEN and CLOSED, `Task` with `title` and `status`, `Pomodoro` with `current: Task | None = None` and `rounds: attribute[int] = 0`)";
+            attribute 'When' = "it is translated";
+            attribute 'Then' = "`attribute rounds : Integer default := 0;` and `attribute status : Status default := Status::OPEN;` are in the result, and the text `default =` is not";
+            // derived
+            objective { verify requirement : 'REQ-EFF-007'; }
+        }
+        verification def <'TC-EFF-008#scenario'> TcEff008Scenario {
+            attribute '@Title' = "An attribute without a value that a step changes";
+            attribute 'Verifies' = "REQ-EFF-008";
+            attribute 'Given' = "a part with `limit: attribute[int]` and a step that sets `self.limit = 5`";
+            attribute 'When' = "it is translated";
+            attribute 'Then' = "exit code 0; `attribute limit : Integer;` has no `default` and the step holds `assign limit := 5;`";
+            // derived
+            objective { verify requirement : 'REQ-EFF-008'; }
+        }
+        verification def <'TC-EFF-009#scenario'> TcEff009Scenario {
+            attribute '@Title' = "A precondition of a step";
+            attribute 'Verifies' = "REQ-EFF-009";
+            attribute 'Given' = "the pomodoro model (`Status` with OPEN and CLOSED, `Task` with `title` and `status`, `Pomodoro` with `current: Task | None = None` and `rounds: attribute[int] = 0`) and the step `close` with `assert self.current is not None` before its changes";
+            attribute 'When' = "it is translated";
+            attribute 'Then' = "exit code 0; the first element of `action close` is `action needs { assert constraint { current != null } }`";
+            // derived
+            objective { verify requirement : 'REQ-EFF-009'; }
+        }
+        verification def <'TC-EFF-010#scenario'> TcEff010Scenario {
+            attribute '@Title' = "Several preconditions";
+            attribute 'Verifies' = "REQ-EFF-010";
+            attribute 'Given' = "a step with `assert self.rounds >= 0` and `assert self.rounds < 10` before its changes";
+            attribute 'When' = "it is translated, and the result is checked with the pilot";
+            attribute 'Then' = "one `action needs` holds both `assert constraint` elements in this order, and the pilot reports 0 errors (prototype test open: round 09 tried one)";
+            // derived
+            objective { verify requirement : 'REQ-EFF-010'; }
+        }
+        verification def <'TC-EFF-011#scenario'> TcEff011Scenario {
+            attribute '@Title' = "A step without a precondition";
+            attribute 'Verifies' = "REQ-EFF-011";
+            attribute 'Given' = "a step with no `assert`";
+            attribute 'When' = "it is translated";
+            attribute 'Then' = "`needs` is not in the result";
+            // derived
+            objective { verify requirement : 'REQ-EFF-011'; }
+        }
+        verification def <'TC-EFF-012#scenario'> TcEff012Scenario {
+            attribute '@Title' = "A precondition is no guard";
+            attribute 'Verifies' = "REQ-EFF-012";
+            attribute 'Given' = "the pomodoro model (`Status` with OPEN and CLOSED, `Task` with `title` and `status`, `Pomodoro` with `current: Task | None = None` and `rounds: attribute[int] = 0`), a machine `Session` with a transition, and a step with `assert self.rounds > 0`";
+            attribute 'When' = "it is translated";
+            attribute 'Then' = "the condition `rounds > 0` is in the result once, inside the step, and not in any transition";
+            // derived
+            objective { verify requirement : 'REQ-EFF-012'; }
+        }
+        verification def <'TC-EFF-013#scenario'> TcEff013Scenario {
+            attribute '@Title' = "What a precondition may contain";
+            attribute 'Verifies' = "REQ-EFF-013";
+            attribute 'Given' = "one step per form: a comparison, `and`, `or`, `not`, `is None`, `is Status.OPEN`, `if a: assert b`";
+            attribute 'When' = "each is translated";
+            attribute 'Then' = "exit code 0 for each, and the result holds the condition of the form";
+            // derived
+            objective { verify requirement : 'REQ-EFF-013'; }
+        }
+        verification def <'TC-EFF-014#scenario'> TcEff014Scenario {
+            attribute '@Title' = "A precondition of another form";
+            attribute 'Verifies' = "REQ-EFF-014";
+            attribute 'Given' = "a step with `assert self.title.upper() == \"A\"`, translated with `-o out.sysml`";
+            attribute 'When' = "it is translated";
+            attribute 'Then' = "exit code not 0; the message names the file, the line and the form (a call); `out.sysml` is not written";
+            // derived
+            objective { verify requirement : 'REQ-EFF-014'; }
+        }
+        verification def <'TC-EFF-015#scenario'> TcEff015Scenario {
+            attribute '@Title' = "A precondition after a change";
+            attribute 'Verifies' = "REQ-EFF-015";
+            attribute 'Given' = "a step that sets `self.rounds = 0` and then has `assert self.rounds == 0`, translated with `-o out.sysml`";
+            attribute 'When' = "it is translated";
+            attribute 'Then' = "exit code not 0; the message names the file and the line of the `assert`; `out.sysml` is not written";
+            // derived
+            objective { verify requirement : 'REQ-EFF-015'; }
+        }
+        verification def <'TC-EFF-016#scenario'> TcEff016Scenario {
+            attribute '@Title' = "A call of a step";
+            attribute 'Verifies' = "REQ-EFF-016";
+            attribute 'Given' = "a part with `@effect def set(self, time: int)` and `@effect def go(self, time: int)` that calls `self.set(time)`";
+            attribute 'When' = "it is translated";
+            attribute 'Then' = "exit code 0 and `action go` holds a line that starts `then perform action` and contains `references` and `set`";
+            // derived
+            objective { verify requirement : 'REQ-EFF-016'; }
+        }
+        verification def <'TC-EFF-017#scenario'> TcEff017Scenario {
+            attribute '@Title' = "The arguments of a call";
+            attribute 'Verifies' = "REQ-EFF-017";
+            attribute 'Given' = "the model of TC-EFF-016";
+            attribute 'When' = "it is translated";
+            attribute 'Then' = "the line of the call holds `in time = go::time;`";
+            // derived
+            objective { verify requirement : 'REQ-EFF-017'; }
+        }
+        verification def <'TC-EFF-018#scenario'> TcEff018Scenario {
+            attribute '@Title' = "The place of a call";
+            attribute 'Verifies' = "REQ-EFF-018";
+            attribute 'Given' = "a step `go` that sets `self.rounds = 1`, then `if self.rounds > 0:` calls `self.set(3)`, then sets `self.rounds = 2`";
+            attribute 'When' = "it is translated and checked with the pilot";
+            attribute 'Then' = "the call stands inside the `if` branch, between the two `assign` lines, and the pilot reports 0 errors (prototype test open: round 09 tried no call in an `if`)";
+            // derived
+            objective { verify requirement : 'REQ-EFF-018'; }
+        }
+        verification def <'TC-EFF-019#scenario'> TcEff019Scenario {
+            attribute '@Title' = "The precondition of a called step";
+            attribute 'Verifies' = "REQ-EFF-019";
+            attribute 'Given' = "a step `set` with an `assert`, and a step `go` without one that calls `set`";
+            attribute 'When' = "it is translated";
+            attribute 'Then' = "`action go` holds no `needs`; `needs` stands once, in `action set`";
+            // derived
+            objective { verify requirement : 'REQ-EFF-019'; }
+        }
+        verification def <'TC-EFF-020#scenario'> TcEff020Scenario {
+            attribute '@Title' = "A circle of calls";
+            attribute 'Verifies' = "REQ-EFF-020";
+            attribute 'Given' = "three models: `a` calls `a`; `a` calls `b` and `b` calls `a`; `a` calls `b`, `b` calls `c`, `c` calls `a`; translated with `-o`";
+            attribute 'When' = "each is translated";
+            attribute 'Then' = "each: exit code not 0; the message names every step of the circle, the file and the line; no file is written";
+            // derived
+            objective { verify requirement : 'REQ-EFF-020'; }
+        }
+        verification def <'TC-EFF-021#scenario'> TcEff021Scenario {
+            attribute '@Title' = "A call of something else";
+            attribute 'Verifies' = "REQ-EFF-021";
+            attribute 'Given' = "two steps, one that calls `len(self.title)` and one that calls a helper function of the model; translated with `-o`";
+            attribute 'When' = "each is translated";
+            attribute 'Then' = "each: exit code not 0; the message names the call, the file and the line, and a goal or the overlay; no file is written";
+            // derived
+            objective { verify requirement : 'REQ-EFF-021'; }
+        }
+        verification def <'TC-EFF-022#scenario'> TcEff022Scenario {
+            attribute '@Title' = "Reading a calculated value";
+            attribute 'Verifies' = "REQ-EFF-022";
+            attribute 'Given' = "a part with a `@property remaining` and a step with `assert self.remaining > 0`";
+            attribute 'When' = "it is translated";
+            attribute 'Then' = "exit code 0; the result holds `remaining > 0` and no `perform`";
+            // derived
+            objective { verify requirement : 'REQ-EFF-022'; }
+        }
+        verification def <'TC-EFF-023#scenario'> TcEff023Scenario {
+            attribute '@Title' = "A fixed choice with text values";
+            attribute 'Verifies' = "REQ-EFF-023";
+            attribute 'Given' = "`class Status(Enum)` with `OPEN = \"active\"` and `CLOSED = \"inactive\"`";
+            attribute 'When' = "it is translated and checked with the pilot";
+            attribute 'Then' = "`enum def Status :> String {` holds `enum OPEN = \"active\";` and `enum CLOSED = \"inactive\";` in this order; the pilot reports 0 errors";
+            // derived
+            objective { verify requirement : 'REQ-EFF-023'; }
+        }
+        verification def <'TC-EFF-024#scenario'> TcEff024Scenario {
+            attribute '@Title' = "A fixed choice with whole numbers";
+            attribute 'Verifies' = "REQ-EFF-024";
+            attribute 'Given' = "`class Level(IntEnum)` with `LOW = 1` and `HIGH = 2`";
+            attribute 'When' = "it is translated and checked with the pilot";
+            attribute 'Then' = "`enum def Level :> Integer {` holds `enum LOW = 1;` and `enum HIGH = 2;`; the pilot reports 0 errors";
+            // derived
+            objective { verify requirement : 'REQ-EFF-024'; }
+        }
+        verification def <'TC-EFF-025#scenario'> TcEff025Scenario {
+            attribute '@Title' = "A fixed choice with auto";
+            attribute 'Verifies' = "REQ-EFF-025";
+            attribute 'Given' = "`class Mode(Enum)` with `A = auto()` and `B = auto()`";
+            attribute 'When' = "it is translated";
+            attribute 'Then' = "`enum def Mode {` holds `enum A;` and `enum B;`, and no `:>` and no value";
+            // derived
+            objective { verify requirement : 'REQ-EFF-025'; }
+        }
+        verification def <'TC-EFF-026#scenario'> TcEff026Scenario {
+            attribute '@Title' = "Kinds of fixed choice";
+            attribute 'Verifies' = "REQ-EFF-026";
+            attribute 'Given' = "one model each with `Enum`, `StrEnum` and `IntEnum`";
+            attribute 'When' = "each is translated";
+            attribute 'Then' = "exit code 0 and one `enum def` for each";
+            // derived
+            objective { verify requirement : 'REQ-EFF-026'; }
+        }
+        verification def <'TC-EFF-027#scenario'> TcEff027Scenario {
+            attribute '@Title' = "The docstring of a fixed choice";
+            attribute 'Verifies' = "REQ-EFF-027";
+            attribute 'Given' = "a `Status` with a docstring `\"\"\"State of a task.\"\"\"`";
+            attribute 'When' = "it is translated";
+            attribute 'Then' = "`enum def Status` holds `doc /* State of a task. */`";
+            // derived
+            objective { verify requirement : 'REQ-EFF-027'; }
+        }
+        verification def <'TC-EFF-028#scenario'> TcEff028Scenario {
+            attribute '@Title' = "A kind of Enum that is refused";
+            attribute 'Verifies' = "REQ-EFF-028";
+            attribute 'Given' = "three models: a `Flag`, an `IntFlag`, and an `Enum` with a method; translated with `-o`";
+            attribute 'When' = "each is translated";
+            attribute 'Then' = "each: exit code not 0; the message names the file, the line and the form; no file is written";
+            // derived
+            objective { verify requirement : 'REQ-EFF-028'; }
+        }
+        verification def <'TC-EFF-029#scenario'> TcEff029Scenario {
+            attribute '@Title' = "Values that are refused";
+            attribute 'Verifies' = "REQ-EFF-029";
+            attribute 'Given' = "three models: an `Enum` with a text and a number, one with `B = A.value + 1`, one with two members of value 1; translated with `-o`";
+            attribute 'When' = "each is translated";
+            attribute 'Then' = "each: exit code not 0; the message names the file, the line and the member; no file is written";
+            // derived
+            objective { verify requirement : 'REQ-EFF-029'; }
+        }
+        verification def <'TC-EFF-030#scenario'> TcEff030Scenario {
+            attribute '@Title' = "A member as a start value";
+            attribute 'Verifies' = "REQ-EFF-030";
+            attribute 'Given' = "the pomodoro model (`Status` with OPEN and CLOSED, `Task` with `title` and `status`, `Pomodoro` with `current: Task | None = None` and `rounds: attribute[int] = 0`) with `status: attribute[Status] = Status.CLOSED`";
+            attribute 'When' = "it is translated";
+            attribute 'Then' = "`attribute status : Status default := Status::CLOSED;`";
+            // derived
+            objective { verify requirement : 'REQ-EFF-030'; }
+        }
+        verification def <'TC-EFF-031#scenario'> TcEff031Scenario {
+            attribute '@Title' = "A start value of the wrong kind";
+            attribute 'Verifies' = "REQ-EFF-031";
+            attribute 'Given' = "a part with `status: attribute[Status] = 42`, and one with a member of another `Enum`; translated with `-o`";
+            attribute 'When' = "each is translated";
+            attribute 'Then' = "each: exit code not 0; the message names the file and the line; no file is written";
+            // derived
+            objective { verify requirement : 'REQ-EFF-031'; }
+        }
+        verification def <'TC-EFF-032#scenario'> TcEff032Scenario {
+            attribute '@Title' = "Comparison with a member";
+            attribute 'Verifies' = "REQ-EFF-032";
+            attribute 'Given' = "two steps, one with `assert self.status is Status.OPEN`, one with `assert self.status == Status.OPEN`";
+            attribute 'When' = "each is translated";
+            attribute 'Then' = "both results hold `status == Status::OPEN` and no other comparison";
+            // derived
+            objective { verify requirement : 'REQ-EFF-032'; }
+        }
+        verification def <'TC-EFF-033#scenario'> TcEff033Scenario {
+            attribute '@Title' = "A getter";
+            attribute 'Verifies' = "REQ-EFF-033";
+            attribute 'Given' = "a part with `limit` and `rounds` and `@property def remaining(self) -> int: return self.limit - self.rounds`";
+            attribute 'When' = "it is translated and checked with the pilot";
+            attribute 'Then' = "`attribute remaining : Integer = limit - rounds;` (with `=`, not `:=`); the pilot reports 0 errors";
+            // derived
+            objective { verify requirement : 'REQ-EFF-033'; }
+        }
+        verification def <'TC-EFF-034#scenario'> TcEff034Scenario {
+            attribute '@Title' = "The type of a getter";
+            attribute 'Verifies' = "REQ-EFF-034";
+            attribute 'Given' = "a `@property` without a return type, translated with `-o`";
+            attribute 'When' = "it is translated";
+            attribute 'Then' = "exit code not 0; the message names the file, the line and the method; no file is written";
+            // derived
+            objective { verify requirement : 'REQ-EFF-034'; }
+        }
+        verification def <'TC-EFF-035#scenario'> TcEff035Scenario {
+            attribute '@Title' = "What a getter may contain";
+            attribute 'Verifies' = "REQ-EFF-035";
+            attribute 'Given' = "a getter with a docstring and `return self.limit if self.limit > 0 else 1`";
+            attribute 'When' = "it is translated";
+            attribute 'Then' = "exit code 0 and the conditional expression is in the attribute";
+            // derived
+            objective { verify requirement : 'REQ-EFF-035'; }
+        }
+        verification def <'TC-EFF-036#scenario'> TcEff036Scenario {
+            attribute '@Title' = "A getter of another form";
+            attribute 'Verifies' = "REQ-EFF-036";
+            attribute 'Given' = "three getters: with a local variable, with a `for` loop, with two `return` statements; translated with `-o`";
+            attribute 'When' = "each is translated";
+            attribute 'Then' = "each: exit code not 0; the message names the file, the line and the form; no file is written";
+            // derived
+            objective { verify requirement : 'REQ-EFF-036'; }
+        }
+        verification def <'TC-EFF-037#scenario'> TcEff037Scenario {
+            attribute '@Title' = "A step changes a calculated value";
+            attribute 'Verifies' = "REQ-EFF-037";
+            attribute 'Given' = "three steps: one assigns to a `@property`, one to a calculated attribute, one to a bound end; translated with `-o`";
+            attribute 'When' = "each is translated";
+            attribute 'Then' = "each: exit code not 0; the message names the file, the line and the value; no file is written";
+            // derived
+            objective { verify requirement : 'REQ-EFF-037'; }
+        }
+        verification def <'TC-EFF-038#scenario'> TcEff038Scenario {
+            attribute '@Title' = "A kind of data without a counterpart";
+            attribute 'Verifies' = "REQ-EFF-038";
+            attribute 'Given' = "a part with `table: attribute[dict[str, int]]`, translated with `-o`";
+            attribute 'When' = "it is translated";
+            attribute 'Then' = "exit code not 0; the message names the file, the line, the kind and the overlay; no file is written";
+            // derived
+            objective { verify requirement : 'REQ-EFF-038'; }
+        }
+        verification def <'TC-EFF-039#scenario'> TcEff039Scenario {
+            attribute '@Title' = "The marks of a function";
+            attribute 'Verifies' = "REQ-EFF-039";
+            attribute 'Given' = "one model with a method of each mark in the place where it belongs: `@effect`, `@property`, `@port`, `@assert_constraint` in a part; `@transition`, `@on_entry`, `@on_exit` in a machine";
+            attribute 'When' = "it is translated";
+            attribute 'Then' = "exit code 0 and no message that a function is not read";
+            // derived
+            objective { verify requirement : 'REQ-EFF-039'; }
+        }
+        verification def <'TC-EFF-040#scenario'> TcEff040Scenario {
+            attribute '@Title' = "A function without a mark";
+            attribute 'Verifies' = "REQ-EFF-040";
+            attribute 'Given' = "three models: an unmarked method in a part, in a state, in a machine; translated with `-o`";
+            attribute 'When' = "each is translated";
+            attribute 'Then' = "each: exit code not 0; the message names the file, the line and the function; no file is written";
+            // derived
+            objective { verify requirement : 'REQ-EFF-040'; }
+        }
+        verification def <'TC-EFF-041#scenario'> TcEff041Scenario {
+            attribute '@Title' = "Changes that a step may make";
+            attribute 'Verifies' = "REQ-EFF-041";
+            attribute 'Given' = "the pomodoro model (`Status` with OPEN and CLOSED, `Task` with `title` and `status`, `Pomodoro` with `current: Task | None = None` and `rounds: attribute[int] = 0`) and a step with `self.rounds += 1`, `self.rounds -= 1`, `self.rounds *= 2`, `self.current = None` and `self.current.status = Status.CLOSED`";
+            attribute 'When' = "it is translated";
+            attribute 'Then' = "exit code 0 and one `assign` for each change";
+            // derived
+            objective { verify requirement : 'REQ-EFF-041'; }
+        }
+        verification def <'TC-EFF-042#scenario'> TcEff042Scenario {
+            attribute '@Title' = "Other forms that a step may use";
+            attribute 'Verifies' = "REQ-EFF-042";
+            attribute 'Given' = "a step with a docstring, an `assert`, `if`/`elif`/`else`, a call of an `@effect` step and `pass`";
+            attribute 'When' = "it is translated";
+            attribute 'Then' = "exit code 0 and each form is in the result (`pass` writes nothing)";
+            // derived
+            objective { verify requirement : 'REQ-EFF-042'; }
+        }
+        verification def <'TC-EFF-043#scenario'> TcEff043Scenario {
+            attribute '@Title' = "A form that a step may not use";
+            attribute 'Verifies' = "REQ-EFF-043";
+            attribute 'Given' = "one step each with `for`, `while`, a local variable, `try`, `with`, `return 1`, `del`, `lambda`, a comprehension and an assignment to a parameter; translated with `-o`";
+            attribute 'When' = "each is translated";
+            attribute 'Then' = "each: exit code not 0; the message names the file, the line and the form; no file is written";
+            // derived
+            objective { verify requirement : 'REQ-EFF-043'; }
+        }
+        verification def <'TC-EFF-044#scenario'> TcEff044Scenario {
+            attribute '@Title' = "The kind of an assigned value";
+            attribute 'Verifies' = "REQ-EFF-044";
+            attribute 'Given' = "the pomodoro model (`Status` with OPEN and CLOSED, `Task` with `title` and `status`, `Pomodoro` with `current: Task | None = None` and `rounds: attribute[int] = 0`) and a step with a member to `status`, a whole number to a decimal value, `None` to `current` and a `Task` to `current`";
+            attribute 'When' = "it is translated";
+            attribute 'Then' = "exit code 0 for all four";
+            // derived
+            objective { verify requirement : 'REQ-EFF-044'; }
+        }
+        verification def <'TC-EFF-045#scenario'> TcEff045Scenario {
+            attribute '@Title' = "A value of the wrong kind";
+            attribute 'Verifies' = "REQ-EFF-045";
+            attribute 'Given' = "the pomodoro model (`Status` with OPEN and CLOSED, `Task` with `title` and `status`, `Pomodoro` with `current: Task | None = None` and `rounds: attribute[int] = 0`) and four steps: a text to `rounds`, a member of another `Enum` to `status`, `None` to a value that cannot be missing, a `Pomodoro` to `current`; translated with `-o`";
+            attribute 'When' = "each is translated";
+            attribute 'Then' = "each: exit code not 0; the message names the file, the line, the value and the kind that is needed; no file is written";
+            // derived
+            objective { verify requirement : 'REQ-EFF-045'; }
+        }
+        verification def <'TC-EFF-046#scenario'> TcEff046Scenario {
+            attribute '@Title' = "A fixed choice as parameter";
+            attribute 'Verifies' = "REQ-EFF-046";
+            attribute 'Given' = "the pomodoro model (`Status` with OPEN and CLOSED, `Task` with `title` and `status`, `Pomodoro` with `current: Task | None = None` and `rounds: attribute[int] = 0`) and a step `def mark(self, s: Status)` that sets `self.current.status = s`";
+            attribute 'When' = "it is translated";
+            attribute 'Then' = "exit code 0 and `action mark` holds `in attribute s : Status;`";
+            // derived
+            objective { verify requirement : 'REQ-EFF-046'; }
+        }
+        verification def <'TC-EFF-047#scenario'> TcEff047Scenario {
+            attribute '@Title' = "The forms of a step in the pilot";
+            attribute 'Verifies' = "HR-035";
+            attribute 'Given' = "the models `close_method`, `close_function` and `close_machine` of `prototype/effect`, one with a call, a start value redefined by a subclass, a fixed choice with texts and with numbers, and a getter";
+            attribute 'When' = "each is translated, compared with its golden file, and checked with the pilot; the names are resolved with the dump of the pilot";
+            attribute 'Then' = "each result equals its golden file; the pilot reports 0 errors; every checked name resolves to the element named in the check (HR-035)";
+            // derived
+            objective { verify requirement : 'HR-035'; }
+        }
+        verification def <'TC-EFF-048#scenario'> TcEff048Scenario {
+            attribute '@Title' = "The faults of a step";
+            attribute 'Verifies' = "HR-036";
+            attribute 'Given' = "one model per fault of HR-034 (the cases of TC-EFF-014, 015, 020, 021, 028, 029, 031, 034, 036, 037, 040, 043, 045), and one fault in an imported file";
+            attribute 'When' = "each is translated";
+            attribute 'Then' = "each: exit code not 0; the message names file and line; no output file (HR-036)";
+            // blank-after: 0
+            // derived
+            objective { verify requirement : 'HR-036'; }
         }
     }
     // file: top-level-spec.md

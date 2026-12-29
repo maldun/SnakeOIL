@@ -642,6 +642,61 @@ All models use `class Clock(Part)` with `elapsed: attribute[float]`, `limit: att
 | TC-IMP-027 | REQ-IMP-025 | end-to-end | 1 | `cars.pyoil` with `Engine` and `Car`; one model each that has only `from cars import Car` and uses `Engine` as the parameter of a requirement function, as the subject of a requirement class, as the subject of a state machine, as the type of a member and as a base class; the same five models with `from cars import Car, Engine`; each is translated | the first five: exit code 1, one error at the line of the use naming `Engine`, no output; the other five: exit code 0; a model with only `from cars import Car` and the path `c.engine.power` is translated without an error | exact (stage 1) |
 | TC-IMP-028 | REQ-IMP-026 | end-to-end | 1 | one model each with `import os.path` and `from collections.abc import Sequence` in line 3; each is translated | exit code 1, one error at line 3 naming the module and the overlay, no result file | exact (stage 1) |
 
+## Test cases of G-BEHAVIOR.EFFECT
+
+Draft. Every check translates a small model by the command, as TC-IMP does, and looks at the exit code, the text and the files. The step files of `prototype/effect/` are the base of the models. Faults are always translated with `-o`, so that "no file is written" can be seen.
+
+| Test ID | Verifies | Level | Stage | Setup / inputs | Expected result | Limit / tolerance |
+|---|---|---|---|---|---|---|
+| TC-EFF-001 | REQ-EFF-001 | end-to-end | 1 | the pomodoro model (`Status` with OPEN and CLOSED, `Task` with `title` and `status`, `Pomodoro` with `current: Task | None = None` and `rounds: attribute[int] = 0`) and in `Pomodoro` `@effect def close(self) -> None` that sets `self.rounds = 0`; it is translated | exit code 0 and `action close` stands inside `part def Pomodoro`, with `assign rounds := 0;` in it | exact (stage 1) |
+| TC-EFF-002 | REQ-EFF-002 | end-to-end | 1 | the pomodoro model (`Status` with OPEN and CLOSED, `Task` with `title` and `status`, `Pomodoro` with `current: Task | None = None` and `rounds: attribute[int] = 0`) and `class Session(StateMachine)` with `subject = Pomodoro` and `@effect def close(self, p: Pomodoro)` that sets `p.rounds = 0`; it is translated | exit code 0; `action close` stands inside `state def Session` with the line `inout ref part p : Pomodoro;`, and no `action def close` is written | exact (stage 1) |
+| TC-EFF-003 | REQ-EFF-003 | end-to-end | 1 | the model of TC-EFF-002 with `@staticmethod @effect def close(p: Pomodoro)`; it is translated | exit code 0 and the text of `state def Session` equals the one of TC-EFF-002 | exact (stage 1) |
+| TC-EFF-004 | REQ-EFF-004 | end-to-end | 1 | the pomodoro model (`Status` with OPEN and CLOSED, `Task` with `title` and `status`, `Pomodoro` with `current: Task | None = None` and `rounds: attribute[int] = 0`) and a `Session` machine with `count: attribute[int] = 0` and a step `@effect def tick(self, p: Pomodoro)` with `self.count += 1`; it is translated | exit code 0; `state def Session` holds `attribute count : Integer default := 0;` and `action tick` holds `assign count := count + 1;` | exact (stage 1) |
+| TC-EFF-005 | REQ-EFF-005 | end-to-end | 1 | the pomodoro model (`Status` with OPEN and CLOSED, `Task` with `title` and `status`, `Pomodoro` with `current: Task | None = None` and `rounds: attribute[int] = 0`) and a step that sets `self.current.status = Status.CLOSED` and then `self.current = None`; then the same step with the two lines swapped; each is translated | each result holds the two `assign` lines in the order of its source, and the two results differ | exact (stage 1) |
+| TC-EFF-006 | REQ-EFF-006 | end-to-end | 1 | the pomodoro model (`Status` with OPEN and CLOSED, `Task` with `title` and `status`, `Pomodoro` with `current: Task | None = None` and `rounds: attribute[int] = 0`) and a step that assigns only `self.rounds`; it is translated | `action` of the step holds exactly one `assign`, and neither `title`, `status` nor `current` is named in it | exact (stage 1) |
+| TC-EFF-007 | REQ-EFF-007 | end-to-end | 1 | the pomodoro model (`Status` with OPEN and CLOSED, `Task` with `title` and `status`, `Pomodoro` with `current: Task | None = None` and `rounds: attribute[int] = 0`); it is translated | `attribute rounds : Integer default := 0;` and `attribute status : Status default := Status::OPEN;` are in the result, and the text `default =` is not | exact (stage 1) |
+| TC-EFF-008 | REQ-EFF-008 | end-to-end | 1 | a part with `limit: attribute[int]` and a step that sets `self.limit = 5`; it is translated | exit code 0; `attribute limit : Integer;` has no `default` and the step holds `assign limit := 5;` | exact (stage 1) |
+| TC-EFF-009 | REQ-EFF-009 | end-to-end | 1 | the pomodoro model (`Status` with OPEN and CLOSED, `Task` with `title` and `status`, `Pomodoro` with `current: Task | None = None` and `rounds: attribute[int] = 0`) and the step `close` with `assert self.current is not None` before its changes; it is translated | exit code 0; the first element of `action close` is `action needs { assert constraint { current != null } }` | exact (stage 1) |
+| TC-EFF-010 | REQ-EFF-010 | end-to-end | 1 | a step with `assert self.rounds >= 0` and `assert self.rounds < 10` before its changes; it is translated, and the result is checked with the pilot | one `action needs` holds both `assert constraint` elements in this order, and the pilot reports 0 errors (prototype test open: round 09 tried one) | exact (stage 1) |
+| TC-EFF-011 | REQ-EFF-011 | end-to-end | 1 | a step with no `assert`; it is translated | `needs` is not in the result | exact (stage 1) |
+| TC-EFF-012 | REQ-EFF-012 | end-to-end | 1 | the pomodoro model (`Status` with OPEN and CLOSED, `Task` with `title` and `status`, `Pomodoro` with `current: Task | None = None` and `rounds: attribute[int] = 0`), a machine `Session` with a transition, and a step with `assert self.rounds > 0`; it is translated | the condition `rounds > 0` is in the result once, inside the step, and not in any transition | exact (stage 1) |
+| TC-EFF-013 | REQ-EFF-013 | end-to-end | 1 | one step per form: a comparison, `and`, `or`, `not`, `is None`, `is Status.OPEN`, `if a: assert b`; each is translated | exit code 0 for each, and the result holds the condition of the form | exact (stage 1) |
+| TC-EFF-014 | REQ-EFF-014 | end-to-end | 1 | a step with `assert self.title.upper() == "A"`, translated with `-o out.sysml`; it is translated | exit code not 0; the message names the file, the line and the form (a call); `out.sysml` is not written | exact (stage 1) |
+| TC-EFF-015 | REQ-EFF-015 | end-to-end | 1 | a step that sets `self.rounds = 0` and then has `assert self.rounds == 0`, translated with `-o out.sysml`; it is translated | exit code not 0; the message names the file and the line of the `assert`; `out.sysml` is not written | exact (stage 1) |
+| TC-EFF-016 | REQ-EFF-016 | end-to-end | 1 | a part with `@effect def set(self, time: int)` and `@effect def go(self, time: int)` that calls `self.set(time)`; it is translated | exit code 0 and `action go` holds a line that starts `then perform action` and contains `references` and `set` | exact (stage 1) |
+| TC-EFF-017 | REQ-EFF-017 | end-to-end | 1 | the model of TC-EFF-016; it is translated | the line of the call holds `in time = go::time;` | exact (stage 1) |
+| TC-EFF-018 | REQ-EFF-018 | end-to-end | 1 | a step `go` that sets `self.rounds = 1`, then `if self.rounds > 0:` calls `self.set(3)`, then sets `self.rounds = 2`; it is translated and checked with the pilot | the call stands inside the `if` branch, between the two `assign` lines, and the pilot reports 0 errors (prototype test open: round 09 tried no call in an `if`) | exact (stage 1) |
+| TC-EFF-019 | REQ-EFF-019 | end-to-end | 1 | a step `set` with an `assert`, and a step `go` without one that calls `set`; it is translated | `action go` holds no `needs`; `needs` stands once, in `action set` | exact (stage 1) |
+| TC-EFF-020 | REQ-EFF-020 | end-to-end | 1 | three models: `a` calls `a`; `a` calls `b` and `b` calls `a`; `a` calls `b`, `b` calls `c`, `c` calls `a`; translated with `-o`; each is translated | each: exit code not 0; the message names every step of the circle, the file and the line; no file is written | exact (stage 1) |
+| TC-EFF-021 | REQ-EFF-021 | end-to-end | 1 | two steps, one that calls `len(self.title)` and one that calls a helper function of the model; translated with `-o`; each is translated | each: exit code not 0; the message names the call, the file and the line, and a goal or the overlay; no file is written | exact (stage 1) |
+| TC-EFF-022 | REQ-EFF-022 | end-to-end | 1 | a part with a `@property remaining` and a step with `assert self.remaining > 0`; it is translated | exit code 0; the result holds `remaining > 0` and no `perform` | exact (stage 1) |
+| TC-EFF-023 | REQ-EFF-023 | end-to-end | 1 | `class Status(Enum)` with `OPEN = "active"` and `CLOSED = "inactive"`; it is translated and checked with the pilot | `enum def Status :> String {` holds `enum OPEN = "active";` and `enum CLOSED = "inactive";` in this order; the pilot reports 0 errors | exact (stage 1) |
+| TC-EFF-024 | REQ-EFF-024 | end-to-end | 1 | `class Level(IntEnum)` with `LOW = 1` and `HIGH = 2`; it is translated and checked with the pilot | `enum def Level :> Integer {` holds `enum LOW = 1;` and `enum HIGH = 2;`; the pilot reports 0 errors | exact (stage 1) |
+| TC-EFF-025 | REQ-EFF-025 | end-to-end | 1 | `class Mode(Enum)` with `A = auto()` and `B = auto()`; it is translated | `enum def Mode {` holds `enum A;` and `enum B;`, and no `:>` and no value | exact (stage 1) |
+| TC-EFF-026 | REQ-EFF-026 | end-to-end | 1 | one model each with `Enum`, `StrEnum` and `IntEnum`; each is translated | exit code 0 and one `enum def` for each | exact (stage 1) |
+| TC-EFF-027 | REQ-EFF-027 | end-to-end | 1 | a `Status` with a docstring `"""State of a task."""`; it is translated | `enum def Status` holds `doc /* State of a task. */` | exact (stage 1) |
+| TC-EFF-028 | REQ-EFF-028 | end-to-end | 1 | three models: a `Flag`, an `IntFlag`, and an `Enum` with a method; translated with `-o`; each is translated | each: exit code not 0; the message names the file, the line and the form; no file is written | exact (stage 1) |
+| TC-EFF-029 | REQ-EFF-029 | end-to-end | 1 | three models: an `Enum` with a text and a number, one with `B = A.value + 1`, one with two members of value 1; translated with `-o`; each is translated | each: exit code not 0; the message names the file, the line and the member; no file is written | exact (stage 1) |
+| TC-EFF-030 | REQ-EFF-030 | end-to-end | 1 | the pomodoro model (`Status` with OPEN and CLOSED, `Task` with `title` and `status`, `Pomodoro` with `current: Task | None = None` and `rounds: attribute[int] = 0`) with `status: attribute[Status] = Status.CLOSED`; it is translated | `attribute status : Status default := Status::CLOSED;` | exact (stage 1) |
+| TC-EFF-031 | REQ-EFF-031 | end-to-end | 1 | a part with `status: attribute[Status] = 42`, and one with a member of another `Enum`; translated with `-o`; each is translated | each: exit code not 0; the message names the file and the line; no file is written | exact (stage 1) |
+| TC-EFF-032 | REQ-EFF-032 | end-to-end | 1 | two steps, one with `assert self.status is Status.OPEN`, one with `assert self.status == Status.OPEN`; each is translated | both results hold `status == Status::OPEN` and no other comparison | exact (stage 1) |
+| TC-EFF-033 | REQ-EFF-033 | end-to-end | 1 | a part with `limit` and `rounds` and `@property def remaining(self) -> int: return self.limit - self.rounds`; it is translated and checked with the pilot | `attribute remaining : Integer = limit - rounds;` (with `=`, not `:=`); the pilot reports 0 errors | exact (stage 1) |
+| TC-EFF-034 | REQ-EFF-034 | end-to-end | 1 | a `@property` without a return type, translated with `-o`; it is translated | exit code not 0; the message names the file, the line and the method; no file is written | exact (stage 1) |
+| TC-EFF-035 | REQ-EFF-035 | end-to-end | 1 | a getter with a docstring and `return self.limit if self.limit > 0 else 1`; it is translated | exit code 0 and the conditional expression is in the attribute | exact (stage 1) |
+| TC-EFF-036 | REQ-EFF-036 | end-to-end | 1 | three getters: with a local variable, with a `for` loop, with two `return` statements; translated with `-o`; each is translated | each: exit code not 0; the message names the file, the line and the form; no file is written | exact (stage 1) |
+| TC-EFF-037 | REQ-EFF-037 | end-to-end | 1 | three steps: one assigns to a `@property`, one to a calculated attribute, one to a bound end; translated with `-o`; each is translated | each: exit code not 0; the message names the file, the line and the value; no file is written | exact (stage 1) |
+| TC-EFF-038 | REQ-EFF-038 | end-to-end | 1 | a part with `table: attribute[dict[str, int]]`, translated with `-o`; it is translated | exit code not 0; the message names the file, the line, the kind and the overlay; no file is written | exact (stage 1) |
+| TC-EFF-039 | REQ-EFF-039 | end-to-end | 1 | one model with a method of each mark in the place where it belongs: `@effect`, `@property`, `@port`, `@assert_constraint` in a part; `@transition`, `@on_entry`, `@on_exit` in a machine; it is translated | exit code 0 and no message that a function is not read | exact (stage 1) |
+| TC-EFF-040 | REQ-EFF-040 | end-to-end | 1 | three models: an unmarked method in a part, in a state, in a machine; translated with `-o`; each is translated | each: exit code not 0; the message names the file, the line and the function; no file is written | exact (stage 1) |
+| TC-EFF-041 | REQ-EFF-041 | end-to-end | 1 | the pomodoro model (`Status` with OPEN and CLOSED, `Task` with `title` and `status`, `Pomodoro` with `current: Task | None = None` and `rounds: attribute[int] = 0`) and a step with `self.rounds += 1`, `self.rounds -= 1`, `self.rounds *= 2`, `self.current = None` and `self.current.status = Status.CLOSED`; it is translated | exit code 0 and one `assign` for each change | exact (stage 1) |
+| TC-EFF-042 | REQ-EFF-042 | end-to-end | 1 | a step with a docstring, an `assert`, `if`/`elif`/`else`, a call of an `@effect` step and `pass`; it is translated | exit code 0 and each form is in the result (`pass` writes nothing) | exact (stage 1) |
+| TC-EFF-043 | REQ-EFF-043 | end-to-end | 1 | one step each with `for`, `while`, a local variable, `try`, `with`, `return 1`, `del`, `lambda`, a comprehension and an assignment to a parameter; translated with `-o`; each is translated | each: exit code not 0; the message names the file, the line and the form; no file is written | exact (stage 1) |
+| TC-EFF-044 | REQ-EFF-044 | end-to-end | 1 | the pomodoro model (`Status` with OPEN and CLOSED, `Task` with `title` and `status`, `Pomodoro` with `current: Task | None = None` and `rounds: attribute[int] = 0`) and a step with a member to `status`, a whole number to a decimal value, `None` to `current` and a `Task` to `current`; it is translated | exit code 0 for all four | exact (stage 1) |
+| TC-EFF-045 | REQ-EFF-045 | end-to-end | 1 | the pomodoro model (`Status` with OPEN and CLOSED, `Task` with `title` and `status`, `Pomodoro` with `current: Task | None = None` and `rounds: attribute[int] = 0`) and four steps: a text to `rounds`, a member of another `Enum` to `status`, `None` to a value that cannot be missing, a `Pomodoro` to `current`; translated with `-o`; each is translated | each: exit code not 0; the message names the file, the line, the value and the kind that is needed; no file is written | exact (stage 1) |
+| TC-EFF-046 | REQ-EFF-046 | end-to-end | 1 | the pomodoro model (`Status` with OPEN and CLOSED, `Task` with `title` and `status`, `Pomodoro` with `current: Task | None = None` and `rounds: attribute[int] = 0`) and a step `def mark(self, s: Status)` that sets `self.current.status = s`; it is translated | exit code 0 and `action mark` holds `in attribute s : Status;` | exact (stage 1) |
+| TC-EFF-047 | HR-035 | integration (pilot) | 2 | the models `close_method`, `close_function` and `close_machine` of `prototype/effect`, one with a call, a start value redefined by a subclass, a fixed choice with texts and with numbers, and a getter; each is translated, compared with its golden file, and checked with the pilot; the names are resolved with the dump of the pilot | each result equals its golden file; the pilot reports 0 errors; every checked name resolves to the element named in the check (HR-035) | exact (stage 2) |
+| TC-EFF-048 | HR-036 | end-to-end | 1 | one model per fault of HR-034 (the cases of TC-EFF-014, 015, 020, 021, 028, 029, 031, 034, 036, 037, 040, 043, 045), and one fault in an imported file; each is translated | each: exit code not 0; the message names file and line; no output file (HR-036) | exact (stage 1) |
+
 ## Checks that change with G-BEHAVIOR.DEMAND
 
 Existing tests that expect the behavior from before the amendments. The protected ones change only through a staged change that maldun installs.
@@ -659,6 +714,17 @@ Existing tests that expect the behavior from before the amendments. The protecte
 | TC-DGN-023 (counter case) | `test_translate_demand_problems.py` | yes | the version gives `d = 4.0`, a value of its base; the new value `e = 3.0` would get the warning of REQ-DGN-026 | A-75 |
 | test_f6_other_top_level_statements_give_a_warning | `tests/unit/test_f6_decisions_slice4.py` | no | the unmarked function adds one warning | A-67 |
 
+## Checks that change with G-BEHAVIOR.EFFECT
+
+Existing tests that expect the behavior from before. The protected ones change only through a staged change that maldun installs. The change of the start value waits until G-REDEFINE has merged (decision of maldun, 2026-12-29), because T-88 of that goal writes `default =` first.
+
+| Check | File | Protected | New expectation | Requirement |
+|---|---|---|---|---|
+| golden files `thermostat.sysml`, `thermostat_structure.sysml` | `tests/helpers/golden/` | yes | `default :=` for `default =` | REQ-EFF-007 |
+| tests that name `default =` in an expected text | `tests/acceptance/translate/test_declared_again.py`, `test_translate_demand.py`, `test_translate_demand_problems.py`, `test_demand_pilot.py`, `tests/acceptance/reference/test_declared_again_pilot.py`, `tests/acceptance/writer/test_write_structure.py`, `tests/helpers/redeclared_models.py` | yes | `default :=` for `default =` | REQ-EFF-007 |
+| same | `tests/unit/test_demand_writing.py`, `tests/unit/test_verification_findings_slice7.py` | no | as above | REQ-EFF-007 |
+| the method in a machine without a mark | `tests/unit/test_lost_constructs_f6.py` | no | the text of the problem may change; the problem stays (REQ-EFF-040) | REQ-EFF-040 |
+
 ## Edge inputs
 | Rule (REQ) | Edge or pair | Test ID | Expected result |
 |---|---|---|---|
@@ -667,6 +733,14 @@ Existing tests that expect the behavior from before the amendments. The protecte
 | REQ-CHK-002, REQ-CHK-003 | warning only, no error | TC-CHK-002 | ACCEPTED, warning listed |
 | REQ-CHK-004, REQ-CHK-002 | rejected and failing pilot together | TC-CHK-004 | failing pilot wins: exit 2 |
 | REQ-ENV-005 to 007 | tool missing from PATH in local mode | TC-ENV-005 | non-zero exit and a message naming the tool |
+| REQ-EFF-009, REQ-EFF-015 | an `assert` directly before the first change, and one directly after it | TC-EFF-009, TC-EFF-015 | the first is a precondition, the second stops the run |
+| REQ-EFF-009, REQ-EFF-011 | a step that has only an `assert` and no change | TC-EFF-009 | `needs` and no `assign` (prototype test open) |
+| REQ-EFF-016, REQ-EFF-017 | a call without an argument | TC-EFF-016 | no `in` line |
+| REQ-EFF-020 | a step that calls itself | TC-EFF-020 | the circle names the one step |
+| REQ-EFF-023, REQ-EFF-029 | a fixed choice with one member, and with two members of the same text | TC-EFF-023, TC-EFF-029 | the first is written, the second stops the run |
+| REQ-EFF-007, REQ-EFF-008 | a value of 0 and of the empty text | TC-EFF-007 | `default := 0` and `default := ""` are written, and no start value is dropped |
+| REQ-EFF-013, REQ-EFF-032 | `is` and `==` with a member in one condition | TC-EFF-032 | both written `==` |
+| REQ-EFF-016, REQ-EFF-022 | a step that reads a getter and calls a step in one condition | TC-EFF-022 | the read is no `perform`, the call is one |
 
 ## Statistical checks
 none: all checks are deterministic.
@@ -4689,3 +4763,291 @@ package Snake {
 - Given: `class Car(Part)` with `engine: E`, `class Sport(Car)` with `v8: F = redefines(Car.engine)`, and `class X(Sport)` with `y: F = redefines(Car.engine)`: in one file; `Car` and `Sport` in `cars.pyoil` and `X` in a second file that imports only `F` and `Sport` (the mark is `redefines(Sport.engine)`); the same, but the file of `X` also imports `Car` and names it in the mark
 - When: each is translated
 - Then: exit code 0 and no message; `part def X` holds `part y : F redefines Car::engine;` in one file, and `part y : F redefines cars::Car::engine;` in two files, whether or not `X` imports `Car`
+
+### TC-EFF-001 – A step of a part
+- Verifies: REQ-EFF-001
+- Given: the pomodoro model (`Status` with OPEN and CLOSED, `Task` with `title` and `status`, `Pomodoro` with `current: Task | None = None` and `rounds: attribute[int] = 0`) and in `Pomodoro` `@effect def close(self) -> None` that sets `self.rounds = 0`
+- When: it is translated
+- Then: exit code 0 and `action close` stands inside `part def Pomodoro`, with `assign rounds := 0;` in it
+
+### TC-EFF-002 – A step of a machine, written with self
+- Verifies: REQ-EFF-002
+- Given: the pomodoro model (`Status` with OPEN and CLOSED, `Task` with `title` and `status`, `Pomodoro` with `current: Task | None = None` and `rounds: attribute[int] = 0`) and `class Session(StateMachine)` with `subject = Pomodoro` and `@effect def close(self, p: Pomodoro)` that sets `p.rounds = 0`
+- When: it is translated
+- Then: exit code 0; `action close` stands inside `state def Session` with the line `inout ref part p : Pomodoro;`, and no `action def close` is written
+
+### TC-EFF-003 – A step of a machine, written as a static method
+- Verifies: REQ-EFF-003
+- Given: the model of TC-EFF-002 with `@staticmethod @effect def close(p: Pomodoro)`
+- When: it is translated
+- Then: exit code 0 and the text of `state def Session` equals the one of TC-EFF-002
+
+### TC-EFF-004 – Values of a machine
+- Verifies: REQ-EFF-004
+- Given: the pomodoro model (`Status` with OPEN and CLOSED, `Task` with `title` and `status`, `Pomodoro` with `current: Task | None = None` and `rounds: attribute[int] = 0`) and a `Session` machine with `count: attribute[int] = 0` and a step `@effect def tick(self, p: Pomodoro)` with `self.count += 1`
+- When: it is translated
+- Then: exit code 0; `state def Session` holds `attribute count : Integer default := 0;` and `action tick` holds `assign count := count + 1;`
+
+### TC-EFF-005 – The order of the changes
+- Verifies: REQ-EFF-005
+- Given: the pomodoro model (`Status` with OPEN and CLOSED, `Task` with `title` and `status`, `Pomodoro` with `current: Task | None = None` and `rounds: attribute[int] = 0`) and a step that sets `self.current.status = Status.CLOSED` and then `self.current = None`; then the same step with the two lines swapped
+- When: each is translated
+- Then: each result holds the two `assign` lines in the order of its source, and the two results differ
+
+### TC-EFF-006 – What a step does not mention
+- Verifies: REQ-EFF-006
+- Given: the pomodoro model (`Status` with OPEN and CLOSED, `Task` with `title` and `status`, `Pomodoro` with `current: Task | None = None` and `rounds: attribute[int] = 0`) and a step that assigns only `self.rounds`
+- When: it is translated
+- Then: `action` of the step holds exactly one `assign`, and neither `title`, `status` nor `current` is named in it
+
+### TC-EFF-007 – Start value of an attribute
+- Verifies: REQ-EFF-007
+- Given: the pomodoro model (`Status` with OPEN and CLOSED, `Task` with `title` and `status`, `Pomodoro` with `current: Task | None = None` and `rounds: attribute[int] = 0`)
+- When: it is translated
+- Then: `attribute rounds : Integer default := 0;` and `attribute status : Status default := Status::OPEN;` are in the result, and the text `default =` is not
+
+### TC-EFF-008 – An attribute without a value that a step changes
+- Verifies: REQ-EFF-008
+- Given: a part with `limit: attribute[int]` and a step that sets `self.limit = 5`
+- When: it is translated
+- Then: exit code 0; `attribute limit : Integer;` has no `default` and the step holds `assign limit := 5;`
+
+### TC-EFF-009 – A precondition of a step
+- Verifies: REQ-EFF-009
+- Given: the pomodoro model (`Status` with OPEN and CLOSED, `Task` with `title` and `status`, `Pomodoro` with `current: Task | None = None` and `rounds: attribute[int] = 0`) and the step `close` with `assert self.current is not None` before its changes
+- When: it is translated
+- Then: exit code 0; the first element of `action close` is `action needs { assert constraint { current != null } }`
+
+### TC-EFF-010 – Several preconditions
+- Verifies: REQ-EFF-010
+- Given: a step with `assert self.rounds >= 0` and `assert self.rounds < 10` before its changes
+- When: it is translated, and the result is checked with the pilot
+- Then: one `action needs` holds both `assert constraint` elements in this order, and the pilot reports 0 errors (prototype test open: round 09 tried one)
+
+### TC-EFF-011 – A step without a precondition
+- Verifies: REQ-EFF-011
+- Given: a step with no `assert`
+- When: it is translated
+- Then: `needs` is not in the result
+
+### TC-EFF-012 – A precondition is no guard
+- Verifies: REQ-EFF-012
+- Given: the pomodoro model (`Status` with OPEN and CLOSED, `Task` with `title` and `status`, `Pomodoro` with `current: Task | None = None` and `rounds: attribute[int] = 0`), a machine `Session` with a transition, and a step with `assert self.rounds > 0`
+- When: it is translated
+- Then: the condition `rounds > 0` is in the result once, inside the step, and not in any transition
+
+### TC-EFF-013 – What a precondition may contain
+- Verifies: REQ-EFF-013
+- Given: one step per form: a comparison, `and`, `or`, `not`, `is None`, `is Status.OPEN`, `if a: assert b`
+- When: each is translated
+- Then: exit code 0 for each, and the result holds the condition of the form
+
+### TC-EFF-014 – A precondition of another form
+- Verifies: REQ-EFF-014
+- Given: a step with `assert self.title.upper() == "A"`, translated with `-o out.sysml`
+- When: it is translated
+- Then: exit code not 0; the message names the file, the line and the form (a call); `out.sysml` is not written
+
+### TC-EFF-015 – A precondition after a change
+- Verifies: REQ-EFF-015
+- Given: a step that sets `self.rounds = 0` and then has `assert self.rounds == 0`, translated with `-o out.sysml`
+- When: it is translated
+- Then: exit code not 0; the message names the file and the line of the `assert`; `out.sysml` is not written
+
+### TC-EFF-016 – A call of a step
+- Verifies: REQ-EFF-016
+- Given: a part with `@effect def set(self, time: int)` and `@effect def go(self, time: int)` that calls `self.set(time)`
+- When: it is translated
+- Then: exit code 0 and `action go` holds a line that starts `then perform action` and contains `references` and `set`
+
+### TC-EFF-017 – The arguments of a call
+- Verifies: REQ-EFF-017
+- Given: the model of TC-EFF-016
+- When: it is translated
+- Then: the line of the call holds `in time = go::time;`
+
+### TC-EFF-018 – The place of a call
+- Verifies: REQ-EFF-018
+- Given: a step `go` that sets `self.rounds = 1`, then `if self.rounds > 0:` calls `self.set(3)`, then sets `self.rounds = 2`
+- When: it is translated and checked with the pilot
+- Then: the call stands inside the `if` branch, between the two `assign` lines, and the pilot reports 0 errors (prototype test open: round 09 tried no call in an `if`)
+
+### TC-EFF-019 – The precondition of a called step
+- Verifies: REQ-EFF-019
+- Given: a step `set` with an `assert`, and a step `go` without one that calls `set`
+- When: it is translated
+- Then: `action go` holds no `needs`; `needs` stands once, in `action set`
+
+### TC-EFF-020 – A circle of calls
+- Verifies: REQ-EFF-020
+- Given: three models: `a` calls `a`; `a` calls `b` and `b` calls `a`; `a` calls `b`, `b` calls `c`, `c` calls `a`; translated with `-o`
+- When: each is translated
+- Then: each: exit code not 0; the message names every step of the circle, the file and the line; no file is written
+
+### TC-EFF-021 – A call of something else
+- Verifies: REQ-EFF-021
+- Given: two steps, one that calls `len(self.title)` and one that calls a helper function of the model; translated with `-o`
+- When: each is translated
+- Then: each: exit code not 0; the message names the call, the file and the line, and a goal or the overlay; no file is written
+
+### TC-EFF-022 – Reading a calculated value
+- Verifies: REQ-EFF-022
+- Given: a part with a `@property remaining` and a step with `assert self.remaining > 0`
+- When: it is translated
+- Then: exit code 0; the result holds `remaining > 0` and no `perform`
+
+### TC-EFF-023 – A fixed choice with text values
+- Verifies: REQ-EFF-023
+- Given: `class Status(Enum)` with `OPEN = "active"` and `CLOSED = "inactive"`
+- When: it is translated and checked with the pilot
+- Then: `enum def Status :> String {` holds `enum OPEN = "active";` and `enum CLOSED = "inactive";` in this order; the pilot reports 0 errors
+
+### TC-EFF-024 – A fixed choice with whole numbers
+- Verifies: REQ-EFF-024
+- Given: `class Level(IntEnum)` with `LOW = 1` and `HIGH = 2`
+- When: it is translated and checked with the pilot
+- Then: `enum def Level :> Integer {` holds `enum LOW = 1;` and `enum HIGH = 2;`; the pilot reports 0 errors
+
+### TC-EFF-025 – A fixed choice with auto
+- Verifies: REQ-EFF-025
+- Given: `class Mode(Enum)` with `A = auto()` and `B = auto()`
+- When: it is translated
+- Then: `enum def Mode {` holds `enum A;` and `enum B;`, and no `:>` and no value
+
+### TC-EFF-026 – Kinds of fixed choice
+- Verifies: REQ-EFF-026
+- Given: one model each with `Enum`, `StrEnum` and `IntEnum`
+- When: each is translated
+- Then: exit code 0 and one `enum def` for each
+
+### TC-EFF-027 – The docstring of a fixed choice
+- Verifies: REQ-EFF-027
+- Given: a `Status` with a docstring `"""State of a task."""`
+- When: it is translated
+- Then: `enum def Status` holds `doc /* State of a task. */`
+
+### TC-EFF-028 – A kind of Enum that is refused
+- Verifies: REQ-EFF-028
+- Given: three models: a `Flag`, an `IntFlag`, and an `Enum` with a method; translated with `-o`
+- When: each is translated
+- Then: each: exit code not 0; the message names the file, the line and the form; no file is written
+
+### TC-EFF-029 – Values that are refused
+- Verifies: REQ-EFF-029
+- Given: three models: an `Enum` with a text and a number, one with `B = A.value + 1`, one with two members of value 1; translated with `-o`
+- When: each is translated
+- Then: each: exit code not 0; the message names the file, the line and the member; no file is written
+
+### TC-EFF-030 – A member as a start value
+- Verifies: REQ-EFF-030
+- Given: the pomodoro model (`Status` with OPEN and CLOSED, `Task` with `title` and `status`, `Pomodoro` with `current: Task | None = None` and `rounds: attribute[int] = 0`) with `status: attribute[Status] = Status.CLOSED`
+- When: it is translated
+- Then: `attribute status : Status default := Status::CLOSED;`
+
+### TC-EFF-031 – A start value of the wrong kind
+- Verifies: REQ-EFF-031
+- Given: a part with `status: attribute[Status] = 42`, and one with a member of another `Enum`; translated with `-o`
+- When: each is translated
+- Then: each: exit code not 0; the message names the file and the line; no file is written
+
+### TC-EFF-032 – Comparison with a member
+- Verifies: REQ-EFF-032
+- Given: two steps, one with `assert self.status is Status.OPEN`, one with `assert self.status == Status.OPEN`
+- When: each is translated
+- Then: both results hold `status == Status::OPEN` and no other comparison
+
+### TC-EFF-033 – A getter
+- Verifies: REQ-EFF-033
+- Given: a part with `limit` and `rounds` and `@property def remaining(self) -> int: return self.limit - self.rounds`
+- When: it is translated and checked with the pilot
+- Then: `attribute remaining : Integer = limit - rounds;` (with `=`, not `:=`); the pilot reports 0 errors
+
+### TC-EFF-034 – The type of a getter
+- Verifies: REQ-EFF-034
+- Given: a `@property` without a return type, translated with `-o`
+- When: it is translated
+- Then: exit code not 0; the message names the file, the line and the method; no file is written
+
+### TC-EFF-035 – What a getter may contain
+- Verifies: REQ-EFF-035
+- Given: a getter with a docstring and `return self.limit if self.limit > 0 else 1`
+- When: it is translated
+- Then: exit code 0 and the conditional expression is in the attribute
+
+### TC-EFF-036 – A getter of another form
+- Verifies: REQ-EFF-036
+- Given: three getters: with a local variable, with a `for` loop, with two `return` statements; translated with `-o`
+- When: each is translated
+- Then: each: exit code not 0; the message names the file, the line and the form; no file is written
+
+### TC-EFF-037 – A step changes a calculated value
+- Verifies: REQ-EFF-037
+- Given: three steps: one assigns to a `@property`, one to a calculated attribute, one to a bound end; translated with `-o`
+- When: each is translated
+- Then: each: exit code not 0; the message names the file, the line and the value; no file is written
+
+### TC-EFF-038 – A kind of data without a counterpart
+- Verifies: REQ-EFF-038
+- Given: a part with `table: attribute[dict[str, int]]`, translated with `-o`
+- When: it is translated
+- Then: exit code not 0; the message names the file, the line, the kind and the overlay; no file is written
+
+### TC-EFF-039 – The marks of a function
+- Verifies: REQ-EFF-039
+- Given: one model with a method of each mark in the place where it belongs: `@effect`, `@property`, `@port`, `@assert_constraint` in a part; `@transition`, `@on_entry`, `@on_exit` in a machine
+- When: it is translated
+- Then: exit code 0 and no message that a function is not read
+
+### TC-EFF-040 – A function without a mark
+- Verifies: REQ-EFF-040
+- Given: three models: an unmarked method in a part, in a state, in a machine; translated with `-o`
+- When: each is translated
+- Then: each: exit code not 0; the message names the file, the line and the function; no file is written
+
+### TC-EFF-041 – Changes that a step may make
+- Verifies: REQ-EFF-041
+- Given: the pomodoro model (`Status` with OPEN and CLOSED, `Task` with `title` and `status`, `Pomodoro` with `current: Task | None = None` and `rounds: attribute[int] = 0`) and a step with `self.rounds += 1`, `self.rounds -= 1`, `self.rounds *= 2`, `self.current = None` and `self.current.status = Status.CLOSED`
+- When: it is translated
+- Then: exit code 0 and one `assign` for each change
+
+### TC-EFF-042 – Other forms that a step may use
+- Verifies: REQ-EFF-042
+- Given: a step with a docstring, an `assert`, `if`/`elif`/`else`, a call of an `@effect` step and `pass`
+- When: it is translated
+- Then: exit code 0 and each form is in the result (`pass` writes nothing)
+
+### TC-EFF-043 – A form that a step may not use
+- Verifies: REQ-EFF-043
+- Given: one step each with `for`, `while`, a local variable, `try`, `with`, `return 1`, `del`, `lambda`, a comprehension and an assignment to a parameter; translated with `-o`
+- When: each is translated
+- Then: each: exit code not 0; the message names the file, the line and the form; no file is written
+
+### TC-EFF-044 – The kind of an assigned value
+- Verifies: REQ-EFF-044
+- Given: the pomodoro model (`Status` with OPEN and CLOSED, `Task` with `title` and `status`, `Pomodoro` with `current: Task | None = None` and `rounds: attribute[int] = 0`) and a step with a member to `status`, a whole number to a decimal value, `None` to `current` and a `Task` to `current`
+- When: it is translated
+- Then: exit code 0 for all four
+
+### TC-EFF-045 – A value of the wrong kind
+- Verifies: REQ-EFF-045
+- Given: the pomodoro model (`Status` with OPEN and CLOSED, `Task` with `title` and `status`, `Pomodoro` with `current: Task | None = None` and `rounds: attribute[int] = 0`) and four steps: a text to `rounds`, a member of another `Enum` to `status`, `None` to a value that cannot be missing, a `Pomodoro` to `current`; translated with `-o`
+- When: each is translated
+- Then: each: exit code not 0; the message names the file, the line, the value and the kind that is needed; no file is written
+
+### TC-EFF-046 – A fixed choice as parameter
+- Verifies: REQ-EFF-046
+- Given: the pomodoro model (`Status` with OPEN and CLOSED, `Task` with `title` and `status`, `Pomodoro` with `current: Task | None = None` and `rounds: attribute[int] = 0`) and a step `def mark(self, s: Status)` that sets `self.current.status = s`
+- When: it is translated
+- Then: exit code 0 and `action mark` holds `in attribute s : Status;`
+
+### TC-EFF-047 – The forms of a step in the pilot
+- Verifies: HR-035
+- Given: the models `close_method`, `close_function` and `close_machine` of `prototype/effect`, one with a call, a start value redefined by a subclass, a fixed choice with texts and with numbers, and a getter
+- When: each is translated, compared with its golden file, and checked with the pilot; the names are resolved with the dump of the pilot
+- Then: each result equals its golden file; the pilot reports 0 errors; every checked name resolves to the element named in the check (HR-035)
+
+### TC-EFF-048 – The faults of a step
+- Verifies: HR-036
+- Given: one model per fault of HR-034 (the cases of TC-EFF-014, 015, 020, 021, 028, 029, 031, 034, 036, 037, 040, 043, 045), and one fault in an imported file
+- When: each is translated
+- Then: each: exit code not 0; the message names file and line; no output file (HR-036)

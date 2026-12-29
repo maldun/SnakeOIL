@@ -3902,7 +3902,7 @@
 ### REQ-EFF-046 – A fixed choice as parameter
 - Level: top   Subject: SnakeOILSystem
 - Group: Allowed forms and errors
-- Text: When a parameter of a step has a fixed choice as its type, the SnakeOILSystem shall write it as `in <parameter> : <Name>`.
+- Text: When a parameter of a step has a fixed choice as its type, the SnakeOILSystem shall write it as `in attribute <parameter> : <Name>;`.
 - Rationale: E-16.
 - Parent: HR-033, HR-031
 - Priority: Must
