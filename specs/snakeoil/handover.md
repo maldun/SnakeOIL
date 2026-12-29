@@ -1,10 +1,11 @@
 # Handover: SnakeOIL
 
-## Start here for G-CONNECT.LINK (2026-12-29): the plan is signed, Implement waits for G-REDEFINE
+## Start here for G-CONNECT.LINK (2026-12-29): Plan is closed, Implement waits for G-REDEFINE
 
-**Where.** Worktree `.claude/worktrees/connect-link`, branch `goal/connect.link` (from `main` at `1119f6c`), pushed with the tag `plan-baseline-connect-link` (on `fde27d6`, the red tests). Commits: `694819c` plan package, `80c9515` A-99, `fde27d6` red tests, `6a13e12` HR approvals, `55d8582` requirement groups, `867954f` GL5 decision.
+**Where.** Worktree `.claude/worktrees/connect-link`, branch `goal/connect.link` (from `main` at `1119f6c`), pushed with the tag `plan-baseline-connect-link` (on `fde27d6`, the red tests). Commits: `694819c` plan package, `80c9515` A-99, `fde27d6` red tests, `6a13e12` HR approvals, `55d8582` requirement groups, `867954f` GL5 decision, `4be1489` handover, `06ef1b2` README comparison with sysml2kit and `docs/positioning.md` (not part of the goal), `1e63e04` Plan phase done, `3215092` plan approved and VAL-007 accepted. Pushed up to `3215092`.
 
-**State.** Signed or approved by maldun on 2026-12-28 and 2026-12-29:
+**State.** Plan phase done (goal record, 2026-12-29). Signed or approved by maldun on 2026-12-28 and 2026-12-29:
+- The plan (`plan.md`, "# Plan: G-CONNECT.LINK", Approved by maldun 2026-12-29) and the exit criterion with VAL-007 (accepted 2026-12-29). The goal's `Accepted by` stays empty until the merge.
 - HR-022 to 029 (Approved).
 - REQ-SYN-080 to 090, REQ-STR-051 to 058, REQ-DGN-056 to 070 (Approved, `Binding: fixed`). The node requirements REQ-LIB-044 to 047, REQ-SRD-139 to 145 and REQ-SWR-073 to 078 are reviewed (group verdicts in `review-log.md`) and stay Draft: open, completed by the agent in its tasks.
 - A-99 (connect between values): REQ-SRD-020 and REQ-LIB-016 changed, logged in `implementation-log.md`.
@@ -20,7 +21,6 @@ Decisions of the goal: question 7 (`Param[D, T]` is T for the checkers; `flow(a,
 1. Merge `goal/redefine` into `main`, then update `goal/connect.link` from `main`. Expect conflicts in `requirements.md` (group numbers 36 to 40, free IDs), `plan.md`, `test-spec.md`, `test-requirements.md`, `binding-map.md` and the generated `specification.sysml`; re-check the IDs and re-run `model_sync`.
 2. Stage the IF-002 v15 contract test (G-REDEFINE brings v14) outside the implementing session, before T-96 (`plan.md`, open item 6).
 3. Implement T-95 to T-104 (`plan.md`, "# Plan: G-CONNECT.LINK") in a fresh session on Sonnet; slice 1 is T-95 to T-101, slice 2 T-102 to T-104.
-4. Set the Plan phase of `goals/G-CONNECT.LINK/goal.md` to done when you close the gate (it says "in progress").
 
 ## Start here for G-IMPORT.PAIR (2026-12-28): the goal is closed
 
