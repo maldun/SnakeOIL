@@ -77,5 +77,5 @@ The installed TC-SWR-093 has a third model that is not named above. It was added
 
 The third model only makes the check stricter. Its expected line follows from the text of REQ-SWR-043 ("with the package in front if that class is defined in another file") and from the table above. The pilot accepts it (third run of `verification-report-g-redefine.md`, F-12).
 
-Decided by:
-Date:
+Decided by: Mal'Dun Finsterschreck
+Date: 2026-12-29
