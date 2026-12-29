@@ -542,7 +542,7 @@
 | TC-STR-048 | REQ-STR-048 | end-to-end | 4 (pilot part), 1 | a general part with an attribute, a part and a conjugable port; a derived part declaring each again (a smaller value, a derived part class, the port conjugated) | exit code 0, no message; the three members of the derived part begin `attribute :>> `, `part :>> `, `port :>> `; the pilot accepts it without a warning | exact |
 | TC-STR-049 | REQ-STR-049 | end-to-end | 4 (pilot part), 1 | classes `A` and `B`, each with `m: attribute[float]`, and `class L(A, B)` declaring `m` again | exit code 0; `part def L` holds `attribute :>> A::m, B::m : Real default = 3.0;`; no warning from the translator or the pilot | exact |
 | TC-STR-050 | REQ-STR-050 | end-to-end | 4 (pilot part), 1 | in one file a class with a number and a bound end; in a second file a subclass declaring the number again | the number is written `default =`, the bound end `=`; the pilot accepts both without a warning | exact |
-| TC-STR-051 | REQ-STR-048 | end-to-end | 4 | the three models of TC-SWR-092 and the models of TC-SWR-093 | the pilot accepts each result without an error or a warning | exact |
+| TC-STR-051 | REQ-STR-048 | end-to-end | 4 | the three models of TC-SWR-092 and the models of TC-SWR-093, TC-SWR-094 and TC-SWR-095 | the pilot accepts each result without an error or a warning | exact |
 | TC-DGN-052 | REQ-DGN-052 | end-to-end | 1 | an attribute declared again as a port | exit code 1, no output, one error at the line of the new member naming the class, the member and the general class | exact |
 | TC-DGN-053 | REQ-DGN-053 | end-to-end | 1 | one model each: a part with an unrelated class; a `float` attribute declared `str`; a port with another definition; a `float` declared `int` (which fits) | the first three end with exit code 1, no output, one error naming the member and both types; the fourth ends with exit code 0 and no message | exact |
 | TC-DGN-054 | REQ-DGN-054 | end-to-end | 1 | a general part with an attribute bound to a part's value, and one with a formula; each declared again | exit code 1, no output, one error at the line naming the member and the general class | exact |
@@ -551,6 +551,8 @@
 | TC-SWR-091 | REQ-SWR-072 | contract | 1 | a built structure model | both forms of `:>>` | exact |
 | TC-SWR-092 | REQ-SRD-138, REQ-SWR-072, REQ-SWR-043 | end-to-end | 1 | a class that redefines an inherited part under another name, and a class below it that declares the old name again: in one file, in two files, and with a mark | `part :>> G::e : F;`, `part :>> cars::G::e : F;` and `part y : F redefines G::e;`, no message | exact |
 | TC-SWR-093 | REQ-SWR-043 | end-to-end | 1 | a class `Sport` that redefines an inherited part under another name, and a class `X` below it with a mark that names the class above: in one file, in two files with the class not imported, and with it imported | `part y : F redefines Car::engine;` in one file, and `part y : F redefines cars::Car::engine;` in two files, imported or not, no message | exact |
+| TC-SWR-094 | REQ-SWR-043 | end-to-end | 1 | a class `X` with two general types, `Sport` (or `Car`) and an unrelated `Truck` that has its own `engine`, and a mark that names the member of `Car`: in one file, with the general types the other way round, without a renaming, in two files, and a diamond in which `Van(Car)` still hands `engine` down | `part y : F redefines Car::engine;` in one file, `part y : F redefines cars::Car::engine;` in two files, and `part y : F redefines engine;` in the diamond; exit code 0; the only message is the warning that `X` inherits `engine` twice (none in the diamond) | exact |
+| TC-SWR-095 | REQ-SWR-043 | end-to-end | 1 | a class `Z` below `X(Truck, Car)` that redefined only the member of `Car` (`Z(X, Van)`, `X(Sport, Truck)` with `Z(X, Car)`, a class between, and over two files), and a class `X` whose general types or whose member are named like the class or the package in the mark (`Truck` with a member `Car`, with the general types in both orders, and with `Car` in another file and a member `cars`) | `part w : F redefines Car::engine;`, `part w : F redefines cars::Car::engine;`, `part y : F redefines $::m::Car::engine;` and `part y : F redefines $::cars::Car::engine;`; exit code 0; every message is a warning | exact |
 | TC-DGN-051 | REQ-DGN-051 | end-to-end | 1 | a relation that is `True`, one that is `False`, and an `assert False` in the longer form; each is translated | the first: one error naming the relation and no output; the others: exit code 0 and one warning naming it | exact (stage 1) |
 
 ## Test cases of G-BEHAVIOR.DEMAND
@@ -4712,7 +4714,7 @@ package Snake {
 
 ### TC-STR-051 – The old name below a class that renamed it
 - Verifies: REQ-STR-048
-- Given: the three models of TC-SWR-092 and the models of TC-SWR-093 (the two files together)
+- Given: the three models of TC-SWR-092 and the models of TC-SWR-093, TC-SWR-094 and TC-SWR-095 (the two files together)
 - When: each is translated and the result is checked with the pilot, the two files together
 - Then: exit code 0; the pilot accepts each without an error or a warning
 
@@ -5051,3 +5053,15 @@ package Snake {
 - Given: one model per fault of HR-034 (the cases of TC-EFF-014, 015, 020, 021, 028, 029, 031, 034, 036, 037, 040, 043, 045), and one fault in an imported file
 - When: each is translated
 - Then: each: exit code not 0; the message names file and line; no output file (HR-036)
+
+### TC-SWR-094 – A mark whose plain name would reach another member
+- Verifies: REQ-SWR-043
+- Given: `class Car(Part)` with `engine: E`, `class Sport(Car)` with `v8: F = redefines(Car.engine)`, `class Truck(Part)` with `engine: attribute[float]`, and `class X`: `X(Sport, Truck)` with `y: F = redefines(Sport.engine)`; `X(Truck, Sport)` the same; `X(Truck, Car)` with `Car` not renamed and `y: F = redefines(Car.engine)`; `Car`, `Sport` and `Truck` in `cars.pyoil` and `X(Sport, Truck)` in a second file that imports `F`, `Sport` and `Truck`; and `X(Sport, Van)` with `Van(Car)` and `y: F = redefines(Car.engine)`
+- When: each is translated
+- Then: exit code 0; the translator warns that `X` inherits `engine` twice, except in the diamond where there is no message; `part def X` holds `part y : F redefines Car::engine;` in the first three, `part y : F redefines cars::Car::engine;` over two files, and `part y : F redefines engine;` in the diamond
+
+### TC-SWR-095 – A class that renamed one declaration, and a class hidden by a member
+- Verifies: REQ-SWR-043
+- Given: `Car` with `engine: E`, `Truck` with `engine: attribute[float]`, `Van(Car)`, `X(Truck, Car)` with `y: F = redefines(Car.engine)` and `Z(X, Van)` with `w: F = redefines(Car.engine)`; the same with `Sport(Car)` renaming `engine`, `X(Sport, Truck)`, `redefines(Sport.engine)` and `Z(X, Car)`; with `Mid(X)` between `X` and `Z`; with `Car`, `Truck`, `Van` and `X` in `cars.pyoil` and `Z` in a second file that imports four; and `Truck` with a member `Car: E` and `X(Car, Truck)` or `X(Truck, Car)` with `y: F = redefines(Car.engine)`; and `Car` in `cars.pyoil` with a member `cars: F` in `Truck`
+- When: each is translated
+- Then: exit code 0, every message a warning; `part def Z` holds `part w : F redefines Car::engine;` (over two files `redefines cars::Car::engine;`), `part def X` keeps `part y : F redefines Car::engine;`, and in the hidden models `part y : F redefines $::m::Car::engine;` (with `Car` in another file `redefines $::cars::Car::engine;`)

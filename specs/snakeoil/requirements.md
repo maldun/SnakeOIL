@@ -784,7 +784,7 @@
 - Verified by: TC-DGN-045
 - Binding: fixed
 - Status: Approved
-- History: new by A-87, 2026-12-26; Approved confirmed in Emacs on 2026-12-27
+- History: new by A-87, 2026-12-26; Approved confirmed in Emacs on 2026-12-27; feedback FB-05 (link recorded 2026-12-29, F-9 of the G-REDEFINE Verify)
 
 ### REQ-DGN-008 – Missing return True
 - Level: top   Subject: SnakeOILSystem
@@ -2188,7 +2188,7 @@
 - Verified by: TC-SYN-075
 - Binding: fixed
 - Status: Approved
-- History: new by A-87, 2026-12-26; Approved confirmed in Emacs on 2026-12-27
+- History: new by A-87, 2026-12-26; Approved confirmed in Emacs on 2026-12-27; feedback FB-06 (link recorded 2026-12-29, F-9 of the G-REDEFINE Verify)
 
 ### REQ-SYN-061 – Name and prose of a requirement function
 - Level: top   Subject: SnakeOILSystem
@@ -4254,8 +4254,8 @@
 - Acceptance criterion: the scenario of the check passes with the stated values
 - Verified by: TC-STR-048, TC-STR-051
 - Binding: fixed
-- Status: Approved
-- History: new by A-92, signed by maldun 2026-12-27; Approved in batch in Emacs on 2026-12-28; TC-STR-051 added by A-96, signed by maldun 2026-12-28
+- Status: Verified
+- History: new by A-92, signed by maldun 2026-12-27; Approved in batch in Emacs on 2026-12-28; TC-STR-051 added by A-96, signed by maldun 2026-12-28; feedback FB-04 (link recorded 2026-12-29, F-9 of the G-REDEFINE Verify); Verified confirmed in Emacs on 2026-12-29
 
 ### REQ-STR-049 – Declared again over two general types
 - Level: top   Subject: SnakeOILSystem
@@ -4268,8 +4268,8 @@
 - Acceptance criterion: the scenario of the check passes with the stated values
 - Verified by: TC-STR-049
 - Binding: fixed
-- Status: Approved
-- History: new by A-92, signed by maldun 2026-12-27; Approved in batch in Emacs on 2026-12-28
+- Status: Verified
+- History: new by A-92, signed by maldun 2026-12-27; Approved in batch in Emacs on 2026-12-28; feedback FB-04 (link recorded 2026-12-29, F-9 of the G-REDEFINE Verify); Verified confirmed in Emacs on 2026-12-29
 
 ### REQ-STR-050 – A plain value is a default
 - Level: top   Subject: SnakeOILSystem
@@ -4282,8 +4282,8 @@
 - Acceptance criterion: the scenario of the check passes with the stated values
 - Verified by: TC-STR-050
 - Binding: fixed
-- Status: Approved
-- History: new by A-92, signed by maldun 2026-12-27; Approved in batch in Emacs on 2026-12-28
+- Status: Verified
+- History: new by A-92, signed by maldun 2026-12-27; Approved in batch in Emacs on 2026-12-28; feedback FB-04 (link recorded 2026-12-29, F-9 of the G-REDEFINE Verify); Verified confirmed in Emacs on 2026-12-29
 
 ### REQ-DGN-052 – A replacement of another kind
 - Level: top   Subject: SnakeOILSystem
@@ -4296,8 +4296,8 @@
 - Acceptance criterion: the scenario of the check passes with the stated values
 - Verified by: TC-DGN-052
 - Binding: fixed
-- Status: Approved
-- History: new by A-92, signed by maldun 2026-12-27; Approved in batch in Emacs on 2026-12-28
+- Status: Verified
+- History: new by A-92, signed by maldun 2026-12-27; Approved in batch in Emacs on 2026-12-28; feedback FB-04 (link recorded 2026-12-29, F-9 of the G-REDEFINE Verify); Verified confirmed in Emacs on 2026-12-29
 
 ### REQ-DGN-053 – A type that does not fit
 - Level: top   Subject: SnakeOILSystem
@@ -4310,8 +4310,8 @@
 - Acceptance criterion: the scenario of the check passes with the stated values
 - Verified by: TC-DGN-053
 - Binding: fixed
-- Status: Approved
-- History: new by A-92, signed by maldun 2026-12-27; Approved in batch in Emacs on 2026-12-28
+- Status: Verified
+- History: new by A-92, signed by maldun 2026-12-27; Approved in batch in Emacs on 2026-12-28; feedback FB-04 (link recorded 2026-12-29, F-9 of the G-REDEFINE Verify); Verified confirmed in Emacs on 2026-12-29
 
 ### REQ-DGN-054 – Replacing a formula
 - Level: top   Subject: SnakeOILSystem
@@ -4324,8 +4324,8 @@
 - Acceptance criterion: the scenario of the check passes with the stated values
 - Verified by: TC-DGN-054
 - Binding: fixed
-- Status: Approved
-- History: new by A-92, signed by maldun 2026-12-27; Approved in batch in Emacs on 2026-12-28
+- Status: Verified
+- History: new by A-92, signed by maldun 2026-12-27; Approved in batch in Emacs on 2026-12-28; feedback FB-04 (link recorded 2026-12-29, F-9 of the G-REDEFINE Verify); Verified confirmed in Emacs on 2026-12-29
 
 ### REQ-DGN-055 – A relation with an inherited name
 - Level: top   Subject: SnakeOILSystem
@@ -4338,5 +4338,5 @@
 - Acceptance criterion: the scenario of the check passes with the stated values
 - Verified by: TC-DGN-055
 - Binding: fixed
-- Status: Approved
-- History: new by A-92, signed by maldun 2026-12-27; Approved in batch in Emacs on 2026-12-28
+- Status: Verified
+- History: new by A-92, signed by maldun 2026-12-27; Approved in batch in Emacs on 2026-12-28; feedback FB-04 (link recorded 2026-12-29, F-9 of the G-REDEFINE Verify); Verified confirmed in Emacs on 2026-12-29

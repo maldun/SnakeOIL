@@ -1161,8 +1161,8 @@ class _Reader:
             if not found:
                 self.wrong_mark(mark, f"'{mark.usage.name}' {fault}", named)
             elif general is not None:
-                mark.usage.redefines = hierarchy.mark_target(
-                    general, mark.target, owner
+                mark.usage.redefines = _mark_text(
+                    hierarchy, owner, general, mark.target, model.module
                 )
 
     def record_replaced(self, model: StructureModel) -> None:
@@ -1474,6 +1474,21 @@ class _Pending:
 def _has_part(members: list[Member], name: str) -> bool:
     """One of the members is a part member of that name."""
     return any(isinstance(m, PartUsage) and m.name == name for m in members)
+
+
+def _mark_text(
+    hierarchy: Hierarchy,
+    owner: PartDef | None,
+    general: PartDef,
+    name: str,
+    module: str,
+) -> str:
+    """The member a `redefines` mark names, as it is written in SysML (A-96 to A-99).
+
+    Requirements: REQ-SWR-043.
+    """
+    written = hierarchy.mark_target(general, name, owner)
+    return written if owner is None else hierarchy.from_root(owner, written, module)
 
 
 def _redefinable(

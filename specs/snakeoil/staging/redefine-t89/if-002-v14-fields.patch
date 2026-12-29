@@ -1,0 +1,33 @@
+diff --git a/tests/acceptance/contract/test_if_002_slice4.py b/tests/acceptance/contract/test_if_002_slice4.py
+index 59e0b8f..c337d97 100644
+--- a/tests/acceptance/contract/test_if_002_slice4.py
++++ b/tests/acceptance/contract/test_if_002_slice4.py
+@@ -45,7 +45,13 @@ def test_if_002_v2_new_types_have_the_documented_fields() -> None:
+         "doc",
+         "visibility",
+     ]
+-    assert field_names(PortUsage) == ["name", "type", "conjugated", "line"]
++    assert field_names(PortUsage) == [
++        "name",
++        "type",
++        "conjugated",
++        "line",
++        "replaces",
++    ]  # v14 adds replaces (A-92)
+     assert field_names(NestedPart) == ["name", "line", "members", "doc"]
+     assert field_names(Interface) == [
+         "name",
+diff --git a/tests/acceptance/contract/test_if_002_slice7.py b/tests/acceptance/contract/test_if_002_slice7.py
+index 9bae357..f9fdf0e 100644
+--- a/tests/acceptance/contract/test_if_002_slice7.py
++++ b/tests/acceptance/contract/test_if_002_slice7.py
+@@ -47,7 +47,8 @@ def test_if_002_v5_changed_types_have_the_documented_fields() -> None:
+         "upper",
+         "subsets",
+         "redefines",
+-    ]
++        "replaces",
++    ]  # v14 adds replaces (A-92)
+     assert field_names(AttributeType) == [
+         "name",
+         "line",

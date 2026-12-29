@@ -998,3 +998,15 @@ HR-013 to HR-021 (`high-level-spec.md`): approved by maldun in chat, 2026-12-27;
 | TR-IMP-005 | test requirement | 3f23c21ff2bc | maldun | 2026-12-27 | approved | approved in chat 2026-12-27; TC-IMP-021 reworded (A-90 install); recorded by the agent |
 | TR-IMP-006 | test requirement | 7fe6d6552589 | maldun | 2026-12-27 | approved | approved in chat 2026-12-27; TC-IMP-021 reworded (A-90 install); recorded by the agent |
 | TC-IMP-021 | check | 2478c12daa62 | maldun | 2026-12-27 | approved | approved in chat 2026-12-27; TC-IMP-021 reworded (A-90 install); recorded by the agent |
+| REQ-STR-048 | requirement | cac99a0c2954 | maldun | 2026-12-28 | approved | new by A-92 (G-REDEFINE), approved in batch in Emacs 2026-12-28 (History); later texts by signed A-96; recorded by the agent 2026-12-29 (F-6) |
+| REQ-STR-049 | requirement | b5156a4a19e9 | maldun | 2026-12-28 | approved | new by A-92 (G-REDEFINE), approved in batch in Emacs 2026-12-28 (History); recorded by the agent 2026-12-29 (F-6) |
+| REQ-STR-050 | requirement | b3fc401092a7 | maldun | 2026-12-28 | approved | new by A-92 (G-REDEFINE), approved in batch in Emacs 2026-12-28 (History); recorded by the agent 2026-12-29 (F-6) |
+| REQ-DGN-052 | requirement | 54c5c58a294b | maldun | 2026-12-28 | approved | new by A-92 (G-REDEFINE), approved in batch in Emacs 2026-12-28 (History); recorded by the agent 2026-12-29 (F-6) |
+| REQ-DGN-053 | requirement | 37ea08b3ae94 | maldun | 2026-12-28 | approved | new by A-92 (G-REDEFINE), approved in batch in Emacs 2026-12-28 (History); recorded by the agent 2026-12-29 (F-6) |
+| REQ-DGN-054 | requirement | ee1739ef3739 | maldun | 2026-12-28 | approved | new by A-92 (G-REDEFINE), approved in batch in Emacs 2026-12-28 (History); recorded by the agent 2026-12-29 (F-6) |
+| REQ-DGN-055 | requirement | e11cc853e66d | maldun | 2026-12-28 | approved | new by A-92 (G-REDEFINE), approved in batch in Emacs 2026-12-28 (History); recorded by the agent 2026-12-29 (F-6) |
+| REQ-SRD-138 | requirement | dbc572d91ef4 | maldun | 2026-12-28 | approved | new by A-92 (G-REDEFINE), approved in batch in Emacs 2026-12-28 (History); later texts by signed A-96; recorded by the agent 2026-12-29 (F-6) |
+| REQ-SWR-072 | requirement | 7808726de27b | maldun | 2026-12-28 | approved | new by A-92 (G-REDEFINE), approved in batch in Emacs 2026-12-28 (History); later texts by signed A-96; recorded by the agent 2026-12-29 (F-6) |
+| REQ-SWR-006 | requirement | 62f06edb03ed | maldun | 2026-12-29 | approved | texts changed by signed amendments of G-REDEFINE (SWR-006: A-92; SWR-043: A-95 to A-99; SRD-070: A-94); recorded by the agent 2026-12-29 (F-6) |
+| REQ-SWR-043 | requirement | c120c7c4f197 | maldun | 2026-12-29 | approved | texts changed by signed amendments of G-REDEFINE (SWR-006: A-92; SWR-043: A-95 to A-99; SRD-070: A-94); recorded by the agent 2026-12-29 (F-6) |
+| REQ-SRD-070 | requirement | 45ae6911f567 | maldun | 2026-12-29 | approved | texts changed by signed amendments of G-REDEFINE (SWR-006: A-92; SWR-043: A-95 to A-99; SRD-070: A-94); recorded by the agent 2026-12-29 (F-6) |

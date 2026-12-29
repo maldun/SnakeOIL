@@ -11,7 +11,9 @@ import pytest
 from snakeoil.diagnostics import Diagnostics
 from snakeoil.model import Member
 from snakeoil.reader import read_source
-from tests.helpers.connect_models import clean, line_of, only_error
+from snakeoil.support.inheritance import Hierarchy
+from snakeoil.support.names import qualified
+from tests.helpers.connect_models import clean, line_of, only_error, translate
 
 HEADER = "from snakeoil import Conjugate, Out, Part, Port, PortDef, attribute, redefines\n\n\n"
 NUMBER = "x: attribute[float]"
@@ -257,6 +259,352 @@ def test_a_mark_above_the_renaming_class_is_written_with_the_class() -> None:
     # Then X names the class that declares the member; Sport keeps the plain name
     assert mark(parts, "X", "y") == "Car::engine"
     assert mark(parts, "Sport", "v8") == "engine"
+
+
+TRUCK = part("Truck(Part)", "engine: attribute[float]")
+CAR = ENGINES + part("Car(Part)", "engine: E")
+SPORT = CAR + part("Sport(Car)", "v8: F = redefines(Car.engine)")
+
+
+@pytest.mark.req("REQ-SWR-043")
+@pytest.mark.parametrize("generals", ["Sport, Truck", "Truck, Sport"])
+def test_a_mark_whose_plain_name_is_that_of_an_unrelated_class_names_the_class(
+    generals: str,
+) -> None:
+    """A-98, F-10: `Truck` has an `engine` of its own, so the plain name is not the mark's.
+
+    Example: `y: F = redefines(Sport.engine)` in `X(Sport, Truck)`: `Car::engine`.
+    """
+    # Given X(Sport, Truck), where Sport renamed the engine of Car and Truck has its own
+    source = SPORT + TRUCK + part(f"X({generals})", "y: F = redefines(Sport.engine)")
+
+    # When the reader has checked the mark
+    found = mark(read(source), "X", "y")
+
+    # Then the plain name would reach the member of Truck, so the class is written
+    assert found == "Car::engine"
+
+
+@pytest.mark.req("REQ-SWR-043")
+def test_a_mark_on_a_class_with_an_unrelated_class_beside_it_names_the_class() -> None:
+    """A-98, F-10: no renaming at all, `engine` of `Truck` is found before that of `Car`.
+
+    Example: `y: F = redefines(Car.engine)` in `X(Truck, Car)`: `Car::engine`.
+    """
+    # Given X(Truck, Car) with an engine in both
+    source = CAR + TRUCK + part("X(Truck, Car)", "y: F = redefines(Car.engine)")
+
+    # When the reader has checked the mark
+    found = mark(read(source), "X", "y")
+
+    # Then the plain name would be that of Truck, so the class is written
+    assert found == "Car::engine"
+
+
+@pytest.mark.req("REQ-SWR-043")
+def test_a_mark_stays_plain_if_another_general_type_still_hands_the_name_down() -> None:
+    """F-11 (`any` became `all`): `Van(Car)` hands `engine` down, `Sport` does not.
+
+    Example: `y: F = redefines(Car.engine)` in `X(Sport, Van)`: `engine`.
+    """
+    # Given X(Sport, Van) where Sport renamed the engine of Car and Van(Car) did not
+    source = (
+        SPORT + part("Van(Car)") + part("X(Sport, Van)", "y: F = redefines(Car.engine)")
+    )
+
+    # When the reader has checked the mark
+    found = mark(read(source), "X", "y")
+
+    # Then the name reaches X from the class of the mark, and is written as it is
+    assert found == "engine"
+
+
+@pytest.mark.req("REQ-SWR-043")
+def test_a_mark_stays_plain_if_a_class_below_the_declaring_one_declares_the_name_again() -> (
+    None
+):
+    """A-98: a declaration below the class of the mark is still that member.
+
+    Example: `N(Car)` declares `engine` again, `y: F = redefines(Car.engine)` in `X(N)`: `engine`.
+    """
+    # Given X(N) with N(Car) that declares engine again
+    source = (
+        CAR + part("N(Car)", "engine: F") + part("X(N)", "y: F = redefines(Car.engine)")
+    )
+
+    # When the reader has checked the mark
+    found = mark(read(source), "X", "y")
+
+    # Then the name that reaches X replaces that of Car, and is written as it is
+    assert found == "engine"
+
+
+@pytest.mark.req("REQ-SWR-043")
+def test_the_class_of_a_mark_is_found_from_the_class_it_names_not_from_the_part() -> (
+    None
+):
+    """F-11: `L(K1, K2)`, both renamed `e`, and `redefines(K2.e)`: the one of `B`.
+
+    Example: `m: F = redefines(K2.e)` in `L(K1, K2)`: `B::e`, not `A::e`.
+    """
+    # Given L(K1, K2) with K1(A) and K2(B) that renamed e, and a mark on K2.e
+    source = (
+        ENGINES
+        + part("A(Part)", "e: E")
+        + part("B(Part)", "e: E")
+        + part("K1(A)", "h: F = redefines(A.e)")
+        + part("K2(B)", "h: F = redefines(B.e)")
+        + part("L(K1, K2)", "m: F = redefines(K2.e)")
+    )
+
+    # When the reader has checked the mark
+    found = mark(read(source), "L", "m")
+
+    # Then the class that K2 got the member from is written
+    assert found == "B::e"
+
+
+@pytest.mark.req("REQ-SWR-043")
+def test_a_mark_without_the_part_that_holds_it_asks_the_class_it_names() -> None:
+    """F-11: with no part, `mark_target` asks the class of the mark (A-96).
+
+    Example: `mark_target(L, "e")` with `L` having renamed `e` of `G`: `G::e`.
+    """
+    # Given the classes G and L, where L redefines e of G under the name h
+    parts = {
+        p.name: p for p in read_source(HEADER + RENAMED, "m.pyoil", Diagnostics()).parts
+    }
+    hierarchy = Hierarchy(parts, {}, {})
+
+    # When the mark is asked without the part that holds it
+    plain, written = (
+        hierarchy.mark_target(parts["G"], "e"),
+        hierarchy.mark_target(parts["L"], "e"),
+    )
+
+    # Then a class that declares the name gives it as it is, one that renamed it the class
+    assert (plain, written) == ("e", "G::e")
+
+
+# A-99: F-13 (a class that renamed one of two members) and F-14 (the class is hidden)
+
+ONCE = (
+    CAR
+    + TRUCK
+    + part("Van(Car)")
+    + part("X(Truck, Car)", "y: F = redefines(Car.engine)")
+)
+
+
+@pytest.mark.req("REQ-SWR-043")
+@pytest.mark.parametrize(
+    "source",
+    [
+        ONCE + part("Z(X, Van)", "w: F = redefines(Car.engine)"),
+        ONCE + part("Mid(X)") + part("Z(Mid, Van)", "w: F = redefines(Car.engine)"),
+        SPORT
+        + TRUCK
+        + part("X(Sport, Truck)", "y: F = redefines(Sport.engine)")
+        + part("Z(X, Car)", "w: F = redefines(Car.engine)"),
+    ],
+    ids=["van", "between", "sport"],
+)
+def test_a_class_that_renamed_one_member_still_hands_the_other_one_down(
+    source: str,
+) -> None:
+    """F-13: `X` redefines the `engine` of `Car` and still has that of `Truck`.
+
+    Example: `w: F = redefines(Car.engine)` in `Z(X, Van)`: `Car::engine`.
+    """
+    # Given Z below X, where X renamed the member of Car and Truck still has its own
+    # When the reader has checked the mark of Z
+    found = mark(read(source), "Z", "w")
+
+    # Then the plain name would be the member of Truck, so the class is written
+    assert found == "Car::engine"
+
+
+@pytest.mark.req("REQ-SWR-043")
+def test_the_mark_of_the_class_that_renamed_one_member_keeps_the_class() -> None:
+    """F-13: only the later mark changes; the one in `X` stays `Car::engine` (A-98).
+
+    Example: `y: F = redefines(Car.engine)` in `X(Truck, Car)`.
+    """
+    # Given the model of F-13 with Z below X
+    source = ONCE + part("Z(X, Van)", "w: F = redefines(Car.engine)")
+
+    # When the reader has checked the marks
+    found = mark(read(source), "X", "y")
+
+    # Then X is as before
+    assert found == "Car::engine"
+
+
+@pytest.mark.req("REQ-SWR-043")
+def test_only_the_declaration_the_mark_names_is_dropped() -> None:
+    """F-13: a class that renamed `e` of `A` still hands down `e` of `B`.
+
+    Example: `K(A, B)` with `h: F = redefines(A.e)`: `hands_down(K, "e")` is `["B"]`.
+    """
+    # Given K(A, B) that redefined e of A under the name h
+    source = (
+        ENGINES
+        + part("A(Part)", "e: E")
+        + part("B(Part)", "e: E")
+        + part("K(A, B)", "h: F = redefines(A.e)")
+    )
+    parts = {
+        p.name: p for p in read_source(HEADER + source, "m.pyoil", Diagnostics()).parts
+    }
+    hierarchy = Hierarchy(parts, {}, {})
+
+    # When it is asked which classes hand `e` down at K
+    found = [c.name for c in hierarchy.hands_down(parts["K"], "e")]
+
+    # Then the declaration of B is left
+    assert found == ["B"]
+
+
+HIDING = CAR + part("Truck(Part)", "engine: attribute[float]", "Car: E")
+
+
+@pytest.mark.req("REQ-SWR-043")
+@pytest.mark.parametrize("generals", ["Car, Truck", "Truck, Car"])
+def test_a_mark_is_written_from_the_root_if_a_member_has_the_name_of_the_class(
+    generals: str,
+) -> None:
+    """F-14: `Truck` has a member `Car`, so `Car::engine` would find that member.
+
+    Example: `y: F = redefines(Car.engine)` in `X(Car, Truck)`: `$::m::Car::engine`.
+    """
+    # Given X with the general types Car and Truck, and a member Car in Truck
+    source = HIDING + part(f"X({generals})", "y: F = redefines(Car.engine)")
+
+    # When the reader has checked the mark
+    found = mark(read(source), "X", "y")
+
+    # Then the written name starts at the root with the package of the file
+    assert found == "$::m::Car::engine"
+
+
+@pytest.mark.req("REQ-SWR-043")
+def test_a_member_named_like_the_class_that_is_not_inherited_hides_nothing() -> None:
+    """F-14: only the members of the part count, own and inherited.
+
+    Example: `Car: E` in an unrelated class does not change `Car::engine`.
+    """
+    # Given X(Truck, Car) and a class Other with a member Car, that X does not derive from
+    source = (
+        CAR
+        + TRUCK
+        + part("Other(Part)", "Car: E")
+        + part("X(Truck, Car)", "y: F = redefines(Car.engine)")
+    )
+
+    # When the reader has checked the mark
+    found = mark(read(source), "X", "y")
+
+    # Then the class is written as in A-98
+    assert found == "Car::engine"
+
+
+@pytest.mark.req("REQ-SWR-043")
+def test_a_member_of_the_part_itself_hides_the_class() -> None:
+    """F-14: the member may be the part's own.
+
+    Example: `Car: E` and `y: F = redefines(Car.engine)` in `X(Truck, Car)`.
+    """
+    # Given X(Truck, Car) with a member Car of its own
+    source = (
+        CAR + TRUCK + part("X(Truck, Car)", "Car: E", "y: F = redefines(Car.engine)")
+    )
+
+    # When the reader has checked the mark
+    found = mark(read(source), "X", "y")
+
+    # Then the name starts at the root
+    assert found == "$::m::Car::engine"
+
+
+@pytest.mark.req("REQ-SWR-043")
+def test_a_class_of_another_file_is_written_from_the_root_with_its_own_package() -> (
+    None
+):
+    """F-14: `cars::Car::engine` with a member `cars` is `$::cars::Car::engine`.
+
+    Example: `Hierarchy.from_root(X, "cars::Car::engine", "m")` with a member `cars`.
+    """
+    # Given X(Car, Truck) where Truck has a member named cars
+    source = (
+        CAR
+        + part("Truck(Part)", "engine: attribute[float]", "cars: E")
+        + part("X(Car, Truck)")
+    )
+    parts = {
+        p.name: p for p in read_source(HEADER + source, "m.pyoil", Diagnostics()).parts
+    }
+    hierarchy = Hierarchy(parts, {}, {})
+
+    # When the written mark is asked from the root, with and without a hiding member
+    hidden = hierarchy.from_root(parts["X"], "cars::Car::engine", "m")
+    free = hierarchy.from_root(parts["X"], "other::Car::engine", "m")
+    plain = hierarchy.from_root(parts["X"], "engine", "m")
+
+    # Then only the first name that a member has is written from the root
+    assert (hidden, free, plain) == (
+        "$::cars::Car::engine",
+        "other::Car::engine",
+        "engine",
+    )
+
+
+@pytest.mark.req("REQ-SWR-043")
+def test_a_class_that_renamed_by_a_mark_with_a_package_leaves_the_other_one(
+    tmp_path: Path,
+) -> None:
+    """F-16: the class of `cars::Car::engine` is `Car`, not the package.
+
+    Example: `Sport3(Car, Truck)` with `h: F = redefines(Car.engine)`, `Car` imported.
+    """
+    # Given cars with Car and Truck that both have an engine
+    cars = (
+        HEADER
+        + ENGINES
+        + part("Car(Part)", "engine: E")
+        + part("Truck(Part)", "engine: E")
+    )
+    # And a model whose Sport3 renamed the engine of the imported Car, written with
+    # the package because Truck has an engine too
+    model = (
+        "from cars import Car, E, F, Truck\n"
+        "from snakeoil import Part, redefines\n\n\n"
+        + part("Sport3(Car, Truck)", "h: F = redefines(Car.engine)")
+        + part("Z(Sport3)", "w: F = redefines(Truck.engine)")
+    )
+    translate(tmp_path, cars, "cars")
+
+    # When the model is translated
+    result = translate(tmp_path, model)
+    text = result.text or ""
+
+    # Then Sport3 still hands down the engine of Truck, so the name stays plain
+    assert result.code == 0, result.err
+    assert "        part h : F redefines cars::Car::engine;" in text
+    assert "        part w : F redefines engine;" in text
+
+
+@pytest.mark.req("REQ-SWR-043")
+def test_the_root_of_the_namespace_is_written_as_it_is() -> None:
+    """F-14: `$` is no name to quote.
+
+    Example: `qualified("$::m::Car::engine")` is `$::m::Car::engine`.
+    """
+    # Given a name that starts at the root
+    # When it is written as SysML text
+    text = qualified("$::m::Car::engine")
+
+    # Then the root is not quoted
+    assert text == "$::m::Car::engine"
 
 
 # F-5 of the first Verify of G-REDEFINE: behaviour that no test pinned down

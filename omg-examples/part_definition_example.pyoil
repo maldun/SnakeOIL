@@ -1,0 +1,19 @@
+from snakeoil import Attribute, Part, Ref, attribute
+
+
+class VehicleStatus(Attribute):
+    gear_setting: attribute[int]
+    accelerator_position: attribute[float]
+
+
+class Engine(Part): ...
+
+
+class Person(Part): ...
+
+
+class Vehicle(Part):
+    mass: attribute[float]
+    status: attribute[VehicleStatus]
+    eng: Engine
+    driver: Ref[Person]

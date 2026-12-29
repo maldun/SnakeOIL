@@ -1091,7 +1091,7 @@ package Spec_snakeoil {
             attribute 'Verified by' = "TC-DGN-045";
             attribute 'Binding' = "fixed";
             attribute 'Status' = "Approved";
-            attribute 'History' = "new by A-87, 2026-12-26; Approved confirmed in Emacs on 2026-12-27";
+            attribute 'History' = "new by A-87, 2026-12-26; Approved confirmed in Emacs on 2026-12-27; feedback FB-05 (link recorded 2026-12-29, F-9 of the G-REDEFINE Verify)";
         }
         dependency 'REQ-DGN-045:Parent:HR-008' from 'REQ-DGN-045' to 'HR-008';
         dependency 'REQ-DGN-045:Verified by:TC-DGN-045' from 'REQ-DGN-045' to 'TC-DGN-045';
@@ -3080,7 +3080,7 @@ package Spec_snakeoil {
             attribute 'Verified by' = "TC-SYN-075";
             attribute 'Binding' = "fixed";
             attribute 'Status' = "Approved";
-            attribute 'History' = "new by A-87, 2026-12-26; Approved confirmed in Emacs on 2026-12-27";
+            attribute 'History' = "new by A-87, 2026-12-26; Approved confirmed in Emacs on 2026-12-27; feedback FB-06 (link recorded 2026-12-29, F-9 of the G-REDEFINE Verify)";
         }
         dependency 'REQ-SYN-075:Parent:FR-1' from 'REQ-SYN-075' to 'FR-1';
         dependency 'REQ-SYN-075:Verified by:TC-SYN-075' from 'REQ-SYN-075' to 'TC-SYN-075';
@@ -5858,8 +5858,8 @@ package Spec_snakeoil {
             attribute 'Acceptance criterion' = "the scenario of the check passes with the stated values";
             attribute 'Verified by' = "TC-STR-048, TC-STR-051";
             attribute 'Binding' = "fixed";
-            attribute 'Status' = "Approved";
-            attribute 'History' = "new by A-92, signed by maldun 2026-12-27; Approved in batch in Emacs on 2026-12-28; TC-STR-051 added by A-96, signed by maldun 2026-12-28";
+            attribute 'Status' = "Verified";
+            attribute 'History' = "new by A-92, signed by maldun 2026-12-27; Approved in batch in Emacs on 2026-12-28; TC-STR-051 added by A-96, signed by maldun 2026-12-28; feedback FB-04 (link recorded 2026-12-29, F-9 of the G-REDEFINE Verify); Verified confirmed in Emacs on 2026-12-29";
         }
         dependency 'REQ-STR-048:Parent:FR-2' from 'REQ-STR-048' to 'FR-2';
         dependency 'REQ-STR-048:Verified by:TC-STR-048' from 'REQ-STR-048' to 'TC-STR-048';
@@ -5878,8 +5878,8 @@ package Spec_snakeoil {
             attribute 'Acceptance criterion' = "the scenario of the check passes with the stated values";
             attribute 'Verified by' = "TC-STR-049";
             attribute 'Binding' = "fixed";
-            attribute 'Status' = "Approved";
-            attribute 'History' = "new by A-92, signed by maldun 2026-12-27; Approved in batch in Emacs on 2026-12-28";
+            attribute 'Status' = "Verified";
+            attribute 'History' = "new by A-92, signed by maldun 2026-12-27; Approved in batch in Emacs on 2026-12-28; feedback FB-04 (link recorded 2026-12-29, F-9 of the G-REDEFINE Verify); Verified confirmed in Emacs on 2026-12-29";
         }
         dependency 'REQ-STR-049:Parent:FR-2' from 'REQ-STR-049' to 'FR-2';
         dependency 'REQ-STR-049:Verified by:TC-STR-049' from 'REQ-STR-049' to 'TC-STR-049';
@@ -5897,8 +5897,8 @@ package Spec_snakeoil {
             attribute 'Acceptance criterion' = "the scenario of the check passes with the stated values";
             attribute 'Verified by' = "TC-STR-050";
             attribute 'Binding' = "fixed";
-            attribute 'Status' = "Approved";
-            attribute 'History' = "new by A-92, signed by maldun 2026-12-27; Approved in batch in Emacs on 2026-12-28";
+            attribute 'Status' = "Verified";
+            attribute 'History' = "new by A-92, signed by maldun 2026-12-27; Approved in batch in Emacs on 2026-12-28; feedback FB-04 (link recorded 2026-12-29, F-9 of the G-REDEFINE Verify); Verified confirmed in Emacs on 2026-12-29";
         }
         dependency 'REQ-STR-050:Parent:FR-2' from 'REQ-STR-050' to 'FR-2';
         dependency 'REQ-STR-050:Verified by:TC-STR-050' from 'REQ-STR-050' to 'TC-STR-050';
@@ -5916,8 +5916,8 @@ package Spec_snakeoil {
             attribute 'Acceptance criterion' = "the scenario of the check passes with the stated values";
             attribute 'Verified by' = "TC-DGN-052";
             attribute 'Binding' = "fixed";
-            attribute 'Status' = "Approved";
-            attribute 'History' = "new by A-92, signed by maldun 2026-12-27; Approved in batch in Emacs on 2026-12-28";
+            attribute 'Status' = "Verified";
+            attribute 'History' = "new by A-92, signed by maldun 2026-12-27; Approved in batch in Emacs on 2026-12-28; feedback FB-04 (link recorded 2026-12-29, F-9 of the G-REDEFINE Verify); Verified confirmed in Emacs on 2026-12-29";
         }
         dependency 'REQ-DGN-052:Parent:FR-13' from 'REQ-DGN-052' to 'FR-13';
         dependency 'REQ-DGN-052:Verified by:TC-DGN-052' from 'REQ-DGN-052' to 'TC-DGN-052';
@@ -5935,8 +5935,8 @@ package Spec_snakeoil {
             attribute 'Acceptance criterion' = "the scenario of the check passes with the stated values";
             attribute 'Verified by' = "TC-DGN-053";
             attribute 'Binding' = "fixed";
-            attribute 'Status' = "Approved";
-            attribute 'History' = "new by A-92, signed by maldun 2026-12-27; Approved in batch in Emacs on 2026-12-28";
+            attribute 'Status' = "Verified";
+            attribute 'History' = "new by A-92, signed by maldun 2026-12-27; Approved in batch in Emacs on 2026-12-28; feedback FB-04 (link recorded 2026-12-29, F-9 of the G-REDEFINE Verify); Verified confirmed in Emacs on 2026-12-29";
         }
         dependency 'REQ-DGN-053:Parent:FR-13' from 'REQ-DGN-053' to 'FR-13';
         dependency 'REQ-DGN-053:Verified by:TC-DGN-053' from 'REQ-DGN-053' to 'TC-DGN-053';
@@ -5954,8 +5954,8 @@ package Spec_snakeoil {
             attribute 'Acceptance criterion' = "the scenario of the check passes with the stated values";
             attribute 'Verified by' = "TC-DGN-054";
             attribute 'Binding' = "fixed";
-            attribute 'Status' = "Approved";
-            attribute 'History' = "new by A-92, signed by maldun 2026-12-27; Approved in batch in Emacs on 2026-12-28";
+            attribute 'Status' = "Verified";
+            attribute 'History' = "new by A-92, signed by maldun 2026-12-27; Approved in batch in Emacs on 2026-12-28; feedback FB-04 (link recorded 2026-12-29, F-9 of the G-REDEFINE Verify); Verified confirmed in Emacs on 2026-12-29";
         }
         dependency 'REQ-DGN-054:Parent:FR-13' from 'REQ-DGN-054' to 'FR-13';
         dependency 'REQ-DGN-054:Verified by:TC-DGN-054' from 'REQ-DGN-054' to 'TC-DGN-054';
@@ -5973,8 +5973,8 @@ package Spec_snakeoil {
             attribute 'Acceptance criterion' = "the scenario of the check passes with the stated values";
             attribute 'Verified by' = "TC-DGN-055";
             attribute 'Binding' = "fixed";
-            attribute 'Status' = "Approved";
-            attribute 'History' = "new by A-92, signed by maldun 2026-12-27; Approved in batch in Emacs on 2026-12-28";
+            attribute 'Status' = "Verified";
+            attribute 'History' = "new by A-92, signed by maldun 2026-12-27; Approved in batch in Emacs on 2026-12-28; feedback FB-04 (link recorded 2026-12-29, F-9 of the G-REDEFINE Verify); Verified confirmed in Emacs on 2026-12-29";
             // blank-after: 0
         }
         dependency 'REQ-DGN-055:Parent:HR-008' from 'REQ-DGN-055' to 'HR-008';
@@ -8484,7 +8484,7 @@ package Spec_snakeoil {
         requirement def <'TR-CON-010'> TrCon010 {
             doc /* Each check shall write its models and results in a temporary folder of its own, use no network, and pass in any order and alone. */
             attribute '@Title' = "Isolation of the connecting checks";
-            attribute 'Applies to' = "TC-CON-001, TC-CON-002, TC-CON-003, TC-CON-004, TC-CON-005, TC-CON-006, TC-CON-007, TC-CON-008, TC-CON-009, TC-CON-010, TC-CON-011, TC-CON-012, TC-CON-013, TC-CON-014, TC-CON-015, TC-CON-016, TC-CON-017, TC-CON-018, TC-CON-019, TC-CON-020, TC-CON-021, TC-CON-022, TC-CON-023, TC-CON-024, TC-CON-025, TC-CON-026, TC-CON-027, TC-CON-028, TC-CON-029, TC-CON-030, TC-CON-031, TC-CON-032, TC-CON-033, TC-CON-034, TC-CON-035, TC-CON-036, TC-CON-037, TC-CON-038, TC-CON-039, TC-CON-040, TC-DGN-051, TC-STR-048, TC-STR-049, TC-STR-050, TC-DGN-052, TC-DGN-053, TC-DGN-054, TC-DGN-055, TC-SRD-138, TC-SWR-091, TC-STR-051, TC-SWR-092, TC-SWR-093";
+            attribute 'Applies to' = "TC-CON-001, TC-CON-002, TC-CON-003, TC-CON-004, TC-CON-005, TC-CON-006, TC-CON-007, TC-CON-008, TC-CON-009, TC-CON-010, TC-CON-011, TC-CON-012, TC-CON-013, TC-CON-014, TC-CON-015, TC-CON-016, TC-CON-017, TC-CON-018, TC-CON-019, TC-CON-020, TC-CON-021, TC-CON-022, TC-CON-023, TC-CON-024, TC-CON-025, TC-CON-026, TC-CON-027, TC-CON-028, TC-CON-029, TC-CON-030, TC-CON-031, TC-CON-032, TC-CON-033, TC-CON-034, TC-CON-035, TC-CON-036, TC-CON-037, TC-CON-038, TC-CON-039, TC-CON-040, TC-DGN-051, TC-STR-048, TC-STR-049, TC-STR-050, TC-DGN-052, TC-DGN-053, TC-DGN-054, TC-DGN-055, TC-SRD-138, TC-SWR-091, TC-STR-051, TC-SWR-092, TC-SWR-093, TC-SWR-094, TC-SWR-095";
             attribute 'Requirement' = "REQ-SYN-065";
             attribute 'Group' = "Connecting checks";
             attribute 'Kind' = "setup";
@@ -8547,6 +8547,8 @@ package Spec_snakeoil {
         dependency 'TR-CON-010:Applies to:TC-STR-051' from 'TR-CON-010' to 'TC-STR-051';
         dependency 'TR-CON-010:Applies to:TC-SWR-092' from 'TR-CON-010' to 'TC-SWR-092';
         dependency 'TR-CON-010:Applies to:TC-SWR-093' from 'TR-CON-010' to 'TC-SWR-093';
+        dependency 'TR-CON-010:Applies to:TC-SWR-094' from 'TR-CON-010' to 'TC-SWR-094';
+        dependency 'TR-CON-010:Applies to:TC-SWR-095' from 'TR-CON-010' to 'TC-SWR-095';
         dependency 'TR-CON-010:Requirement:REQ-SYN-065' from 'TR-CON-010' to 'REQ-SYN-065';
         requirement def <'TR-CON-011'> TrCon011 {
             doc /* Each expected statement shall be found in the fetched file of the pinned release before it is compared with the result; a missing file shall fail the check and not skip it. */
@@ -14300,7 +14302,7 @@ package Spec_snakeoil {
             attribute 'c2' = "REQ-STR-048";
             attribute 'c3' = "end-to-end";
             attribute 'c4' = "4";
-            attribute 'c5' = "the three models of TC-SWR-092 and the models of TC-SWR-093";
+            attribute 'c5' = "the three models of TC-SWR-092 and the models of TC-SWR-093, TC-SWR-094 and TC-SWR-095";
             attribute 'c6' = "the pilot accepts each result without an error or a warning";
             attribute 'c7' = "exact";
         }
@@ -14382,6 +14384,26 @@ package Spec_snakeoil {
             attribute 'c4' = "1";
             attribute 'c5' = "a class `Sport` that redefines an inherited part under another name, and a class `X` below it with a mark that names the class above: in one file, in two files with the class not imported, and with it imported";
             attribute 'c6' = "`part y : F redefines Car::engine;` in one file, and `part y : F redefines cars::Car::engine;` in two files, imported or not, no message";
+            attribute 'c7' = "exact";
+        }
+        verification def <'TC-SWR-094'> TcSwr094 {
+            // style: row
+            attribute 'c1' = "TC-SWR-094";
+            attribute 'c2' = "REQ-SWR-043";
+            attribute 'c3' = "end-to-end";
+            attribute 'c4' = "1";
+            attribute 'c5' = "a class `X` with two general types, `Sport` (or `Car`) and an unrelated `Truck` that has its own `engine`, and a mark that names the member of `Car`: in one file, with the general types the other way round, without a renaming, in two files, and a diamond in which `Van(Car)` still hands `engine` down";
+            attribute 'c6' = "`part y : F redefines Car::engine;` in one file, `part y : F redefines cars::Car::engine;` in two files, and `part y : F redefines engine;` in the diamond; exit code 0; the only message is the warning that `X` inherits `engine` twice (none in the diamond)";
+            attribute 'c7' = "exact";
+        }
+        verification def <'TC-SWR-095'> TcSwr095 {
+            // style: row
+            attribute 'c1' = "TC-SWR-095";
+            attribute 'c2' = "REQ-SWR-043";
+            attribute 'c3' = "end-to-end";
+            attribute 'c4' = "1";
+            attribute 'c5' = "a class `Z` below `X(Truck, Car)` that redefined only the member of `Car` (`Z(X, Van)`, `X(Sport, Truck)` with `Z(X, Car)`, a class between, and over two files), and a class `X` whose general types or whose member are named like the class or the package in the mark (`Truck` with a member `Car`, with the general types in both orders, and with `Car` in another file and a member `cars`)";
+            attribute 'c6' = "`part w : F redefines Car::engine;`, `part w : F redefines cars::Car::engine;`, `part y : F redefines $::m::Car::engine;` and `part y : F redefines $::cars::Car::engine;`; exit code 0; every message is a warning";
             attribute 'c7' = "exact";
         }
         verification def <'TC-DGN-051'> TcDgn051 {
@@ -21861,7 +21883,7 @@ package Spec_snakeoil {
         verification def <'TC-STR-051#scenario'> TcStr051Scenario {
             attribute '@Title' = "The old name below a class that renamed it";
             attribute 'Verifies' = "REQ-STR-048";
-            attribute 'Given' = "the three models of TC-SWR-092 and the models of TC-SWR-093 (the two files together)";
+            attribute 'Given' = "the three models of TC-SWR-092 and the models of TC-SWR-093, TC-SWR-094 and TC-SWR-095 (the two files together)";
             attribute 'When' = "each is translated and the result is checked with the pilot, the two files together";
             attribute 'Then' = "exit code 0; the pilot accepts each without an error or a warning";
             // derived
@@ -22368,9 +22390,27 @@ package Spec_snakeoil {
             attribute 'Given' = "one model per fault of HR-034 (the cases of TC-EFF-014, 015, 020, 021, 028, 029, 031, 034, 036, 037, 040, 043, 045), and one fault in an imported file";
             attribute 'When' = "each is translated";
             attribute 'Then' = "each: exit code not 0; the message names file and line; no output file (HR-036)";
-            // blank-after: 0
             // derived
             objective { verify requirement : 'HR-036'; }
+        }
+        verification def <'TC-SWR-094#scenario'> TcSwr094Scenario {
+            attribute '@Title' = "A mark whose plain name would reach another member";
+            attribute 'Verifies' = "REQ-SWR-043";
+            attribute 'Given' = "`class Car(Part)` with `engine: E`, `class Sport(Car)` with `v8: F = redefines(Car.engine)`, `class Truck(Part)` with `engine: attribute[float]`, and `class X`: `X(Sport, Truck)` with `y: F = redefines(Sport.engine)`; `X(Truck, Sport)` the same; `X(Truck, Car)` with `Car` not renamed and `y: F = redefines(Car.engine)`; `Car`, `Sport` and `Truck` in `cars.pyoil` and `X(Sport, Truck)` in a second file that imports `F`, `Sport` and `Truck`; and `X(Sport, Van)` with `Van(Car)` and `y: F = redefines(Car.engine)`";
+            attribute 'When' = "each is translated";
+            attribute 'Then' = "exit code 0; the translator warns that `X` inherits `engine` twice, except in the diamond where there is no message; `part def X` holds `part y : F redefines Car::engine;` in the first three, `part y : F redefines cars::Car::engine;` over two files, and `part y : F redefines engine;` in the diamond";
+            // derived
+            objective { verify requirement : 'REQ-SWR-043'; }
+        }
+        verification def <'TC-SWR-095#scenario'> TcSwr095Scenario {
+            attribute '@Title' = "A class that renamed one declaration, and a class hidden by a member";
+            attribute 'Verifies' = "REQ-SWR-043";
+            attribute 'Given' = "`Car` with `engine: E`, `Truck` with `engine: attribute[float]`, `Van(Car)`, `X(Truck, Car)` with `y: F = redefines(Car.engine)` and `Z(X, Van)` with `w: F = redefines(Car.engine)`; the same with `Sport(Car)` renaming `engine`, `X(Sport, Truck)`, `redefines(Sport.engine)` and `Z(X, Car)`; with `Mid(X)` between `X` and `Z`; with `Car`, `Truck`, `Van` and `X` in `cars.pyoil` and `Z` in a second file that imports four; and `Truck` with a member `Car: E` and `X(Car, Truck)` or `X(Truck, Car)` with `y: F = redefines(Car.engine)`; and `Car` in `cars.pyoil` with a member `cars: F` in `Truck`";
+            attribute 'When' = "each is translated";
+            attribute 'Then' = "exit code 0, every message a warning; `part def Z` holds `part w : F redefines Car::engine;` (over two files `redefines cars::Car::engine;`), `part def X` keeps `part y : F redefines Car::engine;`, and in the hidden models `part y : F redefines $::m::Car::engine;` (with `Car` in another file `redefines $::cars::Car::engine;`)";
+            // blank-after: 0
+            // derived
+            objective { verify requirement : 'REQ-SWR-043'; }
         }
     }
     // file: top-level-spec.md

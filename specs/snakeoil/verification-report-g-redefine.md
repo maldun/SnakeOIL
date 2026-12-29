@@ -1,11 +1,444 @@
 # Verification report: G-REDEFINE, a member declared again
 
 **Goal:** G-REDEFINE (iteration goal), supervised
-**Branch:** goal/redefine @ `65e5353` (first run), @ `77d5f13` (second run, next section)   **Compared with:** `e2ca677` (`goal/connect.value`, the code without this goal); protected files with `171b346^`, the commit before A-92
+**Branch:** goal/redefine @ `65e5353` (first run), @ `77d5f13` (second run), @ `434df55` (third run), @ `d6af08e` (fourth run), @ `6a8c886` (fifth run), @ `6852449` (sixth run, next section)   **Compared with:** `e2ca677` (`goal/connect.value`, the code without this goal); protected files with `171b346^`, the commit before A-92
 **Scope:** T-88 to T-91; A-92, A-94, A-95. G-IMPORT.PAIR came in with the merge `fe3bb3b` and has its own reports.
 **Date:** 2026-12-28   **Reviewers:** maldun (human, not yet), Claude Opus 5.6 (AI; signs this report as the verifier; did not write the code; worked from the plan, the log and the code)
 
 Sign with: M-x requirement-sign
+
+## Sixth run: `6852449` (independent Opus check of F-13 and F-14)
+**Date:** 2026-12-29   **Reviewer:** Claude Opus 5.5 (AI; a fresh session; did not write T-95 and did not see the implementation chat; worked from the handover, the fourth run, A-99, the A-99 tests and the code). The section "Fifth run" and the T-95 entry of `implementation-log.md` were read only after the own models, the planted faults and the stage run were done. maldun (human, not yet).
+**Scope:** F-13 and F-14 and their neighbours; `3b4fb2e..6852449` (the code is that of `6a8c886`, T-95, A-99). F-6, F-9 and F-12 are not opened again. Checked in a clean clone of `6852449` in `/tmp/claude-1000/verify-redefine-opus/clone` (`.venv` and `third_party` linked from the main checkout and listed in `.git/info/exclude`, the clone's own `src` in use). The worktree `.claude/worktrees/redefine` was not touched.
+
+### Verdict of the sixth run
+**Proposed: not verified yet.** F-14 is fixed for every shape tried, and F-13 is fixed for every shape in which the classes have different names. But one neighbouring shape of F-13 still gives the wrong output with exit code 0:
+- **F-17 (major):** two *different* classes named `Car` (from two files) both reach a class that renamed the member of one of them. `_hands_down` compares the renamed class by its name only, so it also drops the other `Car`'s declaration. A mark below that class then gets the plain name. If the other `engine` is an attribute, the pilot rejects the text. If it is a part, the pilot accepts it, and the dump shows it redefines the wrong member (`trucks::Car::engine`). Not a regression: `3b4fb2e` writes the same text. REQ-SWR-043 and the rule of A-99 ("except the declaration the mark leads to") already ask for the right output, so the code is what does not meet them.
+
+Two low findings and one surviving planted fault (F-16, already open) stay beside it. If maldun accepts F-17 as a known limit (it needs two classes of the same name in two files, both below one renaming class; no `.pyoil` file of the repository has that shape), the verdict would be **verified with accepted deviations** (F-13 and F-14 closed, F-16 to F-19 accepted or routed, F-6, F-9 and F-12 as before).
+
+**Known issues (2026-12-29).** maldun proposes to accept F-17, F-18 and F-19 as known issues and to fix them later in a goal of their own. They are recorded in `known-issues.md` as KI-01, KI-02 and KI-03; the acceptance is given by the approval of this report, and each entry is signed only when it is fixed. F-16 has a test since `9726be5` (written by another session, not verified independently).
+
+Proposed by: Claude Opus, 2026-12-29.
+
+Approved by: Mal'Dun Finsterschreck, 2026-12-29
+
+**Verdict of G-REDEFINE (all six runs):** verified with accepted deviations.
+- F-1 to F-5, F-7, F-8, F-10, F-11, F-13, F-14 and F-15 are fixed.
+- F-16 is closed by a unit test (`9726be5`).
+- F-17, F-18 and F-19 are accepted as known issues KI-01, KI-02 and KI-03 (`known-issues.md`), to be fixed in a later goal.
+- F-6, F-9 and F-12 (records) stay open for the next records commit.
+
+Decided by: Mal'Dun Finsterschreck
+Date: 2026-12-29
+
+### F-13 and F-14 against the code
+| # | Result | Evidence |
+|---|---|---|
+| F-13 | **fixed, except for classes of the same name (F-17)** | All fourth-run and A-99 shapes, and three levels, a class in between, `Car` imported or not, a class in a third file, a renaming class whose mark is written with a package, and two marks in one class in both body orders. `w` and `q` get `Car::engine` or `cars::Car::engine` where another `engine` still comes down, and the plain name where only one comes down. Every text is accepted by the pilot. Where the name is plain and `Truck.engine` is a part, the dump shows the right member. `3b4fb2e` writes plain `engine` in 13 of these models. Of these, only the one-file attribute model of TC-SWR-095 went through the pilot, and the pilot rejected it |
+| F-14 | **fixed** | A member `Car` in a general type, in the part itself, or two levels up below a renaming class; `Car` in another file with a member `cars`, also in a third file; a member named like the own package (`m`), which is no hiding and stays `Car::engine`; a member `Car` while `Car` is in another file, which stays `cars::Car::engine` because the first name is `cars`; a file named with a SysML keyword (`part.pyoil`), which gives `$::'part'::Car::engine`. The pilot accepts all of them |
+
+`from_root` follows the third sentence of REQ-SWR-043. `_renamed_from` and `_hands_down` follow the A-99 rule, except that they compare classes by name (F-17). The A-99 task asked for "a field next to `redefines`, set in `resolve_marks`". T-95 reads the class back from the written text instead, and the log states this. That choice is the cause of F-17: the written text holds the name of the class but not the class itself.
+
+### Own models of the sixth run
+40 models (plus two drafts that were wrong in themselves and are not counted). Each one went through the translator with the `src` of `6852449` and of `3b4fb2e`. If it gave a text, that text went through the pinned pilot, with all files together (`refcheck check --together`) when there were two or three. The resolved member was read with `tools/Dump.java` (via `ModelRunner` of `tools/model_compare.py`, files joined into one) for every result whose plain name the pilot accepts with a part `engine`.
+
+| Shape | Written (`6852449`) | Pilot | `3b4fb2e` |
+|---|---|---|---|
+| three levels: `X(Truck, Car)` renames `Car.engine`, `Z(X, Van)`, `Q(Z, Van2)`, each `redefines(Car.engine)`; `Truck.engine` an attribute or a part | `Car::engine` in `X`, `Z`, `Q` | accepted | `w`, `q` plain |
+| `Sport` renames, `X(Sport, Truck)`, `Mid(X)`, `Z(Mid, Car)` | `Car::engine` | accepted | `w` plain |
+| `Q(Z)` with `redefines(Truck.engine)`, `Truck.engine` a part | `engine`; dump: `m::Truck::engine` | accepted | `Truck::engine` |
+| `X(Truck, Car)`, `Z(X)` or `Z(X, Truck)` with `redefines(Truck.engine)`, a part | `engine`; dump: `m::Truck::engine` | accepted | `Truck::engine` / `engine` |
+| two files, `Car` imported or not (`redefines(Van.engine)`) | `cars::Car::engine` | accepted | plain |
+| renaming class `X` in `m`, `Car`, `Truck`, `Van` in `cars`: `X`'s mark is `cars::Car::engine` (attribute and part) | `w`: `cars::Car::engine` | accepted | plain |
+| class in a third file (`Car` in `cars`, `Truck`, `Van`, `X` in `trucks`, `Z` in `m`), `Car` imported or not | `cars::Car::engine` | accepted | plain |
+| diamonds `X(Sport, Van)`, also with `Z(X)` below | `engine`, and `Car::engine` in `Z` (as before) | accepted | the same |
+| two marks in `X(Truck, Car)`, `Car.engine` and `Truck.engine` (a part), in both body orders; `Z(X, Van)`, `Z(X, Truck)` | `Car::engine`, `Truck::engine`; `w` plain; dump: `m::Car::engine` | accepted | the same |
+| the same with `Truck.engine` an attribute | – | refused: "no part member of a general type" (right: an attribute cannot be redefined by a part) | the same |
+| **two classes `Car` (`cars.Car` with a part, `trucks.Car` with an attribute or a part, `Truck(trucks.Car)`); `X(Truck, Car)` renames `cars.Car.engine`; `Z(X, Van)`, `Van(cars.Car)`** | **`w`: plain `engine`** | **attribute: rejected** ("must be typed by occurrence definitions"); **part: accepted, dump `trucks::Car::engine`, the wrong member** (F-17) | the same |
+| hiding (F-14): member `Car` in `Truck` and in `X` itself; also with a member `m`; two levels below a renaming class; the member in a third file; `Car` in `cars` with member `cars` and `m` | `$::m::Car::engine`, `$::cars::Car::engine` | accepted | `Car::engine` / `cars::Car::engine`, rejected (F-14) |
+| member `m` only; member `Car` while `Car` is in `cars` | `Car::engine`; `cars::Car::engine` | accepted | the same |
+| file `part.pyoil` (keyword) with a hiding member | `$::'part'::Car::engine` | accepted | `Car::engine` |
+| `N(X)` declares `engine` again below `X(Truck, Car)` that renamed `Car.engine` (part) | `part :>> engine : F;`; dump: `m::Truck::engine` | accepted | `part :>> Car::engine, Truck::engine : F;` (also accepted) (F-18) |
+| a class named like an imported package; `redefines(X.engine)` where Python takes `Truck`'s attribute; `N(X)` with an attribute `engine` | – | refused with an error, as on `3b4fb2e` | the same |
+
+### Planted faults of the sixth run
+17 faults, one at a time, in a copy of the clone. Each was run against unit, acceptance and integration tests without the pilot (2293 tests).
+
+| Fault | Failing tests | Found by, for example |
+|---|---|---|
+| M1 any renaming drops everything (A-98) | 8 | `test_a_class_that_renamed_one_member_still_hands_the_other_one_down`, TC-SWR-095 |
+| M2 drop none | **1** | only `test_only_the_declaration_the_mark_names_is_dropped` (no acceptance test) |
+| M3 a plain renaming drops nothing | 15 | A-96 unit tests |
+| M4 keep only the renamed class | 20 | |
+| **M5 `_class_of_mark` takes `names[0]` (the package)** | **0, survives** | = F-16. The text changes (`cars::Truck::engine` for `engine` in my probe) but stays valid |
+| M6 `_class_of_mark` always None | 8 | as M1 |
+| M7 without `m.name != name` | 0 | equivalent: `_declared` returns first for a member of that name |
+| M8 `from_root` never | 7 | TC-SWR-095 hidden |
+| M9 `from_root` asks only the own members | 6 | |
+| M10 `from_root` asks only inherited members | **1** | only `test_a_member_of_the_part_itself_hides_the_class` |
+| M11 always the own package | 2 | |
+| M12 never the own package | 5 | |
+| M13 tests the class, not the first name | 2 | |
+| M14 always from the root | 25 | |
+| M15 `qualified` quotes `$` | 4 | |
+| M16 the reader does not call `from_root` | 6 | |
+| M17 renamed classes compared by the member name | 16 | |
+
+No mutant can show F-17: the comparison by name is the code as written, and no test has two classes of the same name.
+
+### New findings of the sixth run
+| # | Finding | Severity | Destination |
+|---|---|---|---|
+| F-17 | Two different classes of the same name below one renaming class: the declaration of both is dropped, so a mark below gets the plain name of the wrong member | major (rejected text, or the wrong member, with exit code 0); not a regression; rare (needs two files) | Phase 3, regression test first; REQ-SWR-043 and A-99 already ask for it |
+| F-18 | `N(X)` declaring `engine` again below `X(Truck, Car)` that renamed `Car.engine` is now written `:>> engine` (only `Truck::engine`) instead of `:>> Car::engine, Truck::engine`. A-99 says "No other requirement changes" and "None [of the tests] changes", but this output of REQ-SRD-138/REQ-SWR-072 changed. It follows the new meaning of "hands down", and the pilot accepts both texts | low (a side effect that is not stated; no test pins either form) | maldun: accept as the intended reading (a note in A-99 or a test), or Phase 2 |
+| F-19 | The signed A-99 promises TC-STR-051 with `Truck.engine` "an attribute and a part, where the second must not redefine the member of `Truck`". The installed tests use the attribute only and do not check the resolved member. Also no unit test has "two marks in one model in both orders" (the A-99 task). The log says this order cannot be written, but it can (see the models) | low (gap in the checks) | maldun's protected tests (stage a test), unit test in Phase 3 |
+
+#### F-17: two classes named `Car`
+```python
+# cars.pyoil
+class Car(Part):
+    engine: E
+# trucks.pyoil
+class Car(Part):
+    engine: attribute[float]          # or engine: F (a part)
+class Truck(Car):
+    pass
+# m.pyoil
+from cars import Car, F
+from trucks import Truck
+class Van(Car):
+    pass
+class X(Truck, Car):
+    y: F = redefines(Car.engine)      # cars::Car::engine, right
+class Z(X, Van):
+    w: F = redefines(Car.engine)      # written `redefines engine`
+```
+`X` still hands down the `engine` of `trucks.Car`. `_renamed_from(X, "engine")` gives `["Car"]` (`_class_of_mark` keeps only the name before `::engine`), and `_hands_down` keeps `[c for c in found.values() if c.name not in renamed]`, which drops both `Car`. So `_reaches(Z)` sees only `Van` → `cars.Car` and writes the plain name. Expected: `part w : F redefines cars::Car::engine;`. With the attribute the pilot rejects line 15. With the part the pilot accepts it, and Dump gives `Redefinition redefinedFeature->trucks::Car::engine`. The fifth run saw the risk but could not build a model.
+
+### Protected material of the sixth run
+| Question | Result |
+|---|---|
+| Changes `3b4fb2e..6852449` in `tests/acceptance`, `tests/helpers`, `tests/smoke`, `tests/integration`, `stages.yaml`, `test-requirements.md`, `decomposition.yaml`, `plausibility.yaml`, `deferred.md`, `contracts`, `.claude`, `ruff.toml`, `pyrightconfig.json`, `pyproject.toml`, the lock file | Only in `4e782ef` (`plan: amend A-99`): `tests/helpers/renamed_models.py` (+58), `tests/acceptance/translate/test_mark_renamed_once.py` (new), `tests/acceptance/reference/test_declared_again_renamed_pilot.py` (+56), and one `Applies to` line of TR-CON-010 (adds TC-SWR-095). Nothing else |
+| Same as staged | The three test files are byte for byte the same as in `specs/snakeoil/staging/a99/` (`cmp`). The `Applies to` line is what `staging/a99/install.py` writes |
+| Weakened or removed | Nothing: only additions. No `skip`, no `xfail` |
+| Signature | A-99 carries maldun's signature and date (2026-12-29). The install script refuses to run without it. All commits have the same author, so the repository cannot prove who ran the install |
+
+### Existing models in the sixth run
+All 71 `.pyoil` files of the repository were translated with the `src` of `3b4fb2e` and of `6852449` (absolute `PYTHONPATH`, each from its own folder). Texts, messages and exit codes are identical for all 71 (30 end with an error on both).
+
+### Automated checks of the sixth run
+Clean clone of `6852449`. **Local run, no CI**, so this is no evidence for the merge gate.
+
+| Check | Result |
+|---|---|
+| All stages (`run_stages.py --keep-going`, stage 4 whole) | **15 of 15 steps pass.** `unit` 1142, `accept` 1130, `integrate` 21. Stage 4 (about 13 minutes here): `accept-pilot` 87, `integrate-pilot` 13, `smoke` 18, `unit-pilot` 2. Format, lint, mypy, pyright, ty, constants, complexity 8 and node borders all pass; T-95 adds no `noqa` and no `type: ignore` |
+| `model_sync.py` (check only) | no findings, 2105 mirrored items |
+| `trace_check.py`, `test_doc_check.py` | identical to `3b4fb2e` (9 errors; 114 errors and 36 warnings). No new error |
+| REQ-SWR-043 | text, rationale, Verified by and History as in A-99 |
+
+### Not checked in the sixth run
+- Everything outside F-13, F-14 and their neighbours; F-6, F-9, F-12.
+- `goal_check.py`, `binding_check.py`, `decomp_check.py`, `sysml_check.py`, the security tools; no human review.
+- A class nested in more than one package, and a file in a subfolder (dotted module name), for `$::`.
+- Which member a plain name means was read with Dump only for the five results named above. The other plain results have an attribute twin that the pilot would reject if the name were wrong.
+
+### Comparison with the fifth run
+- **Agree:** F-13 and F-14 are fixed for the shapes with distinct class names. No regression against `3b4fb2e`. The 71 files are identical. All 15 stage steps pass. The surviving `names[0]` mutant (F-16, my M5) and the equivalent mutant `m.name != name` (its M8, my M7) are the same. The "two marks" claim of the log is wrong for the order in the class body: both orders can be written and give the same right text.
+- **Differ:** the fifth run proposes **verified**. I propose **not verified yet**, because of F-17. The fifth run noted the name-only comparison as a risk but "could not build a model where the output depends on it". The model above does, with the pilot rejecting it (attribute) or resolving to the wrong member (part, by Dump). The fifth run also swapped two counts: `unit` is 1142 and `accept` is 1130, not the other way round.
+- **Missed by the fifth run:** F-17. F-18: the side effect on `:>>` below a class that renamed one of two members. Its own note on `X(Sport, Truck)` declaring `engine` is a different shape. F-19: the part variant and the resolved-member check promised for TC-STR-051 are missing. It also did not run models over two or three files through the pilot ("the pilot check of a single file cannot resolve the import"); `refcheck check --together` does, and so does a joined file for Dump. Two weak spots in the tests, each caught by one unit test only: M2 (drop none) and M10 (own member only).
+- **Log claims checked:** "class taken from the wrong end of the text: caught" holds for `names[-1]` but not for `names[0]` (F-16). "A field was not added", which is stated, leads to F-17.
+
+## Fifth run: `6a8c886` (T-95, A-99)
+**Date:** 2026-12-29   **Reviewer:** Claude Sonnet 5.5 (AI; a fresh session that did not write T-95 and did not see the implementation chat; the handover asked for an Opus session, so the reviewer's model differs from the plan). maldun (human, not yet).
+**Scope:** F-13 and F-14 only; `3b4fb2e..6a8c886`. F-6, F-9 and F-12 are not opened again. Checked in clean clones (`.venv` and `third_party` linked, own `src`).
+
+### Verdict of the fifth run
+**Proposed: verified (F-13 and F-14), with one low finding about the tests.** Every F-13 and F-14 shape I built gives the right member, and the pilot accepts it. No regression against `3b4fb2e`. One planted fault is caught by no test (F-16, a gap in the checks, not a defect of the code). The verdict is maldun's.
+
+### Findings
+#### F-16 (low): the class of a package-qualified mark is not tested
+**Closed (test added):** `test_a_class_that_renamed_by_a_mark_with_a_package_leaves_the_other_one` in `tests/unit/test_renamed_replacements.py` passes on `6a8c886` and fails with the M1 fault. Not verified by a second session.
+The mutant `_class_of_mark` taking `names[0]` instead of `names[-2]` passes every unit, acceptance and pilot test (40 of the T-95 tests, large ones included). It changes the output: `Sport3(Car, Truck)` in the importing file marks an imported `Car` (written `cars::Car::engine`), and `Z(Sport3)` with `redefines(Truck.engine)` is then written `redefines cars::Truck::engine` instead of `engine`. The code is right today; add a test with a renaming class whose mark is written with a package.
+
+#### Notes (no finding)
+- `_hands_down` compares the renamed classes by name (`c.name not in renamed`). Two different classes named `Car` below one renaming class would be confused. I could not build a model where the output depends on it.
+- The log says two marks "in both orders" cannot be written. True for the order of the classes; the order of two marks in the body can be reversed (`a` for `Car.engine`, `b` for `Truck.engine`): both orders give the same text and the pilot accepts both. No test has it.
+- `X(Sport, Truck)` that declares `engine` is written `part :>> Car::engine, Truck::engine`; this is REQ-SWR-072 by design (the declaring class where the direct one renamed it), not F-13.
+
+### F-13 and F-14 against the code
+| # | Result | Evidence |
+|---|---|---|
+| F-13 | **fixed** | `Sport` renamed `Car.engine`, `Truck.engine` a part or an attribute; `X(Sport, Truck)`, `X(Truck, Sport)`, `X(Sport, Car)`, `X(Car, Sport)`, a mark on `Truck.engine` and a class in between; diamonds `Van(Car)`: `engine` stays plain, the pilot accepts |
+| F-14 | **fixed** | a member named `Car` in a general type or in the part itself, general types in both orders, three levels, a class in a second file with a member named like the package: `$::<package>::Car::engine` or `$::cars::Car::engine`, accepted; `X(Sport)` with a member `Sport` stays `Car::engine` |
+
+About 25 models of my own, each through the translator and the pilot (single files; models over two files were compared by text, the pilot check of a single file cannot resolve the import).
+
+### Planted faults of the fifth run
+Ten faults in `inheritance.py` and `names.py`, unit, translate and reference tests without the large ones (1000 to 1500 tests): 7 caught, M8 (`m.name != name` removed) is equivalent because `_declared` returns first, M1 above survives (F-16).
+
+### Protected material of the fifth run
+Changes since `3b4fb2e`: the three A-99 test files (byte for byte as `staging/a99`) and one `Applies to` line in `test-requirements.md` (adds TC-SWR-095). Nothing weakened or removed.
+
+### Existing models in the fifth run
+All 71 `.pyoil` files translated with the `src` of `3b4fb2e` and `6a8c886`: the 42 texts are identical; the logs differ only in the output path.
+
+### Automated checks of the fifth run
+Clean clone of `6a8c886`. **Local run, no CI**, so this is no evidence for the merge gate.
+
+| Check | Result |
+|---|---|
+| All stages (`run_stages.py --keep-going`) | **15 of 15 steps pass.** `accept` 1142, `unit` 1130, `integrate` 21; stage 4: `accept-pilot` 87, `integrate-pilot` 13, `smoke` 18, `unit-pilot` 2 |
+
+### Not checked in the fifth run
+`trace_check`, `goal_check`, `model_sync` and the other document checks; the A-35 mutant sets; models over two files through the pilot as a whole.
+
+Proposed by: Claude Sonnet 5.5, 2026-12-29.
+
+Approved by: Mal'Dun Finsterschreck, 2026-12-29
+
+## Fourth run: `d6af08e` (T-94, A-98)
+**Date:** 2026-12-28   **Reviewer:** Claude Opus 5.6 (AI; a fresh session; did not write the code, did not see the implementation chat; worked from this report, A-98 and the code; the log entry of T-94 was read only after the own models had run). maldun (human, not yet).
+**Scope:** F-10 and F-11 only; `434df55..d6af08e`. F-7, F-8 and F-12 are not opened again. Checked in clean clones (`.venv` and `third_party` linked from the main checkout, each clone's own `src` in use).
+
+### Verdict of the fourth run
+**Proposed: not verified yet.** Every case of F-10 that the third run reported is fixed, and F-11 is fixed: no planted fault survives. But two neighbouring shapes still give a text that the pilot rejects, or that means the wrong member, with exit code 0:
+- **F-13:** a class that renamed only one of two inherited `engine` counts as handing down none. The plain name is then written below it although it means the other member. The code does not do what REQ-SWR-043 says here. Not a regression.
+- **F-14:** `Car::engine` does not resolve if the part inherits a member named `Car`. The check for hidden names does not look at marks. For `X(Car, Truck)` this is a **regression** of A-98: `434df55` wrote a right text there.
+
+Both are defects of the code, not of the wording. If maldun accepts them as known limits (no `.pyoil` file of the repository meets either), the verdict would be **verified with accepted deviations** (F-10 and F-11 closed; F-13 and F-14 accepted or routed; F-6, F-9 and F-12 as before).
+
+Stage 0 fails on `d6af08e` (F-15, formatting of a protected file). It is corrected on the branch since `af8a590` and does not decide the verdict.
+
+Proposed by: Claude Opus 5.6, 2026-12-28.
+
+Approved by: Mal'Dun Finsterschreck, 2026-12-29
+
+### F-10 and F-11 against the code
+| # | Result | Evidence |
+|---|---|---|
+| F-10 | **fixed as reported; F-13 is left of it** | Every row of the F-10 table, with `Truck.engine` an attribute and a part: `X(Sport, Truck)`, the same in two files, `X(Truck, Sport)`, `X(Mid, Truck)`, the mark `redefines(Car.engine)`, and `X(Truck, Car)` without a renaming (one and two files). All give `Car::engine` or `cars::Car::engine`, and the pilot accepts all without a warning. On `434df55` it rejects each of them with the attribute, and accepts the wrong member with the part |
+| F-11 | **fixed** | The three faults of the third run are each found, and so are all others planted, see the table of faults |
+
+Own models: 125, each through the translator and, if it gave a text, through the pinned pilot. 10 are refused with an error, 98 are accepted (6 of them with the pilot's warning that two `engine` come down, which the translator announces too), and 17 are rejected with exit code 0 of the translator: 6 are F-13, 11 are F-14.
+
+| Shape (beside the F-10 table) | Written | Pilot |
+|---|---|---|
+| deeper chains on both sides; the mark names a class in between; `Mix(Sport, Truck)` with `X(Mix)`, also in another file | `Car::engine`, `cars::Car::engine` | accepted |
+| `Car` renamed twice, by `v8` again or by `engine` again; `v8` itself beside an unrelated `v8` | `Car::engine`; `Sport::v8` | accepted |
+| diamond `X(Sport, Van)`, `X(Van, Sport)`; the same with `Truck` added | `engine`; `Car::engine` | accepted |
+| `X(N)` with `N(Car)` declaring `engine` again; `X(N, Van)`, `X(Van, N)`; `N(Car, Truck)` | `engine` | accepted |
+| `X(Van, N)` or `X(K, N)` with `redefines(N.engine)` | `N::engine` (`434df55`: `engine`, the member of `Van` or `K`) | accepted |
+| `X(Truck, N)`; the name declared below a third class; three general types | `Car::engine` | accepted |
+| two marks in one part, `Car.engine` and `Truck.engine` | `Car::engine` and `Truck::engine` | accepted |
+| `X` declares `engine` itself beside the mark; `X` has a member `Car` of its own | `Car::engine` (`engine` below `Car` directly) | accepted |
+| a second class `Car` in the file of `X`, or in a third file (as in FB-01) | `cars::Car::engine` | accepted |
+| a part of class `X` inside another part | `Car::engine` in `X` | accepted |
+| a mark in a nested class with other general types than `Part`; a nested class as the member | – | refused with an error |
+
+The path "`owner` is None" is still not reached by a translation; it was checked by direct calls (unit test) and by the faults below.
+
+### Planted faults of the fourth run
+One at a time, unit and acceptance tests without the pilot (2253). **None survives.**
+
+| Fault | Failing tests | Found by, for example |
+|---|---|---|
+| `all` becomes `any` in `_reaches` | 2 | `..._with_an_unrelated_class_beside_it_names_the_class`, TC-SWR-094 (plain) |
+| `c is declaring` without `derives` | 1 | `..._if_a_class_below_the_declaring_one_declares_the_name_again` |
+| `derives` without `c is declaring` | 17 | |
+| `derives` the wrong way round | 1 | the same as for `c is declaring` |
+| `True` in place of the whole test | 14 | |
+| only `bool(handed)`, as in A-97 | 7 | TC-SWR-094 (4) and three unit tests |
+| `bool(handed)` dropped | 7 | TC-SWR-092, TC-SWR-093 |
+| the declaring class looked up from `owner` (F-11) | 14 | `test_the_class_of_a_mark_is_found_from_the_class_it_names_not_from_the_part` |
+| `owner` None always plain (F-11) | 1 | `test_a_mark_without_the_part_that_holds_it_asks_the_class_it_names` |
+| `owner` None always with the class | 1 | the same |
+| `mark_target` ignores `owner`; `resolve_marks` passes None | 5 each | |
+| asks `owner` itself, only the first, or only the last general type | 9, 2, 2 | |
+| F-8: `_named` ignores `covered` | 1 | `test_a_declaration_that_another_general_type_hands_down_is_named_once` |
+| F-8: `seen` keeps the empty key | 1 | `test_two_general_types_that_both_renamed_the_member_are_both_replaced` |
+| F-8: `_marked` compares the whole `G::e` | 2 | `test_a_mark_on_the_old_name_below_the_renaming_class_says_it_once` |
+
+### New findings of the fourth run
+| # | Finding | Severity | Destination |
+|---|---|---|---|
+| F-13 | A class that renamed only one of two inherited members of a name counts as handing down neither, so a mark below it can get the plain name of the wrong member | major (invalid or wrong output with exit code 0); not a regression, rare | Phase 3, regression test first; REQ-SWR-043 already asks for it |
+| F-14 | `Car::engine` is written although an inherited member named `Car` hides the class; no message | major (invalid output with exit code 0); **a regression** for `X(Car, Truck)`, else since A-97; rare | maldun decides error or longer name, then Phase 3 |
+| F-15 | `ruff format --check` fails on the installed `tests/helpers/renamed_models.py` (one line), so stage 0 fails on `d6af08e` | minor (protected file) | maldun's install; **done in `af8a590`** |
+
+#### F-13: only one of two was renamed
+```python
+class X(Truck, Car):
+    y: F = redefines(Car.engine)     # Car::engine, right; Truck.engine still comes down
+class Z(X, Van):                     # Van(Car) hands down engine of Car
+    w: F2 = redefines(Car.engine)
+```
+`w` gets `redefines engine`. `X` stands first and hands down the `engine` of `Truck`, so the pilot rejects the text if that is an attribute ("An occurrence, item or part must be typed by occurrence definitions"). If it is a part, the pilot accepts the text, and by the same reasoning `w` redefines the member of `Truck`.
+- The same with `X(Sport, Truck)` and `redefines(Sport.engine)`, with `Z(X, Car)`, with a class between `X` and `Z`, and over two files. `434df55` and `77d5f13` write the same `w`.
+- With `Car::engine` put in by hand the pilot accepts both one-file models that were tried (`X(Truck, Car)` and `X(Sport, Truck)`).
+- With `Z(Van, X)` the plain name is right only because `Van` comes first.
+- Cause: `_renames` in `support/inheritance.py` compares the last part of the mark (`engine`) and drops the class in front, and `_hands_down` then returns nothing for the whole class. It would have to leave out only the declaration that the mark leads to.
+
+#### F-14: the class in the mark is hidden
+```python
+class Truck(Part):
+    engine: attribute[float]
+    Car: E
+class X(Car, Truck):
+    y: F = redefines(Car.engine)
+```
+| Model | `434df55` | `d6af08e` |
+|---|---|---|
+| `X(Car, Truck)` as above; in two files with a member named `cars` | `engine`, accepted, the right member | `Car::engine`, `cars::Car::engine`, **rejected**: "Couldn't resolve reference to Feature 'Car::engine'" |
+| `X(Truck, Car)`, `X(Truck, Sport)`; `Car` has a member `Car` | `engine`, rejected, or accepted for the wrong member | `Car::engine`, **rejected** |
+| `X(Sport, Oth)` with the member `Car` in `Oth` (the form of A-97) | `Car::engine`, **rejected** | the same |
+
+- For the form `:>> Car::engine` the translator does report it ("member 'Car' ... hides 'Car', which is used inside it", REQ-SWR-066). For a mark it does not: `looked_up` in `writer/hiding.py` reads `replaces` and the type of a member, not its `redefines`.
+- Two ways: the same error as for `:>>` (short, but it refuses `X(Car, Truck)`, which worked before), or the name with the package of the own file in front (`m::Car::engine`; put in by hand in one model, the pilot accepts it).
+
+#### F-15: formatting
+Found by the stage run here and, separately, by the implementing session. The correction was staged in `staging/a98b` and committed in `af8a590` while this run was going on. Checked: the installed file is byte for byte the staged one, all 32 model texts in it have the same value as before, and `ruff format --check` and `ruff check` pass on `af8a590`. Stage 4 was not run again on `af8a590`.
+
+### Protected material of the fourth run
+| Question | Result |
+|---|---|
+| Changes since `434df55` | only in `6174742` (`plan: amend A-98`): `tests/helpers/renamed_models.py`, `tests/acceptance/translate/test_mark_not_reached.py` (new), `tests/acceptance/reference/test_declared_again_renamed_pilot.py`, and one `Applies to` line in `test-requirements.md` (TR-CON-010 gets TC-SWR-094). After `d6af08e`: only the wrapped line of F-15, in `af8a590` |
+| Same as staged | the three test files byte for byte as `staging/a98`; the amendment differs from the proposal by its status words and the signature |
+| Weakened or removed | nothing: besides the `Applies to` line, only two module docstrings lost a line, for one that also names A-98. The models and tests of A-96 and A-97 are unchanged; no `skip`, no `xfail` |
+| Signature | A-98 carries maldun's name and a date. All commits have the same author, so the repository cannot prove who ran the installs |
+| `stages.yaml`, `ruff.toml`, `pyrightconfig.json`, `pyproject.toml`, lock file, `deferred.md`, `decomposition.yaml`, `plausibility.yaml`, `contracts`, `.claude` | unchanged; `agent_config_diff.py --base 434df55`: no changes |
+
+### Existing models in the fourth run
+All 71 `.pyoil` files were translated with the `src` of `434df55` and of `d6af08e`. Texts, messages and exit codes are identical for all 71 (30 end with an error on both).
+
+### Automated checks of the fourth run
+Clean clone of `d6af08e`. **Local run, no CI**, so this is no evidence for the merge gate.
+
+| Check | Result |
+|---|---|
+| All stages (`run_stages.py --keep-going`) | 14 of 15 steps pass; **`format` (stage 0) fails** (F-15). Unit 1131, `accept` 1122, `integrate` 21; stage 4 whole: `accept-pilot` 80, `integrate-pilot` 13, `smoke` 18, `unit-pilot` 2 |
+| REQ-SWR-043 | text, rationale, Verified by, History and the row of the table as in A-98; `test-spec.md` has the row and the scenario of TC-SWR-094 and the wider TC-STR-051; the mirrors `specification.sysml` say the same |
+| `model_sync.py`, then `--write` | no findings, 2103 mirrored items; `--write` changes nothing |
+| `trace_check.py`, `goal_check.py`, `binding_check.py`, `test_doc_check.py`, `decomp_check.py` | output identical to `434df55` (9 errors in `trace_check.py`, 114 in `test_doc_check.py`, 81 in `decomp_check.py`; `goal_check.py` fails on both). No new error |
+| `sysml_check.py` | 0 errors, 0 warnings |
+| Code standard (A-54) | ruff check, mypy, pyright, ty and constants pass; `complexipy`: `mark_target` 4, `_reaches` 2; no new `noqa`. The docstrings say what the code does; `mark_target` has its `Requirements:` line |
+
+### Not checked in the fourth run
+- Everything outside F-10 and F-11. F-6, F-9 and F-12 (records, maldun's) stay as they are.
+- Which member a plain name means when the pilot accepts the text was read from the order of the general types and from the twin model with an attribute, not asked of the pilot.
+
+## Third run: `434df55` (T-93, A-97)
+**Date:** 2026-12-28   **Reviewer:** Claude Opus 5.6 (AI; a fresh session; did not write the code, did not see the implementation chat; worked from this report, A-97, the T-92 and T-93 entries of the log and the code). maldun (human, not yet).
+**Scope:** F-7 and F-8 only; `77d5f13..434df55`. The log was not taken as proof: every claim below was checked again in clean clones (`.venv` and `third_party` linked from the main checkout, each clone's own `src` in use).
+
+### Verdict of the third run
+**Proposed: not verified yet.** F-7 as it was reported is fixed, and F-8 is fixed. But the new rule breaks a neighbouring case that was right on `77d5f13` (F-10, a regression): if a second, unrelated general type has a member of the same name, the mark is written with the plain name and means the wrong member. The pilot rejects some of these texts, and the translator ends with exit code 0.
+
+The code does what REQ-SWR-043 says, so the wording is the gap again. It needs one word from maldun, then a short task and a check of F-10 alone. If maldun accepts F-10 as a known limit, the verdict would be **verified with accepted deviations** (F-7 and F-8 closed; F-10, F-11, F-12 accepted or routed; F-6 and F-9 as before).
+
+Proposed by: Claude Opus 5.6, 2026-12-28.
+
+Approved by: Mal'Dun Finsterschreck, 2026-12-29
+
+### F-7 and F-8 against the code
+| # | Result | Evidence |
+|---|---|---|
+| F-7 | **fixed as reported; the rule causes F-10** | Own models, translated with `434df55`, then the pinned pilot. All accepted without a warning: the model of F-7 in one file (`Car::engine`), in two files with `redefines(Sport.engine)` and with `Car` imported (`cars::Car::engine`), in three files (`base::Car::engine`); a mark in a class below `X`, with and without a mark in `X`; `v8` renamed again (`Sport::v8`); `engine` renamed twice in a line; a diamond where both sides renamed; a diamond where `Van(Car)` still hands the name down (`engine`); a mark on a class the part derives from directly (`engine`); a member of the old name with a mark (`:>> Car::engine`); two unrelated types that both renamed (`B::e`); quoted names. On `77d5f13` the pilot rejects 13 of these models |
+| F-8 | **fixed** | The three surviving faults planted again, one at a time, unit and acceptance tests without the pilot (2241). Each is found by exactly one test of `test_renamed_replacements.py`, see the table of faults |
+
+In all, 46 own models: 4 are refused with an error (a nested class that derives from another class than `Part`, twice; a nested part as the member; a class that does not derive from the one named), 36 are accepted without a warning, and 6 are rejected by the pilot with exit code 0 of the translator. All 6 belong to F-10.
+
+The case "`owner` is None" cannot be reached by a translation: `_redefinable` refuses a mark without a known owner before `mark_target` is called (F-11).
+
+### Planted faults
+| Fault | Found? | By |
+|---|---|---|
+| F-8: `_named` ignores `covered` | yes | `test_a_declaration_that_another_general_type_hands_down_is_named_once` |
+| F-8: `seen` also keeps the empty key | yes | `test_two_general_types_that_both_renamed_the_member_are_both_replaced` |
+| F-8: `_marked` compares the whole `G::e` | yes | `test_a_mark_on_the_old_name_below_the_renaming_class_says_it_once` |
+| `mark_target` ignores `owner` | yes | `test_a_mark_above_the_renaming_class_is_written_with_the_class`, TC-SWR-093 (one file; `Car` imported) |
+| `resolve_marks` passes None as `owner` | yes | the same three |
+| `generals_of(owner)` replaced by `[general]` | yes | the same three |
+| `generals_of(owner)` replaced by `[owner]` | yes | 6 tests |
+| the new branch never finds the name | yes | 15 tests |
+| `any` replaced by `all` | **no** | F-11 |
+| the declaring class looked up from `owner`, not from the class in the mark | **no** | F-11 |
+| without `owner`, always the plain name | **no** | F-11 (code that no translation reaches) |
+
+### New findings of the third run
+| # | Finding | Severity | Destination |
+|---|---|---|---|
+| F-10 | A mark is written with the plain name if an unrelated general type hands down a member of that name; it then means that member | major (invalid or wrong output with exit code 0); **a regression** for `redefines(Sport.engine)` | Phase 2 (wording of REQ-SWR-043, maldun), then Phase 3, regression test first |
+| F-11 | 3 of 8 further faults in the new lines of T-93 survive | minor (tests) | Phase 3, with F-10 |
+| F-12 | The third model of TC-SWR-093 is not in the signed A-97 | minor (record) | maldun, one line in A-97 |
+
+#### F-10: an unrelated class with the same name
+```python
+class Car(Part):
+    engine: E
+class Sport(Car):
+    v8: F = redefines(Car.engine)
+class Truck(Part):
+    engine: attribute[float]
+class X(Sport, Truck):
+    y: F = redefines(Sport.engine)
+```
+| Mark in `X` | `77d5f13` | `434df55` |
+|---|---|---|
+| `redefines(Sport.engine)` | `redefines Car::engine`, accepted | `redefines engine`, **rejected**: "An occurrence, item or part must be typed by occurrence definitions" |
+| the same, `X` in a second file | `redefines cars::Car::engine`, accepted | `redefines engine`, **rejected** |
+| the same, `X(Truck, Sport)`, or `X(Mid, Truck)` with `Mid(Sport)` | `redefines Car::engine`, accepted | `redefines engine`, **rejected** |
+| `redefines(Car.engine)` | `redefines engine`, rejected | the same: not a regression, F-7 is still open here |
+| no renaming: `X(Truck, Car)` with `redefines(Car.engine)` | `redefines engine`, rejected | the same: not a regression. With `Car::engine` put in by hand the pilot accepts it |
+
+- `Sport` hands down no `engine`, so the only `engine` that `X` sees is that of `Truck`. If it is a part and not an attribute, the pilot accepts the text without a warning, but by the same reasoning `y` then redefines the engine of `Truck`, not that of `Car`. That is a wrong result nobody reports.
+- The translator does warn that `X` inherits `engine` from `Car` and `Truck` and asks to declare it in `X`. It does not say that the mark is written for the other member.
+- Cause: `mark_target` asks whether *any* general type hands down *the name*. It must ask whether the declaration that the mark names comes down (`Car`'s, or one that replaced it under the same name).
+- REQ-SWR-043 as amended by A-97 says the same as the code ("If no general type of the part that holds the mark hands down the name"). The table of A-97 says otherwise: `redefines(Sport.engine)` gives `Car::engine`, "as today". The second run of this report proposed the wording and did not see the case.
+- A wording that covers it: "If the plain name does not reach the part that holds the mark, or reaches it also or only from another class than the one the mark leads to, then ... with the class that declares it". Not tried in code.
+- No `.pyoil` file of the repository meets the case.
+
+#### F-11: faults that survive
+| Fault | What it changes |
+|---|---|
+| `any` becomes `all` | the diamond where only `Van(Car)` hands down `engine`: `engine` becomes `Car::engine`; the pilot accepts both. No test has a mark below two general types of which one renamed |
+| the declaring class is looked up from `owner` | `L(K1, K2)`, both renamed `e`, with `redefines(K2.e)`: today `B::e`, which is right; the fault would name the class Python finds first, `A` |
+| without `owner`, always the plain name | nothing: only a direct call without `owner` gets there, and no test makes one. The default `owner=None` could go; A-97 asked for it |
+
+#### F-12: the third model of TC-SWR-093
+A-97 names two models: one file, and two files that import only `F` and `Sport`. The builder added a third (`X` also imports `Car` and names it). Its first expected line, `Car::engine`, was wrong and was corrected to `cars::Car::engine` with `staging/a97b`.
+- **Acceptable.** The addition only makes the check stricter, and it is the only two-file model that needs the new rule: with the old code the other one passes. The corrected line follows from the signed text of REQ-SWR-043 ("with the package in front if that class is defined in another file") and from the table of A-97, not from the output of the code. I checked it apart from the product's tests: the pilot accepts `cars::Car::engine`.
+- What is missing is the record. A-97 was signed before the third model existed, and neither the model nor the correction is written there. The two install commits are the only sign that maldun agreed.
+- The code (`776c9d9`) was committed before the correction (`9a6d763`), so the third model is red on `776c9d9`.
+
+### Protected material of the third run
+| Question | Result |
+|---|---|
+| Changes since `77d5f13` | only in `9333a5b` and `9a6d763` (`plan: amend A-97`): `tests/helpers/renamed_models.py`, `tests/acceptance/translate/test_mark_above_renaming.py` (new), `tests/acceptance/reference/test_declared_again_renamed_pilot.py`, and one `Applies to` line in `test-requirements.md` (TR-CON-010 gets TC-SWR-093) |
+| Same as staged | byte for byte: `9333a5b` as `staging/a97`; at `434df55` the two corrected files as `staging/a97b`, the pilot test as `staging/a97` |
+| Weakened or removed | nothing. The models and tests of A-96 are unchanged; the pilot test gets one more case and one more test. `9a6d763` changes one expected line and two comments (F-12) |
+| Signature | A-97 carries maldun's name and a date. All commits, the builder's too, have the same author, so the repository cannot prove who ran the installs |
+| `stages.yaml`, `ruff.toml`, `pyrightconfig.json`, `pyproject.toml`, lock file, `deferred.md`, `decomposition.yaml`, `plausibility.yaml`, `.claude` | unchanged; `agent_config_diff.py --base 77d5f13`: no changes |
+
+### Existing models in the third run
+All 71 `.pyoil` files were translated with `77d5f13` and `434df55`. Texts, messages and exit codes are identical for all 71 (30 of them end with an error on both).
+
+### Automated checks of the third run
+Clean clone of `434df55`. **Local run, no CI**, so this is no evidence for the merge gate.
+
+| Check | Result |
+|---|---|
+| All stages (`run_stages.py --keep-going`) | all 15 steps pass: unit 1124, `accept-pilot` 75, `integrate-pilot` 13, `smoke` 18, `unit-pilot` 2 |
+| REQ-SWR-043 | text, rationale and History as in A-97; Verified by has TC-SWR-093, also in the table of the node; `test-spec.md` has the row and the scenario of TC-SWR-093 and the wider TC-STR-051 |
+| `model_sync.py`, then `--write` | no findings, 2101 mirrored items; `--write` changes nothing. `binding-map.md` is unchanged since `77d5f13` and has no row for REQ-SWR-043 |
+| `trace_check.py`, `goal_check.py`, `binding_check.py`, `test_doc_check.py`, `decomp_check.py` | output identical to `77d5f13`: 9 errors in `trace_check.py` (F-9 and the 6 overlay markers), 81 in `decomp_check.py`, 114 in `test_doc_check.py`; `goal_check.py` fails on both. No new error |
+| `sysml_check.py` | 0 errors, 0 warnings, parsed by the pilot engine |
+| Code standard (A-54) | ruff, mypy, pyright, ty and constants pass; `complexipy`: `mark_target` 4, `resolve_marks` 8 (the limit); no new `noqa`. The docstring of `mark_target` says what the code does and has its `Requirements:` line |
+
+### Not checked in the third run
+- Everything outside F-7 and F-8, and the tools the second run did not run.
+- F-6 and F-9 (records, maldun's): the three errors of F-9 in `trace_check.py` are still there.
+- Which member the plain name means when both classes hand it down (`X(Car, Truck)`) was seen only through the pilot's verdict: the first general type seems to decide.
 
 ## Second run: `77d5f13` (T-92, A-96)
 **Date:** 2026-12-28   **Reviewer:** Claude Opus 5.5 (AI; a fresh session; did not write the code, did not see the implementation chat; worked from this report, A-96, the T-92 entry of the log and the code). maldun (human, not yet).
@@ -18,7 +451,7 @@ If maldun accepts F-7 as a known limit (it is not a regression: `e2ca677` writes
 
 Proposed by: Claude Opus 5.5, 2026-12-28.
 
-Approved by:
+Approved by: Mal'Dun Finsterschreck, 2026-12-29
 
 ### F-1 to F-5 against the code
 | # | Result | Evidence (own models, translated with `77d5f13`, then the pinned pilot) |
@@ -113,7 +546,7 @@ If maldun prefers to accept F-1 as a known limit, the verdict would be "verified
 
 Proposed by: Claude Opus 5.6, 2026-12-28.
 
-Approved by:
+Approved by: Mal'Dun Finsterschreck, 2026-12-29
 
 ## Findings
 | # | Finding | Severity | Destination |

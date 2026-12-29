@@ -1,0 +1,9 @@
+# Backup of the pinned OMG downloads as an image: the pilot kernel zip and the release archive,
+# byte for byte as downloaded and checked against tools/pins.toml. Nothing to run; the image
+# only stores the files. Built and restored with tools/pilot_backup.sh (EPL-2.0 content, keep
+# the image private: the kernel jar bundles libraries under their own licences).
+FROM scratch
+COPY archives/ /archives/
+LABEL org.opencontainers.image.title="SnakeOIL backup of the pinned OMG pilot and release" \
+      org.opencontainers.image.licenses="EPL-2.0" \
+      org.opencontainers.image.source="https://github.com/Systems-Modeling/SysML-v2-Pilot-Implementation"

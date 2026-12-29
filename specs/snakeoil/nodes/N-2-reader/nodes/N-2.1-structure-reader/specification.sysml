@@ -999,8 +999,8 @@ package Spec_snakeoil_nodes_N_2_reader_nodes_N_2_1_structure_reader {
             attribute 'Verification method' = "Test";
             attribute 'Acceptance criterion' = "the scenario of the check passes with the stated values";
             attribute 'Verified by' = "TC-SRD-070";
-            attribute 'Status' = "Approved";
-            attribute 'History' = "slice 7 draft, 2026-11-29; Approved in batch in Emacs on 2026-12-20";
+            attribute 'Status' = "Verified";
+            attribute 'History' = "slice 7 draft, 2026-11-29; Approved in batch in Emacs on 2026-12-20; Verified confirmed in Emacs on 2026-12-29";
         }
         dependency 'REQ-SRD-070:Parent:REQ-RDR-014' from 'REQ-SRD-070' to 'REQ-RDR-014';
         dependency 'REQ-SRD-070:Verified by:TC-SRD-070' from 'REQ-SRD-070' to 'TC-SRD-070';
@@ -2193,8 +2193,8 @@ package Spec_snakeoil_nodes_N_2_reader_nodes_N_2_1_structure_reader {
             attribute 'Acceptance criterion' = "the scenario of the check passes with the stated values";
             attribute 'Verified by' = "TC-SRD-138, TC-SWR-092";
             attribute 'Binding' = "fixed";
-            attribute 'Status' = "Approved";
-            attribute 'History' = "new by A-92, signed by maldun 2026-12-27; Approved in batch in Emacs on 2026-12-28; text changed by A-96, signed by maldun 2026-12-28";
+            attribute 'Status' = "Verified";
+            attribute 'History' = "new by A-92, signed by maldun 2026-12-27; Approved in batch in Emacs on 2026-12-28; text changed by A-96, signed by maldun 2026-12-28; feedback FB-04 (link recorded 2026-12-29, F-9 of the G-REDEFINE Verify); Verified confirmed in Emacs on 2026-12-29";
             // blank-after: 0
         }
         dependency 'REQ-SRD-138:Parent:REQ-STR-048' from 'REQ-SRD-138' to 'REQ-STR-048';

@@ -284,3 +284,39 @@
         reason: "tried in a throwaway copy (2026-12-27): the names are refused; two messages were still to be written"
         decided_by: "maldun"
         decided: 2026-12-27
+      REQ-STR-048:
+        reason: "no prototype: the goal G-REDEFINE is small; FB-04 was tried by hand in the SysML text with the pilot (2026-12-26)"
+        decided_by: "maldun"
+        decided: 2026-12-29
+      REQ-STR-049:
+        reason: "no prototype: the goal G-REDEFINE is small; FB-04 was tried by hand in the SysML text with the pilot (2026-12-26)"
+        decided_by: "maldun"
+        decided: 2026-12-29
+      REQ-STR-050:
+        reason: "no prototype: the goal G-REDEFINE is small; FB-04 was tried by hand in the SysML text with the pilot (2026-12-26)"
+        decided_by: "maldun"
+        decided: 2026-12-29
+      REQ-DGN-052:
+        reason: "no prototype: the goal G-REDEFINE is small; FB-04 was tried by hand in the SysML text with the pilot (2026-12-26)"
+        decided_by: "maldun"
+        decided: 2026-12-29
+      REQ-DGN-053:
+        reason: "no prototype: the goal G-REDEFINE is small; FB-04 was tried by hand in the SysML text with the pilot (2026-12-26)"
+        decided_by: "maldun"
+        decided: 2026-12-29
+      REQ-DGN-054:
+        reason: "no prototype: the goal G-REDEFINE is small; FB-04 was tried by hand in the SysML text with the pilot (2026-12-26)"
+        decided_by: "maldun"
+        decided: 2026-12-29
+      REQ-DGN-055:
+        reason: "no prototype: the goal G-REDEFINE is small; FB-04 was tried by hand in the SysML text with the pilot (2026-12-26)"
+        decided_by: "maldun"
+        decided: 2026-12-29
+      REQ-SRD-138:
+        reason: "no prototype: the goal G-REDEFINE is small; FB-04 was tried by hand in the SysML text with the pilot (2026-12-26)"
+        decided_by: "maldun"
+        decided: 2026-12-29
+      REQ-SWR-072:
+        reason: "no prototype: the goal G-REDEFINE is small; FB-04 was tried by hand in the SysML text with the pilot (2026-12-26)"
+        decided_by: "maldun"
+        decided: 2026-12-29

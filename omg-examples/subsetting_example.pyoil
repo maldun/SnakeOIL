@@ -1,0 +1,23 @@
+from typing import Literal
+
+from snakeoil import Many, Part, abstract, subsets
+
+
+@abstract
+class VehiclePart(Part): ...
+
+
+class Engine(VehiclePart): ...
+
+
+class Transmission(VehiclePart): ...
+
+
+class Wheel(VehiclePart): ...
+
+
+class Vehicle(Part):
+    parts: Many[VehiclePart]
+    eng: Engine = subsets("parts")
+    trans: Transmission = subsets("parts")
+    wheels: Many[Wheel, Literal[4]] = subsets("parts")

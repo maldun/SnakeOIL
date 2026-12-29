@@ -1,0 +1,80 @@
+"""Port of the OMG Flashlight example, structure and actions (EPL-2.0 source; never committed).
+
+Deviations: see docs/deviations.md (D-2 snake case, D-4 package name,
+D-5 connect form, D-7 the package-level action is a class plus an instance, D-8 the port names in perform bindings carry `# noqa: F821`). The ports of a part are
+written before its perform statements, and the actions are written before the parts.
+"""
+
+from snakeoil import (
+    Action,
+    Attribute,
+    Conjugate,
+    In,
+    Out,
+    Param,
+    Part,
+    Port,
+    PortDef,
+    connect,
+    flow,
+    perform,
+    usage,
+)
+
+
+class OnOffCmd(Attribute): ...
+
+
+class Light(Attribute): ...
+
+
+class OnOffCmdPort(PortDef):
+    on_off_cmd: Port[Out, OnOffCmd]
+
+
+class LightPort(PortDef):
+    light: Port[Out, Light]
+
+
+class IlluminateRegion(Action):
+    class SendOnOffCmd(Action):
+        on_off_cmd: Param[Out, OnOffCmd]
+
+    class ProduceDirectedLight(Action):
+        on_off_cmd: In
+        light: Param[Out, Light]
+
+    class ReflectLight(Action):
+        light: Param[In, Light]
+
+    on_off_cmd_flow = flow(SendOnOffCmd.on_off_cmd, ProduceDirectedLight.on_off_cmd)
+    light_flow = flow(ProduceDirectedLight.light, ReflectLight.light)
+
+
+illuminate_region = IlluminateRegion()
+
+
+@usage
+class Context(Part):
+    class User(Part):
+        on_off_cmd_port: OnOffCmdPort
+        perform(illuminate_region.SendOnOffCmd, on_off_cmd=on_off_cmd_port.on_off_cmd)  # noqa: F821
+
+    class Flashlight(Part):
+        on_off_cmd_port: Conjugate[OnOffCmdPort]
+        light_port: LightPort
+        perform(
+            illuminate_region.ProduceDirectedLight,
+            on_off_cmd=on_off_cmd_port.on_off_cmd,  # noqa: F821
+            light=light_port.light,  # noqa: F821
+        )
+
+    class ReflectingSource(Part):
+        light_port: Conjugate[LightPort]
+        perform(illuminate_region.ReflectLight, light=light_port.light)  # noqa: F821
+
+    user_to_flashlight = connect(
+        User.on_off_cmd_port,
+        Flashlight.on_off_cmd_port,
+        perform=illuminate_region.on_off_cmd_flow,
+    )

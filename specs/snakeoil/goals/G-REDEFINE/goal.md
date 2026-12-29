@@ -7,7 +7,7 @@ Sign with: M-x requirement-agree-goal (agree the goal, point on its heading), M-
 - Statement: A subclass that declares a member of its general class again gets a result that says the new one replaces the old one, as Python does.
 - Exit criterion: OC-1 to OC-4 hold.
 - Supervision: supervised
-- Accepted by:
+- Accepted by: Mal'Dun Finsterschreck, 2026-12-29
 - Line of work: goal/redefine
 - Subgoals: –
 - Status: Agreed
@@ -89,7 +89,7 @@ Sign with: M-x requirement-agree-goal (agree the goal, point on its heading), M-
 | Explore | done | `feedback/FB-04.md` with its trials; no prototype: the goal is small (proposed) |
 | Plan | done | A-92 (signed by maldun 2026-12-27), A-94 and A-95 (signed 2026-12-28); goal agreed and items approved 2026-12-28 |
 | Implement | done | T-88 to T-91 done, `implementation-log.md` |
-| Verify | in progress | `verification-report-g-redefine.md`: not verified yet (F-1); A-96 proposed, then T-92 and a second Verify |
-| Commit | open | |
+| Verify | done | `verification-report-g-redefine.md`, six runs (F-1 to F-19); verdict "verified with accepted deviations", decided by maldun (`9e1d46f`); known issues KI-01 to KI-04 (`known-issues.md`) |
+| Commit | done | `merge-request-g-redefine.md`, signed by maldun; history kept; merged into `main` as `e6663dd` (2026-12-29). Merge gate passed on `a44958f` (local runs, not CI; `--allow-local`; approval by maldun) |
 | Deploy | open | |
 | Validate | open | |

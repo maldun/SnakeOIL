@@ -1,0 +1,124 @@
+# SPDX-License-Identifier: MPL-2.0
+"""
+The Snake OIL (Snake Object Interface Language) Design written in SnakeOIL.
+The idea started as a mere Python dialect to translaste SysML2 more easier.
+
+However, a simple compiler in this day and age is not really mandated anymore.
+The new idea of the concept shall be an alternative to prompts in natural language.
+
+The new goal is to leverage systems modeling to get a more efficient and precise language
+to describe a program to a coding agent. So to speak it shall be the first prototype of
+a new programming paradigm.
+
+Natural language is ambigous. However, classical code is to verbose. We aim here
+at a more efficient representation that needs lesser details and can write decribe
+the system I want to implement (Code, a simulation model ...) in a precise enough
+way to make it reproducible, but abstract enough to write less code and give the
+instructions to a coder model.
+
+This document is the first real specification
+of SnakeOIL written in it's language itself. It is a growing document and shall be
+enriched with its requirements over time.
+"""
+
+from snakeoil import Attribute, Conjugate, In, Out, Part, Port, PortDef, connect, flow, perform
+from snakeoil import Param
+
+class Call(Attribute):
+    """A call of a program."""
+
+class Interface(PortDef):
+    """
+    System Interface to call a program.
+    """
+    call: Port[Out,Call]
+
+    
+class Code(Attribute):
+    """Represents Code"""
+
+class Reader(PortDef):
+    """
+    A reader that reads from digital text.
+    """
+    text: Port[In,Code]
+    
+class SnakeOILCode(Code):
+    """Code written in SnakeOIL"""
+
+class SysMLCode(Code):
+    """Code written in SYSML v2"""
+    
+class CompileSysMLCode(Action):
+    """Compiles Code in Sysml v2 from SnakeOIL Code"""
+    class Run(Action):
+        call: Param[Out, Call]
+    class Compile(Action):
+        call: Param[In, Call]
+        code: Param[Out, SysMLCode]
+
+    compile_flow = flow(Run.call,Compile.call))
+
+compile_sysml = CompileSysMLCode()
+
+
+class SnakeOIL(Part):
+    """
+    The Snake OIL Language. The Language encapsules a workflow from description to code
+    in an efficient manner.
+    """
+    alcohol: SnakeAlcohol
+    core: SnakeOILCore
+
+    reader: Reader
+    ui: Conjugate[Interface]
+    
+
+    
+
+class SnakeAlcohol(Part):
+    """
+    This is the overlay of the language. It serves as a pre-processor that eases up
+    the writing of the actual code. It should enable Python meta-programming capabilities
+    to write the code for the core component. That is then tranlated into a specification
+    for a coding agent. Another aspect is the connection with the SnakeLib: Pre-Developed
+    and verified&validated parts should be be provided inside a database (SQLLite or
+    PostgreSQL) that allows searching modules by functionality and ranked by maturity level.
+    """
+    pass
+
+class SnakeOILCore(Part):
+    """
+    The Original form of SnakeOIL: A compiler/translator to and from sysml2 to specify
+    the model in the sysml v2 standard to give it to other tools and models. It is a
+    deterministic program and can reverse the process.
+    """
+    input_code: Param[SnakeOILCode,In]
+    output_code: Param[SysMLCode,Out]
+
+class SnakeLib(Part):
+    """
+    A database on modules rated on trust and maturity where we can draw and import
+    models.
+    """
+    
+class DevelopmentProcedure(Part):
+    """
+    Describes the procedure a user goes through when using SnakeOIL.
+    """
+
+    snake_oil: SnakeOIL
+    code_base: SnakeOILCode
+    
+    class User(Part):
+        ui: Interface
+        perform(compile_sysml.Run, call=ui.call)
+
+    class Program(Part):
+        generator
+
+    class CodeBase(Part):
+        code: SnakeOILCode 
+    
+    user_to_snakeoil = connect(User.ui,SnakeOIL.ui)
+    text_to_reader = connect(CodeBase.code,SnakeOIL.reader)

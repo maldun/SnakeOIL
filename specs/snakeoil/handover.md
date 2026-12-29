@@ -144,9 +144,77 @@
 - `self` in a step of the machine is new: D-10 (`docs/deviations.md`) becomes a choice for steps. Guards and entry actions stay as they are (OQ-23).
 - Out of scope, owned by other goals: `@on`, `@after` and time (EVENT, also EO-2 and gap 5), lists (LIST), unsafe promises (UNSAFE), example runs (REPLAY).
 
-## Start here for G-REDEFINE (2026-12-28): not verified yet; F-7 and F-8 are built (T-93), the third Verify is next
+## Start here after the merge of G-REDEFINE (2026-12-29): step 7 done, the version and the statuses are maldun's
 
-**Where.** Worktree `.claude/worktrees/redefine`, branch `goal/redefine`, never pushed. Start the session inside the worktree. No `.venv` and no `third_party` here: link them from the main checkout for the stages (`ln -s ../../../.venv .venv; ln -s ../../../third_party third_party`) and remove the links afterwards.
+**State.** maldun merged `goal/redefine` (`a44958f`) into `main` as `e6663dd` and pushed both. The gate passed on `a44958f` (local runs, no CI). Commit is `done` in `goals/G-REDEFINE/goal.md`; Deploy and Validate are open.
+
+**Done (Sonnet, skill `commit-phase`).**
+- Steps 1 to 6 of the section below, before the merge: Verify `done` (`d4f21eb`), `main` merged in (`ed94127`, one conflict in `CHANGELOG.md`), merge request (`10fec44`).
+- Step 7, on `main`, in `912d1cd` and the commit that brings this text: the `CHANGELOG.md` summary line; the draft `release-notes-v0.2.0.md`; FB-04 "Resolved by" with the merge commit; the Commit row of the goal; `deployment/current-state.md` for `e6663dd` (18 smoke tests with the real pilot passed; the other stages were not run again); "Last updated" of `prototype/status.md`. Not pushed.
+- FB-01 is not resolved by this goal. G-IMPORT.PAIR (T-86) resolved it; A-94 answers finding F-3 of its Verify.
+
+**maldun has to.**
+1. Choose the version (proposed: fold into 0.2.0, not yet tagged) and reconcile `docs/release-v0.2.0`; steps and tag command in `release-notes-v0.2.0.md`, "Version" and "Before tagging".
+2. Set Verified on REQ-STR-048, 049, 050, REQ-DGN-052, 053, 054, 055, REQ-SRD-138, REQ-SWR-072, REQ-SWR-006, REQ-SWR-043, REQ-SRD-070 (all Approved; the last three changed by this goal), and on FB-04.
+3. Push `main`: `! cd /home/maldun/prog/Skills/SnakeOIL && git push origin main`
+4. If wanted, remove the worktree and the branch (merged; `.venv` there is a link, and its own ignored copy of the pilot in `third_party/pilot`, 135 MB, goes with it):
+   - `! cd /home/maldun/prog/Skills/SnakeOIL && rm .claude/worktrees/redefine/.venv .claude/worktrees/redefine/third_party/third_party && git worktree remove .claude/worktrees/redefine`
+   - `! cd /home/maldun/prog/Skills/SnakeOIL && git branch -d goal/redefine && git push origin --delete goal/redefine`
+
+**G-BEHAVIOR.EFFECT** (`.claude/worktrees/behavior-effect`, branch `goal/behavior.effect`) can now merge `main` at `e6663dd`. It was cut at `fd850b6` and does not have `a44958f`; its `goal.md` says Plan is in progress, so merge before the Plan goes further. It changes `default =` of T-88 into `default :=`.
+
+## Start here for the Commit of G-REDEFINE (2026-12-29, later): Verify ends with accepted deviations, Commit into `main` is next
+
+**Where.** Worktree `.claude/worktrees/redefine`, branch `goal/redefine` (tip `61d5136` plus this handover; `origin` has `e513b87`, maldun pushes). Start the session inside the worktree; Commit is mechanical, so a Sonnet session is enough (`claude --model sonnet`). Skill: `commit-phase`. First message: "Commit of G-REDEFINE (skill commit-phase): read the first section of specs/snakeoil/handover.md." No `.venv` and no `third_party` here: work in a clean clone with both linked from the main checkout and listed in the clone's `.git/info/exclude` (otherwise the runs count as dirty and the merge gate ignores them).
+
+**State.**
+- G-REDEFINE is an iteration goal (FB-04, `goals/G-REDEFINE/goal.md`: Kind iteration, Parent –, supervised), so it **merges into `main`** and gets a version.
+- Verify: six runs in `verification-report-g-redefine.md`.
+  - The fifth run (Sonnet) proposed verified.
+  - The sixth run (`6852449`, an independent Opus check) proposed not verified yet because of F-17. maldun chose to accept F-17, F-18 and F-19 as known issues. They are recorded in `known-issues.md` as KI-01 to KI-03 (`b017c9e`, `61d5136`); each entry is signed only when it is fixed, in a later goal of its own.
+  - F-16 has a unit test (`9726be5`), not verified independently.
+- The intended verdict is **verified with accepted deviations**. It counts only when maldun signs the "Approved by:" line of the sixth run.
+- `main` (`1119f6c`) is 39 commits ahead of the merge base: G-CONNECT.VALUE, G-IMPORT.PAIR and G-BEHAVIOR.DEMAND merged and closed, the README, idea notes, the OMG example ports moved from `examples/omg` to `omg-examples`, and `CHANGELOG.md` under "Unreleased". `goal/redefine` is 58 commits ahead of `main`. Everything of `goal/connect.value` is already in both.
+- A trial merge of `main` into `61d5136` (in a throwaway clone, 2026-12-29) conflicts **only in `CHANGELOG.md`**. Both sides added under the same heading. `main` has "Unreleased" with sections per goal (DEMAND, CONNECT.VALUE, ...); this branch has "0.1.0 – not released yet" with one "Added" list that also holds G-IMPORT.PAIR lines. Resolve by putting this goal's lines into `main`'s layout as a section "Added: a member declared again (G-REDEFINE)" and dropping lines that `main` already has (the G-IMPORT.PAIR ones). No conflict in code, tests or specs.
+- A draft of 0.2.0 exists on the branch `docs/release-v0.2.0` (`87b92d3`, worktree `/home/maldun/prog/Skills/SnakeOIL-release`), not in `main`. Whether G-REDEFINE goes into 0.2.0 or into the version after it is maldun's choice (see step 7).
+
+**Before the Commit session.**
+1. Done: maldun approved all six runs and decided the verdict "verified with accepted deviations" (`2398a2b`, `9e1d46f`).
+2. Done: records F-6, F-9 and F-12.
+   - `8a648eb`: FB links in the requirements, FB-04 Implemented, A-92 and A-97 records, `staging/redefine-t89`, prototype status rows, review-log rows, Given/When/Then comments in two unit test files.
+   - `d7a70e7`: prototype waivers for the nine new requirements, decided by maldun.
+   - `a89b1e7`: the A-97 record, signed by maldun.
+   - The node-tree gaps of `decomp_check` (9 errors) are KI-04 in `known-issues.md`.
+3. `unlink third_party/third_party` in this worktree (a stray link; agents may not remove it).
+
+**Commit, in this order (agent).**
+1. Set Verify to `done` in the phase table of `goals/G-REDEFINE/goal.md`, with the report and its six runs, the verdict decided by maldun (`9e1d46f`), and KI-01 to KI-04. The row still describes the first run.
+2. Bring the branch up to date: merge `main` into `goal/redefine` (the branch is pushed, so merge, do not rebase). Resolve `CHANGELOG.md` as above and note the resolution for the merge request. Any other conflict: stop and ask.
+3. Re-run all stages in a clean clone of the merge result (`run_stages.py --stages stages.yaml --keep-going`). Stage 4 runs again in whole, because `main` moved the OMG example ports (`examples/omg` to `omg-examples`) and `test_connect_omg` uses them. Times: stages 0 and 1 about a minute, stage 4 about 13 to 17 minutes. It is a local run, not CI; say so. Red: stop and report, no repair inside Commit.
+4. History: the branch is pushed, and its task commits (T-88 to T-95) are mixed with plan, verify, staging and handover commits. Do **not** rewrite it on your own. Propose to maldun either to keep it as it is (merge commit) or to squash; maldun decides. If it is rewritten, prove with `git range-diff` that only the conflict resolution differs.
+5. Draft `specs/snakeoil/merge-request-g-redefine.md` from `~/.claude/skills/commit-phase/assets/merge-request.md`, in the layout of the earlier `merge-request-g-*.md`.
+   - Contents: goal, target `main`, links (TLS, goal record, plan, `verification-report-g-redefine.md`, `implementation-log.md`).
+   - What changes: `:>>` for a member declared again, `default =` (T-88), `redefines(Class.member)` rules.
+   - Requirements implemented, and amendments A-92 and A-94 to A-99 with decisions and dates.
+   - Feedback resolved: FB-04; FB-01 as part of A-94.
+   - Known issues: KI-01 to KI-04 (`known-issues.md`).
+   - The CHANGELOG resolution, and the stage results with "local, no CI".
+6. Run `dev-workflow/scripts/merge_gate.py` (with `--allow-local`, as for G-IMPORT.PAIR) and report what it says. Do not merge: maldun merges and pushes.
+7. After maldun's merge, following `commit-phase` step 5:
+   - Propose the version: minor, since a member declared again is a feature, and models that were accepted before may need a new name. Say how it relates to the 0.2.0 draft on `docs/release-v0.2.0`; maldun tags.
+   - Draft the CHANGELOG and release notes, including the known issues.
+   - Status updates: requirements Implemented to Verified, FB-04 to Verified, goal record Commit `done` with the merge commit. Only those statuses that agents may write; Approved, Verified and Validated in signed fields are set by maldun.
+   - Refresh the current-state deployment of `main`.
+   - Offer to remove the worktree and the branch.
+
+**Careful.**
+- **G-BEHAVIOR.EFFECT waits for this merge.** It is in `.claude/worktrees/behavior-effect` (branch `goal/behavior.effect`, cut from `goal/redefine` at `fd850b6`), with Plan next on Sonnet. It changes T-88's `default =` into `default :=`. After this merge, EFFECT merges `main` (or `goal/redefine`) in; tell that session which commit.
+- Other sessions may be active on this branch; check `git log` before every commit. Commit by path, messages end with the Co-Authored-By line. No `git stash`, no `git checkout` in the working tree.
+- Scratch from earlier sessions: `/tmp/claude-1000/verify-redefine-opus` (sixth run: clone, mutants, models, scripts) and `/tmp/claude-1000/trial-merge` (trial merge, aborted); both may be removed.
+
+## Start here for G-REDEFINE (2026-12-29): fifth Verify done, proposal verified (F-13, F-14 fixed); the verdict is maldun's
+
+**Where.** Worktree `.claude/worktrees/redefine`, branch `goal/redefine`, pushed to `origin` up to `e513b87` (2026-12-29; maldun pushes). Start the session inside the worktree. No `.venv` and no `third_party` here: link them from the main checkout for the stages (`ln -s ../../../.venv .venv; ln -s ../../../third_party third_party`) and remove the links afterwards.
 
 **State.**
 - A-92 is signed and installed (`171b346`), with the test fix `c29a86a` (TC-STR-050 allows the `wrote` lines).
@@ -165,7 +233,16 @@
 8. Done: second Verify (`617b03f`, section "Second run" of `verification-report-g-redefine.md`): **not verified yet**. F-1 to F-5 are fixed except F-7 (major, not a regression): `y: F = redefines(Car.engine)` below `Sport`, where `Sport` renamed `engine`, still gives `redefines engine` and the pilot rejects it. F-8 (three gaps in the tests), F-9 (records).
 9. Done: maldun signed A-97 (`amendment-a97-mark-above-the-renaming-class.md`, `6c378e4`) with `M-x requirement-sign`.
 10. Done (Sonnet): A-97 staged and installed (`9333a5b`, correction `9a6d763` from `staging/a97b`); T-93 built (`776c9d9` and the pyright fix). Entry in `implementation-log.md`. All stages pass in a clean clone, stage 4 whole. Note for Verify: the third model of TC-SWR-093 is an addition to A-97 (see the entry).
-11. A third Verify in a fresh session on Opus, of F-7 and F-8 only.
+11. Done: third Verify (`cefdcd2`): not verified yet. F-7 and F-8 fixed; F-10 (major, regression of A-97: an unrelated class with the same member name makes the plain name the wrong member), F-11, F-12.
+12. Done (Sonnet): A-98 drafted, signed by maldun and installed (`6174742`); T-94 built (`cba3db3`, `d6af08e`). Entry in `implementation-log.md`.
+13. Done: `staging/a98b` installed (`af8a590`).
+14. Done: the fourth Verify (`3b4fb2e`): not verified yet. F-10 and F-11 fixed; F-13 (a class that renamed one of two `engine`), F-14 (a member hides the class in `Car::engine`), F-15 (formatting, fixed by `af8a590`).
+15. Done (Sonnet): A-99 drafted, F-14 way B chosen by maldun (the name from the root, `$::`), signed and installed (`4e782ef`); T-95 built (`8f59bb7`). Entry in `implementation-log.md`. All stages pass in a clean clone, stage 4 whole (local, no CI).
+16. Done (Sonnet 5.5, a fresh session; the plan said Opus): the fifth Verify of F-13 and F-14, section "Fifth run: 6a8c886 (T-95, A-99)" of `verification-report-g-redefine.md` (`6852449`). Proposal: **verified**. All 15 stages pass in a clean clone (local, no CI); the 71 `.pyoil` files give the same output as `3b4fb2e`; about 25 own models through the translator and the pilot are right; protected files equal `staging/a99`; 10 planted faults, 7 caught, 1 equivalent, 1 not caught (F-16). Not checked: `trace_check`, `goal_check`, `model_sync` and the other document checks, the A-35 mutant sets, two-file models through the pilot as a whole.
+16a. Done: F-16 (low, no test for the class of a mark written with a package) closed by a unit test (`9726be5`); a second session has not verified it. Notes without a finding: `_hands_down` compares the renamed classes by name; the order of two marks in a body can be reversed and is not tested (the log says it cannot be written, which holds only for the order of classes).
+17. Left by maldun (not agent work): the verdict on the fifth run; F-6, F-9 and F-12 records; whether F-16 as closed is enough or A-100 is wanted. Nobody has set Approved, Verified or Validated for G-REDEFINE; only maldun does.
+18. Housekeeping: in this worktree `.venv` is a temporary link (untracked) and `third_party/third_party` is a stray link made by mistake (ignored by git; the agent was not allowed to remove it, please `unlink` it). Scratch clones and models are in `/tmp/claude-1000/s/284796121468/scratchpad` (`clone95` is the clean clone of `8f59bb7`, `ov*`, `mut`, `p` hold probe files); they may be cleared. Facts worth keeping: the pilot accepts `$::m::Car::engine` and `$::cars::Car::engine` where `Car::engine` and `m::Car::engine` fail; `test_connect_omg` fails in this worktree only because `third_party` lacks the OMG example files.
+19. Other lines of work: G-BEHAVIOR.EFFECT is in `.claude/worktrees/behavior-effect` (branch `goal/behavior.effect`, from `goal/redefine` @ `fd850b6`, Explore in a separate Opus session; EFFECT cannot merge before G-REDEFINE). A peer note on the prototype round 09 (`default :=` against `default =`, and `in time = time` binding to itself) is in `.claude/worktrees/prototype-effect/specs/snakeoil/prototype/rounds/09/prototype-report.md`; not read by me and not validated by maldun.
 
 **Open.**
 - A-95 (the exception in REQ-SWR-043) is signed and installed; no code.

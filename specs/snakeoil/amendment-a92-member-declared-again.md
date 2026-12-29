@@ -174,3 +174,10 @@ Nothing is installed yet. After signing, a session of Plan stages the documents,
 
 Approved by: Mal'Dun Finsterschreck
 Date: 2026-12-27
+
+## Record after the signature (F-6, 2026-12-29)
+IF-002 v14 above (`replaces` on attributes, parts and ports) also changed two protected checks of the IF-002 fields, which this amendment does not name:
+- `tests/acceptance/contract/test_if_002_slice4.py`
+- `tests/acceptance/contract/test_if_002_slice7.py`
+
+maldun installed them in `146e4fb` ("test: IF-002 v14, the field checks know replaces (A-92)"), together with T-89, using the script in `staging/redefine-t89/`. That folder was only in the main checkout until 2026-12-29 and is now on this branch too. The change follows from IF-002 v14 and weakens no check (first run of `verification-report-g-redefine.md`, F-6).
