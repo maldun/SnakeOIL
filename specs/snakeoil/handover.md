@@ -1,5 +1,52 @@
 # Handover: SnakeOIL
 
+## Start here for the Commit of G-REDEFINE (2026-12-29, later): Verify ends with accepted deviations, Commit into `main` is next
+
+**Where.** Worktree `.claude/worktrees/redefine`, branch `goal/redefine` (tip `61d5136` plus this handover; `origin` has `e513b87`, maldun pushes). Start the session inside the worktree; Commit is mechanical, so a Sonnet session is enough (`claude --model sonnet`). Skill: `commit-phase`. First message: "Commit of G-REDEFINE (skill commit-phase): read the first section of specs/snakeoil/handover.md." No `.venv` and no `third_party` here: work in a clean clone with both linked from the main checkout and listed in the clone's `.git/info/exclude` (otherwise the runs count as dirty and the merge gate ignores them).
+
+**State.**
+- G-REDEFINE is an iteration goal (FB-04, `goals/G-REDEFINE/goal.md`: Kind iteration, Parent –, supervised), so it **merges into `main`** and gets a version.
+- Verify: six runs in `verification-report-g-redefine.md`.
+  - The fifth run (Sonnet) proposed verified.
+  - The sixth run (`6852449`, an independent Opus check) proposed not verified yet because of F-17. maldun chose to accept F-17, F-18 and F-19 as known issues. They are recorded in `known-issues.md` as KI-01 to KI-03 (`b017c9e`, `61d5136`); each entry is signed only when it is fixed, in a later goal of its own.
+  - F-16 has a unit test (`9726be5`), not verified independently.
+- The intended verdict is **verified with accepted deviations**. It counts only when maldun signs the "Approved by:" line of the sixth run.
+- `main` (`1119f6c`) is 39 commits ahead of the merge base: G-CONNECT.VALUE, G-IMPORT.PAIR and G-BEHAVIOR.DEMAND merged and closed, the README, idea notes, the OMG example ports moved from `examples/omg` to `omg-examples`, and `CHANGELOG.md` under "Unreleased". `goal/redefine` is 58 commits ahead of `main`. Everything of `goal/connect.value` is already in both.
+- A trial merge of `main` into `61d5136` (in a throwaway clone, 2026-12-29) conflicts **only in `CHANGELOG.md`**. Both sides added under the same heading. `main` has "Unreleased" with sections per goal (DEMAND, CONNECT.VALUE, ...); this branch has "0.1.0 – not released yet" with one "Added" list that also holds G-IMPORT.PAIR lines. Resolve by putting this goal's lines into `main`'s layout as a section "Added: a member declared again (G-REDEFINE)" and dropping lines that `main` already has (the G-IMPORT.PAIR ones). No conflict in code, tests or specs.
+- A draft of 0.2.0 exists on the branch `docs/release-v0.2.0` (`87b92d3`, worktree `/home/maldun/prog/Skills/SnakeOIL-release`), not in `main`. Whether G-REDEFINE goes into 0.2.0 or into the version after it is maldun's choice (see step 7).
+
+**Before the Commit session (maldun, not agent work).**
+1. Sign the "Approved by:" line of the sixth run in `verification-report-g-redefine.md` (`M-x requirement-sign`), as "verified with accepted deviations".
+2. Records F-6, F-9 and F-12: write them now, in a records commit, or let the Commit session list them as open in the merge request. They are minor and change no code:
+   - F-6 and F-9 are document records, including three `trace_check.py` errors and FB-04 still naming A-96 as proposed.
+   - F-12: the third model of TC-SWR-093 needs one line in A-97.
+3. `unlink third_party/third_party` in this worktree (a stray link; agents may not remove it).
+
+**Commit, in this order (agent).**
+1. Set Verify to `done` in the phase table of `goals/G-REDEFINE/goal.md`, with the report and its six runs, the verdict as signed, and KI-01 to KI-03. Do this only after maldun signed; the row still describes the first run.
+2. Bring the branch up to date: merge `main` into `goal/redefine` (the branch is pushed, so merge, do not rebase). Resolve `CHANGELOG.md` as above and note the resolution for the merge request. Any other conflict: stop and ask.
+3. Re-run all stages in a clean clone of the merge result (`run_stages.py --stages stages.yaml --keep-going`). Stage 4 runs again in whole, because `main` moved the OMG example ports (`examples/omg` to `omg-examples`) and `test_connect_omg` uses them. Times: stages 0 and 1 about a minute, stage 4 about 13 to 17 minutes. It is a local run, not CI; say so. Red: stop and report, no repair inside Commit.
+4. History: the branch is pushed, and its task commits (T-88 to T-95) are mixed with plan, verify, staging and handover commits. Do **not** rewrite it on your own. Propose to maldun either to keep it as it is (merge commit) or to squash; maldun decides. If it is rewritten, prove with `git range-diff` that only the conflict resolution differs.
+5. Draft `specs/snakeoil/merge-request-g-redefine.md` from `~/.claude/skills/commit-phase/assets/merge-request.md`, in the layout of the earlier `merge-request-g-*.md`.
+   - Contents: goal, target `main`, links (TLS, goal record, plan, `verification-report-g-redefine.md`, `implementation-log.md`).
+   - What changes: `:>>` for a member declared again, `default =` (T-88), `redefines(Class.member)` rules.
+   - Requirements implemented, and amendments A-92 and A-94 to A-99 with decisions and dates.
+   - Feedback resolved: FB-04; FB-01 as part of A-94.
+   - Known issues: KI-01 to KI-03, F-6, F-9 and F-12 if still open.
+   - The CHANGELOG resolution, and the stage results with "local, no CI".
+6. Run `dev-workflow/scripts/merge_gate.py` (with `--allow-local`, as for G-IMPORT.PAIR) and report what it says. Do not merge: maldun merges and pushes.
+7. After maldun's merge, following `commit-phase` step 5:
+   - Propose the version: minor, since a member declared again is a feature, and models that were accepted before may need a new name. Say how it relates to the 0.2.0 draft on `docs/release-v0.2.0`; maldun tags.
+   - Draft the CHANGELOG and release notes, including the known issues.
+   - Status updates: requirements Implemented to Verified, FB-04 to Verified, goal record Commit `done` with the merge commit. Only those statuses that agents may write; Approved, Verified and Validated in signed fields are set by maldun.
+   - Refresh the current-state deployment of `main`.
+   - Offer to remove the worktree and the branch.
+
+**Careful.**
+- **G-BEHAVIOR.EFFECT waits for this merge.** It is in `.claude/worktrees/behavior-effect` (branch `goal/behavior.effect`, cut from `goal/redefine` at `fd850b6`), with Plan next on Sonnet. It changes T-88's `default =` into `default :=`. After this merge, EFFECT merges `main` (or `goal/redefine`) in; tell that session which commit.
+- Other sessions may be active on this branch; check `git log` before every commit. Commit by path, messages end with the Co-Authored-By line. No `git stash`, no `git checkout` in the working tree.
+- Scratch from earlier sessions: `/tmp/claude-1000/verify-redefine-opus` (sixth run: clone, mutants, models, scripts) and `/tmp/claude-1000/trial-merge` (trial merge, aborted); both may be removed.
+
 ## Start here for G-REDEFINE (2026-12-29): fifth Verify done, proposal verified (F-13, F-14 fixed); the verdict is maldun's
 
 **Where.** Worktree `.claude/worktrees/redefine`, branch `goal/redefine`, pushed to `origin` up to `e513b87` (2026-12-29; maldun pushes). Start the session inside the worktree. No `.venv` and no `third_party` here: link them from the main checkout for the stages (`ln -s ../../../.venv .venv; ln -s ../../../third_party third_party`) and remove the links afterwards.
