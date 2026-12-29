@@ -711,8 +711,8 @@
 - Verification method: Test
 - Acceptance criterion: the scenario of the check passes with the stated values
 - Verified by: TC-SRD-070
-- Status: Implemented
-- History: slice 7 draft, 2026-11-29; Approved in batch in Emacs on 2026-12-20
+- Status: Verified
+- History: slice 7 draft, 2026-11-29; Approved in batch in Emacs on 2026-12-20; Verified confirmed in Emacs on 2026-12-29
 
 ### REQ-SRD-071 – Library import reading
 - Level: low   Subject: StructureReader
@@ -1612,5 +1612,5 @@ none
 - Acceptance criterion: the scenario of the check passes with the stated values
 - Verified by: TC-SRD-138, TC-SWR-092
 - Binding: fixed
-- Status: Implemented
-- History: new by A-92, signed by maldun 2026-12-27; Approved in batch in Emacs on 2026-12-28; text changed by A-96, signed by maldun 2026-12-28; feedback FB-04 (link recorded 2026-12-29, F-9 of the G-REDEFINE Verify)
+- Status: Verified
+- History: new by A-92, signed by maldun 2026-12-27; Approved in batch in Emacs on 2026-12-28; text changed by A-96, signed by maldun 2026-12-28; feedback FB-04 (link recorded 2026-12-29, F-9 of the G-REDEFINE Verify); Verified confirmed in Emacs on 2026-12-29
