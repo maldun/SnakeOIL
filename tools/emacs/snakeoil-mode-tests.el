@@ -384,7 +384,8 @@ class App(Part):
 (ert-deftest snakeoil-draw-shows-a-connection-in-the-model ()
   (skip-unless (executable-find "node"))
   (snakeoil-tests-drawn
-   (snakeoil-draw-click 'line:show)
+   (cl-letf (((symbol-function 'read-char-choice) (lambda (&rest _) ?j)))
+     (snakeoil-draw-click 'line:show))
    (should (eq (current-buffer) model))
    (should (looking-at-p " *show = connect"))))
 
@@ -404,6 +405,199 @@ class App(Part):
    (let ((exec-path (list folder))
          (process-environment (cons (concat "PATH=" folder) process-environment)))
      (should (string-search "Node" (cadr (should-error (snakeoil-draw) :type 'user-error)))))))
+
+;;;; REQ-EMC-017 (nested parts), 025 to 028
+
+(defconst snakeoil-tests-nested "\"\"\"Parts inside parts.\"\"\"
+
+from snakeoil import Conjugate, In, Out, Part, Port, PortDef, connect
+
+
+class Titles(PortDef):
+    \"\"\"Both ways.\"\"\"
+
+    add: Port[Out, str]
+    shown: Port[In, str]
+
+
+class Outer(Part):
+    \"\"\"The whole.\"\"\"
+
+    class Hub(Part):
+        \"\"\"Has parts of its own.\"\"\"
+
+        feed: Titles
+
+        class Left(Part):
+            \"\"\"Sends.\"\"\"
+
+            out: Titles
+
+        class Right(Part):
+            \"\"\"Receives.\"\"\"
+
+            back: Conjugate[Titles]
+
+    class Screen(Part):
+        \"\"\"Shows.\"\"\"
+
+        view: Conjugate[Titles]
+
+    show = connect(Hub.feed, Screen.view)
+"
+  "A part with a nested part that has inner parts of its own.")
+
+(defun snakeoil-tests-svg ()
+  "The SVG text of the picture."
+  (plist-get (cdr (get-text-property (point-min) 'display)) :data))
+
+(ert-deftest snakeoil-draw-puts-arrowheads-where-the-flow-goes ()
+  (skip-unless (executable-find "node"))
+  (snakeoil-tests-drawn
+   ;; Titles has an output and an input: one arrowhead at each end of `show'.
+   (let ((svg (snakeoil-tests-svg)))
+     (should (= (with-temp-buffer (insert svg) (goto-char (point-min)) (how-many "<polygon"))
+                2)))))
+
+(ert-deftest snakeoil-draw-opens-a-box-and-goes-up ()
+  (skip-unless (executable-find "node"))
+  (snakeoil-tests-in-empty-model
+   (insert snakeoil-tests-nested)
+   (let ((model (current-buffer)))
+     (goto-char (point-min))
+     (search-forward "class Outer")
+     (let ((picture (snakeoil-draw)))
+       (unwind-protect
+           (with-current-buffer picture
+             (should (equal (plist-get snakeoil-draw--data :part) "Outer"))
+             (should (memq 'box:Hub (snakeoil-tests-map-ids)))
+             (should (string-search "no inner parts" (snakeoil-draw-click 'box:Screen)))
+             (should-not (snakeoil-draw-click 'box:Hub))
+             (should (equal (plist-get snakeoil-draw--data :part) "Hub"))
+             ;; A connection inside Hub is added to Hub.
+             (cl-letf (((symbol-function 'y-or-n-p) (lambda (&rest _) t)))
+               (snakeoil-draw-click 'port:Left.out)
+               (should-not (snakeoil-draw-click 'port:Right.back)))
+             (with-current-buffer model
+               (should (string-search "            back: Conjugate[Titles]
+        out_to_back = connect(Left.out, Right.back)
+" (buffer-string))))
+             (should-not (snakeoil-draw-up))
+             (should (equal (plist-get snakeoil-draw--data :part) "Outer"))
+             (should (string-search "outermost" (snakeoil-draw-up))))
+         (kill-buffer picture))))))
+
+(ert-deftest snakeoil-draw-draws-only-the-marked-parts ()
+  (skip-unless (executable-find "node"))
+  (snakeoil-tests-in-empty-model
+   (insert snakeoil-tests-list)
+   (goto-char (point-min))
+   (search-forward "class Window")
+   (let ((transient-mark-mode t))
+     (push-mark (line-beginning-position) t t)
+     (search-forward "more: Titles")
+     (let ((picture (snakeoil-draw)))
+       (unwind-protect
+           (with-current-buffer picture
+             (should (equal (plist-get snakeoil-draw--data :only) '("Window")))
+             (should (equal (mapcar (lambda (b) (plist-get b :name))
+                                    (plist-get snakeoil-draw--data :boxes))
+                            '("Window")))
+             (should-not (memq 'line:show (snakeoil-tests-map-ids)))
+             (snakeoil-draw-again)
+             (should (equal (plist-get snakeoil-draw--data :only) '("Window"))))
+         (kill-buffer picture))))))
+
+(ert-deftest snakeoil-draw-removes-a-connection-after-a-yes ()
+  (skip-unless (executable-find "node"))
+  (snakeoil-tests-drawn
+   (let ((before (with-current-buffer model (buffer-string))))
+     (cl-letf (((symbol-function 'read-char-choice) (lambda (&rest _) ?r)))
+       ;; A derived mode may refuse, and the person may say no.
+       (let ((snakeoil-draw-remove-functions (list (lambda (_name) "the gate is closed"))))
+         (should (equal (snakeoil-draw-click 'line:show) "the gate is closed")))
+       (cl-letf (((symbol-function 'y-or-n-p) (lambda (&rest _) nil)))
+         (snakeoil-draw-click 'line:show))
+       (should (equal (with-current-buffer model (buffer-string)) before))
+       (cl-letf (((symbol-function 'y-or-n-p) (lambda (&rest _) t)))
+         (should-not (snakeoil-draw-click 'line:show))))
+     (with-current-buffer model
+       (should-not (string-search "show = connect" (buffer-string)))
+       (should (buffer-modified-p)))
+     (should-not (memq 'line:show (snakeoil-tests-map-ids))))))
+
+(ert-deftest snakeoil-draw-zooms-within-limits-and-keeps-the-clicks ()
+  (skip-unless (executable-find "node"))
+  (snakeoil-tests-drawn
+   (let ((width (plist-get snakeoil-draw--data :width))
+         (area (lambda () (car (seq-find (lambda (a) (eq (cadr a) 'port:Window.books))
+                                         (plist-get (cdr (get-text-property (point-min) 'display))
+                                                    :map))))))
+     (should (= snakeoil-draw--scale 1))
+     (let ((before (funcall area)))
+       (snakeoil-draw-zoom 2)
+       (should (= snakeoil-draw--scale 2))
+       ;; The picture and its clickable areas grow together.
+       (should (string-search (format "width=\"%d\"" (ceiling (* 2 width))) (snakeoil-tests-svg)))
+       (should (equal (funcall area)
+                      (cons 'rect (cons (cons (* 2 (car (cadr before))) (* 2 (cdr (cadr before))))
+                                        (cons (* 2 (car (cddr before))) (* 2 (cdr (cddr before)))))))))
+     ;; Not beyond the limits: the picture never vanishes.
+     (dotimes (_ 20) (snakeoil-draw-zoom 0.5))
+     (should (>= (* snakeoil-draw--scale (max width (plist-get snakeoil-draw--data :height)))
+                 snakeoil-draw-smallest))
+     (dotimes (_ 20) (snakeoil-draw-zoom 2))
+     (should (= snakeoil-draw--scale snakeoil-draw-largest))
+     ;; Drawing again keeps the scale.
+     (snakeoil-draw-again)
+     (should (= snakeoil-draw--scale snakeoil-draw-largest)))))
+
+(ert-deftest snakeoil-draw-zooms-about-the-point-under-the-mouse ()
+  ;; A point 100 pixels into the picture, seen 40 pixels from the window's edge,
+  ;; is at 200 after doubling: the window then begins at 160.
+  (should (equal (snakeoil-draw--anchored 100 50 40 10 2) '(160 . 90)))
+  ;; Never before the beginning of the picture.
+  (should (equal (snakeoil-draw--anchored 10 5 40 10 0.5) '(0 . 0))))
+
+(ert-deftest snakeoil-draw-acts-in-the-picture-that-was-clicked ()
+  (skip-unless (executable-find "node"))
+  (snakeoil-tests-drawn
+   ;; A click runs its command in the buffer of the selected window, which may be another one.
+   (let* ((picture (current-buffer))
+          (window (display-buffer picture))
+          (event (list 'mouse-1 (list window 1 '(0 . 0) 0)))
+          (command (lookup-key (current-local-map) (vector 'port:Window.more 'mouse-1))))
+     (with-current-buffer model
+       (funcall command event))
+     (should (equal (buffer-local-value 'snakeoil-draw--selected picture) "Window.more")))))
+
+(ert-deftest snakeoil-draw-shows-the-piece-of-the-picture-in-view ()
+  (skip-unless (executable-find "node"))
+  (snakeoil-tests-drawn
+   (let ((width (plist-get snakeoil-draw--data :width))
+         (height (plist-get snakeoil-draw--data :height)))
+     (cl-letf (((symbol-function 'snakeoil-draw--window-size) (lambda () '(100 . 60))))
+       (snakeoil-draw-zoom 2)
+       ;; Zoomed about the middle of the view of 100 by 60.
+       (should (equal snakeoil-draw--view '(50 . 30)))
+       (snakeoil-draw-scroll -50 -30)
+       (snakeoil-draw-scroll 30 20)
+       (should (equal snakeoil-draw--view '(30 . 20)))
+       (let ((svg (snakeoil-tests-svg)))
+         (should (string-search "width=\"100\"" svg))
+         (should (string-search "viewBox=\"15.0 10.0 50.0 30.0\"" svg)))
+       ;; The clickable areas move with the view.
+       (let ((books (seq-find (lambda (p) (equal (plist-get p :id) "Window.books"))
+                              (plist-get snakeoil-draw--data :ports)))
+             (area (car (seq-find (lambda (a) (eq (cadr a) 'port:Window.books))
+                                  (plist-get (cdr (get-text-property (point-min) 'display)) :map)))))
+         (should (= (car (cadr area)) (- (round (* 2 (round (- (plist-get books :x) 3)))) 30))))
+       ;; Not beyond the edges of the picture.
+       (snakeoil-draw-scroll 10000 10000)
+       (should (equal snakeoil-draw--view (cons (- (ceiling (* 2 width)) 100)
+                                                 (- (ceiling (* 2 height)) 60))))
+       (snakeoil-draw-scroll -10000 -10000)
+       (should (equal snakeoil-draw--view '(0 . 0)))))))
 
 (provide 'snakeoil-mode-tests)
 ;;; snakeoil-mode-tests.el ends here

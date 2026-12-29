@@ -1,14 +1,20 @@
 # SPDX-License-Identifier: MPL-2.0
 """Draw a part of a model, and check a connection that a person draws (REQ-EMC-017 to 022).
 
-    python3 tools/snakeoil_diagram.py draw FILE [--line N]          the source on standard input
+    python3 tools/snakeoil_diagram.py draw FILE [--line N] [--from A --to B] [--only X,Y]
     python3 tools/snakeoil_diagram.py check FILE A.p B.q [--line N]
+    python3 tools/snakeoil_diagram.py remove FILE NAME [--line N]
+    (the source on standard input)
 
-`draw` gives the part at line N, else the first part with inner parts, as JSON: its inner parts
-as boxes, their ports with the side they stand on, and its connections as lines with right angles,
-placed by ELK (`tools/emacs/snakeoil-layout.js`, run with Node). `check` says whether the ports
-A.p and B.q of two inner parts may be connected; if so it gives the line to add and the line of
-the source after which it belongs. Both read the source as SnakeOIL does and change nothing.
+`draw` gives the innermost part at line N that has inner parts, else the first part with inner
+parts, as JSON: its inner parts as boxes, their ports with the side they stand on, and its
+connections as lines with right angles and arrowheads, placed by ELK
+(`tools/emacs/snakeoil-layout.js`, run with Node). With `--from A --to B` it draws only the inner
+parts whose lines lie in that region, inside the innermost part that holds it; `--only` names
+them again for a redraw. `check` says whether the ports A.p and B.q of two inner parts may be
+connected; if so it gives the line to add and the line of the source after which it belongs.
+`remove` gives the first and last line of the connection NAME. All read the source as SnakeOIL
+does and change nothing (REQ-EMC-017 to 028).
 """
 
 from __future__ import annotations
@@ -29,6 +35,7 @@ from snakeoil.model import (
     PartDef,
     PartUsage,
     PortDecl,
+    PortDefinition,
     PortUsage,
     StructureModel,
 )
@@ -51,6 +58,7 @@ OPTIONS = {
 }
 
 Json = dict[str, object]
+Holder = PartDef | NestedPart  # a part that may hold inner parts
 
 
 class DrawError(Exception):
@@ -88,6 +96,7 @@ class Inner:
     label: str
     line: int
     ports: list[End] = field(default_factory=list)
+    opens: int | None = None  # the line of its part, if that has inner parts of its own
 
 
 # Reading
@@ -116,54 +125,94 @@ def ports_of(part: str, members: list[object]) -> list[End]:
     return found
 
 
-def inner_parts(part: PartDef, model: StructureModel) -> list[Inner]:
+def holders(members: list[object]) -> list[Holder]:
+    """The parts among MEMBERS and all parts nested in them."""
+    found: list[Holder] = []
+    for member in members:
+        if isinstance(member, PartDef | NestedPart):
+            found += [member, *holders(list(member.members))]
+    return found
+
+
+def has_inner(holder: Holder) -> bool:
+    return any(isinstance(m, NestedPart | PartUsage) for m in holder.members)
+
+
+def opened(member: object, definitions: dict[str, PartDef]) -> int | None:
+    """The line of the part that a box of MEMBER opens, if that part has inner parts."""
+    target = definitions.get(member.type) if isinstance(member, PartUsage) else member
+    return target.line if isinstance(target, Holder) and has_inner(target) else None
+
+
+def inner_parts(part: Holder, model: StructureModel) -> list[Inner]:
     definitions = {p.name: p for p in model.parts}
     found = []
     for member in part.members:
         if isinstance(member, NestedPart):
-            found.append(
-                Inner(
-                    member.name,
-                    member.name,
-                    member.line,
-                    ports_of(member.name, list(member.members)),
-                )
-            )
+            ports = ports_of(member.name, list(member.members))
+            found.append(Inner(member.name, member.name, member.line, ports))
         elif isinstance(member, PartUsage):
             typed = definitions.get(member.type)
             members: list[object] = list(typed.members) if typed else []
+            label = f"{member.name}: {member.type}"
             found.append(
-                Inner(
-                    member.name,
-                    f"{member.name}: {member.type}",
-                    member.line,
-                    ports_of(member.name, members),
-                )
+                Inner(member.name, label, member.line, ports_of(member.name, members))
             )
+        else:
+            continue
+        found[-1].opens = opened(member, definitions)
     return found
 
 
-def spans(text: str) -> dict[str, tuple[int, int]]:
-    """The first and last line of each class at the top of the source."""
-    tree = ast.parse(text)
+def spans(text: str) -> dict[int, int]:
+    """The last line of each class of the source, by its first line."""
     return {
-        n.name: (n.lineno, n.end_lineno or n.lineno)
-        for n in tree.body
+        n.lineno: n.end_lineno or n.lineno
+        for n in ast.walk(ast.parse(text))
         if isinstance(n, ast.ClassDef)
     }
 
 
-def choose(model: StructureModel, text: str, line: int | None) -> PartDef:
-    """The part at LINE, else the first part with inner parts."""
-    candidates = [p for p in model.parts if inner_parts(p, model)]
-    if not candidates:
+def candidates(model: StructureModel) -> list[Holder]:
+    found = [h for h in holders(list(model.parts)) if has_inner(h)]
+    if not found:
         raise DrawError("there is no part with inner parts to draw")
+    return found
+
+
+def innermost(found: list[Holder], text: str, first: int, last: int) -> Holder | None:
+    """The innermost of FOUND whose class begins at or before FIRST and ends at or after LAST."""
     where = spans(text)
-    for part in candidates:
-        first, last = where.get(part.name, (0, 0))
-        if line is not None and first <= line <= last:
-            return part
-    return candidates[0]
+    holding = [h for h in found if h.line <= first and where.get(h.line, 0) >= last]
+    return max(holding, key=lambda h: h.line, default=None)
+
+
+def choose(model: StructureModel, text: str, line: int | None) -> Holder:
+    """The innermost part at LINE that has inner parts, else the first part with inner parts."""
+    found = candidates(model)
+    chosen = innermost(found, text, line, line) if line is not None else None
+    return chosen or found[0]
+
+
+def parent(model: StructureModel, text: str, part: Holder) -> int | None:
+    """The line of the part with inner parts around PART, if there is one."""
+    around = [h for h in candidates(model) if h is not part]
+    found = innermost(around, text, part.line, part.line)
+    return found.line if found else None
+
+
+def marked(
+    model: StructureModel, text: str, region: tuple[int, int]
+) -> tuple[Holder, list[str]]:
+    """The innermost part around REGION (not beginning in it) and its inner parts in it."""
+    first, last = region
+    part = innermost(candidates(model), text, first - 1, last)
+    if part is None:
+        raise DrawError("the region lies in no part with inner parts")
+    names = [i.name for i in inner_parts(part, model) if first <= i.line <= last]
+    if not names:
+        raise DrawError(f"no inner part of {part.name} is in the region")
+    return part, names
 
 
 # Drawing
@@ -202,6 +251,21 @@ def sender_first(first: End, second: End) -> tuple[End, End]:
         if first.side == "EAST" or second.side != "EAST"
         else (second, first)
     )
+
+
+def heads(
+    sender: End, receiver: End, definitions: dict[str, PortDefinition]
+) -> list[str]:
+    """Where a connection from SENDER to RECEIVER gets arrowheads: `start`, `end` or both."""
+    if sender.kind in ("in", "out"):
+        return ["end"]
+    definition = definitions.get(sender.type)
+    directions = {f.direction for f in definition.features} if definition else set()
+    from_definition = "out" in directions or not directions
+    toward_definition = "in" in directions
+    if sender.kind == "conjugate":
+        from_definition, toward_definition = toward_definition, from_definition
+    return ["start"] * toward_definition + ["end"] * from_definition
 
 
 def elk_graph(inners: list[Inner], interfaces: list[Interface]) -> Json:
@@ -258,7 +322,12 @@ def numbers(value: object, *keys: str) -> list[float]:
     return [float(found.get(key, 0)) for key in keys]
 
 
-def placed(laid: Json, inners: list[Inner], interfaces: list[Interface]) -> Json:
+def placed(
+    laid: Json,
+    inners: list[Inner],
+    interfaces: list[Interface],
+    arrows: dict[str, list[str]],
+) -> Json:
     """Boxes, ports and lines with the positions that ELK gave them, all from the top left corner."""
     by_name = {i.name: i for i in inners}
     ends = {e.id: e for i in inners for e in i.ports}
@@ -272,6 +341,7 @@ def placed(laid: Json, inners: list[Inner], interfaces: list[Interface]) -> Json
                 "name": inner.name,
                 "label": inner.label,
                 "line": inner.line,
+                "opens": inner.opens,
                 "x": x,
                 "y": y,
                 "width": width,
@@ -295,10 +365,12 @@ def placed(laid: Json, inners: list[Inner], interfaces: list[Interface]) -> Json
                     "height": ph,
                 }
             )
-    return {"boxes": boxes, "ports": ports, "lines": lines_of(laid, interfaces)}
+    return {"boxes": boxes, "ports": ports, "lines": lines_of(laid, interfaces, arrows)}
 
 
-def lines_of(laid: Json, interfaces: list[Interface]) -> list[Json]:
+def lines_of(
+    laid: Json, interfaces: list[Interface], arrows: dict[str, list[str]]
+) -> list[Json]:
     written = {i.name: i for i in interfaces}
     found: list[Json] = []
     for edge in cast("list[Json]", laid.get("edges", [])):
@@ -318,25 +390,51 @@ def lines_of(laid: Json, interfaces: list[Interface]) -> list[Json]:
                     *cast("list[str]", edge["targets"]),
                 ],
                 "points": [numbers(p, "x", "y") for p in points],
+                "heads": arrows.get(interface.name, ["end"]),
             }
         )
     return found
 
 
-def draw(text: str, file: str, line: int | None = None) -> Json:
+def arrowheads(
+    inners: list[Inner], interfaces: list[Interface], model: StructureModel
+) -> dict[str, list[str]]:
+    """The arrowheads of each connection between two of INNERS, by its name."""
+    definitions = {d.name: d for d in model.port_defs}
+    found = {}
+    for interface in interfaces:
+        ends = [find(inners, ".".join(end)) for end in interface.ends]
+        if ends[0] and ends[1]:
+            found[interface.name] = heads(*sender_first(ends[0], ends[1]), definitions)
+    return found
+
+
+def draw(
+    text: str,
+    file: str,
+    line: int | None = None,
+    region: tuple[int, int] | None = None,
+    only: list[str] | None = None,
+) -> Json:
     model, problems = read(text, file)
-    part = choose(model, text, line)
-    inners = inner_parts(part, model)
+    part, only = (
+        marked(model, text, region) if region else (choose(model, text, line), only)
+    )
+    inners = [i for i in inner_parts(part, model) if only is None or i.name in only]
     interfaces = [m for m in part.members if isinstance(m, Interface)]
+    arrows = arrowheads(inners, interfaces, model)
+    interfaces = [i for i in interfaces if i.name in arrows]
     laid = layout(elk_graph(inners, interfaces))
     width, height = numbers(laid, "width", "height")
     return {
         "part": part.name,
         "line": part.line,
+        "parent": parent(model, text, part),
+        "only": only,
         "width": width,
         "height": height,
         "problems": problems,
-    } | placed(laid, inners, interfaces)
+    } | placed(laid, inners, interfaces, arrows)
 
 
 # Checking a connection
@@ -383,12 +481,17 @@ def free_name(wanted: str, text: str) -> str:
     return name
 
 
-def insertion(text: str, part: PartDef) -> tuple[int, str]:
-    """The line after which a new connection belongs, and its indentation."""
-    tree = ast.parse(text)
-    node = next(
-        n for n in tree.body if isinstance(n, ast.ClassDef) and n.name == part.name
+def class_of(text: str, part: Holder) -> ast.ClassDef:
+    return next(
+        n
+        for n in ast.walk(ast.parse(text))
+        if isinstance(n, ast.ClassDef) and n.lineno == part.line
     )
+
+
+def insertion(text: str, part: Holder) -> tuple[int, str]:
+    """The line after which a new connection belongs, and its indentation."""
+    node = class_of(text, part)
     lines = {m.line for m in part.members if isinstance(m, Interface)}
     last = [s.end_lineno or s.lineno for s in node.body if s.lineno in lines]
     return (last[-1] if last else node.end_lineno or node.lineno), " " * (
@@ -404,7 +507,7 @@ def find(inners: list[Inner], wanted: str) -> End | None:
     return next((e for i in inners for e in i.ports if e.id == wanted), None)
 
 
-def proposal(text: str, file: str, part: PartDef, sender: End, receiver: End) -> Json:
+def proposal(text: str, file: str, part: Holder, sender: End, receiver: End) -> Json:
     name = free_name(f"{sender.name}_to_{receiver.name}", text)
     after, indent = insertion(text, part)
     added = f"{indent}{name} = connect({sender.id}, {receiver.id})"
@@ -446,19 +549,70 @@ def check(
     )
 
 
+def remove(text: str, file: str, name: str, line: int | None = None) -> Json:
+    """The first and last line of the connection NAME of the part at LINE, and its text."""
+    try:
+        model, _ = read(text, file)
+        part = choose(model, text, line)
+    except DrawError as error:
+        return refused(str(error))
+    lines = {
+        m.line for m in part.members if isinstance(m, Interface) and m.name == name
+    }
+    statement = next((s for s in class_of(text, part).body if s.lineno in lines), None)
+    if statement is None:
+        return refused(f"there is no connection named {name} in {part.name}")
+    return {
+        "ok": True,
+        "reason": "",
+        "text": ast.unparse(statement),
+        "first": statement.lineno,
+        "last": statement.end_lineno or statement.lineno,
+    }
+
+
+OPTIONS_WITH_VALUES = ("--line", "--from", "--to", "--only")
+
+
+def options(arguments: list[str]) -> tuple[list[str], dict[str, str]]:
+    """The arguments without the options, and the options with their values."""
+    rest: list[str] = []
+    found: dict[str, str] = {}
+    words = iter(arguments)
+    for word in words:
+        if word in OPTIONS_WITH_VALUES:
+            found[word] = next(words, "")
+        else:
+            rest.append(word)
+    return rest, found
+
+
+def drawn(file: str, given: dict[str, str]) -> int:
+    line = int(given["--line"]) if "--line" in given else None
+    region = (int(given["--from"]), int(given["--to"])) if "--from" in given else None
+    only = given["--only"].split(",") if "--only" in given else None
+    try:
+        print(
+            json.dumps(
+                draw(sys.stdin.read(), file, line=line, region=region, only=only)
+            )
+        )
+    except DrawError as error:
+        print(error, file=sys.stderr)
+        return 1
+    return 0
+
+
 def main(arguments: list[str]) -> int:
-    line = None
-    if len(arguments) > 1 and arguments[-2] == "--line":
-        line, arguments = int(arguments[-1]), arguments[:-2]
+    arguments, given = options(arguments)
+    line = int(given["--line"]) if "--line" in given else None
     match arguments:
         case ["draw", file]:
-            try:
-                print(json.dumps(draw(sys.stdin.read(), file, line)))
-            except DrawError as error:
-                print(error, file=sys.stderr)
-                return 1
+            return drawn(file, given)
         case ["check", file, first, second]:
             print(json.dumps(check(sys.stdin.read(), file, first, second, line)))
+        case ["remove", file, name]:
+            print(json.dumps(remove(sys.stdin.read(), file, name, line)))
         case _:
             print(__doc__, file=sys.stderr)
             return 2

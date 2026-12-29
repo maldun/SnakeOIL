@@ -12,6 +12,7 @@ import shutil
 import sys
 import tomllib
 from pathlib import Path
+from typing import cast
 
 import pytest
 
@@ -257,3 +258,174 @@ def test_the_copy_of_elk_is_pinned_and_listed() -> None:
     ]
     committed = json.loads((ROOT / "sbom.cdx.json").read_text("utf-8"))
     assert committed == written
+
+
+# REQ-EMC-017 (nested parts), 025 to 028 (arrowheads, region, opening, removing)
+
+NESTED = '''"""Parts inside parts."""
+
+from snakeoil import Conjugate, In, Out, Part, Port, PortDef, connect
+
+
+class Titles(PortDef):
+    """Both ways."""
+
+    add: Port[Out, str]
+    shown: Port[In, str]
+
+
+class Ping(PortDef):
+    """Out only."""
+
+    ping: Port[Out, bool]
+
+
+class Ask(PortDef):
+    """In only."""
+
+    answer: Port[In, bool]
+
+
+class Outer(Part):
+    """The whole."""
+
+    class Hub(Part):
+        """Has parts of its own."""
+
+        feed: Ping
+        asked: Ask
+
+        class Left(Part):
+            """Sends."""
+
+            out: Titles
+            more: Titles
+
+        class Right(Part):
+            """Receives."""
+
+            back: Conjugate[Titles]
+            spare: Conjugate[Titles]
+
+        link = connect(
+            Left.out, Right.back
+        )
+
+    class Screen(Part):
+        """Shows."""
+
+        view: Conjugate[Ping]
+        asks: Conjugate[Ask]
+
+    class Spare(Part):
+        """Stands aside."""
+
+        bell: Ping
+
+    show = connect(Hub.feed, Screen.view)
+    ask = connect(Hub.asked, Screen.asks)
+'''
+
+
+def lines_by_name(found: diagram.Json) -> dict[str, diagram.Json]:
+    return {str(x["name"]): x for x in cast("list[diagram.Json]", found["lines"])}
+
+
+@NEEDS_NODE
+def test_the_innermost_part_with_inner_parts_is_drawn() -> None:
+    hub = line_of(NESTED, "    class Hub(Part):")
+    outer = line_of(NESTED, "class Outer(Part):")
+    found = diagram.draw(
+        NESTED, "n.pyoil", line=line_of(NESTED, "            out: Titles")
+    )
+    assert (found["part"], found["line"], found["parent"]) == ("Hub", hub, outer)
+    assert sorted(b["name"] for b in found["boxes"]) == ["Left", "Right"]
+    assert list(lines_by_name(found)) == ["link"]
+    top = diagram.draw(NESTED, "n.pyoil", line=outer)
+    assert (top["part"], top["parent"]) == ("Outer", None)
+    opens = {b["name"]: b["opens"] for b in top["boxes"]}
+    assert opens == {"Hub": hub, "Screen": None, "Spare": None}
+
+
+@NEEDS_NODE
+def test_each_line_says_where_its_arrowheads_are() -> None:
+    [show] = diagram.draw(LIST, "list.pyoil")["lines"]
+    assert show["heads"] == ["start", "end"]  # Titles goes both ways
+    found = lines_by_name(diagram.draw(NESTED, "n.pyoil"))
+    assert found["show"]["heads"] == ["end"]  # Ping: out only, toward the conjugate
+    assert found["ask"]["heads"] == ["start"]  # Ask: in only, toward the definition
+
+
+def test_plain_ports_get_an_arrowhead_at_the_input() -> None:
+    sender = diagram.End("A", "level", "out", "float", 1)
+    receiver = diagram.End("B", "shown", "in", "float", 2)
+    assert diagram.heads(sender, receiver, {}) == ["end"]
+
+
+@NEEDS_NODE
+def test_a_region_draws_only_the_parts_in_it() -> None:
+    first = line_of(NESTED, "    class Screen(Part):")
+    last = line_of(NESTED, "        bell: Ping")
+    found = diagram.draw(NESTED, "n.pyoil", region=(first, last))
+    assert found["part"] == "Outer"
+    assert found["only"] == ["Screen", "Spare"]
+    assert sorted(b["name"] for b in found["boxes"]) == ["Screen", "Spare"]
+    assert {p["id"].split(".")[0] for p in found["ports"]} == {"Screen", "Spare"}
+    assert found["lines"] == []  # Hub is not drawn, so neither are its connections
+    again = diagram.draw(NESTED, "n.pyoil", line=found["line"], only=["Hub", "Screen"])
+    assert sorted(lines_by_name(again)) == ["ask", "show"]
+    # A region that begins at a part marks that part, not its inside.
+    hub = line_of(NESTED, "    class Hub(Part):")
+    marked = diagram.draw(NESTED, "n.pyoil", region=(hub, hub + 1))
+    assert (marked["part"], marked["only"]) == ("Outer", ["Hub"])
+
+
+def test_a_region_without_inner_parts_is_refused() -> None:
+    line = line_of(NESTED, "        bell: Ping")
+    with pytest.raises(diagram.DrawError, match="no inner part"):
+        diagram.draw(NESTED, "n.pyoil", region=(line, line))
+
+
+def test_a_connection_inside_a_nested_part_is_proposed_there() -> None:
+    hub = line_of(NESTED, "    class Hub(Part):")
+    found = diagram.check(NESTED, "n.pyoil", "Left.more", "Right.spare", line=hub)
+    assert found["ok"], found["reason"]
+    assert found["text"] == "        more_to_spare = connect(Left.more, Right.spare)"
+    assert found["after"] == line_of(NESTED, "        )")
+
+
+def test_a_connection_is_found_for_removal() -> None:
+    hub = line_of(NESTED, "    class Hub(Part):")
+    found = diagram.remove(NESTED, "n.pyoil", "link", line=hub)
+    assert found["ok"], found["reason"]
+    assert (found["first"], found["last"]) == (
+        line_of(NESTED, "        link = connect("),
+        line_of(NESTED, "        )"),
+    )
+    assert found["text"] == "link = connect(Left.out, Right.back)"
+    missing = diagram.remove(NESTED, "n.pyoil", "show", line=hub)
+    assert not missing["ok"]
+    assert "no connection named show in Hub" in str(missing["reason"])
+
+
+def test_the_new_options_from_the_command_line(
+    monkeypatch: pytest.MonkeyPatch, capsys: pytest.CaptureFixture[str]
+) -> None:
+    hub = str(line_of(NESTED, "    class Hub(Part):"))
+    monkeypatch.setattr(sys, "stdin", io.StringIO(NESTED))
+    assert diagram.main(["remove", "n.pyoil", "link", "--line", hub]) == 0
+    assert json.loads(capsys.readouterr().out)["ok"]
+    calls: list[tuple[object, ...]] = []
+
+    def record(*given: object, **named: object) -> diagram.Json:
+        calls.append((given[2:], named))
+        return {}
+
+    monkeypatch.setattr(diagram, "draw", record)
+    monkeypatch.setattr(sys, "stdin", io.StringIO(NESTED))
+    diagram.main(["draw", "n.pyoil", "--from", "3", "--to", "9"])
+    diagram.main(["draw", "n.pyoil", "--line", "5", "--only", "A,B"])
+    assert calls == [
+        ((), {"line": None, "region": (3, 9), "only": None}),
+        ((), {"line": 5, "region": None, "only": ["A", "B"]}),
+    ]
