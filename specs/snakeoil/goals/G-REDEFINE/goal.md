@@ -10,8 +10,8 @@ Sign with: M-x requirement-agree-goal (agree the goal, point on its heading), M-
 - Accepted by: Mal'Dun Finsterschreck, 2026-12-29
 - Line of work: goal/redefine
 - Subgoals: –
-- Status: Agreed
-- History: Agreed confirmed in Emacs on 2026-12-28
+- Status: Closed
+- History: Agreed confirmed in Emacs on 2026-12-28; Closed at maldun's request on 2026-12-29 (chat; set by the agent)
 - Source: `feedback/FB-04.md`
 - Decided (maldun, 2026-12-27, chat; recorded by the agent): a plain value is always written as a default, also if no class in the file replaces it. A formula or a bound end stays binding (`=`).
 - Decided (maldun, 2026-12-27, chat; recorded by the agent): a new member that does not fit the old one (another kind, or a type not derived from the old one) is an error; a name of two unrelated general classes, declared again, replaces both; a relation with the name of an inherited one stays a second relation, with a warning; FB-02 is a goal of its own.
