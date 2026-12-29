@@ -37,3 +37,7 @@ Proposal: do not take numbers in these areas. Open a new area `EFF` (as `IMP` wa
 ## Open questions for maldun
 - The new area `EFF` instead of numbers in the existing areas: yes or no?
 - E-4 changes the golden files of T-88 that are not merged yet. Plan builds on this branch as it is (T-88 included); if `goal/redefine` fixes T-88 later, the staging script for the golden files must be redone against the merged state. Do you want the golden-file change staged now or only after G-REDEFINE has merged?
+
+## Decisions of maldun (2026-12-29, in chat)
+- New area `EFF`: yes. `REQ-EFF-nnn`, `TC-EFF-nnn`, `TR-EFF-nnn`; `HR-030` and up; amendments from `A-101`; tasks from `T-96`.
+- Golden files (E-4, `default =` to `default :=`): staged only after G-REDEFINE has merged. Plan does not write that staging folder now; the plan names it as a task that waits for the merge, and the red tests of the other rules do not depend on it.
