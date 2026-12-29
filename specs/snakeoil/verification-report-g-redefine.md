@@ -23,6 +23,15 @@ Proposed by: Claude Opus, 2026-12-29.
 
 Approved by: Mal'Dun Finsterschreck, 2026-12-29
 
+**Verdict of G-REDEFINE (all six runs):** verified with accepted deviations.
+- F-1 to F-5, F-7, F-8, F-10, F-11, F-13, F-14 and F-15 are fixed.
+- F-16 is closed by a unit test (`9726be5`).
+- F-17, F-18 and F-19 are accepted as known issues KI-01, KI-02 and KI-03 (`known-issues.md`), to be fixed in a later goal.
+- F-6, F-9 and F-12 (records) stay open for the next records commit.
+
+Decided by: Mal'Dun Finsterschreck
+Date: 2026-12-29
+
 ### F-13 and F-14 against the code
 | # | Result | Evidence |
 |---|---|---|
