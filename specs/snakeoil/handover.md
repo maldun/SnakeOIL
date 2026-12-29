@@ -1,6 +1,22 @@
 # Handover: SnakeOIL
 
-## Start here for the Deploy of G-REDEFINE (2026-12-29, evening): release deployment of v0.2.1 on the development machine
+## Start here for the Validate of G-REDEFINE (2026-12-29, evening): v0.2.1 is deployed
+
+**Done** (Deploy, Sonnet, commit `76b83cc`):
+- `v0.2.1` (`23467d0`) installed from a fresh clone in `/tmp/claude-1000/deploy-redefine/snakeoil-0.2.1`; 18 smoke tests with the real pilot passed; all 21 `.pyoil` files under `examples/` translate and the pilot accepts the results; the overlay example and the README example "Declaring a member again" pass.
+- Rollback to `v0.2.0` tested: 18 smoke tests passed.
+- Record: `deployment/deployment-record-v0.2.1.md`. FB-04 is `Deployed`; the Deploy row of G-REDEFINE is `done`; `current-state.md` points to the record.
+
+**For maldun.**
+1. Read and sign the record (`Decided by:` / `Date:` at its end).
+2. Decide: shall a `deploy/preflight.sh` be written later (from `~/.claude/skills/deploy-phase/assets/preflight.sh`)? This run recorded the checks by hand, as earlier goals did.
+3. Push `main`.
+
+**Note for later.** The image tag `snakeoil-dev` has no version, so all checkouts share it. The install under `/tmp` does not survive a restart.
+
+**Next:** Validate (Opus, CLAUDE.md): suggested user tests for v0.2.1 and closing the goal.
+
+## Record of the brief for the Deploy of G-REDEFINE (done)
 
 **Where.** The main checkout `/home/maldun/prog/Skills/SnakeOIL`, branch `main`. The worktree and the branch `goal/redefine` are removed (local and remote); everything is on `main`. Deploy runs on Sonnet (CLAUDE.md): `claude --model sonnet` in the main checkout. Skill: `deploy-phase`. First message: "Deploy of G-REDEFINE (skill deploy-phase): read the first section of specs/snakeoil/handover.md."
 
