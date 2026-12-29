@@ -45,6 +45,7 @@
 | 36 | Members declared again | What is written for them, and plain values as defaults | REQ-STR-048, REQ-STR-049, REQ-STR-050 |
 | 37 | Replacement faults | What cannot replace an inherited member | REQ-DGN-052, REQ-DGN-053, REQ-DGN-054, REQ-DGN-055 |
 | 38 | Steps and start values | How a step is written in SysML, which changes it makes in which order, and how start values are written. Suggestion: discuss – this is what the result of a model holds | REQ-EFF-001, REQ-EFF-002, REQ-EFF-003, REQ-EFF-004, REQ-EFF-005, REQ-EFF-006, REQ-EFF-007, REQ-EFF-008 |
+| 39 | Preconditions | What a step requires of whoever calls it, how it is written, and what stops the run. Suggestion: discuss 009, 010 and 013 – 010 is not yet tried with the pilot; accept the rest | REQ-EFF-009, REQ-EFF-010, REQ-EFF-011, REQ-EFF-012, REQ-EFF-013, REQ-EFF-014, REQ-EFF-015 |
 
 ## Requirements
 
@@ -3237,7 +3238,7 @@
 ### REQ-EFF-002 – A step of a machine, written with self
 - Level: top   Subject: SnakeOILSystem
 - Group: Steps and start values
-- Text: When a function of a state machine class has the mark `@effect` and the parameters `self` and a part, the SnakeOILSystem shall write an `action` usage inside the `state def` with an `inout ref part` parameter.
+- Text: When a function of a state machine class is marked `@effect` and takes `self` and a part, the SnakeOILSystem shall write an `action` usage inside the `state def` with an `inout ref part` parameter.
 - Rationale: E-1, E-2. The action has the name of the function. An `action def` in a `state def` cannot assign a value of the machine (round 09). Example: `@effect def close(self, p: Pomodoro)`.
 - Parent: HR-031
 - Priority: Must
@@ -3335,6 +3336,111 @@
 - Acceptance criterion: the scenario of the check passes with the stated values
 - Frozen: G-BEHAVIOR
 - Verified by: TC-EFF-008
+- Binding: fixed
+- Status: Draft
+- History: 2026-12-29 drafted in Plan of G-BEHAVIOR.EFFECT
+
+### REQ-EFF-009 – A precondition of a step
+- Level: top   Subject: SnakeOILSystem
+- Group: Preconditions
+- Text: When a step begins with an `assert`, the SnakeOILSystem shall write the condition as an `assert constraint` inside an action `needs`, which is the first action of the step.
+- Rationale: E-7, E-9. The prototype of round 09 wrote `then action needs { assert constraint { current != null } }` and the pilot accepted it. Example: `assert self.current is not None` in "close".
+- Parent: HR-031
+- Priority: Must
+- Verification method: Test
+- Acceptance criterion: the scenario of the check passes with the stated values
+- Frozen: G-BEHAVIOR
+- Verified by: TC-EFF-009
+- Binding: fixed
+- Status: Draft
+- History: 2026-12-29 drafted in Plan of G-BEHAVIOR.EFFECT
+
+### REQ-EFF-010 – Several preconditions
+- Level: top   Subject: SnakeOILSystem
+- Group: Preconditions
+- Text: When a step begins with several `assert` statements, the SnakeOILSystem shall write one `assert constraint` for each, in the order of the step, in the same action `needs`.
+- Rationale: E-8: all of them must hold. Not tried with the pilot (round 09 had one): a prototype test is open, see the plan.
+- Parent: HR-031
+- Priority: Must
+- Verification method: Test
+- Acceptance criterion: the scenario of the check passes with the stated values
+- Frozen: G-BEHAVIOR
+- Verified by: TC-EFF-010
+- Binding: fixed
+- Status: Draft
+- History: 2026-12-29 drafted in Plan of G-BEHAVIOR.EFFECT
+
+### REQ-EFF-011 – A step without a precondition
+- Level: top   Subject: SnakeOILSystem
+- Group: Preconditions
+- Text: When a step has no `assert`, the SnakeOILSystem shall write no action `needs` for it.
+- Rationale: E-7: nothing is promised, so nothing is written (a first action that is empty would read as a promise).
+- Parent: HR-031
+- Priority: Must
+- Verification method: Test
+- Acceptance criterion: the scenario of the check passes with the stated values
+- Frozen: G-BEHAVIOR
+- Verified by: TC-EFF-011
+- Binding: fixed
+- Status: Draft
+- History: 2026-12-29 drafted in Plan of G-BEHAVIOR.EFFECT
+
+### REQ-EFF-012 – A precondition is no guard
+- Level: top   Subject: SnakeOILSystem
+- Group: Preconditions
+- Text: The SnakeOILSystem shall write a precondition of a step only in that step and in no transition.
+- Rationale: E-7: the precondition is a promise of whoever calls the step; a guard on the transition is G-BEHAVIOR.EVENT.
+- Parent: HR-031
+- Priority: Must
+- Verification method: Test
+- Acceptance criterion: the scenario of the check passes with the stated values
+- Frozen: G-BEHAVIOR
+- Verified by: TC-EFF-012
+- Binding: fixed
+- Status: Draft
+- History: 2026-12-29 drafted in Plan of G-BEHAVIOR.EFFECT
+
+### REQ-EFF-013 – What a precondition may contain
+- Level: top   Subject: SnakeOILSystem
+- Group: Preconditions
+- Text: The SnakeOILSystem shall accept as a precondition the forms of a requirement of DEMAND over the parameters of the step and the values of its part or machine.
+- Rationale: E-9. The forms are comparisons, `and`, `or`, `not`, `is None`, `is <Enum>.<MEMBER>` and `if a: assert b`. One set of forms for conditions, so a model learns it once.
+- Parent: HR-031, HR-034
+- Priority: Must
+- Verification method: Test
+- Acceptance criterion: the scenario of the check passes with the stated values
+- Frozen: G-BEHAVIOR
+- Verified by: TC-EFF-013
+- Binding: fixed
+- Status: Draft
+- History: 2026-12-29 drafted in Plan of G-BEHAVIOR.EFFECT
+
+### REQ-EFF-014 – A precondition of another form
+- Level: top   Subject: SnakeOILSystem
+- Group: Preconditions
+- Text: If the condition of a precondition uses another form, then the SnakeOILSystem shall stop with a message that names file, line and the form, and write no output.
+- Rationale: E-9, OC-3, NFR-3: nothing that looks valid is written for a form that cannot be checked.
+- Parent: HR-034, HR-036
+- Priority: Must
+- Verification method: Test
+- Acceptance criterion: the scenario of the check passes with the stated values
+- Frozen: G-BEHAVIOR
+- Verified by: TC-EFF-014
+- Binding: fixed
+- Status: Draft
+- History: 2026-12-29 drafted in Plan of G-BEHAVIOR.EFFECT
+
+### REQ-EFF-015 – A precondition after a change
+- Level: top   Subject: SnakeOILSystem
+- Group: Preconditions
+- Text: If an `assert` stands after the first change of a step, then the SnakeOILSystem shall stop with a message that names file and line of the `assert`, and write no output.
+- Rationale: E-8: a promise about the result is UNSAFE (`ensures`), not EFFECT. The message names that goal.
+- Parent: HR-034, HR-036
+- Priority: Must
+- Verification method: Test
+- Acceptance criterion: the scenario of the check passes with the stated values
+- Frozen: G-BEHAVIOR
+- Verified by: TC-EFF-015
 - Binding: fixed
 - Status: Draft
 - History: 2026-12-29 drafted in Plan of G-BEHAVIOR.EFFECT
