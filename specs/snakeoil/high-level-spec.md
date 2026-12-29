@@ -269,8 +269,8 @@ SnakeOIL is a translator from a Python-like model language (`.pyoil` files) to S
 ### HR-034 – What a step may contain
 - Kind: design
 - Parent: FR-13, FR-27, NFR-3
-- Text: The translator shall accept in a function of a part or of a machine only a known mark (`@effect`, `@property`, `@transition`, `@on_entry`, `@on_exit`, a requirement), and in a step only the forms of E-20; anything else shall stop the run with a message that names file, line and the form, and write no output.
-- Rationale: E-6, E-8, E-12, E-19, E-20, E-21, E-22 and EO-5 (`plan-notes.md`): today every unmarked function is already an error, so this changes which marks are accepted and what the message says, not whether it stops.
+- Text: The translator shall accept in a function in the body of a part, a state or a machine only a known mark (`@effect`, `@property`, `@port`, `@assert_constraint`, `@transition`, `@on_entry`, `@on_exit`), and in a step only the forms of E-20; anything else shall stop the run with a message that names file, line and the form, and write no output.
+- Rationale: E-6, E-8, E-12, E-19, E-20, E-21, E-22 and EO-5 (`plan-notes.md`): today every unmarked function is already an error, so this changes which marks are accepted and what the message says, not whether it stops. A function at module level (a guard, a helper) is not in the body of a class: today it only gets a warning, "has no mark and is left out", and this item does not change that. Requirements are classes, not functions.
 - Status: Draft
 - History: Drafted by the agent in Plan of G-BEHAVIOR.EFFECT, 2026-12-29
 
@@ -288,7 +288,7 @@ SnakeOIL is a translator from a Python-like model language (`.pyoil` files) to S
 ### HR-036 – Measure: faults of a step
 - Kind: measure
 - Parent: FR-13, FR-27, NFR-3
-- Text: Each fault of HR-034 (an unmarked function, a form that a step may not contain, an assignment to a calculated value, a precondition after a change, a call that is not a step, a circle of calls, a value of the wrong kind, a fixed choice that is mixed, calculated or has equal values) shall stop the run with a message that names its place.
+- Text: Each fault of HR-034 (an unmarked function, a form that a step may not contain, an assignment to a calculated value, a precondition after a change, a call that is not a step, a circle of calls, a value of the wrong kind, a fixed choice that is mixed, calculated or has equal values, or is a `Flag`, an `IntFlag` or has a method) shall stop the run with a message that names its place.
 - Rationale: One faulty model per fault makes the list checkable.
 - Method: One faulty model per fault, translated by the command; for a fault in an imported file also one step further down the chain.
 - Metric: All of them: exit code not 0; the message names file, line and the form; 0 output files.
