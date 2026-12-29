@@ -3812,7 +3812,7 @@
 ### REQ-EFF-040 – A function without a mark
 - Level: top   Subject: SnakeOILSystem
 - Group: Allowed forms and errors
-- Text: If a function in the body of a part, a state or a machine has none of these marks, then the SnakeOILSystem shall stop with a message that names file, line and function, and write no output.
+- Text: If a function in a part, a state or a machine has none of these marks, then the SnakeOILSystem shall stop with a message that names file, line and function, and write no output.
 - Rationale: E-19, NFR-3: also if the function changes nothing. EO-5: this is an error today, with another text (`unsupported construct in part`).
 - Parent: HR-034, HR-036
 - Priority: Must
