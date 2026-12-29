@@ -2,6 +2,8 @@
 
 G-BEHAVIOR.EFFECT, take-over mode: HLS review; LLS review; reuse review as usual – recorded by the agent, 2026-12-29 (answers of maldun in chat)
 
+The allocation of REQ-EFF-001 to 046 in `architecture.sysml` and the test spec (TC-EFF-001 to 048, `test-spec.md`): approved by maldun in chat, 2026-12-29; recorded by the agent.
+
 Group 43 "Allowed forms and errors" (REQ-EFF-039 to 046, `requirements.md`): approved by maldun in chat, 2026-12-29; recorded by the agent; Status is set by maldun in Emacs.
 
 Group 42 "Calculated values" (REQ-EFF-033 to 038, `requirements.md`): approved by maldun in chat, 2026-12-29; recorded by the agent; Status is set by maldun in Emacs.
