@@ -2,6 +2,8 @@
 
 Kind: current state. Not a release: no tag, no artifact. Not validated.
 
+Release deployment: `v0.2.1`, see `deployment-record-v0.2.1.md`.
+
 - **Commit:** `e6663dd` on `main` (2026-12-29), the merge of G-REDEFINE. It holds G-BEHAVIOR.DEMAND, G-CONNECT.VALUE, G-IMPORT.PAIR and G-REDEFINE. Its tree is that of `a44958f`, the branch tip.
 - **Checked on it** (2026-12-29, local, no CI, a clean clone with `.venv` and `third_party` linked from the main checkout): the 16 `.pyoil` files directly under `examples/` translate; the pilot accepts `examples/irrigation.pyoil`, `examples/relations.pyoil` and a model with a member declared again; the 18 smoke tests pass with the real pilot (74 s).
 - **Not run again on `e6663dd`:** the other stages of `stages.yaml`. All 15 steps passed on `ed94127` (only documents changed after it), and the merge gate passed on `a44958f`. The `.pyoil` files in the subfolders of `examples/` were not translated one by one.
