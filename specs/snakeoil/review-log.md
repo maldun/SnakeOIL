@@ -2,6 +2,8 @@
 
 G-BEHAVIOR.EFFECT, take-over mode: HLS review; LLS review; reuse review as usual – recorded by the agent, 2026-12-29 (answers of maldun in chat)
 
+Group 39 "Preconditions" (REQ-EFF-009 to 015, `requirements.md`): approved by maldun in chat, 2026-12-29; recorded by the agent; Status is set by maldun in Emacs.
+
 Group 38 "Steps and start values" (REQ-EFF-001 to 008, `requirements.md`): approved by maldun in chat, 2026-12-29; recorded by the agent; Status is set by maldun in Emacs.
 
 HR-030 to HR-036 (`high-level-spec.md`): approved by maldun in chat, 2026-12-29, after two changes (E-15 in HR-036, the marks of HR-034); recorded by the agent; Status is set by maldun in Emacs.

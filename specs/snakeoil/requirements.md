@@ -46,6 +46,7 @@
 | 37 | Replacement faults | What cannot replace an inherited member | REQ-DGN-052, REQ-DGN-053, REQ-DGN-054, REQ-DGN-055 |
 | 38 | Steps and start values | How a step is written in SysML, which changes it makes in which order, and how start values are written. Suggestion: discuss – this is what the result of a model holds | REQ-EFF-001, REQ-EFF-002, REQ-EFF-003, REQ-EFF-004, REQ-EFF-005, REQ-EFF-006, REQ-EFF-007, REQ-EFF-008 |
 | 39 | Preconditions | What a step requires of whoever calls it, how it is written, and what stops the run. Suggestion: discuss 009, 010 and 013 – 010 is not yet tried with the pilot; accept the rest | REQ-EFF-009, REQ-EFF-010, REQ-EFF-011, REQ-EFF-012, REQ-EFF-013, REQ-EFF-014, REQ-EFF-015 |
+| 40 | Calls between steps | How a step calls another, in which place and order, and what stops the run. Suggestion: discuss 016, 017 and 018 – 018 is not yet tried with the pilot; accept the rest | REQ-EFF-016, REQ-EFF-017, REQ-EFF-018, REQ-EFF-019, REQ-EFF-020, REQ-EFF-021, REQ-EFF-022 |
 
 ## Requirements
 
@@ -3441,6 +3442,111 @@
 - Acceptance criterion: the scenario of the check passes with the stated values
 - Frozen: G-BEHAVIOR
 - Verified by: TC-EFF-015
+- Binding: fixed
+- Status: Draft
+- History: 2026-12-29 drafted in Plan of G-BEHAVIOR.EFFECT
+
+### REQ-EFF-016 – A call of a step
+- Level: top   Subject: SnakeOILSystem
+- Group: Calls between steps
+- Text: When an `@effect` step of a part or machine calls another `@effect` step of it, the SnakeOILSystem shall write the call as `then perform action <name> references <step>`.
+- Rationale: E-10, E-11. Round 09, Q-3: the performed action belongs to the part, so its assignments change that part. Example: `self.set(time)` in "go".
+- Parent: HR-032
+- Priority: Must
+- Verification method: Test
+- Acceptance criterion: the scenario of the check passes with the stated values
+- Frozen: G-BEHAVIOR
+- Verified by: TC-EFF-016
+- Binding: fixed
+- Status: Draft
+- History: 2026-12-29 drafted in Plan of G-BEHAVIOR.EFFECT
+
+### REQ-EFF-017 – The arguments of a call
+- Level: top   Subject: SnakeOILSystem
+- Group: Calls between steps
+- Text: When a call has arguments, the SnakeOILSystem shall write each as `in <parameter> = <calling step>::<argument>`.
+- Rationale: Round 09, Q-3: a plain name is accepted but is read as the parameter of the called step. The tests check resolved names.
+- Parent: HR-032
+- Priority: Must
+- Verification method: Test
+- Acceptance criterion: the scenario of the check passes with the stated values
+- Frozen: G-BEHAVIOR
+- Verified by: TC-EFF-017
+- Binding: fixed
+- Status: Draft
+- History: 2026-12-29 drafted in Plan of G-BEHAVIOR.EFFECT
+
+### REQ-EFF-018 – The place of a call
+- Level: top   Subject: SnakeOILSystem
+- Group: Calls between steps
+- Text: The SnakeOILSystem shall write a call at its place in the step, in the order of the step, also inside an `if`.
+- Rationale: E-11. Round 09 tried a call in the order of a step; a call inside an `if` was not tried: a prototype test is open, see the plan.
+- Parent: HR-032
+- Priority: Must
+- Verification method: Test
+- Acceptance criterion: the scenario of the check passes with the stated values
+- Frozen: G-BEHAVIOR
+- Verified by: TC-EFF-018
+- Binding: fixed
+- Status: Draft
+- History: 2026-12-29 drafted in Plan of G-BEHAVIOR.EFFECT
+
+### REQ-EFF-019 – The precondition of a called step
+- Level: top   Subject: SnakeOILSystem
+- Group: Calls between steps
+- Text: The SnakeOILSystem shall write no copy of the precondition of a called step at the place of the call.
+- Rationale: E-11: the precondition is a promise of the caller at that place; whether the caller keeps it is for a checker (G-CHECK).
+- Parent: HR-032
+- Priority: Must
+- Verification method: Test
+- Acceptance criterion: the scenario of the check passes with the stated values
+- Frozen: G-BEHAVIOR
+- Verified by: TC-EFF-019
+- Binding: fixed
+- Status: Draft
+- History: 2026-12-29 drafted in Plan of G-BEHAVIOR.EFFECT
+
+### REQ-EFF-020 – A circle of calls
+- Level: top   Subject: SnakeOILSystem
+- Group: Calls between steps
+- Text: If calls form a circle, directly or through other steps, then the SnakeOILSystem shall stop with a message that names every step of the circle, with file and line, and write no output.
+- Rationale: E-10: a circle would never end. NFR-3.
+- Parent: HR-034, HR-036
+- Priority: Must
+- Verification method: Test
+- Acceptance criterion: the scenario of the check passes with the stated values
+- Frozen: G-BEHAVIOR
+- Verified by: TC-EFF-020
+- Binding: fixed
+- Status: Draft
+- History: 2026-12-29 drafted in Plan of G-BEHAVIOR.EFFECT
+
+### REQ-EFF-021 – A call of something else
+- Level: top   Subject: SnakeOILSystem
+- Group: Calls between steps
+- Text: If a step calls anything that is not an `@effect` step, then the SnakeOILSystem shall stop with a message that names the call, file and line, and the goal that is to take it.
+- Rationale: E-12. Examples: `len`, `print`, a helper. The message points to the later goal or to the overlay.
+- Parent: HR-034, HR-036
+- Priority: Must
+- Verification method: Test
+- Acceptance criterion: the scenario of the check passes with the stated values
+- Frozen: G-BEHAVIOR
+- Verified by: TC-EFF-021
+- Binding: fixed
+- Status: Draft
+- History: 2026-12-29 drafted in Plan of G-BEHAVIOR.EFFECT
+
+### REQ-EFF-022 – Reading a calculated value
+- Level: top   Subject: SnakeOILSystem
+- Group: Calls between steps
+- Text: When a step reads a `@property`, the SnakeOILSystem shall treat it as a read of that value and not as a call.
+- Rationale: E-12. Without it every read of a getter would be refused by REQ-EFF-021.
+- Parent: HR-033, HR-034
+- Priority: Must
+- Verification method: Test
+- Acceptance criterion: the scenario of the check passes with the stated values
+- Frozen: G-BEHAVIOR
+- Verified by: TC-EFF-022
 - Binding: fixed
 - Status: Draft
 - History: 2026-12-29 drafted in Plan of G-BEHAVIOR.EFFECT
