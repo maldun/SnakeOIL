@@ -15,15 +15,17 @@
 - A trial merge of `main` into `61d5136` (in a throwaway clone, 2026-12-29) conflicts **only in `CHANGELOG.md`**. Both sides added under the same heading. `main` has "Unreleased" with sections per goal (DEMAND, CONNECT.VALUE, ...); this branch has "0.1.0 – not released yet" with one "Added" list that also holds G-IMPORT.PAIR lines. Resolve by putting this goal's lines into `main`'s layout as a section "Added: a member declared again (G-REDEFINE)" and dropping lines that `main` already has (the G-IMPORT.PAIR ones). No conflict in code, tests or specs.
 - A draft of 0.2.0 exists on the branch `docs/release-v0.2.0` (`87b92d3`, worktree `/home/maldun/prog/Skills/SnakeOIL-release`), not in `main`. Whether G-REDEFINE goes into 0.2.0 or into the version after it is maldun's choice (see step 7).
 
-**Before the Commit session (maldun, not agent work).**
-1. Sign the "Approved by:" line of the sixth run in `verification-report-g-redefine.md` (`M-x requirement-sign`), as "verified with accepted deviations".
-2. Records F-6, F-9 and F-12: write them now, in a records commit, or let the Commit session list them as open in the merge request. They are minor and change no code:
-   - F-6 and F-9 are document records, including three `trace_check.py` errors and FB-04 still naming A-96 as proposed.
-   - F-12: the third model of TC-SWR-093 needs one line in A-97.
+**Before the Commit session.**
+1. Done: maldun approved all six runs and decided the verdict "verified with accepted deviations" (`2398a2b`, `9e1d46f`).
+2. Done: records F-6, F-9 and F-12.
+   - `8a648eb`: FB links in the requirements, FB-04 Implemented, A-92 and A-97 records, `staging/redefine-t89`, prototype status rows, review-log rows, Given/When/Then comments in two unit test files.
+   - `d7a70e7`: prototype waivers for the nine new requirements, decided by maldun.
+   - `a89b1e7`: the A-97 record, signed by maldun.
+   - The node-tree gaps of `decomp_check` (9 errors) are KI-04 in `known-issues.md`.
 3. `unlink third_party/third_party` in this worktree (a stray link; agents may not remove it).
 
 **Commit, in this order (agent).**
-1. Set Verify to `done` in the phase table of `goals/G-REDEFINE/goal.md`, with the report and its six runs, the verdict as signed, and KI-01 to KI-03. Do this only after maldun signed; the row still describes the first run.
+1. Set Verify to `done` in the phase table of `goals/G-REDEFINE/goal.md`, with the report and its six runs, the verdict decided by maldun (`9e1d46f`), and KI-01 to KI-04. The row still describes the first run.
 2. Bring the branch up to date: merge `main` into `goal/redefine` (the branch is pushed, so merge, do not rebase). Resolve `CHANGELOG.md` as above and note the resolution for the merge request. Any other conflict: stop and ask.
 3. Re-run all stages in a clean clone of the merge result (`run_stages.py --stages stages.yaml --keep-going`). Stage 4 runs again in whole, because `main` moved the OMG example ports (`examples/omg` to `omg-examples`) and `test_connect_omg` uses them. Times: stages 0 and 1 about a minute, stage 4 about 13 to 17 minutes. It is a local run, not CI; say so. Red: stop and report, no repair inside Commit.
 4. History: the branch is pushed, and its task commits (T-88 to T-95) are mixed with plan, verify, staging and handover commits. Do **not** rewrite it on your own. Propose to maldun either to keep it as it is (merge commit) or to squash; maldun decides. If it is rewritten, prove with `git range-diff` that only the conflict resolution differs.
@@ -32,7 +34,7 @@
    - What changes: `:>>` for a member declared again, `default =` (T-88), `redefines(Class.member)` rules.
    - Requirements implemented, and amendments A-92 and A-94 to A-99 with decisions and dates.
    - Feedback resolved: FB-04; FB-01 as part of A-94.
-   - Known issues: KI-01 to KI-03, F-6, F-9 and F-12 if still open.
+   - Known issues: KI-01 to KI-04 (`known-issues.md`).
    - The CHANGELOG resolution, and the stage results with "local, no CI".
 6. Run `dev-workflow/scripts/merge_gate.py` (with `--allow-local`, as for G-IMPORT.PAIR) and report what it says. Do not merge: maldun merges and pushes.
 7. After maldun's merge, following `commit-phase` step 5:
