@@ -234,6 +234,68 @@ SnakeOIL is a translator from a Python-like model language (`.pyoil` files) to S
 - Status: Approved
 - History: Approved in batch in Emacs on 2026-12-27
 
+### HR-030 – Start values and subclasses
+- Kind: design
+- Parent: FR-2
+- Text: The translator shall write the value that a part gives to an attribute as an initial value (`default :=`), so that a subclass may redefine it, and shall write no start value for an attribute that has none.
+- Rationale: E-4, E-5 (maldun, 2026-12-28). A fixed value (`default =`) cannot be redefined by a subclass; round 09, Q-1: the pilot accepts `default :=` also over three levels.
+- Status: Draft
+- History: Drafted by the agent in Plan of G-BEHAVIOR.EFFECT, 2026-12-29
+
+### HR-031 – A step is an action of the part or of the machine
+- Kind: design
+- Parent: FR-2
+- Text: The translator shall write a step of a part as an `action` usage inside the `part def`, and a step of a state machine as an `action` usage with `inout ref part` parameters inside the `state def`; every assignment of the step is an assignment inside that action, in the order written.
+- Rationale: E-1, E-2, E-3. An `action def` in a `state def` cannot assign a value of the machine (round 09). The meaning of "not mentioned is unchanged" is the meaning of a SysML action that assigns only what it names.
+- Status: Draft
+- History: Drafted by the agent in Plan of G-BEHAVIOR.EFFECT, 2026-12-29
+
+### HR-032 – A call of a step
+- Kind: design
+- Parent: FR-2
+- Text: The translator shall write a call of a step as `then perform action <name> references <step> { in <parameter> = <calling step>::<argument>; }`, with each argument qualified by the calling step, at the place where the call stands.
+- Rationale: E-10, E-11. Round 09, Q-3: the performed action is owned by the part, so its assignments change that part; a plain argument name is accepted but read as the called step's own parameter, so the translator qualifies it.
+- Status: Draft
+- History: Drafted by the agent in Plan of G-BEHAVIOR.EFFECT, 2026-12-29
+
+### HR-033 – Fixed choice and calculated value
+- Kind: design
+- Parent: FR-2
+- Text: The translator shall write a fixed choice (`Enum`, `StrEnum`, `IntEnum`) as `enum def <Name> :> String` or `:> Integer` with its values, and a value calculated from others (`@property`) as `attribute <name> : <type> = <expression>;`.
+- Rationale: E-13 to E-17, E-18. Round 09, Q-2: texts and whole numbers are accepted. The translator checks the kind of each value itself, since the pilot accepts a wrong kind with a warning and accepts two members of the same value.
+- Status: Draft
+- History: Drafted by the agent in Plan of G-BEHAVIOR.EFFECT, 2026-12-29
+
+### HR-034 – What a step may contain
+- Kind: design
+- Parent: FR-13, FR-27, NFR-3
+- Text: The translator shall accept in a function of a part or of a machine only a known mark (`@effect`, `@property`, `@transition`, `@on_entry`, `@on_exit`, a requirement), and in a step only the forms of E-20; anything else shall stop the run with a message that names file, line and the form, and write no output.
+- Rationale: E-6, E-8, E-12, E-19, E-20, E-21, E-22 and EO-5 (`plan-notes.md`): today every unmarked function is already an error, so this changes which marks are accepted and what the message says, not whether it stops.
+- Status: Draft
+- History: Drafted by the agent in Plan of G-BEHAVIOR.EFFECT, 2026-12-29
+
+### HR-035 – Measure: the forms of a step in the pilot
+- Kind: measure
+- Parent: FR-2, FR-10
+- Text: The step "close" of the pomodoro (as a method of the part, as a function in the machine, and as a machine with a value of its own), a call between two steps, a start value redefined by a subclass, a fixed choice with texts and with whole numbers, and a calculated value shall translate into text that the pilot accepts, and every name in it shall resolve to the intended element.
+- Rationale: The pilot accepts text that reads wrongly (plain argument names, a wrong kind), so acceptance alone proves little; round 09 checked resolved names with `Dump.java`.
+- Method: Translate each model, compare with its golden file, check with the pilot, and resolve the names of the call, the assignments and the start values with the pilot's own model dump.
+- Metric: Every result equal to its golden file; the pilot reports 0 errors; every checked name resolves to the element named in the test.
+- Reference: Pinned pilot release 2026-09.1; models of `prototype/effect/` (branch `prototype/effect`) and the examples of the plan.
+- Status: Draft
+- History: Drafted by the agent in Plan of G-BEHAVIOR.EFFECT, 2026-12-29
+
+### HR-036 – Measure: faults of a step
+- Kind: measure
+- Parent: FR-13, FR-27, NFR-3
+- Text: Each fault of HR-034 (an unmarked function, a form that a step may not contain, an assignment to a calculated value, a precondition after a change, a call that is not a step, a circle of calls, a value of the wrong kind, a fixed choice that is mixed, calculated or has equal values) shall stop the run with a message that names its place.
+- Rationale: One faulty model per fault makes the list checkable.
+- Method: One faulty model per fault, translated by the command; for a fault in an imported file also one step further down the chain.
+- Metric: All of them: exit code not 0; the message names file, line and the form; 0 output files.
+- Reference: Python 3.12; fixtures in the tests.
+- Status: Draft
+- History: Drafted by the agent in Plan of G-BEHAVIOR.EFFECT, 2026-12-29
+
 No hard performance bound: owner decision 2026-11-16. Translation time is detailed in the node requirements of the reader and writer.
 
 ## 4. Split proposal
