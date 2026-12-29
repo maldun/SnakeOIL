@@ -1,4 +1,4 @@
-# SnakeOIL v0.2.0 (draft, not released; date set at the tag)
+# SnakeOIL v0.2.0 (2026-12-29)
 
 Drafted by the agent on 2026-12-29 from `main` at `e6663dd` (Commit of G-REDEFINE). It takes over
 the earlier draft of 0.2.0 on the branch `docs/release-v0.2.0` (`87b92d3`, written before this goal)
@@ -12,6 +12,8 @@ new name. (Before 1.0.0, Semantic Versioning allows such a change in a minor ver
 |---|---|---|---|
 | **A (recommended): one version, 0.2.0** | G-REDEFINE folds into the draft; the tag is on `main` after the version bump | 0.2.0 was never tagged or released, so nobody depends on it; G-REDEFINE is an iteration goal, which gives the workflow its reason for a version (the three other goals are subgoals of open goals); one set of notes | the release is larger; it holds the known issues of G-REDEFINE |
 | B: 0.2.0 before G-REDEFINE, then 0.3.0 | tag `v0.2.0` on `1059987` (`main` before this goal, as the earlier draft describes it), then `v0.3.0` on the tip | a state without the changed output and without KI-01 gets a name | two releases and two version bumps; `1059987` needs a release commit on a side branch, since its files still say 0.1.0; a version for subgoals only |
+
+Chosen by maldun on 2026-12-29 (chat): A, one version 0.2.0. The version is set in `pyproject.toml`, `CITATION.cff` (`date-released` 2026-12-29), `tools/make_sbom.py` and `sbom.cdx.json`, and `CHANGELOG.md` has the heading `[0.2.0] - 2026-12-29`.
 
 Tag command for A, after the steps in "Before tagging":
 

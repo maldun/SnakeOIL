@@ -7,7 +7,7 @@ A model file is valid Python, so editors, `ruff` and `mypy` understand it. The t
 file **without executing it**. A construct it has no place for is reported as an error with file,
 line and column, not left out of the result.
 
-**Status:** version 0.1.0, not released yet. The language still changes.
+**Status:** version 0.2.0. The language still changes.
 
 ## An example
 
