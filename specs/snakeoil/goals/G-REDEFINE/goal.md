@@ -7,7 +7,7 @@ Sign with: M-x requirement-agree-goal (agree the goal, point on its heading), M-
 - Statement: A subclass that declares a member of its general class again gets a result that says the new one replaces the old one, as Python does.
 - Exit criterion: OC-1 to OC-4 hold.
 - Supervision: supervised
-- Accepted by:
+- Accepted by: Mal'Dun Finsterschreck, 2026-12-29
 - Line of work: goal/redefine
 - Subgoals: –
 - Status: Agreed
