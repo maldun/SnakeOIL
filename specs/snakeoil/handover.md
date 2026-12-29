@@ -1,5 +1,24 @@
 # Handover: SnakeOIL
 
+## Start here after the Commit of G-REDEFINE (2026-12-29): the merge request waits for maldun
+
+**Where.** Worktree `.claude/worktrees/redefine`, branch `goal/redefine` (not pushed by the agent). The clean clone with the stage log is `/tmp/claude-1000/commit-redefine/clone`.
+
+**Done (Sonnet, skill `commit-phase`).** Steps 1 to 6 of the section below.
+- Verify set to `done` in `goals/G-REDEFINE/goal.md` (`d4f21eb`).
+- `main` (`1119f6c`) merged in (`ed94127`); one conflict, `CHANGELOG.md`, resolved as described below.
+- All 15 stages pass on `ed94127` in the clean clone, stage 4 whole (local, no CI).
+- `merge-request-g-redefine.md` drafted, with a proposal to keep the history and merge with a merge commit. Nothing was rewritten.
+- `merge_gate.py --allow-local` on `ed94127`: all required steps ok; blocked only for the missing approval.
+- Difference from the list below: FB-01 is not resolved by this goal. G-IMPORT.PAIR (T-86) resolved it; A-94 answers finding F-3 of its Verify.
+
+**maldun has to.**
+1. Review and sign `merge-request-g-redefine.md` (`M-x requirement-sign`), and `Accepted by` in `goal.md`.
+2. Decide the history (the two cells in the merge request).
+3. Run the gate on the tip, merge into `main` and push (commands at the end of the merge request).
+
+**Then (a later session).** Step 7 below: version proposal, CHANGELOG and release notes with KI-01 to KI-04, status updates, current-state deployment, removal of the worktree. Tell the G-BEHAVIOR.EFFECT session the merge commit.
+
 ## Start here for the Commit of G-REDEFINE (2026-12-29, later): Verify ends with accepted deviations, Commit into `main` is next
 
 **Where.** Worktree `.claude/worktrees/redefine`, branch `goal/redefine` (tip `61d5136` plus this handover; `origin` has `e513b87`, maldun pushes). Start the session inside the worktree; Commit is mechanical, so a Sonnet session is enough (`claude --model sonnet`). Skill: `commit-phase`. First message: "Commit of G-REDEFINE (skill commit-phase): read the first section of specs/snakeoil/handover.md." No `.venv` and no `third_party` here: work in a clean clone with both linked from the main checkout and listed in the clone's `.git/info/exclude` (otherwise the runs count as dirty and the merge gate ignores them).
