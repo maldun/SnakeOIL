@@ -155,10 +155,33 @@ A part class can say that two values or ports are the same, or connect the ports
 - A relation that is always true is an error, one that can never hold a warning. The docstring of the longer form is written as `doc`.
 - `Expression` is only the value of an attribute. Both names stand in a part class of the top level.
 
+## Compared with sysml2kit
+
+[sysml2kit](https://github.com/jman4162/sysml2kit) (Apache-2.0, alpha, 0.5.0 in December 2026) is
+the closest project we know of. Both produce SysML v2 text from Python, but they start from
+different ends:
+
+| | SnakeOIL | sysml2kit |
+|---|---|---|
+| How a model is written | A Python dialect: classes, annotations and functions in a `.pyoil` file | Calls to a builder API (`builder.part(model, "battery", owner=pkg)`) in a Python program |
+| How it becomes SysML | The file is read **without executing it** | The program runs and `write_model(model)` prints the model |
+| Checked while typing | `mypy`, `pyright`, `ty` and `ruff` check the model itself | Your program is type-checked; the model is built at run time |
+| Unsupported constructs | Reported as an error with file, line and column | Kept as opaque elements |
+| Requirements | A typed function whose body becomes the `require constraint` | A named element with a text, linked by `satisfy`, `verify`, `derive` |
+| Reads SysML text | No | Yes, with the optional `parse` extra (through sysmlpy) |
+| Other output | SysML v2 text | Also Systems Modeling API JSON, Mermaid, NetworkX graphs, SARIF reports |
+| Runs analyses | No | Yes, verification cases bound to engines, with units through `pint` |
+| Agents | Models are written as ordinary Python files | An MCP server with tools to create, edit and query models |
+
+Use SnakeOIL if the model should be the source you edit and review. Use sysml2kit if a program
+builds, queries or round-trips a SysML v2 model. The comparison is based on the sysml2kit README and
+PyPI page as of December 2026.
+
 ## Documentation
 
 * [Writing requirements](docs/requirements.md)
 * [Splitting a model into files](docs/imports.md)
+* [Where SnakeOIL stands among related work](docs/positioning.md)
 
 ## License
 
