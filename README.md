@@ -155,6 +155,23 @@ A part class can say that two values or ports are the same, or connect the ports
 - A relation that is always true is an error, one that can never hold a warning. The docstring of the longer form is written as `doc`.
 - `Expression` is only the value of an attribute. Both names stand in a part class of the top level.
 
+## Declaring a member again
+
+A class may declare an attribute, a part or a port of its general class again. As in Python the new
+member replaces the old one, and the SysML text says so:
+
+| In `class BrightLamp(Lamp)` | SysML v2 |
+|---|---|
+| `power: attribute[int] = 100` over `power: attribute[int] = 60` | `attribute :>> power : Integer default = 100;` |
+| `m: attribute[float] = 3.0`, inherited from two unrelated classes `A` and `B` | `attribute :>> A::m, B::m : Real default = 3.0;` |
+
+- A plain value is always written `default =`, so that a class below may state another one.
+- The new member is of the same kind, and its type is the old one or derived from it: `int` for `float`, a unit type for its base, a part class for its general class. A port has the same port definition, conjugated or not. Anything else is an error.
+- A port written `Port[...]` or `@port` has a definition of its own and cannot be declared again: type it by a `PortDef`.
+- An attribute with a formula or the value of a part (`= motor.speed`) cannot be replaced: that value holds always.
+- A relation with the name of an inherited one gets a warning: Python drops the old one, SysML keeps it, so both hold.
+- Nested part classes and interfaces declared again are written as they are, without `:>>`.
+
 ## Documentation
 
 * [Writing requirements](docs/requirements.md)

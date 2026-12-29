@@ -8,7 +8,7 @@ Sign with: M-x requirement-sign
 
 Merged into `top-level-spec.md` on 2026-12-22 (items, constraints, scenarios, risks, prototype decision, candidate goals). This file stays as the record and for section 7 (notes for Plan), which is not part of the top-level spec.
 
-Approved by:
+Approved by: Mal'Dun Finsterschreck, 2026-12-28
 
 ## 1. Context and goal
 Today one model is one file. Models grow (the concept `input/snake_oil.pyoil` is already long), and parts such as an engine should be written once and used in many models, by one person or by several. Goal: a model can use what another model file defines, with the same ease and the same rules a Python programmer knows from Python imports, and the result is still one precise, checkable description. Modules may later come from a trusted library of verified modules (SnakeLib in the concept); that library itself is not part of this addendum.

@@ -2,7 +2,7 @@
 
 Sign with: M-x requirement-sign
 
-Status: proposed. From Plan of G-IMPORT.PAIR. Kind: tighten.
+Status: approved. From Plan of G-IMPORT.PAIR. Kind: tighten.
 
 ## Today
 REQ-SRD-093 (A-20) gives a warning for every foreign import, also for `from .engine import Engine`. It is from the time before models could import files. The approved REQ-IMP-014 makes a relative import an error that says "not supported yet", and REQ-IMP-008 makes a missing model file an error. The three contradict each other.

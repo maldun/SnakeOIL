@@ -1,0 +1,550 @@
+From d265acc2d65bf45b717f88c5c93db2ca44309b8e Mon Sep 17 00:00:00 2001
+From: Mal'Dun Finsterschreck <Stefan Reiterer>
+Date: Mon, 28 Dec 2026 13:30:55 +0100
+Subject: [PATCH] feat: a member declared again is written as a redefinition
+ (A-92)
+
+Task: T-89
+Requirements: REQ-STR-048, REQ-STR-049, REQ-STR-050, REQ-SRD-138, REQ-SWR-072
+
+Co-Authored-By: Claude Opus 5.6 <noreply@anthropic.com>
+---
+ specs/snakeoil/goals/G-REDEFINE/goal.md |   2 +-
+ specs/snakeoil/handover.md              |  10 +-
+ specs/snakeoil/implementation-log.md    |  11 ++
+ src/snakeoil/model.py                   |   9 ++
+ src/snakeoil/reader/structure.py        |   7 +
+ src/snakeoil/support/inheritance.py     |  56 ++++++-
+ src/snakeoil/writer/hiding.py           |  16 +-
+ src/snakeoil/writer/structure.py        |  19 ++-
+ tests/unit/test_declared_again_rules.py | 201 ++++++++++++++++++++++++
+ 9 files changed, 318 insertions(+), 13 deletions(-)
+ create mode 100644 tests/unit/test_declared_again_rules.py
+
+diff --git a/specs/snakeoil/goals/G-REDEFINE/goal.md b/specs/snakeoil/goals/G-REDEFINE/goal.md
+index a8de9c7..07c3bad 100644
+--- a/specs/snakeoil/goals/G-REDEFINE/goal.md
++++ b/specs/snakeoil/goals/G-REDEFINE/goal.md
+@@ -87,7 +87,7 @@ Sign with: M-x requirement-agree-goal (agree the goal, point on its heading), M-
+ |---|---|---|
+ | Explore | done | `feedback/FB-04.md` with its trials; no prototype: the goal is small (proposed) |
+ | Plan | in progress | `amendment-a92-member-declared-again.md`, signed by maldun 2026-12-27; red tests and documents in `staging/a92/` |
+-| Implement | open | |
++| Implement | in progress | T-88 and T-89 done; T-90 and T-91 open |
+ | Verify | open | |
+ | Commit | open | |
+ | Deploy | open | |
+diff --git a/specs/snakeoil/handover.md b/specs/snakeoil/handover.md
+index d675b5a..847d435 100644
+--- a/specs/snakeoil/handover.md
++++ b/specs/snakeoil/handover.md
+@@ -1,6 +1,6 @@
+ # Handover: SnakeOIL
+ 
+-## Start here for G-REDEFINE (2026-12-28): T-88 done, G-IMPORT.PAIR is closed: merged, T-89 next
++## Start here for G-REDEFINE (2026-12-28): T-88 and T-89 done, T-90 next
+ 
+ **Where.** Worktree `.claude/worktrees/redefine`, branch `goal/redefine`, never pushed. Start the session inside the worktree. No `.venv` and no `third_party` here: link them from the main checkout for the stages (`ln -s ../../../.venv .venv; ln -s ../../../third_party third_party`) and remove the links afterwards.
+ 
+@@ -11,14 +11,14 @@
+ - G-IMPORT.PAIR is closed (accepted by maldun) and merged into `goal/connect.value` (`e2ca677` when this was written). REQ-IMP-018 and 019, which T-89 waited for, are there.
+ 
+ **Next, in this order.**
+-1. `goal/connect.value` (`e2ca677`) is merged in. The conflict in `test-requirements.md` was resolved by maldun with `specs/snakeoil/staging/merge-connect/finish.sh`. Expected red after the merge: the 13 tests of T-89 and T-90.
+-2. T-89 (IF-002 v14, the reader records what is replaced, the writer writes `:>>`). PAIR changes `reader/structure.py` and `support/inheritance.py`, so build on the merged code. It does not change `contracts/`.
+-3. T-90 (the errors and the warning; README, CHANGELOG).
++1. Done: `goal/connect.value` (`e2ca677`) is merged in (`fe3bb3b`).
++2. Done: T-89. Entry in `implementation-log.md`, with three open questions for maldun. Red now: exactly the 7 tests of T-90 (TC-DGN-052 to 055).
++3. T-90 (the errors and the warning; README, CHANGELOG). `Hierarchy.replacements` and `_kind` in `support/inheritance.py` say what replaces what; a port declared in place never fits (A-92).
+ 4. T-91: maldun runs `specs/snakeoil/staging/a94/install.sh` (it refuses before the merge), then test first, then the condition in `_redefinable`. It does not depend on T-89 or T-90.
+ 5. Verify of G-REDEFINE in a fresh session, with all stages in this worktree.
+ 
+ **Open.**
+-- The Phases table of `goals/G-REDEFINE/goal.md` still says Plan "in progress" and Implement "open"; the goal's Status is `Proposed` (maldun's to agree).
++- The Phases table of `goals/G-REDEFINE/goal.md` still says Plan "in progress"; the goal's Status is `Proposed` (maldun's to agree).
+ - `specs/snakeoil/amendment-a94-redefine-an-inherited-member.md` still says "Status: proposed" although signed; its install script does not change that line.
+ - FB-02 is a goal of its own.
+ 
+diff --git a/specs/snakeoil/implementation-log.md b/specs/snakeoil/implementation-log.md
+index d7129e6..6b102bf 100644
+--- a/specs/snakeoil/implementation-log.md
++++ b/specs/snakeoil/implementation-log.md
+@@ -1516,3 +1516,14 @@ Approved by: maldun, 2026-11-2
+ - Tried in a throwaway copy with the A-92 patches: stage 1 steps except `accept` pass (unit 1019, integrate 21); pilot unit 2, integrate 13, smoke 18 pass; pilot acceptance 63 pass, 3 fail (TC-STR-048 to 050, T-89). `accept`: the red tests of T-89 and T-90 (TC-CON-025 also failed there only for want of `third_party/`; it passes with it).
+ - Finding: both TC-STR-050 tests of A-92 expect an empty stderr, but translating a file with a local import writes both files and prints `wrote ...` lines. Fixed by `staging/a92/fix-tc-str-050.patch` (still refuses any error or warning), installed and committed by maldun (`c29a86a`).
+ - G-IMPORT.PAIR on 2026-12-28: `goal/import.pair` at `6314b81`, Implement done, Verify open, not merged.
++
++## T-89: what a member replaces (A-92, IF-002 v14), 2026-12-28
++- Status: done. `model.py` (`replaces`), `support/inheritance.py` (`replacements`), `reader/structure.py` (`record_replaced`), `writer/structure.py` (`_declared_name`), `writer/hiding.py`. Unit tests first: `tests/unit/test_declared_again_rules.py` (13).
++- Green: TC-STR-048 to 050 (also with the pilot), TC-SRD-138, TC-SWR-091. Stages 0 and 1 pass except `accept`, with exactly the 7 red tests of T-90. Stage 4, run in eight clones on the same `src`: unit 2, acceptance 69, integration 13, smoke 18, all pass.
++- Protected checks: `test_if_002_slice4.py` and `test_if_002_slice7.py` listed the fields of `PortUsage` and `PartUsage` without `replaces`, against the approved IF-002 v14. Corrected by a commit of its own that maldun's run of `staging/redefine-t89/install.sh` (main checkout) makes.
++- Finding: a member called like a replaced class (`A` in `L(A, B)` with `:>> A::x, B::x`) would hide the class; it is now the error of REQ-SWR-066. Test: `test_a_member_named_like_a_replaced_type_is_reported`.
++- Finding: `e: E = redefines(A.e)` in `L(A, B)`, with `e` in both, left the pilot's warning about `B`. It is written `part :>> A::e, B::e : E;` now, without the keyword `redefines`. Test: `test_redefines_of_one_of_two_general_types_replaces_both`.
++- Decision: `e: E = redefines(G.e)` with one general type keeps its text `part e : E redefines e;` (REQ-SWR-043 and protected tests), without `:>>`.
++- Decision: the recorded name is the direct general type that leads to the declaration (`["K"]` for `L(K)`, `K(G)`), as A-92 says "A and B the direct general types".
++- Until T-90: a member of another kind is not recorded and is written as before; a type that does not fit is written `:>>` without an error.
++- Open for maldun: (1) REQ-SWR-043 says "the keyword redefines"; the case of two general types above departs from it. (2) `L(M)` with `M(A, B)`, where `M` inherits `x` twice: `L` writes `:>> x` and the pilot still warns; the translator already warns at `M` and says to declare `x` there. A-92 has no rule for it. (3) A nested part (`class e(Part)` inside a class) and `e: E` with the same name do not replace each other (limit of A-92).
+diff --git a/src/snakeoil/model.py b/src/snakeoil/model.py
+index c6db213..10631f6 100644
+--- a/src/snakeoil/model.py
++++ b/src/snakeoil/model.py
+@@ -27,6 +27,7 @@ class AttributeDef:
+     line: int
+     bound: tuple[str, str] | None = None  # IF-002 v11: (member name, attribute name)
+     formula: "Expr | None" = None  # IF-002 v12: `Expression(lambda g: ...)`
++    replaces: list[str] = field(default_factory=list)  # IF-002 v14: general types
+ 
+ 
+ @dataclass
+@@ -45,6 +46,7 @@ class PartUsage:
+     upper: int | None = 1
+     subsets: str | None = None
+     redefines: str | None = None
++    replaces: list[str] = field(default_factory=list)  # IF-002 v14
+ 
+ 
+ @dataclass
+@@ -55,6 +57,7 @@ class PortDecl:
+     direction: str
+     type: str
+     line: int
++    replaces: list[str] = field(default_factory=list)  # IF-002 v14
+ 
+ 
+ @dataclass
+@@ -65,6 +68,7 @@ class SignaturePort:
+     inputs: list[tuple[str, str]]
+     output: str | None
+     line: int
++    replaces: list[str] = field(default_factory=list)  # IF-002 v14
+ 
+ 
+ @dataclass
+@@ -97,6 +101,7 @@ class PortUsage:
+     type: str
+     conjugated: bool
+     line: int
++    replaces: list[str] = field(default_factory=list)  # IF-002 v14
+ 
+ 
+ @dataclass
+@@ -228,6 +233,10 @@ Member = (
+ )
+ 
+ 
++Replacing = AttributeDef | PartUsage | PortUsage | PortDecl | SignaturePort
++"""The members that can replace an inherited one (IF-002 v14)."""
++
++
+ @dataclass
+ class PartDef:
+     """A part with its members in source order."""
+diff --git a/src/snakeoil/reader/structure.py b/src/snakeoil/reader/structure.py
+index 558b2db..e46758c 100644
+--- a/src/snakeoil/reader/structure.py
++++ b/src/snakeoil/reader/structure.py
+@@ -279,6 +279,7 @@ class _Reader:
+         self.read_derivations(tree, model, derived)
+         self.read_formulas(model)  # after the contexts: they collect formulas too
+         self.resolve_marks(model)  # after the contexts: they have part members too
++        self.record_replaced(model)  # after the marks: a wrong one is taken back
+         self.packages.names = (
+             part_names
+             | attribute_names
+@@ -1148,6 +1149,12 @@ class _Reader:
+             if not found:
+                 self.wrong_mark(mark, f"'{mark.usage.name}' {fault}", named)
+ 
++    def record_replaced(self, model: StructureModel) -> None:
++        """Note at each member the general types it is replaced from (REQ-SRD-138)."""
++        for part in model.parts:
++            for member, generals in self.hierarchy.replacements(part):
++                member.replaces = generals
++
+     def wrong_mark(
+         self, mark: "_Mark", message: str, named: dict[str, PartDef]
+     ) -> None:
+diff --git a/src/snakeoil/support/inheritance.py b/src/snakeoil/support/inheritance.py
+index 3690b00..3450be2 100644
+--- a/src/snakeoil/support/inheritance.py
++++ b/src/snakeoil/support/inheritance.py
+@@ -8,7 +8,18 @@ such order, so a name that two unrelated general types declare gets a warning.
+ 
+ from collections.abc import Iterator, Mapping
+ 
+-from snakeoil.model import Binding, Member, PartDef, PartUsage, Perform
++from snakeoil.model import (
++    AttributeDef,
++    Binding,
++    Member,
++    PartDef,
++    PartUsage,
++    Perform,
++    PortDecl,
++    PortUsage,
++    Replacing,
++    SignaturePort,
++)
+ 
+ 
+ class Hierarchy:
+@@ -88,6 +99,33 @@ class Hierarchy:
+         }
+         return {name: classes for name, classes in found.items() if len(classes) > 1}
+ 
++    def replacements(self, part: PartDef) -> Iterator[tuple[Replacing, list[str]]]:
++        """The members of the part that replace an inherited one of the same kind,
++        each with the direct general types it is inherited from.
++
++        Two of them only if it comes from classes of which neither derives from the
++        other.
++
++        Requirements: REQ-SRD-138.
++        """
++        above = self._above([part])
++        for member in part.members:
++            if not isinstance(member, Replacing):
++                continue
++            owners = [c for c in above if _same_kind(member, c)]
++            if owners:
++                yield member, self._through(part, self._unrelated(owners))
++
++    def _through(self, part: PartDef, owners: list[PartDef]) -> list[str]:
++        """The direct general types that lead to the owners, one for each, in the
++        order the part names them."""
++        generals = self.generals_of(part)
++        found = {
++            next(g.name for g in generals if g is owner or self.derives(g, owner))
++            for owner in owners
++        }
++        return [general.name for general in generals if general.name in found]
++
+     def _unrelated(self, classes: list[PartDef]) -> list[PartDef]:
+         """Those of the classes that no other of them derives from."""
+         above = {id(part) for part in self._above(classes)}
+@@ -149,6 +187,22 @@ def _declared(part: PartDef, name: str) -> Member | None:
+     return next((m for m in part.members if _name(m) == name), None)
+ 
+ 
++def _kind(member: Member | None) -> str | None:
++    """Attribute, part or port; None for a member that nothing replaces."""
++    if isinstance(member, AttributeDef):
++        return "attribute"
++    if isinstance(member, PartUsage):
++        return "part"
++    if isinstance(member, PortUsage | PortDecl | SignaturePort):
++        return "port"
++    return None
++
++
++def _same_kind(member: Replacing, general: PartDef) -> bool:
++    """The general type declares a member of that name and kind itself."""
++    return _kind(_declared(general, member.name)) == _kind(member)
++
++
+ def _names(part: PartDef) -> set[str]:
+     """The names a part declares itself."""
+     return {name for member in part.members if (name := _name(member))}
+diff --git a/src/snakeoil/writer/hiding.py b/src/snakeoil/writer/hiding.py
+index 344fa44..c5cec92 100644
+--- a/src/snakeoil/writer/hiding.py
++++ b/src/snakeoil/writer/hiding.py
+@@ -31,6 +31,7 @@ from snakeoil.model import (
+     Perform,
+     PortDecl,
+     PortUsage,
++    Replacing,
+     SatisfyDecl,
+     SignaturePort,
+     StateMachineDef,
+@@ -297,18 +298,25 @@ class Scopes:
+     def looked_up(self, port_owner: str, member: ContextMember | Member) -> set[str]:
+         """The names the statement of a member refers to."""
+         spell = self.spell
++        if isinstance(member, Replacing) and len(member.replaces) > 1:
++            generals = {spell.type_name(general) for general in member.replaces}
++            return generals | self.type_of(port_owner, member)
+         if isinstance(member, SatisfyDecl):
+             return {spell.usage(member.path[0]), member.requirement}
+         if isinstance(member, DerivationUse):
+             return {member.definition}
+         if isinstance(member, Interface):
+             return {spell.action(member.perform[0])} if member.perform else set()
+-        if isinstance(member, PortDecl | SignaturePort):
+-            return {spell.port_definition(port_owner, member)}
+-        if isinstance(member, AttributeDef | PartUsage | PortUsage):
+-            return {self.library(member.type)}
++        if isinstance(member, Replacing):
++            return self.type_of(port_owner, member)
+         return set()
+ 
++    def type_of(self, port_owner: str, member: Replacing) -> set[str]:
++        """The first name of the type an attribute, a part or a port is written with."""
++        if isinstance(member, PortDecl | SignaturePort):
++            return {self.spell.port_definition(port_owner, member)}
++        return {self.library(member.type)}
++
+     def binding(self, scope: Scope, name: str, port: str, perform: Perform) -> None:
+         """`in mp = mp.m;`: inside the perform, `mp` would be the parameter itself."""
+         self.captured(scope, "binding", self.spell.member(port), port, perform.line)
+diff --git a/src/snakeoil/writer/structure.py b/src/snakeoil/writer/structure.py
+index 8d59e0c..77d539d 100644
+--- a/src/snakeoil/writer/structure.py
++++ b/src/snakeoil/writer/structure.py
+@@ -32,6 +32,7 @@ from snakeoil.model import (
+     PortDecl,
+     PortDefinition,
+     PortUsage,
++    Replacing,
+     RequirementModel,
+     SignaturePort,
+     StateMachineDef,
+@@ -202,7 +203,7 @@ def member_lines(owner: str, member: Member, depth: int = 2) -> list[str]:
+         return [_binding_line(member, pad)]
+     if isinstance(member, AssertConstraint):
+         return _relation_lines(member, pad)
+-    name = quote(member.name)
++    name = _declared_name(member)
+     if isinstance(member, NestedPart):
+         return _nested_part_lines(owner, member, pad, depth)
+     if isinstance(member, Interface):
+@@ -212,6 +213,20 @@ def member_lines(owner: str, member: Member, depth: int = 2) -> list[str]:
+     return [f"{pad}port {name} : {quote(port_definition_name(owner, member))};"]
+ 
+ 
++def _declared_name(member: Member) -> str:
++    """`name`, `:>> name` or `:>> A::name, B::name` (REQ-SWR-072)."""
++    name = quote(member_name(member))
++    replaces = member.replaces if isinstance(member, Replacing) else []
++    if len(replaces) < 2:
++        return f":>> {name}" if replaces and not _marked(member) else name
++    return ":>> " + ", ".join(f"{name_of(general)}::{name}" for general in replaces)
++
++
++def _marked(member: Member) -> bool:
++    """`e: E = redefines(G.e)`: the mark says what `:>>` says (REQ-SWR-043)."""
++    return isinstance(member, PartUsage) and member.redefines == member.name
++
++
+ def _usage_text(name: str, member: PortUsage | AttributeDef | PartUsage) -> str:
+     """A port, attribute or part usage, without the semicolon."""
+     if isinstance(member, PortUsage):
+@@ -249,7 +264,7 @@ def part_usage(name: str, usage: PartUsage) -> str:
+     text = f"{keyword} {name} : {sysml_type(usage.type)}{multiplicity(usage)}"
+     if usage.subsets is not None:
+         text += f" subsets {quote(usage.subsets)}"
+-    if usage.redefines is not None:
++    if usage.redefines is not None and not (_marked(usage) and len(usage.replaces) > 1):
+         text += f" redefines {quote(usage.redefines)}"
+     return text
+ 
+diff --git a/tests/unit/test_declared_again_rules.py b/tests/unit/test_declared_again_rules.py
+new file mode 100644
+index 0000000..18ce841
+--- /dev/null
++++ b/tests/unit/test_declared_again_rules.py
+@@ -0,0 +1,201 @@
++# SPDX-License-Identifier: MPL-2.0
++"""A member declared again: the cases of A-92 that have no scenario of their own."""
++
++from pathlib import Path
++
++import pytest
++
++from snakeoil import model
++from snakeoil.diagnostics import Diagnostics
++from snakeoil.reader import read_source
++from snakeoil.writer import write_structure
++from tests.helpers.connect_models import clean, line_of, only_error, translate
++
++HEADER = (
++    "from snakeoil import (\n"
++    "    Out, Part, Port, PortDef, assert_constraint, attribute, redefines, subsets,\n"
++    ")\n\n\n"
++)
++NUMBER = "x: attribute[float]"
++
++
++def part(head: str, *members: str) -> str:
++    """One class with its member lines."""
++    body = "".join(f"    {member}\n" for member in members or ("pass",))
++    return f"class {head}:\n{body}\n\n"
++
++
++def replaced(source: str, owner: str, name: str = "x") -> list[str]:
++    """What the member of that part replaces, as the reader records it."""
++    diagnostics = Diagnostics()
++    read = read_source(HEADER + source, "m.pyoil", diagnostics)
++    assert not [p for p in diagnostics.problems if p.kind == "error"]
++    members = next(p for p in read.parts if p.name == owner).members
++    found = next(m for m in members if getattr(m, "name", None) == name)
++    return list(getattr(found, "replaces", []))
++
++
++@pytest.mark.req("REQ-SRD-138")
++def test_a_member_of_a_class_further_up_names_the_direct_general_type() -> None:
++    """The file may not know the class further up, but it names the direct one.
++
++    Example: `x` of `G`, declared again in `L(K)` with `K(G)`: `["K"]`.
++    """
++    source = part("G(Part)", NUMBER) + part("K(G)") + part("L(K)", NUMBER)
++    assert replaced(source, "L") == ["K"]
++
++
++@pytest.mark.req("REQ-SRD-138")
++@pytest.mark.parametrize(
++    ("left", "right", "expected"),
++    [
++        ("pass", "pass", ["K"]),
++        (NUMBER, "pass", ["K"]),
++        ("pass", NUMBER, ["M"]),
++        (NUMBER, NUMBER, ["K", "M"]),
++    ],
++    ids=["none", "left", "right", "both"],
++)
++def test_a_diamond_replaces_what_no_other_class_replaced(
++    left: str, right: str, expected: list[str]
++) -> None:
++    """Only classes of which neither derives from the other count as two.
++
++    Example: `L(K, M)` over `G`, where only `M` declares `x` again: `["M"]`.
++    """
++    source = (
++        part("G(Part)", NUMBER)
++        + part("K(G)", left)
++        + part("M(G)", right)
++        + part("L(K, M)", NUMBER)
++    )
++    assert replaced(source, "L") == expected
++
++
++@pytest.mark.req("REQ-SRD-138")
++def test_a_new_name_replaces_nothing() -> None:
++    """Only an inherited name is replaced.
++
++    Example: `y` in `L(G)`, where `G` has only `x`.
++    """
++    source = part("G(Part)", NUMBER) + part("L(G)", "y: attribute[float]")
++    assert replaced(source, "L", "y") == []
++
++
++@pytest.mark.req("REQ-SRD-138")
++def test_a_member_of_a_nested_part_replaces_nothing() -> None:
++    """A nested part is written as before (limit of A-92).
++
++    Example: `x` inside `class inner` of `L(G)`.
++    """
++    source = part("G(Part)", NUMBER) + part(
++        "L(G)", "class inner(Part):", "    x: attribute[float]"
++    )
++    diagnostics = Diagnostics()
++    read = read_source(HEADER + source, "m.pyoil", diagnostics)
++    assert not diagnostics.problems
++    (nested,) = read.parts[1].members
++    assert isinstance(nested, model.NestedPart)
++    (inner,) = nested.members
++    assert isinstance(inner, model.AttributeDef)
++    assert inner.replaces == []
++
++
++@pytest.mark.req("REQ-STR-048")
++def test_a_general_class_of_another_file_is_replaced(tmp_path: Path) -> None:
++    """The class with the name is two files away; only `K` is imported.
++
++    Example: `attribute :>> x : Real;`.
++    """
++    header = "from snakeoil import Part, attribute\n\n\n"
++    (tmp_path / "g.pyoil").write_text(header + part("G(Part)", NUMBER))
++    (tmp_path / "k.pyoil").write_text("from g import G\n\n\n" + part("K(G)"))
++    source = "from k import K\nfrom snakeoil import attribute\n\n\n"
++    result = translate(tmp_path, source + part("L(K)", NUMBER))
++    assert result.code == 0, result.err
++    assert result.text is not None
++    assert "        attribute :>> x : Real;" in result.text.splitlines()
++
++
++@pytest.mark.req("REQ-STR-048")
++def test_redefines_of_the_same_name_is_written_once(tmp_path: Path) -> None:
++    """`redefines(G.e)` on a member `e` says it already.
++
++    Example: `part e : E redefines e;`, without `:>>`.
++    """
++    source = part("E(Part)") + part("G(Part)", "e: E")
++    text = clean(
++        tmp_path,
++        "from snakeoil import Part, redefines\n\n\n"
++        + source
++        + part("L(G)", "e: E = redefines(G.e)"),
++    )
++    assert "        part e : E redefines e;" in text.splitlines()
++
++
++@pytest.mark.req("REQ-STR-049")
++def test_redefines_of_one_of_two_general_types_replaces_both(tmp_path: Path) -> None:
++    """The mark names one class, but the member stands for both.
++
++    Example: `part :>> A::e, B::e : E;` for `e: E = redefines(A.e)` in `L(A, B)`.
++    """
++    text = clean(
++        tmp_path,
++        "from snakeoil import Part, redefines\n\n\n"
++        + part("E(Part)")
++        + part("A(Part)", "e: E")
++        + part("B(Part)", "e: E")
++        + part("L(A, B)", "e: E = redefines(A.e)"),
++    )
++    assert "        part :>> A::e, B::e : E;" in text.splitlines()
++
++
++@pytest.mark.req("REQ-STR-048")
++def test_a_mark_with_another_name_stays_beside_the_replacement(tmp_path: Path) -> None:
++    """The member replaces its own name and subsets another one.
++
++    Example: `part :>> e : E subsets f;`.
++    """
++    source = part("E(Part)") + part("G(Part)", "e: E")
++    text = clean(
++        tmp_path,
++        "from snakeoil import Part, subsets\n\n\n"
++        + source
++        + part("L(G)", "f: E", 'e: E = subsets("f")'),
++    )
++    assert "        part :>> e : E subsets f;" in text.splitlines()
++
++
++@pytest.mark.req("REQ-SWR-072")
++def test_the_writer_writes_every_kind_and_quotes_the_names() -> None:
++    """Ports declared in place too, and names SysML cannot hold unquoted.
++
++    Example: `attribute :>> 'in' : Real;`, `port :>> p : L_p_Port;`.
++    """
++    members: list[model.Member] = [
++        model.AttributeDef("in", "float", None, 3, replaces=["A"]),
++        model.PortDecl("p", "out", "float", 4, replaces=["A"]),
++        model.SignaturePort("s", [("v", "float")], None, 5, replaces=["A", "part"]),
++    ]
++    part_def = model.PartDef("L", 2, members, general_types=["A", "part"])
++    text = write_structure(model.StructureModel("m", [], [part_def]), Diagnostics())
++    lines = text.splitlines()
++    assert "        attribute :>> 'in' : Real;" in lines
++    assert "        port :>> p : L_p_Port;" in lines
++    assert "        port :>> A::s, 'part'::s : L_s_Port;" in lines
++
++
++@pytest.mark.req("REQ-SWR-066", "REQ-SWR-072")
++def test_a_member_named_like_a_replaced_type_is_reported(tmp_path: Path) -> None:
++    """In `:>> A::x, B::x` the name `A` would mean the member `A`.
++
++    Example: `L(A, B)` with `x` and a member `A: attribute[float]`.
++    """
++    source = (
++        "from snakeoil import Part, attribute\n\n\n"
++        + part("A(Part)", NUMBER)
++        + part("B(Part)", NUMBER)
++        + part("L(A, B)", NUMBER, "A: attribute[float]")
++    )
++    message = only_error(tmp_path, source, line_of(source, "A: attribute[float]"))
++    assert "hides 'A'" in message
+-- 
+2.56.1
+

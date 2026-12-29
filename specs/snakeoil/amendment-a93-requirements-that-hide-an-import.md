@@ -2,7 +2,7 @@
 
 Sign with: M-x requirement-sign
 
-Status: proposed. From finding F-2 of the Verify of G-IMPORT.PAIR. Kind: tighten. Joint amendment: both requirements are `Frozen: G-IMPORT`.
+Status: approved. From finding F-2 of the Verify of G-IMPORT.PAIR. Kind: tighten. Joint amendment: both requirements are `Frozen: G-IMPORT`.
 
 ## Today
 With `from engine import Engine` in a file, each of these translated without a message, and the pilot rejected the result:

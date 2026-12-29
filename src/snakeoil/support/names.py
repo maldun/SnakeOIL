@@ -1,7 +1,7 @@
 # SPDX-License-Identifier: MPL-2.0
 """Names in the SysML text: as written, quoting, the first-letter rule (A-57, SWR-013)."""
 
-from snakeoil.support.constants import PLAIN_NAME, SYSML_KEYWORDS
+from snakeoil.support.constants import PLAIN_NAME, ROOT, SYSML_KEYWORDS
 
 
 def derived(name: str) -> str:
@@ -24,6 +24,22 @@ def quote(name: str) -> str:
         escaped = name.replace("\\", "\\\\").replace("'", "\\'")
         return f"'{escaped}'"
     return name
+
+
+def qualified(name: str) -> str:
+    """A name with `::` in it (`package::Class`, `Class::member`) as SysML text.
+
+    A leading `$` is the root of the namespace and stays as it is (A-99).
+    """
+    return "::".join(part if part == ROOT else quote(part) for part in name.split("::"))
+
+
+def spelled_with_class(replaces: list[str], generals: list[str]) -> bool:
+    """The member is written `:>> A::x`, not `:>> x` (REQ-SWR-072).
+
+    So if it replaces two or more, or one that is no direct general type.
+    """
+    return len(replaces) > 1 or (len(replaces) == 1 and replaces[0] not in generals)
 
 
 def literal(value: float | str | bool) -> str:

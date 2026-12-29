@@ -119,12 +119,14 @@ TANK-1 and TANK-2 are exact. TANK-3 is a wish in words: nothing in the model say
 |---|---|---|
 | `class X(Part)` | kind of part | `part def X` |
 | `class Y(X)` | Y is a special X and has all it has | `part def Y :> X` |
-| `x: attribute[T]`, `= value` | property, default value | `attribute x : T = value` |
+| `x: attribute[T]`, `= value` | property, default value | `attribute x : T default = value` |
 | `p: Other` | contains one | `part p : Other` |
 | `p: Many[Other]`, `Many[Other, Literal[4]]`, `Many[Other, Literal[4], Literal[6]]` | any number, exactly 4, 4 to 6 | `[*]`, `[4]`, `[4..6]` |
 | `p: Ref[Other]` | knows it, does not contain it | `ref part` |
 | `= subsets("parts")` | is one of those in `parts` | `subsets` |
 | `= redefines(Vehicle.eng)` | takes the place of the inherited one | `redefines` |
+| `x: attribute[T]` again in `Y(X)`, where `X` has `x` | the same name declared again takes the place of the inherited one | `attribute :>> x : T` |
+| the same, where a class in between renamed it (`h: F = redefines(G.e)`) | still takes the place of the one of `G` | `part :>> G::e : F`, with the package in front if `G` is in another file |
 | `@abstract` | only its special kinds exist | `abstract` |
 | `@private`, `@public` | visible outside the package or not | the same words |
 | `class Celsius(float)` | a unit or value type of its own | `attribute def Celsius :> Real` |

@@ -2,7 +2,7 @@
 
 Sign with: M-x requirement-sign
 
-Status: proposed. Plan of variant 3 (OC-3, OC-4, OC-8). Kind: tighten (new requirements). Decided by maldun in chat before this text: the name `assert_constraint` (2026-12-25), a formula at a declaration (2026-12-25), and on 2026-12-27: the name of a constraint is optional, the longer form is a method with `self`, the formula at a declaration is `Expression(lambda g: ...)`; the string and symbol forms are an idea only.
+Status: approved. Plan of variant 3 (OC-3, OC-4, OC-8). Kind: tighten (new requirements). Decided by maldun in chat before this text: the name `assert_constraint` (2026-12-25), a formula at a declaration (2026-12-25), and on 2026-12-27: the name of a constraint is optional, the longer form is a method with `self`, the formula at a declaration is `Expression(lambda g: ...)`; the string and symbol forms are an idea only.
 
 ## What a model can say
 ```python

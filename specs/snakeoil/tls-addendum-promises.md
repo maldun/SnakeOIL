@@ -6,7 +6,7 @@ Sign with: M-x requirement-sign
 **Owner:** maldun   **Date:** 2026-12-22
 **Project / deliverable:** SnakeOIL. Addendum to `top-level-spec.md`: new top-level items FR-21 and FR-22. On approval they move into `top-level-spec.md`; until then this file is the draft. Drafted by the agent from the discussion of 2026-12-22.
 
-Approved by:
+Approved by: Mal'Dun Finsterschreck, 2026-12-28
 
 ## 1. Context
 A model says what a step changes. Most steps fit a small part of the language that can be checked. Some need ordinary program code (saving a file, for example), which cannot be checked. Without a rule, one such piece could change anything, and no check of the model would mean anything any more. Sketch: `ideas/pomodoro-sketch.pyoil`.

@@ -35,6 +35,6 @@ package thermostat_structure {
         part sensor : TemperatureSensor;
         part heater : Heater;
         attribute target : Celsius;
-        attribute hysteresis : Real = 0.5;
+        attribute hysteresis : Real default = 0.5;
     }
 }

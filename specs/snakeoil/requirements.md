@@ -42,6 +42,8 @@
 | 33 | Imports between files | How a model uses definitions of another file, and which results are written. Suggestion: discuss – this is what a programmer types and gets | REQ-IMP-001, REQ-IMP-002, REQ-IMP-003, REQ-IMP-004, REQ-IMP-005, REQ-IMP-006 |
 | 34 | Import faults | What stops the run when an import is wrong, and what the author is told. Suggestion: discuss – these are messages the author sees | REQ-IMP-007, REQ-IMP-008, REQ-IMP-009, REQ-IMP-010, REQ-IMP-011, REQ-IMP-012, REQ-IMP-013, REQ-IMP-014, REQ-IMP-015, REQ-IMP-016, REQ-IMP-026 |
 | 35 | Names and checks of a set | Which definition a name means when files share names, and how the results are checked together. Suggestion: discuss 017 to 020 and 025 – they decide which models are refused; accept the rest | REQ-IMP-017, REQ-IMP-018, REQ-IMP-019, REQ-IMP-020, REQ-IMP-021, REQ-IMP-022, REQ-IMP-023, REQ-IMP-024, REQ-IMP-025 |
+| 36 | Members declared again | What is written for them, and plain values as defaults | REQ-STR-048, REQ-STR-049, REQ-STR-050 |
+| 37 | Replacement faults | What cannot replace an inherited member | REQ-DGN-052, REQ-DGN-053, REQ-DGN-054, REQ-DGN-055 |
 
 ## Requirements
 
@@ -776,7 +778,7 @@
 - Verified by: TC-DGN-045
 - Binding: fixed
 - Status: Approved
-- History: new by A-87, 2026-12-26; Approved confirmed in Emacs on 2026-12-27
+- History: new by A-87, 2026-12-26; Approved confirmed in Emacs on 2026-12-27; feedback FB-05 (link recorded 2026-12-29, F-9 of the G-REDEFINE Verify)
 
 ### REQ-DGN-008 – Missing return True
 - Level: top   Subject: SnakeOILSystem
@@ -2180,7 +2182,7 @@
 - Verified by: TC-SYN-075
 - Binding: fixed
 - Status: Approved
-- History: new by A-87, 2026-12-26; Approved confirmed in Emacs on 2026-12-27
+- History: new by A-87, 2026-12-26; Approved confirmed in Emacs on 2026-12-27; feedback FB-06 (link recorded 2026-12-29, F-9 of the G-REDEFINE Verify)
 
 ### REQ-SYN-061 – Name and prose of a requirement function
 - Level: top   Subject: SnakeOILSystem
@@ -3544,3 +3546,101 @@
 
 ## Won't (this time)
 - Reverse translation (FR-8), formal checks (FR-6, FR-7), agent-built demos (FR-9, FR-12), usability study (NFR-1).
+
+### REQ-STR-048 – A member declared again
+- Level: top   Subject: SnakeOILSystem
+- Group: Members declared again
+- Text: The SnakeOILSystem shall write an attribute, part or port that replaces an inherited member as a redefinition of that member.
+- Rationale: Python replaces the member. Example: `attribute :>> power : Integer default = 100;` in `part def BrightLamp :> Lamp`.
+- Parent: FR-2
+- Priority: Must
+- Verification method: Test
+- Acceptance criterion: the scenario of the check passes with the stated values
+- Verified by: TC-STR-048, TC-STR-051
+- Binding: fixed
+- Status: Approved
+- History: new by A-92, signed by maldun 2026-12-27; Approved in batch in Emacs on 2026-12-28; TC-STR-051 added by A-96, signed by maldun 2026-12-28; feedback FB-04 (link recorded 2026-12-29, F-9 of the G-REDEFINE Verify)
+
+### REQ-STR-049 – Declared again over two general types
+- Level: top   Subject: SnakeOILSystem
+- Group: Members declared again
+- Text: If the replaced name is inherited from two general types of which neither derives from the other, then the SnakeOILSystem shall write the member as a redefinition of both.
+- Rationale: One member stands for both. Example: `attribute :>> A::m, B::m : Real default = 3.0;`.
+- Parent: FR-2
+- Priority: Must
+- Verification method: Test
+- Acceptance criterion: the scenario of the check passes with the stated values
+- Verified by: TC-STR-049
+- Binding: fixed
+- Status: Approved
+- History: new by A-92, signed by maldun 2026-12-27; Approved in batch in Emacs on 2026-12-28; feedback FB-04 (link recorded 2026-12-29, F-9 of the G-REDEFINE Verify)
+
+### REQ-STR-050 – A plain value is a default
+- Level: top   Subject: SnakeOILSystem
+- Group: Members declared again
+- Text: The SnakeOILSystem shall write the plain value of an attribute as a default value.
+- Rationale: A subclass, also one in a later file, may state another value. Example: `attribute power : Integer default = 60;`. Formulas and bound ends keep `=` (REQ-SWR-069, REQ-SWR-071).
+- Parent: FR-2
+- Priority: Must
+- Verification method: Test
+- Acceptance criterion: the scenario of the check passes with the stated values
+- Verified by: TC-STR-050
+- Binding: fixed
+- Status: Approved
+- History: new by A-92, signed by maldun 2026-12-27; Approved in batch in Emacs on 2026-12-28; feedback FB-04 (link recorded 2026-12-29, F-9 of the G-REDEFINE Verify)
+
+### REQ-DGN-052 – A replacement of another kind
+- Level: top   Subject: SnakeOILSystem
+- Group: Replacement faults
+- Text: If a member declares an inherited name with another kind of member, then the SnakeOILSystem shall report an error naming the class, the member and the general type.
+- Rationale: Example: `x: attribute[float]` in the general class, `x: P` (a port) below.
+- Parent: FR-13
+- Priority: Must
+- Verification method: Test
+- Acceptance criterion: the scenario of the check passes with the stated values
+- Verified by: TC-DGN-052
+- Binding: fixed
+- Status: Approved
+- History: new by A-92, signed by maldun 2026-12-27; Approved in batch in Emacs on 2026-12-28; feedback FB-04 (link recorded 2026-12-29, F-9 of the G-REDEFINE Verify)
+
+### REQ-DGN-053 – A type that does not fit
+- Level: top   Subject: SnakeOILSystem
+- Group: Replacement faults
+- Text: If the type of a member that replaces an inherited one is neither the inherited type nor derived from it, then the SnakeOILSystem shall report an error naming the member and both types.
+- Rationale: The pilot accepts `engine: Banana` over `engine: Engine` without a warning.
+- Parent: FR-13
+- Priority: Must
+- Verification method: Test
+- Acceptance criterion: the scenario of the check passes with the stated values
+- Verified by: TC-DGN-053
+- Binding: fixed
+- Status: Approved
+- History: new by A-92, signed by maldun 2026-12-27; Approved in batch in Emacs on 2026-12-28; feedback FB-04 (link recorded 2026-12-29, F-9 of the G-REDEFINE Verify)
+
+### REQ-DGN-054 – Replacing a formula
+- Level: top   Subject: SnakeOILSystem
+- Group: Replacement faults
+- Text: If a member replaces an inherited attribute that has a formula or a bound end, then the SnakeOILSystem shall report an error naming the member and the general type.
+- Rationale: `=` holds always, and the pilot refuses to redefine it.
+- Parent: FR-13
+- Priority: Must
+- Verification method: Test
+- Acceptance criterion: the scenario of the check passes with the stated values
+- Verified by: TC-DGN-054
+- Binding: fixed
+- Status: Approved
+- History: new by A-92, signed by maldun 2026-12-27; Approved in batch in Emacs on 2026-12-28; feedback FB-04 (link recorded 2026-12-29, F-9 of the G-REDEFINE Verify)
+
+### REQ-DGN-055 – A relation with an inherited name
+- Level: top   Subject: SnakeOILSystem
+- Group: Replacement faults
+- Text: If a relation has the name of an inherited relation, then the SnakeOILSystem shall report a warning that both relations hold.
+- Rationale: Python drops the old one; the pilot refuses to redefine a constraint. Both are written, as today.
+- Parent: HR-008
+- Priority: Must
+- Verification method: Test
+- Acceptance criterion: the scenario of the check passes with the stated values
+- Verified by: TC-DGN-055
+- Binding: fixed
+- Status: Approved
+- History: new by A-92, signed by maldun 2026-12-27; Approved in batch in Emacs on 2026-12-28; feedback FB-04 (link recorded 2026-12-29, F-9 of the G-REDEFINE Verify)

@@ -43,6 +43,7 @@ from snakeoil.reader.actions import (
 from snakeoil.reader.connections import (
     EndResolver,
     Formula,
+    ReplacementCheck,
     Report,
     ValueTypes,
     bind_call,
@@ -62,7 +63,7 @@ from snakeoil.support.imports import (
     not_imported,
     type_names,
 )
-from snakeoil.support.inheritance import Hierarchy
+from snakeoil.support.inheritance import DeclaredAgain, Hierarchy
 from snakeoil.support.names import quote
 from snakeoil.support.numbers import outside_pilot_range
 from snakeoil.support.reader_constants import ALLOWED_MODULES, CLASS_DECORATORS, SCALARS
@@ -173,10 +174,14 @@ class _Reader:
         self.packages = PackageReader(self.problem)
         self.known_parts = dict(imports.parts)
         self.many_usages: set[int] = set()
+        self.statements: dict[int, ast.stmt] = {}  # of each member, by its id
         self.valueless: set[int] = set()  # part and port members without a value
         self.types = ValueTypes(dict(imports.unit_bases), {}, imports.feature_types)
         self.hierarchy = Hierarchy(
-            self.known_parts, imports.general_parts, imports.member_parts
+            self.known_parts,
+            imports.general_parts,
+            imports.member_parts,
+            imports.part_modules,
         )
         self.ends = EndResolver(
             self.hierarchy,
@@ -279,6 +284,8 @@ class _Reader:
         self.read_derivations(tree, model, derived)
         self.read_formulas(model)  # after the contexts: they collect formulas too
         self.resolve_marks(model)  # after the contexts: they have part members too
+        self.record_replaced(model)  # after the marks: a wrong one is taken back
+        self.check_replaced(model)  # after the formulas: they cannot be replaced
         self.packages.names = (
             part_names
             | attribute_names
@@ -426,7 +433,9 @@ class _Reader:
         """Read the state machines after the parts: their guards read the subject's features."""
         parts = self.imports.parts | {p.name: p for p in model.parts}
         imports = self.imports
-        hierarchy = Hierarchy(parts, imports.general_parts, imports.member_parts)
+        hierarchy = Hierarchy(
+            parts, imports.general_parts, imports.member_parts, imports.part_modules
+        )
         reader = self.machines(self, hierarchy, imports.named_parts(model.parts))
         for node in nodes:
             self.formulas_in_actions(node)
@@ -810,6 +819,7 @@ class _Reader:
                 member = self.nested_or_member(statement, node, members)
                 if member is not None:
                     members.append(member)
+                    self.statements[id(member)] = statement
         return members
 
     @contextmanager
@@ -1130,23 +1140,64 @@ class _Reader:
         own = {p.name: p for p in model.parts}
         imports = self.imports
         hierarchy = Hierarchy(
-            imports.parts | own, imports.general_parts, imports.member_parts
+            imports.parts | own,
+            imports.general_parts,
+            imports.member_parts,
+            imports.part_modules,
         )
         named = imports.named_parts(model.parts)
         for pending in self.pending:
             mark = pending.mark
+            general: PartDef | None = None
+            owner: PartDef | None = None
             if mark.kind == "subsets":
                 found = _has_part(pending.members, mark.target)
                 fault = f"subsets '{mark.target}', which is no part member of the same class"
             else:
-                owner, general = (
-                    own.get(pending.owner or ""),
-                    named.get(mark.owner_class),
-                )
+                owner = own.get(pending.owner or "")
+                general = named.get(mark.owner_class)
                 found = _redefinable(hierarchy, owner, general, mark.target)
                 fault = f"redefines '{mark.owner_class}.{mark.target}', which is no part member of a general type"
             if not found:
                 self.wrong_mark(mark, f"'{mark.usage.name}' {fault}", named)
+            elif general is not None:
+                mark.usage.redefines = _mark_text(
+                    hierarchy, owner, general, mark.target, model.module
+                )
+
+    def record_replaced(self, model: StructureModel) -> None:
+        """Note at each member the general types it is replaced from (REQ-SRD-138)."""
+        for part in model.parts:
+            for member, generals in self.hierarchy.replacements(part):
+                member.replaces = generals
+
+    def check_replaced(self, model: StructureModel) -> None:
+        """Report each member that cannot replace the inherited one of its name."""
+        check = ReplacementCheck(self.hierarchy, self.types)
+        for part in model.parts:
+            for again in self.hierarchy.declared_again(part):
+                self.report_replaced(part, again, check)
+
+    def report_replaced(
+        self, part: PartDef, again: DeclaredAgain, check: ReplacementCheck
+    ) -> None:
+        """One error for a member that does not fit, a warning for a second relation.
+
+        Requirements: REQ-DGN-052, REQ-DGN-053, REQ-DGN-054, REQ-DGN-055.
+        """
+        name, member, inherited = again
+        statement = self.statements[id(member)]
+        faults = [check.fault(name, member, one) for one in inherited]
+        fault = next((f for f in faults if f is not None), None)
+        if fault is not None:
+            self.problem(statement, name, f"'{part.name}' {fault}")
+        elif isinstance(member, AssertConstraint):
+            message = (
+                f"'{part.name}' inherits a relation '{name}' from "
+                f"'{inherited[0].general.name}': Python drops that one, SysML keeps "
+                "it, so both relations hold"
+            )
+            self.problem(statement, name, message, "warning")
 
     def wrong_mark(
         self, mark: "_Mark", message: str, named: dict[str, PartDef]
@@ -1425,10 +1476,27 @@ def _has_part(members: list[Member], name: str) -> bool:
     return any(isinstance(m, PartUsage) and m.name == name for m in members)
 
 
+def _mark_text(
+    hierarchy: Hierarchy,
+    owner: PartDef | None,
+    general: PartDef,
+    name: str,
+    module: str,
+) -> str:
+    """The member a `redefines` mark names, as it is written in SysML (A-96 to A-99).
+
+    Requirements: REQ-SWR-043.
+    """
+    written = hierarchy.mark_target(general, name, owner)
+    return written if owner is None else hierarchy.from_root(owner, written, module)
+
+
 def _redefinable(
     hierarchy: Hierarchy, owner: PartDef | None, general: PartDef | None, name: str
 ) -> bool:
-    """The owner derives from the general class, which declares that part member.
+    """The owner derives from the general class, and Python finds a part member there.
+
+    The class may declare the member itself or inherit it (A-94).
 
     Requirements: REQ-SRD-070, REQ-IMP-018, REQ-IMP-019.
     """
@@ -1436,7 +1504,7 @@ def _redefinable(
         owner is not None
         and general is not None
         and hierarchy.derives(owner, general)
-        and _has_part(general.members, name)
+        and isinstance(hierarchy.member(general, name), PartUsage)
     )
 
 

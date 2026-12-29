@@ -2,7 +2,7 @@ h * Amendment A-89: formulas that make no sense, and the docstring of a relation
 
 Sign with: M-x requirement-sign
 
-Status: proposed. From the fourth verification of G-CONNECT.VALUE (`verification-report-g-connect-value-4.md`): F-27, F-30, F-31, F-32. Kind: tighten. F-25, F-26 and F-33 needed no amendment and are fixed.
+Status: approved. From the fourth verification of G-CONNECT.VALUE (`verification-report-g-connect-value-4.md`): F-27, F-30, F-31, F-32. Kind: tighten. F-25, F-26 and F-33 needed no amendment and are fixed.
 
 ## Today
 Each of these is written without a message (the docstring with a warning):

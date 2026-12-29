@@ -39,6 +39,7 @@ package Spec_snakeoil_nodes_N_2_reader_nodes_N_2_1_structure_reader {
         //| | 12 | Demand structure | Helper functions and version classes. Suggestion: discuss – a new warning on existing models | REQ-SRD-128, REQ-SRD-129, REQ-SRD-130 |
         //| | 13 | Connection reading | Reading bind, bound values and member ends | REQ-SRD-131, REQ-SRD-132, REQ-SRD-133, REQ-SRD-134 |
         //| | 14 | Relation reading | Reading asserted relations and formulas | REQ-SRD-135, REQ-SRD-136, REQ-SRD-137 |
+        //| | 15 | Replacement reading | What a member replaces | REQ-SRD-138 |
         //|
         //| ## Requirements
         //|
@@ -986,13 +987,13 @@ package Spec_snakeoil_nodes_N_2_reader_nodes_N_2_1_structure_reader {
         dependency 'REQ-SRD-069:Parent:REQ-RDR-014' from 'REQ-SRD-069' to 'REQ-RDR-014';
         dependency 'REQ-SRD-069:Verified by:TC-SRD-069' from 'REQ-SRD-069' to 'TC-SRD-069';
         requirement def <'REQ-SRD-070'> ReqSrd070 {
-            doc /* If the class of a redefines value is no general type of the owner class, or has no such part member, then the StructureReader shall report an error with the member name and its line. */
+            doc /* If the class of a redefines value is no general type of the owner class, or neither declares nor inherits such a part member, then the StructureReader shall report an error with the member name and its line. */
             attribute '@Title' = "Redefines of an unknown member";
             attribute 'Level' = "low";
             attribute 'Subject' = "StructureReader"; // joined
             attribute 'Group' = "Structure form problems";
             attribute 'Text' = "@doc";
-            attribute 'Rationale' = "Example: `redefines(Engine.cyl)` in a class that does not derive from Engine.";
+            attribute 'Rationale' = "Example: `redefines(Engine.cyl)` in a class that does not derive from Engine. The inherited member is the one that Python finds (A-87). Example: `redefines(Sport.engine)`, where `Sport` derives from `Car` and `Car` declares `engine`.";
             attribute 'Parent' = "REQ-RDR-014";
             attribute 'Priority' = "Must";
             attribute 'Verification method' = "Test";
@@ -2177,5 +2178,27 @@ package Spec_snakeoil_nodes_N_2_reader_nodes_N_2_1_structure_reader {
         //| | REQ-SRD-128 | low | REQ-RDR-018 | StructureReader | – | – | – | Approved |
         //| | REQ-SRD-129 | low | REQ-RDR-018 | StructureReader | – | – | – | Approved |
         //| | REQ-SRD-130 | low | REQ-RDR-017 | StructureReader | – | – | – | Approved |
+        //|
+        requirement def <'REQ-SRD-138'> ReqSrd138 {
+            doc /* If a part class declares a member that replaces an inherited one, then the StructureReader shall record the general types from which it is replaced. If a general type hands down the name no longer, because a class redefined the member under another name, then the StructureReader shall record the class that declares the member in its place. */
+            attribute '@Title' = "What is replaced";
+            attribute 'Level' = "low";
+            attribute 'Subject' = "StructureReader"; // joined
+            attribute 'Group' = "Replacement reading";
+            attribute 'Text' = "@doc";
+            attribute 'Rationale' = "The writer needs the general types; `support/inheritance.py` knows them.";
+            attribute 'Parent' = "REQ-STR-048";
+            attribute 'Priority' = "Must";
+            attribute 'Verification method' = "Test";
+            attribute 'Acceptance criterion' = "the scenario of the check passes with the stated values";
+            attribute 'Verified by' = "TC-SRD-138, TC-SWR-092";
+            attribute 'Binding' = "fixed";
+            attribute 'Status' = "Approved";
+            attribute 'History' = "new by A-92, signed by maldun 2026-12-27; Approved in batch in Emacs on 2026-12-28; text changed by A-96, signed by maldun 2026-12-28";
+            // blank-after: 0
+        }
+        dependency 'REQ-SRD-138:Parent:REQ-STR-048' from 'REQ-SRD-138' to 'REQ-STR-048';
+        dependency 'REQ-SRD-138:Verified by:TC-SRD-138' from 'REQ-SRD-138' to 'TC-SRD-138';
+        dependency 'REQ-SRD-138:Verified by:TC-SWR-092' from 'REQ-SRD-138' to 'TC-SWR-092';
     }
 }

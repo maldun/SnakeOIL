@@ -19,6 +19,7 @@
 | 10 | Interface contracts | What the node hands to others | IF-008 |
 | 11 | Connection writing | Writing bind and bound attributes | REQ-SWR-068, REQ-SWR-069 |
 | 12 | Relation writing | Writing asserted relations and formulas | REQ-SWR-070, REQ-SWR-071 |
+| 13 | Redefinition writing | Writing what a member replaces | REQ-SWR-072 |
 
 ## Requirements
 
@@ -90,15 +91,15 @@
 ### REQ-SWR-006 – Attribute usages
 - Level: low   Subject: StructureWriter
 - Group: Structure elements
-- Text: The StructureWriter shall write each attribute as a SysML attribute usage with its type and default value.
-- Rationale: Example: `attribute width : Integer = 20;`. Defaults are written as: int and float as in the source, bool as `true` or `false`, str in double quotes with backslash and quote escaped.
+- Text: The StructureWriter shall write each attribute as a SysML attribute usage with its type and its plain value as a default value.
+- Rationale: Example: `attribute width : Integer default = 20;`. Defaults are written as: int and float as in the source, bool as `true` or `false`, str in double quotes with backslash and quote escaped.
 - Parent: REQ-WRT-001
 - Priority: Must
 - Verification method: Test
 - Acceptance criterion: the scenario of the check passes with the stated values
 - Verified by: TC-SWR-006
 - Status: Approved
-- History: Approved in batch in Emacs on 2026-11-27
+- History: Approved in batch in Emacs on 2026-11-27; changed by A-92, signed by maldun 2026-12-27
 
 ### REQ-SWR-007 – Member names
 - Level: low   Subject: StructureWriter
@@ -480,15 +481,15 @@
 ### REQ-SWR-043 – Redefines
 - Level: low   Subject: StructureWriter
 - Group: Structure form elements
-- Text: The StructureWriter shall write the redefined member of a part usage as the keyword redefines and its name as written after the type.
-- Rationale: Example: `part small_eng : SmallEngine redefines eng;`.
+- Text: The StructureWriter shall write the redefined member of a part usage as the keyword redefines and its name as written after the type, unless the usage replaces a member of its own name from several general types (REQ-SWR-072). If no general type of the part that holds the mark hands down the name, or one hands down the name from a class that is neither the class that declares the member nor derives from it, then the StructureWriter shall write the name with the class that declares it, with the package in front if that class is defined in another file. If the first name of the written mark is also the name of a member of the part that holds the mark, then the StructureWriter shall write the mark from the root of the namespace, with `$::` in front.
+- Rationale: Example: `part small_eng : SmallEngine redefines eng;`. Over several general types `redefines(A.e)` on a member `e` is written `part :>> A::e, B::e : E;`, because the keyword form leaves the pilot's warning about the other type (T-89). Example: `y: F = redefines(Car.engine)` in `X(Sport)`, where `Sport` has `v8: F = redefines(Car.engine)`, is written `part y : F redefines Car::engine;` (A-97). Example: `y: F = redefines(Sport.engine)` in `X(Sport, Truck)`, where `Truck` declares its own `engine`, is written `part y : F redefines Car::engine;` (A-98). Example: `w: F = redefines(Car.engine)` in `Z(X, Van)`, where `X(Truck, Car)` redefined the member of `Car` and still hands down the `engine` of `Truck`, is written `part w : F redefines Car::engine;`; a class that renamed one member of a name hands down the same name from its other general types (A-99). Example: `part y : F redefines $::m::Car::engine;` where `Truck` has a member `Car` (A-99).
 - Parent: REQ-WRT-009
 - Priority: Must
 - Verification method: Test
 - Acceptance criterion: the scenario of the check passes with the stated values
-- Verified by: TC-SWR-047
+- Verified by: TC-SWR-047, TC-SWR-092, TC-SWR-093, TC-SWR-094, TC-SWR-095
 - Status: Approved
-- History: slice 7 draft, 2026-11-29; Approved in batch in Emacs on 2026-12-20; A-57 and A-58 proposed 2026-12-21 (maldun signed A-57)
+- History: slice 7 draft, 2026-11-29; Approved in batch in Emacs on 2026-12-20; A-57 and A-58 proposed 2026-12-21 (maldun signed A-57); text and rationale changed by A-95, signed by maldun 2026-12-28; text changed by A-96, signed by maldun 2026-12-28; text and rationale changed by A-97, signed by maldun 2026-12-28; text and rationale changed by A-98, signed by maldun 2026-12-28; text and rationale changed by A-99, signed by maldun 2026-12-29
 
 ### REQ-SWR-044 – Imports
 - Level: low   Subject: StructureWriter
@@ -905,7 +906,7 @@ none
 | REQ-SWR-040 | low | REQ-WRT-009 | StructureWriter | – | – | TC-SWR-044 | Draft |
 | REQ-SWR-041 | low | REQ-WRT-009 | StructureWriter | – | – | TC-SWR-045 | Draft |
 | REQ-SWR-042 | low | REQ-WRT-009 | StructureWriter | – | – | TC-SWR-046 | Draft |
-| REQ-SWR-043 | low | REQ-WRT-009 | StructureWriter | – | – | TC-SWR-047 | Draft |
+| REQ-SWR-043 | low | REQ-WRT-009 | StructureWriter | – | – | TC-SWR-047, TC-SWR-092, TC-SWR-093, TC-SWR-094, TC-SWR-095 | Draft |
 | REQ-SWR-044 | low | REQ-WRT-010 | StructureWriter | – | – | TC-SWR-048 | Draft |
 | REQ-SWR-045 | low | REQ-WRT-010 | StructureWriter | – | – | TC-SWR-049 | Draft |
 | REQ-SWR-046 | low | REQ-WRT-010 | StructureWriter | – | – | TC-SWR-050 | Draft |
@@ -943,3 +944,17 @@ none
 - Verified by: TC-IFC-008
 - Status: Approved
 - History: A-23 proposed 2026-12-05; A-23 Approved by maldun 2026-12-05, executed by agent at their request
+
+### REQ-SWR-072 – Write a redefinition
+- Level: low   Subject: StructureWriter
+- Group: Redefinition writing
+- Text: The StructureWriter shall write a member with one replaced type as `:>> name`, with several as `:>> A::name, B::name`, and with a replaced type that is no direct general type as `:>> G::name`, with the package in front if G is defined in another file.
+- Rationale: All forms are accepted by the pilot (tried 2026-12-27 and 2026-12-28). `:>> name` alone is rejected where a class in between redefined the member under another name. Example: `part :>> cars::G::e : F;`.
+- Parent: REQ-STR-048
+- Priority: Must
+- Verification method: Test
+- Acceptance criterion: the scenario of the check passes with the stated values
+- Verified by: TC-SWR-091, TC-SWR-092
+- Binding: fixed
+- Status: Approved
+- History: new by A-92, signed by maldun 2026-12-27; Approved in batch in Emacs on 2026-12-28; text and rationale changed by A-96, signed by maldun 2026-12-28; feedback FB-04 (link recorded 2026-12-29, F-9 of the G-REDEFINE Verify)

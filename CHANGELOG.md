@@ -15,6 +15,11 @@ Requirements written in plain Python, values and ports connected in a part class
 - A function at the top level without a mark is left out with a warning; `@unsafe` marks unchecked helper code on purpose and still warns.
 - Limits for large models: `limits(max_parts=N)` and `limits(recursion=N)` in the file, `--max-parts` and `--recursion-limit` on the command line.
 
+### Added: a member declared again (G-REDEFINE)
+- A member declared again (A-92, FB-04): an attribute, a part or a port that replaces an inherited one is written as a redefinition (`attribute :>> power : Integer default = 100;`), and every plain value is written `default =`. Before, the text held two members of one name.
+- What cannot replace an inherited member is an error: another kind of member, a type that is neither the old one nor derived from it, any port written `Port[...]` or `@port`, and a new value for a formula or a bound end. A relation with the name of an inherited one gets a warning that both hold. A model that was accepted before may need a new name.
+- `redefines(Class.member)` may name a class that inherits the member: `redefines(Sport.engine)`, where `Sport` derives from `Car` and `Car` declares `engine` (A-94).
+
 ### Added: values and ports connected (G-CONNECT.VALUE)
 - A relation or a formula inside a method or a function is an error, and the overlay follows a renaming of `assert_constraint`, `Expression` or `bind` inside building code.
 - Checks of relations and formulas (A-89): a relation and a condition are truth values, arithmetic takes numbers, a value has the kind of its attribute; a relation that is always true is an error, one that can never hold a warning; `always` in a declared value is refused; the docstring of a relation is written as `doc`. A member named like a feature of a constraint (`result`, `that`, ...) is refused in a relation.

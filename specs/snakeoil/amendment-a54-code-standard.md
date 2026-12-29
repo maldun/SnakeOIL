@@ -47,5 +47,5 @@ pyright, ty and complexipy are not installed here; step 1 installs them outside 
 3. Order of work: 1, 2, 3, 4, each step its own commit; you sign this entry once, the protected
    patches of steps 2 and 4 are staged for you to run.
 
-- Decided by:
-- Date:
+- Decided by: Mal'Dun Finsterschreck
+- Date: 2026-12-28

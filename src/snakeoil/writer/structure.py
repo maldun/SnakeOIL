@@ -32,6 +32,7 @@ from snakeoil.model import (
     PortDecl,
     PortDefinition,
     PortUsage,
+    Replacing,
     RequirementModel,
     SignaturePort,
     StateMachineDef,
@@ -39,7 +40,13 @@ from snakeoil.model import (
     UnitType,
     UsageContext,
 )
-from snakeoil.support.names import literal, quote, written
+from snakeoil.support.names import (
+    literal,
+    qualified,
+    quote,
+    spelled_with_class,
+    written,
+)
 from snakeoil.support.rendering import render
 from snakeoil.support.writer_constants import IMPORT_LINE, INDENT, SCALAR_TYPES
 from snakeoil.writer.actions import (
@@ -193,8 +200,13 @@ def _relation_lines(relation: AssertConstraint, pad: str) -> list[str]:
     return [head, *doc_block(relation.doc, inside), f"{inside}{formula}", f"{pad}}}"]
 
 
-def member_lines(owner: str, member: Member, depth: int = 2) -> list[str]:
-    """The lines of one member; nested parts recurse one step deeper."""
+def member_lines(
+    owner: str, member: Member, depth: int = 2, generals: list[str] | None = None
+) -> list[str]:
+    """The lines of one member; nested parts recurse one step deeper.
+
+    `generals` are the general types of the part that holds it (A-96).
+    """
     if isinstance(member, Perform):
         return perform_lines(member, INDENT * depth)
     pad = INDENT * depth
@@ -202,7 +214,7 @@ def member_lines(owner: str, member: Member, depth: int = 2) -> list[str]:
         return [_binding_line(member, pad)]
     if isinstance(member, AssertConstraint):
         return _relation_lines(member, pad)
-    name = quote(member.name)
+    name = _declared_name(member, generals or [])
     if isinstance(member, NestedPart):
         return _nested_part_lines(owner, member, pad, depth)
     if isinstance(member, Interface):
@@ -210,6 +222,24 @@ def member_lines(owner: str, member: Member, depth: int = 2) -> list[str]:
     if isinstance(member, PortUsage | AttributeDef | PartUsage):
         return [f"{pad}{_usage_text(name, member)};"]
     return [f"{pad}port {name} : {quote(port_definition_name(owner, member))};"]
+
+
+def _declared_name(member: Member, generals: list[str]) -> str:
+    """`name`, `:>> name`, `:>> G::name` or `:>> A::name, B::name` (REQ-SWR-072)."""
+    name = quote(member_name(member))
+    replaces = member.replaces if isinstance(member, Replacing) else []
+    if spelled_with_class(replaces, generals):
+        return ":>> " + ", ".join(f"{qualified(c)}::{name}" for c in replaces)
+    return f":>> {name}" if replaces and not _marked(member) else name
+
+
+def _marked(member: Member) -> bool:
+    """`e: E = redefines(G.e)`: the mark says what `:>>` says (REQ-SWR-043)."""
+    return (
+        isinstance(member, PartUsage)
+        and member.redefines is not None
+        and member.redefines.split("::")[-1] == member.name
+    )
 
 
 def _usage_text(name: str, member: PortUsage | AttributeDef | PartUsage) -> str:
@@ -223,13 +253,13 @@ def _usage_text(name: str, member: PortUsage | AttributeDef | PartUsage) -> str:
 
 
 def _value_text(attribute: AttributeDef) -> str:
-    """` = ...` of an attribute with a default, a bound end or a formula."""
+    """`default = ...` of a plain value; `= ...` of a bound end or a formula."""
     if attribute.formula is not None:
         return f" = {render(attribute.formula, '')}"  # REQ-SWR-071
     if attribute.bound is not None:
         return f" = {'.'.join(quote(name) for name in attribute.bound)}"
     if attribute.default is not None:
-        return f" = {literal(attribute.default)}"
+        return f" default = {literal(attribute.default)}"  # REQ-STR-050, REQ-SWR-006
     return ""
 
 
@@ -249,8 +279,8 @@ def part_usage(name: str, usage: PartUsage) -> str:
     text = f"{keyword} {name} : {sysml_type(usage.type)}{multiplicity(usage)}"
     if usage.subsets is not None:
         text += f" subsets {quote(usage.subsets)}"
-    if usage.redefines is not None:
-        text += f" redefines {quote(usage.redefines)}"
+    if usage.redefines is not None and not (_marked(usage) and name.startswith(":>>")):
+        text += f" redefines {qualified(usage.redefines)}"
     return text
 
 
@@ -261,7 +291,7 @@ def part_definition(part: PartDef) -> list[str]:
         head += " :> " + ", ".join(quote(g) for g in part.general_types)
     lines = [f"{head} {{", *doc_block(part.doc, INDENT * 2)]
     for member in part.members:
-        lines += member_lines(part.name, member)
+        lines += member_lines(part.name, member, generals=part.general_types)
     lines.append(f"{INDENT}}}")
     return lines
 

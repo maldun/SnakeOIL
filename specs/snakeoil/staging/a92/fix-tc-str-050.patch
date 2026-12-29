@@ -1,0 +1,31 @@
+diff --git a/tests/acceptance/reference/test_declared_again_pilot.py b/tests/acceptance/reference/test_declared_again_pilot.py
+index 9287a67..f13467f 100644
+--- a/tests/acceptance/reference/test_declared_again_pilot.py
++++ b/tests/acceptance/reference/test_declared_again_pilot.py
+@@ -58,7 +58,10 @@ def test_tc_str_050_the_pilot_accepts_the_two_files(tmp_path: Path) -> None:
+     # When both files are translated
+     for source, name in ((models.BASE_FILE, "base"), (models.SUB_FILE, "sub")):
+         result = translate(tmp_path, source, name)
+-        assert (result.code, result.err) == (0, "")
++        # (two files are written for the second: `wrote ...` lines, no problem line)
++        lines = result.err.splitlines()
++        assert result.code == 0, result.err
++        assert all(line.startswith("wrote ") for line in lines), result.err
+ 
+     # Then the pilot accepts the two results together, without a warning
+     accepted_without_warning(
+diff --git a/tests/acceptance/translate/test_declared_again.py b/tests/acceptance/translate/test_declared_again.py
+index ca9132b..1077ab0 100644
+--- a/tests/acceptance/translate/test_declared_again.py
++++ b/tests/acceptance/translate/test_declared_again.py
+@@ -72,7 +72,9 @@ def test_tc_str_050_a_plain_value_is_a_default(tmp_path: Path) -> None:
+     sub = translate(tmp_path, models.SUB_FILE, "sub")
+ 
+     # Then the number is written `default =`, the bound end `=`
+-    assert (base.code, base.err, sub.code, sub.err) == (0, "", 0, "")
++    # (the second run writes both files and names them: `wrote ...`, no problem line)
++    assert (base.code, base.err, sub.code) == (0, "", 0), sub.err
++    assert all(line.startswith("wrote ") for line in sub.err.splitlines()), sub.err
+     assert base.text is not None and sub.text is not None
+     assert "attribute power : Integer default = 60;" in base.text
+     assert "attribute shown : Real = motor.speed;" in base.text

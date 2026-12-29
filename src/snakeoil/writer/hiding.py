@@ -31,6 +31,7 @@ from snakeoil.model import (
     Perform,
     PortDecl,
     PortUsage,
+    Replacing,
     SatisfyDecl,
     SignaturePort,
     StateMachineDef,
@@ -38,6 +39,7 @@ from snakeoil.model import (
     UsageDecl,
 )
 from snakeoil.support.expressions import operands
+from snakeoil.support.names import spelled_with_class
 from snakeoil.support.writer_constants import SYSML_SCALARS
 from snakeoil.writer.derivations import needs_import
 from snakeoil.writer.library_constants import PLACES
@@ -294,20 +296,32 @@ class Scopes:
         if name in PLACES[place]:
             scope.captured.append(Entry(name, written, line))
 
+    def names_classes(self, port_owner: str, member: Replacing) -> bool:
+        """The member is written `:>> A::x`, so the classes are looked up (A-96)."""
+        part = next((p for p in self.model.parts if p.name == port_owner), None)
+        return spelled_with_class(member.replaces, part.general_types if part else [])
+
     def looked_up(self, port_owner: str, member: ContextMember | Member) -> set[str]:
         """The names the statement of a member refers to."""
         spell = self.spell
+        if isinstance(member, Replacing) and self.names_classes(port_owner, member):
+            classes = {spell.type_name(c.split("::")[0]) for c in member.replaces}
+            return classes | self.type_of(port_owner, member)
         if isinstance(member, SatisfyDecl):
             return {spell.usage(member.path[0]), member.requirement}
         if isinstance(member, DerivationUse):
             return {member.definition}
         if isinstance(member, Interface):
             return {spell.action(member.perform[0])} if member.perform else set()
-        if isinstance(member, PortDecl | SignaturePort):
-            return {spell.port_definition(port_owner, member)}
-        if isinstance(member, AttributeDef | PartUsage | PortUsage):
-            return {self.library(member.type)}
+        if isinstance(member, Replacing):
+            return self.type_of(port_owner, member)
         return set()
+
+    def type_of(self, port_owner: str, member: Replacing) -> set[str]:
+        """The first name of the type an attribute, a part or a port is written with."""
+        if isinstance(member, PortDecl | SignaturePort):
+            return {self.spell.port_definition(port_owner, member)}
+        return {self.library(member.type)}
 
     def binding(self, scope: Scope, name: str, port: str, perform: Perform) -> None:
         """`in mp = mp.m;`: inside the perform, `mp` would be the parameter itself."""

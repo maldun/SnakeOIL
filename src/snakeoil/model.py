@@ -27,6 +27,7 @@ class AttributeDef:
     line: int
     bound: tuple[str, str] | None = None  # IF-002 v11: (member name, attribute name)
     formula: "Expr | None" = None  # IF-002 v12: `Expression(lambda g: ...)`
+    replaces: list[str] = field(default_factory=list)  # IF-002 v14: general types
 
 
 @dataclass
@@ -45,6 +46,7 @@ class PartUsage:
     upper: int | None = 1
     subsets: str | None = None
     redefines: str | None = None
+    replaces: list[str] = field(default_factory=list)  # IF-002 v14
 
 
 @dataclass
@@ -55,6 +57,7 @@ class PortDecl:
     direction: str
     type: str
     line: int
+    replaces: list[str] = field(default_factory=list)  # IF-002 v14
 
 
 @dataclass
@@ -65,6 +68,7 @@ class SignaturePort:
     inputs: list[tuple[str, str]]
     output: str | None
     line: int
+    replaces: list[str] = field(default_factory=list)  # IF-002 v14
 
 
 @dataclass
@@ -97,6 +101,7 @@ class PortUsage:
     type: str
     conjugated: bool
     line: int
+    replaces: list[str] = field(default_factory=list)  # IF-002 v14
 
 
 @dataclass
@@ -226,6 +231,10 @@ Member = (
     | Binding
     | AssertConstraint
 )
+
+
+Replacing = AttributeDef | PartUsage | PortUsage | PortDecl | SignaturePort
+"""The members that can replace an inherited one (IF-002 v14)."""
 
 
 @dataclass

@@ -140,10 +140,11 @@ def test_a_port_that_redeclares_an_inherited_value_is_none(tmp_path: Path) -> No
     # When it is translated
     code, err, _ = translate(tmp_path, source)
 
-    # Then one error names it
+    # Then one error names the end, one the port that replaces a value (A-92)
     assert code == 1
-    assert "motor.x" in err
-    assert len(err.splitlines()) == 1
+    end, replacement = err.splitlines()
+    assert "'motor.x' is no value" in end
+    assert "'Motor' declares 'x' as a port" in replacement
 
 
 @pytest.mark.parametrize(
