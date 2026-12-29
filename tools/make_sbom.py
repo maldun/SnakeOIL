@@ -119,6 +119,34 @@ def pinned_components(
     return found
 
 
+def ported_component(examples_tag: str) -> dict[str, object]:
+    """The ports of the OMG examples, committed in omg-examples under their own licence."""
+    return {
+        "type": "data",
+        "name": "SnakeOIL ports of the OMG SysML v2 examples",
+        "version": examples_tag,
+        "scope": "optional",
+        "licenses": [{"license": {"id": "EPL-2.0"}}],
+        "externalReferences": [{"type": "website", "url": RELEASE}],
+        "properties": [
+            {
+                "name": "snakeoil:use",
+                "value": "committed in omg-examples; read by the checks",
+            }
+        ],
+        "pedigree": {
+            "ancestors": [
+                {
+                    "type": "data",
+                    "name": "SysML-v2-Release (examples)",
+                    "version": examples_tag,
+                }
+            ],
+            "notes": "rewritten into the SnakeOIL dialect; see omg-examples/NOTICE.md",
+        },
+    }
+
+
 def build(root: Path = ROOT) -> dict[str, object]:
     """The bill of materials as a CycloneDX document."""
     pins = tomllib.loads((root / "tools/pins.toml").read_text("utf-8"))
@@ -130,6 +158,7 @@ def build(root: Path = ROOT) -> dict[str, object]:
     components += pinned_components(
         pins, (image.group(1), image.group(2) or "") if image else ("unknown", "")
     )
+    components.append(ported_component(pins["examples_tag"]))
     return {
         "bomFormat": "CycloneDX",
         "specVersion": "1.5",

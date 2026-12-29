@@ -2,23 +2,25 @@
 
 Versions follow Semantic Versioning.
 
-## [0.1.0] - not released yet
+## [Unreleased]
 
-First compiler: models written in the Python dialect (`.pyio`) translate into SysML v2 text.
+Requirements written in plain Python, values and ports connected in a part class, and models split into two files.
 
-Licence: MPL-2.0 (before the first release the repository was under LGPL-3.0-or-later).
+### Added: requirements in plain Python (G-BEHAVIOR.DEMAND)
+- Guide: writing requirements (`docs/requirements.md`).
+- Short form: a function marked `@requirement` with one parameter; its docstring is the prose.
+- Long form: a class with `constraint(self, c)`, values of its own (`longest = 60.0`, reached as `self.longest`) and versions: a subclass is a stricter version, written `:>` with the redefined value. `always(...)` and `implies(a, b)` in a demand.
+- Several demands and cases: each `assert` of a constraint that ends with `return True` becomes a `require constraint` of its own, together with its case.
+- Mistakes in a demand are errors with file, line and column (for example `the constraint demands nothing`); a version without its own id, with another subject or with a constraint of its own is refused.
+- A function at the top level without a mark is left out with a warning; `@unsafe` marks unchecked helper code on purpose and still warns.
+- Limits for large models: `limits(max_parts=N)` and `limits(recursion=N)` in the file, `--max-parts` and `--recursion-limit` on the command line.
 
-### Added
+### Added: a member declared again (G-REDEFINE)
 - A member declared again (A-92, FB-04): an attribute, a part or a port that replaces an inherited one is written as a redefinition (`attribute :>> power : Integer default = 100;`), and every plain value is written `default =`. Before, the text held two members of one name.
 - What cannot replace an inherited member is an error: another kind of member, a type that is neither the old one nor derived from it, any port written `Port[...]` or `@port`, and a new value for a formula or a bound end. A relation with the name of an inherited one gets a warning that both hold. A model that was accepted before may need a new name.
 - `redefines(Class.member)` may name a class that inherits the member: `redefines(Sport.engine)`, where `Sport` derives from `Car` and `Car` declares `engine` (A-94).
-- Guide: splitting a model into files (`docs/imports.md`).
-- A requirement with the name or id of an imported definition, or the id of an imported module, is an error. Before, it was translated and the pilot rejected the result.
-- An error that is found while an imported file is written also says which files import it; so does the message that an imported file is nested too deeply.
-- A dotted module of Python (`import os.path`) is refused with a hint that it needs the overlay, which runs it (A-91).
-- `redefines(Class.member)` means the class of that file, not one of the same name in another file: a wrong model is refused and a valid one translates (FB-01).
-- A definition of another file has to be imported to be named: as a subject, as the parameter of a requirement, in `Ref[...]` and `Many[...]`. Before, a file that was only reached through an import was enough.
-- `from engine import *`, `from engine import Engine as E`, dotted and relative imports of model files are refused with "not supported yet" and what to write instead.
+
+### Added: values and ports connected (G-CONNECT.VALUE)
 - A relation or a formula inside a method or a function is an error, and the overlay follows a renaming of `assert_constraint`, `Expression` or `bind` inside building code.
 - Checks of relations and formulas (A-89): a relation and a condition are truth values, arithmetic takes numbers, a value has the kind of its attribute; a relation that is always true is an error, one that can never hold a warning; `always` in a declared value is refused; the docstring of a relation is written as `doc`. A member named like a feature of a constraint (`result`, `that`, ...) is refused in a relation.
 - Related values: `assert_constraint` (a lambda or a method with `self`) asserts a relation, `Expression(lambda g: ...)` gives an attribute its value by a formula (A-88). Example `examples/relations.pyoil`.
@@ -27,6 +29,30 @@ Licence: MPL-2.0 (before the first release the repository was under LGPL-3.0-or-
 - `connect` checks its two ports: two different ports of one definition that are both or neither conjugated are an error; ports of different definitions give a warning and the interface is written.
 - Constraints and guards see the members a part inherits. Everywhere a member is named, the one Python finds is taken, whatever its kind; a class that inherits one name from two unrelated classes gets a warning (A-87).
 - With several general classes (a diamond), the value or port that `bind`, `connect` or a declared value names is the one Python finds.
+
+### Added: two files, one model (G-IMPORT.PAIR)
+- Guide: splitting a model into files (`docs/imports.md`).
+- A requirement with the name or id of an imported definition, or the id of an imported module, is an error. Before, it was translated and the pilot rejected the result.
+- An error that is found while an imported file is written also says which files import it; so does the message that an imported file is nested too deeply.
+- A dotted module of Python (`import os.path`) is refused with a hint that it needs the overlay, which runs it (A-91).
+- `redefines(Class.member)` means the class of that file, not one of the same name in another file: a wrong model is refused and a valid one translates (FB-01).
+- A definition of another file has to be imported to be named: as a subject, as the parameter of a requirement, in `Ref[...]` and `Many[...]`. Before, a file that was only reached through an import was enough.
+- `from engine import *`, `from engine import Engine as E`, dotted and relative imports of model files are refused with "not supported yet" and what to write instead.
+
+### Prototype: the overlay
+- `python -P -m snakeoil.overlay model.pyoil` runs a model that builds parts or requirements by code once, in a box without network and with a read-only file system (Linux, `bwrap`), and writes a plain model beside it to translate (`docs/requirements.md`, `examples/overlay_sensors/`). It is a living prototype: its goals (G-OVERLAY.*) are proposed, not verified.
+
+### Repository
+- The ports of ten OMG SysML v2 examples are in `omg-examples/` under their own licence (EPL-2.0); `tools/link_examples.sh` links them to `third_party/omg-ports/`.
+- The bill of materials lists the ports; `tools/pilot_backup.sh` keeps the pinned pilot and OMG release as a private container image, pinned by digest in `tools/pins.toml`, and restores them.
+
+## [0.1.0] - 2026-12-21
+
+First compiler: models written in the Python dialect (`.pyio`) translate into SysML v2 text.
+
+Licence: MPL-2.0 (before the first release the repository was under LGPL-3.0-or-later).
+
+### Added
 - `python -m snakeoil translate`: reads a model without executing it and writes SysML v2 text; problems are reported with file, line, column and name.
 - Structure: parts, attributes, ports, unit types, attribute and port definitions, typed and conjugated ports, nested parts, interfaces.
 - Requirements with prose (documentation, with a warning that it is not verified) and a constraint subset.

@@ -1,0 +1,18 @@
+from snakeoil import Part, comment
+from snakeoil.lib import isq
+
+comment(
+    """This is a comment, which is a part of the model,
+    annotating (by default) it's owning namespace."""
+)
+Comment1 = comment("This is a named comment.")
+
+
+class Automobile(Part): ...
+
+
+comment("This is an unnamed comment, annotating an explicitly specified element.", about=Automobile)
+
+Car = Automobile
+comment("This is a comment annotating its owning element.", about=Car)
+Torque = isq.TorqueValue

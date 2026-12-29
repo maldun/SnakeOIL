@@ -1,0 +1,30 @@
+from typing import Literal
+
+from snakeoil import Many, Part, redefines
+
+
+class Cylinder(Part): ...
+
+
+class Engine(Part):
+    cyl: Many[Cylinder, Literal[4], Literal[6]]
+
+
+class SmallEngine(Engine):
+    cyl: Many[Cylinder, Literal[4]] = redefines(Engine.cyl)
+
+
+class BigEngine(Engine):
+    cyl: Many[Cylinder, Literal[6]] = redefines(Engine.cyl)
+
+
+class Vehicle(Part):
+    eng: Engine
+
+
+class SmallVehicle(Vehicle):
+    small_eng: SmallEngine = redefines(Vehicle.eng)
+
+
+class BigVehicle(Vehicle):
+    big_eng: BigEngine = redefines(Vehicle.eng)
