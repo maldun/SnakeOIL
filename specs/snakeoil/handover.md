@@ -1,23 +1,23 @@
 # Handover: SnakeOIL
 
-## Start here after the Commit of G-REDEFINE (2026-12-29): the merge request waits for maldun
+## Start here after the merge of G-REDEFINE (2026-12-29): step 7 done, the version and the statuses are maldun's
 
-**Where.** Worktree `.claude/worktrees/redefine`, branch `goal/redefine` (not pushed by the agent). The clean clone with the stage log is `/tmp/claude-1000/commit-redefine/clone`.
+**State.** maldun merged `goal/redefine` (`a44958f`) into `main` as `e6663dd` and pushed both. The gate passed on `a44958f` (local runs, no CI). Commit is `done` in `goals/G-REDEFINE/goal.md`; Deploy and Validate are open.
 
-**Done (Sonnet, skill `commit-phase`).** Steps 1 to 6 of the section below.
-- Verify set to `done` in `goals/G-REDEFINE/goal.md` (`d4f21eb`).
-- `main` (`1119f6c`) merged in (`ed94127`); one conflict, `CHANGELOG.md`, resolved as described below.
-- All 15 stages pass on `ed94127` in the clean clone, stage 4 whole (local, no CI).
-- `merge-request-g-redefine.md` drafted, with a proposal to keep the history and merge with a merge commit. Nothing was rewritten.
-- `merge_gate.py --allow-local` on `ed94127`: all required steps ok; blocked only for the missing approval.
-- Difference from the list below: FB-01 is not resolved by this goal. G-IMPORT.PAIR (T-86) resolved it; A-94 answers finding F-3 of its Verify.
+**Done (Sonnet, skill `commit-phase`).**
+- Steps 1 to 6 of the section below, before the merge: Verify `done` (`d4f21eb`), `main` merged in (`ed94127`, one conflict in `CHANGELOG.md`), merge request (`10fec44`).
+- Step 7, on `main`, in `912d1cd` and the commit that brings this text: the `CHANGELOG.md` summary line; the draft `release-notes-v0.2.0.md`; FB-04 "Resolved by" with the merge commit; the Commit row of the goal; `deployment/current-state.md` for `e6663dd` (18 smoke tests with the real pilot passed; the other stages were not run again); "Last updated" of `prototype/status.md`. Not pushed.
+- FB-01 is not resolved by this goal. G-IMPORT.PAIR (T-86) resolved it; A-94 answers finding F-3 of its Verify.
 
 **maldun has to.**
-1. Review and sign `merge-request-g-redefine.md` (`M-x requirement-sign`), and `Accepted by` in `goal.md`.
-2. Decide the history (the two cells in the merge request).
-3. Run the gate on the tip, merge into `main` and push (commands at the end of the merge request).
+1. Choose the version (proposed: fold into 0.2.0, not yet tagged) and reconcile `docs/release-v0.2.0`; steps and tag command in `release-notes-v0.2.0.md`, "Version" and "Before tagging".
+2. Set Verified on REQ-STR-048, 049, 050, REQ-DGN-052, 053, 054, 055, REQ-SRD-138, REQ-SWR-072, REQ-SWR-006, REQ-SWR-043, REQ-SRD-070 (all Approved; the last three changed by this goal), and on FB-04.
+3. Push `main`: `! cd /home/maldun/prog/Skills/SnakeOIL && git push origin main`
+4. If wanted, remove the worktree and the branch (merged; `.venv` there is a link, and its own ignored copy of the pilot in `third_party/pilot`, 135 MB, goes with it):
+   - `! cd /home/maldun/prog/Skills/SnakeOIL && rm .claude/worktrees/redefine/.venv .claude/worktrees/redefine/third_party/third_party && git worktree remove .claude/worktrees/redefine`
+   - `! cd /home/maldun/prog/Skills/SnakeOIL && git branch -d goal/redefine && git push origin --delete goal/redefine`
 
-**Then (a later session).** Step 7 below: version proposal, CHANGELOG and release notes with KI-01 to KI-04, status updates, current-state deployment, removal of the worktree. Tell the G-BEHAVIOR.EFFECT session the merge commit.
+**G-BEHAVIOR.EFFECT** (`.claude/worktrees/behavior-effect`, branch `goal/behavior.effect`) can now merge `main` at `e6663dd`. It was cut at `fd850b6` and does not have `a44958f`; its `goal.md` says Plan is in progress, so merge before the Plan goes further. It changes `default =` of T-88 into `default :=`.
 
 ## Start here for the Commit of G-REDEFINE (2026-12-29, later): Verify ends with accepted deviations, Commit into `main` is next
 
