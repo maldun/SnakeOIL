@@ -109,7 +109,7 @@ Interview of maldun by the agent (Opus), one topic at a time; each decision was 
 | EO-2 | How a transition refers to a step of each form (E-1), especially a method of the part | Not tried | G-BEHAVIOR.EVENT |
 | EO-3 | The `self` form (E-2) also for guards and entry and exit actions | Open, OQ-23 | not EFFECT |
 | EO-4 | Kinds of data without a counterpart (dict, set, tuple, dataclass, helper functions) | OQ-22 | G-OVERLAY; lists G-BEHAVIOR.LIST |
-| EO-5 | What the translator does today with an unmarked function in a part (E-19) | To check | Plan |
+| EO-5 | What the translator does today with an unmarked function in a part (E-19) | Answered 2026-12-29: an error in a part, a state and a machine, nothing is dropped silently; details in `plan-notes.md` | Plan |
 | EO-6 | Gap 5 (the time of a timer changes while it runs) | Not part of EFFECT | G-BEHAVIOR.EVENT |
 
 ### Prototype
@@ -142,7 +142,7 @@ Round 09 left two questions for a SysML reader. The agent (Opus) answered them f
 | Phase | State | Record or reason |
 |---|---|---|
 | Explore | in progress | Interview done 2026-12-28; goal agreed and `tls-addendum-effect.md` signed and merged the same day; round 09 (EO-1) closed and validated by maldun (checks 1 to 4 agree with the report). `prototype/effect/README.md`, section "Explore" above, `tls-addendum-effect.md` |
-| Plan | open | |
+| Plan | in progress | Take-over mode: review as usual (2026-12-29). EO-5 answered, notes in `plan-notes.md` |
 | Implement | open | |
 | Verify | open | |
 | Commit | open | |
