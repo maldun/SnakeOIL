@@ -1,9 +1,9 @@
 # Known issues: SnakeOIL
 
-Defects and gaps that a Verify found and that maldun accepted for now, so that a goal can close as "verified with accepted deviations". They are fixed later, together, in a goal of their own. This is a backlog: an agent proposes an entry, and maldun decides whether it is accepted. A security, safety, legal or data protection issue is never accepted here.
+Defects and gaps that a Verify found and that are left for later, so that they are recorded. They are fixed later, together, in a goal of their own. An entry is not signed when it is written: whether a goal may close with it is decided in that goal's verification report ("verified with accepted deviations"). An entry is signed when it is fixed. A security, safety, legal or data protection issue does not go here.
 Layout adapted from the template `dev-workflow/assets/deferred.md`: that file holds deferred requirements (TD-nn); this one holds defects of code or tests against requirements that stay as they are.
 
-Each entry names the finding it comes from. When it is closed, the entry stays, with `Status: done` and the commit. A requirement is not relaxed by an entry here: the code still has to meet it, and the goal that fixes it starts with a red regression test.
+Each entry names the finding it comes from. When it is fixed, the entry stays, with `Status: done`, the commit, and maldun's signature under `Fixed, checked by:`. A requirement is not relaxed by an entry here: the code still has to meet it, and the goal that fixes it starts with a red regression test.
 
 Goal that will take these entries: not stated yet (maldun's choice; proposal: one goal `G-KNOWN-ISSUES` per batch, started from this list).
 
@@ -17,8 +17,9 @@ Goal that will take these entries: not stated yet (maldun's choice; proposal: on
 - Reach: no `.pyoil` file of the repository has this shape.
 - Fix (proposal): keep the class itself next to `redefines`, set in `resolve_marks`, and compare classes by identity.
 - Status: open
+- Fixed in: 
 
-Decided by:
+Fixed, checked by:
 Date:
 
 ## KI-02 – Changed output of a declaration below a class that renamed one member (F-18)
@@ -28,8 +29,9 @@ Date:
 - Shape: `N(X)` declares `engine` again below `X(Truck, Car)`, which renamed `Car.engine`. Before T-95 it was written `part :>> Car::engine, Truck::engine : F;`; now it is `part :>> engine : F;`, which resolves to `Truck::engine`. No test pins either form.
 - To decide: is the new text the intended reading (then a note in A-99 and a test), or does the old form stay (then a fix)?
 - Status: open
+- Fixed in: 
 
-Decided by:
+Fixed, checked by:
 Date:
 
 ## KI-03 – Missing checks of A-99 (F-19)
@@ -41,6 +43,7 @@ Date:
   - No unit test has two marks in one class in both body orders. The T-95 log says that order cannot be written, but it can; both orders give the right text.
 - Fix (proposal): the part variant of TC-STR-051, staged for maldun's install; one unit test for the two orders.
 - Status: open
+- Fixed in: 
 
-Decided by:
+Fixed, checked by:
 Date:

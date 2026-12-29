@@ -17,7 +17,7 @@ Sign with: M-x requirement-sign
 
 Two low findings and one surviving planted fault (F-16, already open) stay beside it. If maldun accepts F-17 as a known limit (it needs two classes of the same name in two files, both below one renaming class; no `.pyoil` file of the repository has that shape), the verdict would be **verified with accepted deviations** (F-13 and F-14 closed, F-16 to F-19 accepted or routed, F-6, F-9 and F-12 as before).
 
-**Known issues (2026-12-29).** maldun proposes to accept F-17, F-18 and F-19 as known issues and to fix them later in a goal of their own. They are entered in `known-issues.md` as KI-01, KI-02 and KI-03, each with its own decision line. F-16 has a test since `9726be5` (written by another session, not verified independently).
+**Known issues (2026-12-29).** maldun proposes to accept F-17, F-18 and F-19 as known issues and to fix them later in a goal of their own. They are recorded in `known-issues.md` as KI-01, KI-02 and KI-03; the acceptance is given by the approval of this report, and each entry is signed only when it is fixed. F-16 has a test since `9726be5` (written by another session, not verified independently).
 
 Proposed by: Claude Opus, 2026-12-29.
 
