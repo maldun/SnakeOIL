@@ -1,39 +1,22 @@
 # Handover: SnakeOIL
 
-## Start here for the Validate of G-REDEFINE (2026-12-29, night): user tests written, three questions open for maldun
+## G-REDEFINE is closed (2026-12-29, night): next is a goal for KI-01 to KI-04, or the Implement of G-BEHAVIOR.EFFECT
 
-**Where.** The main checkout `/home/maldun/prog/Skills/SnakeOIL`, branch `main`. Validate runs on Opus (CLAUDE.md). Skill: `validate-phase`. First message: "Validate of G-REDEFINE (skill validate-phase): read the first section of specs/snakeoil/handover.md."
+**State.** G-REDEFINE (FB-04) went through all seven phases:
+- Released as `v0.2.0` and `v0.2.1`, deployed on the development machine (`deployment/deployment-record-v0.2.1.md`, signed).
+- Closed at maldun's request on 2026-12-29 without waiting for the user tests. Not validated. FB-04 stays `Deployed`; Validated is set by people only.
+- maldun decided: no VAL-007, so the goal has no VAL criterion. The tests check OC-1 to OC-4.
+- The worktree and the branch `goal/redefine` are removed, local and remote.
 
-**Done (an agent in the background, 2026-12-29; it could not ask maldun).**
-- `goals/G-REDEFINE/validation-tests.md` is written (`467b1cd`; this handover in the next commit), from the template and the G-IMPORT.PAIR pattern:
-  - a worked example first (`Lamp` 60 W, `BrightLamp` 100 W, with the SysML and how to read it);
-  - five tests: 1 value, part and port declared again (OC-1); 2 a plain value, a subclass in a second file (OC-2); 3 a formula and `= motor.speed` declared again are refused (OC-3); 4 three mistakes on purpose (OC-4); 5 a model from before `v0.2.0` that now needs a new name (OC-4);
-  - the proposed VAL-007, marked as a proposal; no provisional requirement; ASM-001; FB-04 for re-validation; KI-01 and KI-02 as known issues.
-- The agent tried tests 1 to 5 once in `/tmp/claude-1000/deploy-redefine/snakeoil-0.2.1`, with its own models in `/tmp/claude-1000/validate-redefine/`. All five gave the expected result; recorded as "tried by the agent, no validation result". The same models with `v0.1.0` gave the old warnings "Duplicate of inherited member name".
-- Notes for maldun in the file (surprises, not fixed):
-  - N-1: a plain formula `area: attribute[float] = width * length` stops with "unsupported default value of 'area'", without a hint at `Expression(lambda g: ...)`;
-  - N-2: the message for a `Port[...]` declared again does not say "type it by a `PortDef`";
-  - N-3: the message for a class not derived from the old one does not say what to do.
-  Each may become an FB item if maldun or a tester finds the message not enough (test 4).
-- Checks from the repo root: `trace_check.py --spec-dir specs/snakeoil`: 6 errors (the baseline, `test_overlay_round05/06.py`), 116 warnings. `goal_check.py --spec-dir specs/snakeoil`: 3654 errors and 31 warnings, the same counts per rule as on `f182aa9` (checked on a copy of HEAD); none is new.
-- Not changed: `test-spec.md`, `goal.md` (Validate row stays `open`), FB-04 (`Deployed`), CHANGELOG, README, `deployment/current-state.md`.
+**User tests, whenever maldun likes.** `goals/G-REDEFINE/validation-tests.md` has a worked example and five tests. An agent tried all five in `v0.2.1` on 2026-12-29 and got the expected results (`467b1cd`); that is no validation result. Run them in a lasting clone of the tag, with the steps of the deployment record; the clone under `/tmp/claude-1000/deploy-redefine/` is gone after a restart. A failed test becomes an FB item and a new goal.
 
-**Open for maldun (not decided by the agent).**
-- **(a) VAL-007.** The wording is in `validation-tests.md`, section "Proposed VAL-007". Shall it go into `test-spec.md` (with a sign line)? Until then the tests refer to OC-1 to OC-4.
-- **(b) Close now or wait.** Close the goal now without waiting for the tests, as for the earlier goals, or run them first.
-- **(c) Where the tests run.** The agent's clone is under `/tmp` and is gone after a restart. Suggestion: a clone of the tag `v0.2.1` in maldun's home, with the steps of the deployment record.
+**Open for maldun.**
+- Notes N-1 to N-3 in `validation-tests.md`: three error messages give no hint how to fix the mistake (a formula without `Expression`, a `Port[...]` declared again, a type not derived from the old one). Each could become an FB item or join the known issues.
+- Shall a `deploy/preflight.sh` be written later?
+- Push `main`.
+- Scratch folders that may be removed: `/tmp/claude-1000/deploy-redefine/`, `/tmp/claude-1000/validate-redefine/`, `/tmp/claude-1000/commit-redefine/clone`, `/tmp/claude-1000/current-redefine.k5POPZ`, `/tmp/claude-1000/verify-redefine-opus`.
 
-**Ready row for closing** (only if maldun says yes to (b); replace the Validate row of `goals/G-REDEFINE/goal.md`, with the date and, if VAL-007 was added, "VAL-007 open" instead of "no VAL criterion"):
-
-```
-| Validate | done | user tests suggested in `validation-tests.md`; closed at maldun's request (chat, <date>; recorded by the agent) without waiting for them. Not validated; no VAL criterion of this goal in `test-spec.md` (VAL-007 proposed) |
-```
-
-The goal's own Status stays as it is, and FB-04 stays `Deployed`: Validated is set by people only.
-
-**Next.**
-1. maldun answers (a), (b), (c); a session records the answers (the row above, the VAL-007 row with a sign line if wanted).
-2. Then a goal for KI-01 to KI-04 (proposal: `G-KNOWN-ISSUES`), or the Implement of G-BEHAVIOR.EFFECT after its Plan.
+**Next.** A goal for the known issues KI-01 to KI-04 (`known-issues.md`; proposed name `G-KNOWN-ISSUES`; Explore on Opus), or the Implement of G-BEHAVIOR.EFFECT after its Plan (`.claude/worktrees/behavior-effect`, Sonnet).
 
 **Careful.**
 - maldun's uncommitted and untracked files in the main checkout (`input/Concept.md`, `input/snake_oil_corrected.*`, `specs/mia/`, `staging/poc/` and others): never add, commit or change them.

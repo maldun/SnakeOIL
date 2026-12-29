@@ -92,4 +92,4 @@ Sign with: M-x requirement-agree-goal (agree the goal, point on its heading), M-
 | Verify | done | `verification-report-g-redefine.md`, six runs (F-1 to F-19); verdict "verified with accepted deviations", decided by maldun (`9e1d46f`); known issues KI-01 to KI-04 (`known-issues.md`) |
 | Commit | done | `merge-request-g-redefine.md`, signed by maldun; history kept; merged into `main` as `e6663dd` (2026-12-29). Merge gate passed on `a44958f` (local runs, not CI; `--allow-local`; approval by maldun) |
 | Deploy | done | `deployment/deployment-record-v0.2.1.md`: release `v0.2.1` (`23467d0`) on the development machine, 2026-12-29; smoke tests and rollback to `v0.2.0` passed; maldun's signature on the record is open |
-| Validate | open | |
+| Validate | done | User tests suggested in `validation-tests.md`; closed at maldun's request (chat, 2026-12-29; recorded by the agent) without waiting for them. Not validated; no VAL criterion of this goal (maldun, 2026-12-29: no VAL-007) |

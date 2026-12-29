@@ -1,7 +1,7 @@
 # Validation tests: G-REDEFINE v0.2.1
 
 **Goal:** G-REDEFINE: a subclass that declares a member of its general class again gets a result that says the new one replaces the old one, as Python does.
-**Exit criterion:** OC-1 to OC-4 of `goal.md`. No VAL criterion of this goal is in `test-spec.md` yet; a proposal (VAL-007) is below, for maldun to decide.
+**Exit criterion:** OC-1 to OC-4 of `goal.md`. This goal has no VAL criterion (maldun, 2026-12-29, chat: no VAL-007).
 **Deployed version:** `v0.2.1` (`23467d0`), kind release, on the development machine (`../../deployment/deployment-record-v0.2.1.md`).
 **User documentation:** the README section "Declaring a member again". `docs/` has no guide for it.
 **Suggested testers:** maldun; a Python programmer of the group who has not written SysML.
@@ -9,10 +9,8 @@
 These are suggestions; run them when it suits you. Whether the goal is closed without waiting for them is maldun's decision (open question (b) in the handover). A bug or a failed test becomes a feedback item and a new goal.
 Observe without helping, write down what happens, keep the model files and messages (recordings only with consent, pseudonymized) and try things that are not listed.
 
-## Proposed VAL-007, not yet in test-spec.md, for maldun to decide
-> **VAL-007 – A member declared again.** A person can write a class of their own that declares an inherited value, part or port again, and the result says that the new one replaces the old one; a member that cannot replace it is refused with a reason. Method: maldun writes a model that is not one of the examples (tests 1 to 4 below), reads the SysML and judges each declaration; then makes three mistakes on purpose and judges whether each message is enough to correct them without reading the documentation. Validator: maldun. Kind: descriptive.
-
-`test-spec.md` gets the row only with maldun's approval and a sign line. Until then the tests refer to OC-1 to OC-4.
+## No VAL criterion
+The agent proposed a VAL-007 (a person declares a member of their own class again and judges the result and the messages). maldun decided on 2026-12-29 (chat; recorded by the agent): no VAL-007. The tests check the outcome criteria OC-1 to OC-4 only.
 
 ## Setup
 Once, in a checkout of the tag `v0.2.1`, with the steps of the deployment record: `./dev venv`, `./dev image`, `tools/pilot_backup.sh restore`, `tools/link_examples.sh`. Then `export PYTHONPATH=src` and `mkdir -p out` in the folder of your models.
@@ -69,10 +67,10 @@ Write your own models; do not reuse the worked example.
 
 | # | Task (a goal, not click instructions) | Criterion | Expected result | Result (filled by the tester) |
 |---|---|---|---|---|
-| 1 | Write a general class with a value, a part and a port, and a more special class that declares all three again (another value, a part class derived from the old one, the port conjugated or not). Translate it and let the pilot check it | OC-1 (proposed VAL-007) | Each of the three is written with `:>>` in the special class; the pilot says ACCEPTED with no warning | |
-| 2 | Put a general class with a plain value in one file and translate it alone. Then, in a second file, write a class derived from it that states another value. Translate the second file and let the pilot check both together | OC-2 (proposed VAL-007) | The first result says that the value holds unless a more special class states another (`default =`), though the file knows no such class; the second result replaces it with `:>>`; ACCEPTED for each file | |
-| 3 | In a general class, give one value a formula (`Expression(lambda g: ...)`, see the README section "Relations and formulas") and another the value of a member of a part (`= motor.speed`). Declare each again with a plain value in a more special class | OC-3 (proposed VAL-007) | Each is refused with file, line and the reason that the value holds always; nothing is written. Without the special class, the result of the general class still says the two are equal (`= ...`, no `default`) | |
-| 4 | Make three mistakes on purpose, one at a time: declare an inherited value again as a part; declare an inherited part again with a class that is not derived from the old one; declare a port written `Port[...]` again. Correct each from the message alone | OC-4 (proposed VAL-007) | File, line and reason each time, and nothing is written; the message is enough to correct it without the documentation | |
+| 1 | Write a general class with a value, a part and a port, and a more special class that declares all three again (another value, a part class derived from the old one, the port conjugated or not). Translate it and let the pilot check it | OC-1 | Each of the three is written with `:>>` in the special class; the pilot says ACCEPTED with no warning | |
+| 2 | Put a general class with a plain value in one file and translate it alone. Then, in a second file, write a class derived from it that states another value. Translate the second file and let the pilot check both together | OC-2 | The first result says that the value holds unless a more special class states another (`default =`), though the file knows no such class; the second result replaces it with `:>>`; ACCEPTED for each file | |
+| 3 | In a general class, give one value a formula (`Expression(lambda g: ...)`, see the README section "Relations and formulas") and another the value of a member of a part (`= motor.speed`). Declare each again with a plain value in a more special class | OC-3 | Each is refused with file, line and the reason that the value holds always; nothing is written. Without the special class, the result of the general class still says the two are equal (`= ...`, no `default`) | |
+| 4 | Make three mistakes on purpose, one at a time: declare an inherited value again as a part; declare an inherited part again with a class that is not derived from the old one; declare a port written `Port[...]` again. Correct each from the message alone | OC-4 | File, line and reason each time, and nothing is written; the message is enough to correct it without the documentation | |
 | 5 | Take a model of your own from before `v0.2.0` in which a class declares a member again with another kind or a class not derived from the old one (it was accepted then, with a warning "Duplicate of inherited member name"). Translate it with `v0.2.1` and make it work again | OC-4 | Refused, as in test 4; a new member name, or a class derived from the old one, makes it translate, and the pilot accepts it | |
 
 ### Tried by the agent, no validation result
