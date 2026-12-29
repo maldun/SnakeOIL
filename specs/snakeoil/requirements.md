@@ -47,6 +47,7 @@
 | 38 | Steps and start values | How a step is written in SysML, which changes it makes in which order, and how start values are written. Suggestion: discuss – this is what the result of a model holds | REQ-EFF-001, REQ-EFF-002, REQ-EFF-003, REQ-EFF-004, REQ-EFF-005, REQ-EFF-006, REQ-EFF-007, REQ-EFF-008 |
 | 39 | Preconditions | What a step requires of whoever calls it, how it is written, and what stops the run. Suggestion: discuss 009, 010 and 013 – 010 is not yet tried with the pilot; accept the rest | REQ-EFF-009, REQ-EFF-010, REQ-EFF-011, REQ-EFF-012, REQ-EFF-013, REQ-EFF-014, REQ-EFF-015 |
 | 40 | Calls between steps | How a step calls another, in which place and order, and what stops the run. Suggestion: discuss 016, 017 and 018 – 018 is not yet tried with the pilot; accept the rest | REQ-EFF-016, REQ-EFF-017, REQ-EFF-018, REQ-EFF-019, REQ-EFF-020, REQ-EFF-021, REQ-EFF-022 |
+| 41 | Fixed choice | How an `Enum` is written with its values, which kinds are accepted, and what stops the run. Suggestion: discuss 023, 024 and 029 – users see the values and the refusals; accept the rest | REQ-EFF-023, REQ-EFF-024, REQ-EFF-025, REQ-EFF-026, REQ-EFF-027, REQ-EFF-028, REQ-EFF-029, REQ-EFF-030, REQ-EFF-031, REQ-EFF-032 |
 
 ## Requirements
 
@@ -3547,6 +3548,156 @@
 - Acceptance criterion: the scenario of the check passes with the stated values
 - Frozen: G-BEHAVIOR
 - Verified by: TC-EFF-022
+- Binding: fixed
+- Status: Draft
+- History: 2026-12-29 drafted in Plan of G-BEHAVIOR.EFFECT
+
+### REQ-EFF-023 – A fixed choice with text values
+- Level: top   Subject: SnakeOILSystem
+- Group: Fixed choice
+- Text: When a fixed choice has only texts as values, the SnakeOILSystem shall write `enum def <Name> :> String` with one `enum <NAME> = "<text>";` for each member, in the order of the class.
+- Rationale: E-13, E-14. Round 09, Q-2: the pilot accepts it. Example: `OPEN = "active"` gives `enum OPEN = "active";`. The fallback of E-13 (names alone and a warning) was not needed.
+- Parent: HR-033
+- Priority: Must
+- Verification method: Test
+- Acceptance criterion: the scenario of the check passes with the stated values
+- Frozen: G-BEHAVIOR
+- Verified by: TC-EFF-023
+- Binding: fixed
+- Status: Draft
+- History: 2026-12-29 drafted in Plan of G-BEHAVIOR.EFFECT
+
+### REQ-EFF-024 – A fixed choice with whole numbers
+- Level: top   Subject: SnakeOILSystem
+- Group: Fixed choice
+- Text: When a fixed choice has only whole numbers as values, the SnakeOILSystem shall write `enum def <Name> :> Integer` with one `enum <NAME> = <number>;` for each member, in the order of the class.
+- Rationale: E-14. Round 09, Q-2: accepted.
+- Parent: HR-033
+- Priority: Must
+- Verification method: Test
+- Acceptance criterion: the scenario of the check passes with the stated values
+- Frozen: G-BEHAVIOR
+- Verified by: TC-EFF-024
+- Binding: fixed
+- Status: Draft
+- History: 2026-12-29 drafted in Plan of G-BEHAVIOR.EFFECT
+
+### REQ-EFF-025 – A fixed choice with auto
+- Level: top   Subject: SnakeOILSystem
+- Group: Fixed choice
+- Text: When all values of a fixed choice are `auto()`, the SnakeOILSystem shall write `enum def <Name>` with one `enum <NAME>;` for each member.
+- Rationale: E-14: a number that Python hands out has no meaning in the model, so the names stand alone.
+- Parent: HR-033
+- Priority: Must
+- Verification method: Test
+- Acceptance criterion: the scenario of the check passes with the stated values
+- Frozen: G-BEHAVIOR
+- Verified by: TC-EFF-025
+- Binding: fixed
+- Status: Draft
+- History: 2026-12-29 drafted in Plan of G-BEHAVIOR.EFFECT
+
+### REQ-EFF-026 – Kinds of fixed choice
+- Level: top   Subject: SnakeOILSystem
+- Group: Fixed choice
+- Text: The SnakeOILSystem shall accept the classes `Enum`, `StrEnum` and `IntEnum` as a fixed choice.
+- Rationale: E-15. Example: `class Status(StrEnum)`.
+- Parent: HR-033
+- Priority: Must
+- Verification method: Test
+- Acceptance criterion: the scenario of the check passes with the stated values
+- Frozen: G-BEHAVIOR
+- Verified by: TC-EFF-026
+- Binding: fixed
+- Status: Draft
+- History: 2026-12-29 drafted in Plan of G-BEHAVIOR.EFFECT
+
+### REQ-EFF-027 – The docstring of a fixed choice
+- Level: top   Subject: SnakeOILSystem
+- Group: Fixed choice
+- Text: When a fixed choice has a docstring, the SnakeOILSystem shall write it as `doc` of the `enum def`.
+- Rationale: E-15.
+- Parent: HR-033
+- Priority: Must
+- Verification method: Test
+- Acceptance criterion: the scenario of the check passes with the stated values
+- Frozen: G-BEHAVIOR
+- Verified by: TC-EFF-027
+- Binding: fixed
+- Status: Draft
+- History: 2026-12-29 drafted in Plan of G-BEHAVIOR.EFFECT
+
+### REQ-EFF-028 – A kind of Enum that is refused
+- Level: top   Subject: SnakeOILSystem
+- Group: Fixed choice
+- Text: If a fixed choice is a `Flag` or an `IntFlag`, or has a method, then the SnakeOILSystem shall stop with a message that names file, line and the form, and write no output.
+- Rationale: E-15. Flags combine values and a method is behavior: no counterpart in SysML (E-18).
+- Parent: HR-034, HR-036
+- Priority: Must
+- Verification method: Test
+- Acceptance criterion: the scenario of the check passes with the stated values
+- Frozen: G-BEHAVIOR
+- Verified by: TC-EFF-028
+- Binding: fixed
+- Status: Draft
+- History: 2026-12-29 drafted in Plan of G-BEHAVIOR.EFFECT
+
+### REQ-EFF-029 – Values that are refused
+- Level: top   Subject: SnakeOILSystem
+- Group: Fixed choice
+- Text: If a fixed choice has values of mixed kinds, a calculated value or two equal values, then the SnakeOILSystem shall stop with a message that names file, line and member, and write no output.
+- Rationale: E-14. The pilot accepts two members of the same value, so the translator checks it itself (round 09).
+- Parent: HR-034, HR-036
+- Priority: Must
+- Verification method: Test
+- Acceptance criterion: the scenario of the check passes with the stated values
+- Frozen: G-BEHAVIOR
+- Verified by: TC-EFF-029
+- Binding: fixed
+- Status: Draft
+- History: 2026-12-29 drafted in Plan of G-BEHAVIOR.EFFECT
+
+### REQ-EFF-030 – A member as a start value
+- Level: top   Subject: SnakeOILSystem
+- Group: Fixed choice
+- Text: When an attribute has a member of a fixed choice as its value, the SnakeOILSystem shall write `default := <Name>::<MEMBER>`.
+- Rationale: E-4, E-16. Example: `status: attribute[Status] = Status.OPEN`.
+- Parent: HR-030, HR-033
+- Priority: Must
+- Verification method: Test
+- Acceptance criterion: the scenario of the check passes with the stated values
+- Frozen: G-BEHAVIOR
+- Verified by: TC-EFF-030
+- Binding: fixed
+- Status: Draft
+- History: 2026-12-29 drafted in Plan of G-BEHAVIOR.EFFECT
+
+### REQ-EFF-031 – A start value of the wrong kind
+- Level: top   Subject: SnakeOILSystem
+- Group: Fixed choice
+- Text: If an attribute of a fixed choice has a value that is not a member of it, then the SnakeOILSystem shall stop with a message that names file and line, and write no output.
+- Rationale: E-16: no silent conversion. The pilot accepts such a value with a warning at most (round 09), so the translator checks it itself.
+- Parent: HR-034, HR-036
+- Priority: Must
+- Verification method: Test
+- Acceptance criterion: the scenario of the check passes with the stated values
+- Frozen: G-BEHAVIOR
+- Verified by: TC-EFF-031
+- Binding: fixed
+- Status: Draft
+- History: 2026-12-29 drafted in Plan of G-BEHAVIOR.EFFECT
+
+### REQ-EFF-032 – Comparison with a member
+- Level: top   Subject: SnakeOILSystem
+- Group: Fixed choice
+- Text: When a condition compares a value with a member of a fixed choice by `==` or by `is`, the SnakeOILSystem shall write `==` in both cases.
+- Rationale: E-16: both mean the same.
+- Parent: HR-033
+- Priority: Must
+- Verification method: Test
+- Acceptance criterion: the scenario of the check passes with the stated values
+- Frozen: G-BEHAVIOR
+- Verified by: TC-EFF-032
 - Binding: fixed
 - Status: Draft
 - History: 2026-12-29 drafted in Plan of G-BEHAVIOR.EFFECT
