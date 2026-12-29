@@ -139,8 +139,11 @@ def quiet(c: Clock) -> bool:
      (should (eq (key-binding (kbd (car pair))) (cdr pair)))
      (should (where-is-internal (cdr pair) snakeoil-menu)))
    (snakeoil-suggest-mode 1)
-   (dolist (pair '(("C-c C-a" . snakeoil-suggest-accept) ("C-c C-k" . snakeoil-suggest-reject)))
-     (should (eq (key-binding (kbd (car pair))) (cdr pair))))))
+   (should (eq (key-binding (kbd "C-c C-k")) 'snakeoil-suggest-reject))
+   ;; Without a pending suggestion C-c C-a is left to the major mode, which may use it.
+   (should-not (eq (key-binding (kbd "C-c C-a")) 'snakeoil-suggest-accept))
+   (snakeoil-suggest-tool-suggest file "Clock.Bell" "after" "class Button(so.Part): ..." "a")
+   (should (eq (key-binding (kbd "C-c C-a")) 'snakeoil-suggest-accept))))
 
 (ert-deftest snakeoil-suggest-answers-lead-to-the-next-suggestion ()
   (snakeoil-tests-with

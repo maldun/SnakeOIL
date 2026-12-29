@@ -5,7 +5,7 @@
 ;;; Commentary:
 
 ;; An agent shows a text below the item it belongs to.  Only the person accepts it, and
-;; nothing is saved for them.  C-c C-a accepts, C-c C-k rejects with a reason.
+;; nothing is saved for them.  C-c C-a accepts (while one is pending), C-c C-k rejects with a reason.
 ;;
 ;; M-x snakeoil-enable-claude-tools offers the tools to Claude.  It needs claude-code-ide,
 ;; which is optional: without it everything else of the mode works.
@@ -256,7 +256,11 @@ This needs the optional package claude-code-ide."
 (defvar snakeoil-suggest-mode-map (make-sparse-keymap) "Keys of `snakeoil-suggest-mode'.")
 
 ;; Outside the defvar, so that loading the file again also updates the keys.
-(define-key snakeoil-suggest-mode-map (kbd "C-c C-a") #'snakeoil-suggest-accept)
+;; C-c C-a accepts only while a suggestion is pending; otherwise the key falls through to the major
+;; mode, which may use it for something else (the workflow modes sign a gate with it).
+(define-key snakeoil-suggest-mode-map (kbd "C-c C-a")
+            '(menu-item "" snakeoil-suggest-accept
+                        :filter (lambda (command) (and (snakeoil-suggest--pending) command))))
 (define-key snakeoil-suggest-mode-map (kbd "C-c C-k") #'snakeoil-suggest-reject)
 
 (easy-menu-define snakeoil-suggest-menu snakeoil-suggest-mode-map

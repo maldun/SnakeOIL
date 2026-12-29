@@ -20,7 +20,7 @@ Needs `ruff` and `mypy`, in the repository's `.venv` or on the path.
 | `C-c C-v` | check the current model file (`snakeoil-check`) |
 | `M-g n`, `M-g p` | go to the next or previous finding |
 | `M-n`, `M-p`, `M-l` | next item, previous item, list of all items |
-| `C-c C-a`, `C-c C-k` | accept or reject a suggestion |
+| `C-c C-a`, `C-c C-k` | accept or reject a suggestion (`C-c C-a` only while one is pending; otherwise it is left to a derived mode) |
 | `C-c C-d` | draw the part at point with its inner parts, ports and connections (`snakeoil-draw`) |
 | `C-c C-d` with a region | draw only the inner parts marked by the region ; with CUA mode hold Shift on both keys (`C-S-c C-S-d`), else a slow `C-c` copies the region and `C-d` deletes a character |
 
