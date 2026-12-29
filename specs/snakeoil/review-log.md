@@ -2,6 +2,8 @@
 
 G-BEHAVIOR.EFFECT, take-over mode: HLS review; LLS review; reuse review as usual – recorded by the agent, 2026-12-29 (answers of maldun in chat)
 
+HR-030 to HR-036 (`high-level-spec.md`): approved by maldun in chat, 2026-12-29, after two changes (E-15 in HR-036, the marks of HR-034); recorded by the agent; Status is set by maldun in Emacs.
+
 G-IMPORT.PAIR, take-over mode: HLS review; LLS review (round 04 wrote no drafts to take over); reuse: review as usual, map signed (`prototype/reuse-map-import-pair.md`) – recorded by the agent, 2026-12-27
 
 HR-013 to HR-021 (`high-level-spec.md`): approved by maldun in chat, 2026-12-27; recorded by the agent; Status is set by maldun in Emacs.

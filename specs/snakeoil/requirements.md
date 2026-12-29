@@ -44,6 +44,7 @@
 | 35 | Names and checks of a set | Which definition a name means when files share names, and how the results are checked together. Suggestion: discuss 017 to 020 and 025 – they decide which models are refused; accept the rest | REQ-IMP-017, REQ-IMP-018, REQ-IMP-019, REQ-IMP-020, REQ-IMP-021, REQ-IMP-022, REQ-IMP-023, REQ-IMP-024, REQ-IMP-025 |
 | 36 | Members declared again | What is written for them, and plain values as defaults | REQ-STR-048, REQ-STR-049, REQ-STR-050 |
 | 37 | Replacement faults | What cannot replace an inherited member | REQ-DGN-052, REQ-DGN-053, REQ-DGN-054, REQ-DGN-055 |
+| 38 | Steps and start values | How a step is written in SysML, which changes it makes in which order, and how start values are written. Suggestion: discuss – this is what the result of a model holds | REQ-EFF-001, REQ-EFF-002, REQ-EFF-003, REQ-EFF-004, REQ-EFF-005, REQ-EFF-006, REQ-EFF-007, REQ-EFF-008 |
 
 ## Requirements
 
@@ -3217,6 +3218,126 @@
 - Binding: fixed
 - Status: Approved
 - History: 2026-12-27 added by A-91; Approved confirmed in Emacs on 2026-12-27
+
+### REQ-EFF-001 – A step of a part
+- Level: top   Subject: SnakeOILSystem
+- Group: Steps and start values
+- Text: When a method of a part class carries the mark `@effect`, the SnakeOILSystem shall write it as an `action` usage with the name of the method inside the `part def` of that class.
+- Rationale: E-1. The Python of the method does not change. Example: `@effect def close(self)` in `Pomodoro` gives `action close { ... }` in `part def Pomodoro`.
+- Parent: HR-031
+- Priority: Must
+- Verification method: Test
+- Acceptance criterion: the scenario of the check passes with the stated values
+- Frozen: G-BEHAVIOR
+- Verified by: TC-EFF-001
+- Binding: fixed
+- Status: Draft
+- History: 2026-12-29 drafted in Plan of G-BEHAVIOR.EFFECT
+
+### REQ-EFF-002 – A step of a machine, written with self
+- Level: top   Subject: SnakeOILSystem
+- Group: Steps and start values
+- Text: When a function of a state machine class has the mark `@effect` and the parameters `self` and a part, the SnakeOILSystem shall write an `action` usage inside the `state def` with an `inout ref part` parameter.
+- Rationale: E-1, E-2. The action has the name of the function. An `action def` in a `state def` cannot assign a value of the machine (round 09). Example: `@effect def close(self, p: Pomodoro)`.
+- Parent: HR-031
+- Priority: Must
+- Verification method: Test
+- Acceptance criterion: the scenario of the check passes with the stated values
+- Frozen: G-BEHAVIOR
+- Verified by: TC-EFF-002
+- Binding: fixed
+- Status: Draft
+- History: 2026-12-29 drafted in Plan of G-BEHAVIOR.EFFECT
+
+### REQ-EFF-003 – A step of a machine, written as a static method
+- Level: top   Subject: SnakeOILSystem
+- Group: Steps and start values
+- Text: When a function in the body of a state machine class carries the marks `@effect` and `@staticmethod` and takes the part as its parameter, the SnakeOILSystem shall write it exactly as the step of REQ-EFF-002.
+- Rationale: E-2: both forms have the same meaning; D-10 stays valid as a choice. Example: `@staticmethod @effect def close(p: Pomodoro)`.
+- Parent: HR-031
+- Priority: Must
+- Verification method: Test
+- Acceptance criterion: the scenario of the check passes with the stated values
+- Frozen: G-BEHAVIOR
+- Verified by: TC-EFF-003
+- Binding: fixed
+- Status: Draft
+- History: 2026-12-29 drafted in Plan of G-BEHAVIOR.EFFECT
+
+### REQ-EFF-004 – Values of a machine
+- Level: top   Subject: SnakeOILSystem
+- Group: Steps and start values
+- Text: When a state machine class has values of its own, the SnakeOILSystem shall let its steps read and change them by the rules of a part's values.
+- Rationale: E-3. A step in the machine changes the machine's own values, which only an `action` usage can do (round 09, Q-4).
+- Parent: HR-031
+- Priority: Must
+- Verification method: Test
+- Acceptance criterion: the scenario of the check passes with the stated values
+- Frozen: G-BEHAVIOR
+- Verified by: TC-EFF-004
+- Binding: fixed
+- Status: Draft
+- History: 2026-12-29 drafted in Plan of G-BEHAVIOR.EFFECT
+
+### REQ-EFF-005 – The order of the changes of a step
+- Level: top   Subject: SnakeOILSystem
+- Group: Steps and start values
+- Text: When a step assigns to several values, the SnakeOILSystem shall write the assignments as elements of the action in the order of the step.
+- Rationale: OC-1 of G-BEHAVIOR.EFFECT, no assignment stays only a comment; the order matters, as in "close" (the condition of the task first, then "no current task"). Swapped lines give a different result.
+- Parent: HR-031, HR-035
+- Priority: Must
+- Verification method: Test
+- Acceptance criterion: the scenario of the check passes with the stated values
+- Frozen: G-BEHAVIOR
+- Verified by: TC-EFF-005
+- Binding: fixed
+- Status: Draft
+- History: 2026-12-29 drafted in Plan of G-BEHAVIOR.EFFECT
+
+### REQ-EFF-006 – What a step does not mention
+- Level: top   Subject: SnakeOILSystem
+- Group: Steps and start values
+- Text: The SnakeOILSystem shall write no element for a value that a step does not assign.
+- Rationale: E-4: "not mentioned is unchanged". The action then changes exactly the values it names.
+- Parent: HR-031
+- Priority: Must
+- Verification method: Test
+- Acceptance criterion: the scenario of the check passes with the stated values
+- Frozen: G-BEHAVIOR
+- Verified by: TC-EFF-006
+- Binding: fixed
+- Status: Draft
+- History: 2026-12-29 drafted in Plan of G-BEHAVIOR.EFFECT
+
+### REQ-EFF-007 – Start value of an attribute
+- Level: top   Subject: SnakeOILSystem
+- Group: Steps and start values
+- Text: When an attribute of a part or of a machine has a literal value, the SnakeOILSystem shall write it as `default := <value>`.
+- Rationale: E-4, OC-2. Never `default =`. One rule for every literal value, also if a step in another file changes it. A subclass may redefine the value. The approved golden files change (staging, after G-REDEFINE has merged).
+- Parent: HR-030
+- Priority: Must
+- Verification method: Test
+- Acceptance criterion: the scenario of the check passes with the stated values
+- Frozen: G-BEHAVIOR
+- Verified by: TC-EFF-007
+- Binding: fixed
+- Status: Draft
+- History: 2026-12-29 drafted in Plan of G-BEHAVIOR.EFFECT
+
+### REQ-EFF-008 – An attribute without a value that a step changes
+- Level: top   Subject: SnakeOILSystem
+- Group: Steps and start values
+- Text: When an attribute has no value and a step assigns to it, the SnakeOILSystem shall write the attribute without a start value.
+- Rationale: E-5. The value is given when the part is created.
+- Parent: HR-030
+- Priority: Must
+- Verification method: Test
+- Acceptance criterion: the scenario of the check passes with the stated values
+- Frozen: G-BEHAVIOR
+- Verified by: TC-EFF-008
+- Binding: fixed
+- Status: Draft
+- History: 2026-12-29 drafted in Plan of G-BEHAVIOR.EFFECT
 
 ## Assumptions
 
