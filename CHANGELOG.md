@@ -2,6 +2,14 @@
 
 Versions follow Semantic Versioning.
 
+## [0.2.1] - 2026-12-29
+
+The tag v0.2.0 was set and pushed on 2026-12-29 on commit `e9dc9a5`, before the status records of G-REDEFINE were written; v0.2.1 is the release with them. The code is the same: nothing in `src/`, `tests/` or `tools/` changed apart from the version.
+
+### Changed (records only)
+- The requirements of G-REDEFINE (REQ-STR-048 to 050, REQ-DGN-052 to 055, REQ-SRD-070, REQ-SRD-138, REQ-SWR-006, REQ-SWR-043, REQ-SWR-072) and FB-04 are Verified (maldun, 2026-12-29).
+- The Explore and the Plan documents of G-BEHAVIOR.EFFECT (one step changes the data of a model) reached `main` early, at `fed4c52`: specifications only, its requirements are drafts, no code. The goal itself merges later, after its Verify.
+
 ## [0.2.0] - 2026-12-29
 
 Requirements written in plain Python, values and ports connected in a part class, models split into two files, and a member declared again written as a redefinition (G-REDEFINE, FB-04). Known issues of the last one: KI-01 to KI-04 in `specs/snakeoil/known-issues.md`; the major one, KI-01, is wrong output for two classes of the same name from two files below a class that renamed a member of one.

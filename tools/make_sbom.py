@@ -167,7 +167,7 @@ def build(root: Path = ROOT) -> dict[str, object]:
             "component": {
                 "type": "application",
                 "name": "snakeoil",
-                "version": "0.2.0",
+                "version": "0.2.1",
                 "licenses": [{"license": {"id": "MPL-2.0"}}],
             },
             "properties": [
