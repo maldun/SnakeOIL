@@ -1,5 +1,51 @@
 # Handover: SnakeOIL
 
+## Start here for the Deploy of G-REDEFINE (2026-12-29, evening): release deployment of v0.2.1 on the development machine
+
+**Where.** The main checkout `/home/maldun/prog/Skills/SnakeOIL`, branch `main`. The worktree and the branch `goal/redefine` are removed (local and remote); everything is on `main`. Deploy runs on Sonnet (CLAUDE.md): `claude --model sonnet` in the main checkout. Skill: `deploy-phase`. First message: "Deploy of G-REDEFINE (skill deploy-phase): read the first section of specs/snakeoil/handover.md."
+
+**State.**
+- G-REDEFINE (FB-04, iteration goal) is merged (`e6663dd`), verified with accepted deviations, and released:
+  - `v0.2.0` on `e9dc9a5`;
+  - `v0.2.1` on `23467d0`, the same code plus the Verified status records (the MIA precedent: CHANGELOG `[0.2.1]`).
+  - **Deploy `v0.2.1`.**
+- Its requirements and FB-04 are Verified. Known issues KI-01 to KI-04 are in `known-issues.md`. KI-01 gives wrong output with exit code 0, so it belongs in the record.
+- `v0.2.1` also holds the Explore and Plan documents of G-BEHAVIOR.EFFECT (specs only, no code). They reached `main` early at `fed4c52`; maldun left them there. They are not part of this deployment.
+- A current-state deployment of `e6663dd` exists (`deployment/current-state.md`, written in Commit step 7). It is not a release record.
+- Precedent: G-MVP decided that a release is a checkout of the tag, with no artifact and no CI; distribution is G-CONCEPT.DIST. The release notes `release-notes-v0.2.0.md`, section "For deployment", repeat it:
+  - target: the development machine (Linux, Python 3.12, podman or docker for the pilot, `bwrap` for the overlay);
+  - after a fresh clone: `./dev venv`, `./dev image`, `tools/link_examples.sh`; the pilot and the OMG release are fetched by tag or restored with `tools/pilot_backup.sh restore`;
+  - smoke tests: `tests/smoke/` (18 checks, `-m large`);
+  - rollback to the previous tag.
+- There is no `deploy/` folder and no `deploy/preflight.sh`.
+
+**Deploy, in this order (agent; the target is a personal environment, so the agent may run the steps itself).**
+1. **Preflight.** Check the target before installing: Python 3.12, podman and the image `snakeoil-dev`, `bwrap`, disk space, and whether the pilot and the OMG files can be fetched or restored offline. There is no `deploy/preflight.sh` yet. Propose to maldun whether to write one from `~/.claude/skills/deploy-phase/assets/preflight.sh` now (a small task, not protected) or to record the checks by hand as earlier goals did; do what maldun decides.
+2. **Install from the tag, side by side.** Make a fresh clone of the tag in a scratch folder, e.g. `git clone --branch v0.2.1 https://github.com/maldun/SnakeOIL.git <scratch>/snakeoil-0.2.1`, not the working checkout. Then run the steps of "For deployment" there. Write down every manual step, and any that the scripts do not cover. Do not build or change anything in the clone.
+3. **Smoke tests in the clone:**
+   - all of `tests/smoke/` with the real pilot;
+   - all `.pyoil` files under `examples/`, the subfolders included (Commit step 7 did only the top level), each translated, and the results that should go through the pilot checked by it;
+   - the example of the README section "Declaring a member again", end to end with the pilot.
+
+   A red result means stop and report: no fix inside Deploy.
+4. **Rollback.** Check out `v0.2.0` in the same clone (or a second one) and run the smoke tests once, so the path back is known. Record it.
+5. **Deployment record.**
+   - Write `specs/snakeoil/deployment/deployment-record-v0.2.1.md` from `~/.claude/skills/deploy-phase/assets/deployment-record.md`, with `Kind: release`, the tag, its commit `23467d0` and the date.
+   - Content: target and configuration, the exact versions in use (`requirements-dev.lock`, the pilot tag from the pins, the image digest), preflight and smoke results, rollback, and the known issues KI-01 to KI-04.
+   - Also: FB-04 delivered, no open deferral of this goal, and that this is no CI run.
+   - Sign-off elements as empty `Decided by:` / `Date:` label lines.
+6. **Records.**
+   - Set FB-04 to `Deployed` with the status tool (`requirement_set_status`). It is not a people gate; check that the tool accepts it.
+   - Set the Deploy row of `goals/G-REDEFINE/goal.md` to `done`, with the record. Validate stays open.
+   - Add a line to `deployment/current-state.md` that points to the release record. It stays a current-state record.
+7. Update this section of the handover with what was done (commits) and what maldun has to do: sign the record, and push. Commit by path, message ending with the Co-Authored-By line. Do not push. Then Validate follows (Opus, CLAUDE.md): suggested user tests for v0.2.1 and closing the goal.
+
+**Careful.**
+- maldun has uncommitted and untracked files in the main checkout (`input/Concept.md`, `input/snake_oil_corrected.*`, `specs/mia/`, `staging/poc/` and others): never add, commit or change them.
+- No `git stash`, no `git checkout` or `git switch` in the main checkout; checkouts happen only in the scratch clones.
+- The G-BEHAVIOR.EFFECT Plan session works in `.claude/worktrees/behavior-effect` at the same time. Look at `git log` before each commit; it does not touch `main` directly, but maldun may merge or fast-forward.
+- Scratch clones from earlier sessions may be removed: `/tmp/claude-1000/commit-redefine/clone`, `/tmp/claude-1000/current-redefine.k5POPZ`, `/tmp/claude-1000/verify-redefine-opus`.
+
 ## Start here for Plan of G-BEHAVIOR.EFFECT (2026-12-29, later): Explore is complete, Plan runs on Sonnet
 
 **Where.** Worktree `.claude/worktrees/behavior-effect`, branch `goal/behavior.effect` (tip `1e89574` and this handover, never pushed). Start the session inside the worktree: `claude --model sonnet`. First message: "Plan of G-BEHAVIOR.EFFECT (skill plan-phase): read the first section of specs/snakeoil/handover.md and the goal record." No `.venv` and no `third_party` here: link them from the main checkout for the stages and the pilot (`ln -s ../../../.venv .venv; ln -s ../../../third_party third_party`), and remove the links at the end.
