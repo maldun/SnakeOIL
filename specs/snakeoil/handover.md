@@ -1,66 +1,55 @@
 # Handover: SnakeOIL
 
-## Start here for the Validate of G-REDEFINE (2026-12-29, evening): v0.2.1 is deployed
+## Start here for the Validate of G-REDEFINE (2026-12-29, night): v0.2.1 is deployed, Validate runs on Opus
 
-**Done** (Deploy, Sonnet, commit `76b83cc`):
-- `v0.2.1` (`23467d0`) installed from a fresh clone in `/tmp/claude-1000/deploy-redefine/snakeoil-0.2.1`; 18 smoke tests with the real pilot passed; all 21 `.pyoil` files under `examples/` translate and the pilot accepts the results; the overlay example and the README example "Declaring a member again" pass.
-- Rollback to `v0.2.0` tested: 18 smoke tests passed.
-- Record: `deployment/deployment-record-v0.2.1.md`. FB-04 is `Deployed`; the Deploy row of G-REDEFINE is `done`; `current-state.md` points to the record.
-
-**For maldun.**
-1. Read and sign the record (`Decided by:` / `Date:` at its end).
-2. Decide: shall a `deploy/preflight.sh` be written later (from `~/.claude/skills/deploy-phase/assets/preflight.sh`)? This run recorded the checks by hand, as earlier goals did.
-3. Push `main`.
-
-**Note for later.** The image tag `snakeoil-dev` has no version, so all checkouts share it. The install under `/tmp` does not survive a restart.
-
-**Next:** Validate (Opus, CLAUDE.md): suggested user tests for v0.2.1 and closing the goal.
-
-## Record of the brief for the Deploy of G-REDEFINE (done)
-
-**Where.** The main checkout `/home/maldun/prog/Skills/SnakeOIL`, branch `main`. The worktree and the branch `goal/redefine` are removed (local and remote); everything is on `main`. Deploy runs on Sonnet (CLAUDE.md): `claude --model sonnet` in the main checkout. Skill: `deploy-phase`. First message: "Deploy of G-REDEFINE (skill deploy-phase): read the first section of specs/snakeoil/handover.md."
+**Where.** The main checkout `/home/maldun/prog/Skills/SnakeOIL`, branch `main`. Validate runs on Opus (CLAUDE.md): `claude --model opus` in the main checkout. Skill: `validate-phase`. First message: "Validate of G-REDEFINE (skill validate-phase): read the first section of specs/snakeoil/handover.md."
 
 **State.**
-- G-REDEFINE (FB-04, iteration goal) is merged (`e6663dd`), verified with accepted deviations, and released:
-  - `v0.2.0` on `e9dc9a5`;
-  - `v0.2.1` on `23467d0`, the same code plus the Verified status records (the MIA precedent: CHANGELOG `[0.2.1]`).
-  - **Deploy `v0.2.1`.**
-- Its requirements and FB-04 are Verified. Known issues KI-01 to KI-04 are in `known-issues.md`. KI-01 gives wrong output with exit code 0, so it belongs in the record.
-- `v0.2.1` also holds the Explore and Plan documents of G-BEHAVIOR.EFFECT (specs only, no code). They reached `main` early at `fed4c52`; maldun left them there. They are not part of this deployment.
-- A current-state deployment of `e6663dd` exists (`deployment/current-state.md`, written in Commit step 7). It is not a release record.
-- Precedent: G-MVP decided that a release is a checkout of the tag, with no artifact and no CI; distribution is G-CONCEPT.DIST. The release notes `release-notes-v0.2.0.md`, section "For deployment", repeat it:
-  - target: the development machine (Linux, Python 3.12, podman or docker for the pilot, `bwrap` for the overlay);
-  - after a fresh clone: `./dev venv`, `./dev image`, `tools/link_examples.sh`; the pilot and the OMG release are fetched by tag or restored with `tools/pilot_backup.sh restore`;
-  - smoke tests: `tests/smoke/` (18 checks, `-m large`);
-  - rollback to the previous tag.
-- There is no `deploy/` folder and no `deploy/preflight.sh`.
+- G-REDEFINE (FB-04, iteration goal): Explore to Deploy are done (`goals/G-REDEFINE/goal.md`, Phases table).
+- Released as `v0.2.1` (`23467d0`) and deployed on the development machine (`76b83cc`):
+  - the record `deployment/deployment-record-v0.2.1.md` is signed by maldun (`99ff4f8`);
+  - FB-04 is `Deployed`;
+  - 18 smoke tests with the real pilot passed, all 21 `.pyoil` files under `examples/` translate and the pilot accepts the results, and rollback to `v0.2.0` passed.
+- The deployment is a clone of the tag in `/tmp/claude-1000/deploy-redefine/snakeoil-0.2.1`. It does not survive a restart. The image tag `snakeoil-dev` has no version, so every checkout shares it.
+- Known issues KI-01 to KI-04 are in `known-issues.md`, accepted with the verification report. KI-01: two classes of the same name from two files, below a class that renamed a member of one, give wrong output with exit code 0.
+- User documentation: the README section "Declaring a member again". It has a table and rules, no full example; `docs/` has no guide for it.
+- **No validation criterion of this goal exists.** `test-spec.md` has VAL-001 to VAL-006, none for G-REDEFINE. The exit criterion is OC-1 to OC-4 of `goal.md`.
+- Earlier goals (G-BEHAVIOR.DEMAND, G-CONNECT.VALUE, G-IMPORT.PAIR) were closed at maldun's request without waiting for the user tests, and recorded as "not validated". Their `validation-tests.md` is the pattern; take `goals/G-IMPORT.PAIR/validation-tests.md`.
+- `main` was 5 commits ahead of `origin/main` when this was written (`7f9c1d4` to this handover). Check with `git log --oneline origin/main..main`.
 
-**Deploy, in this order (agent; the target is a personal environment, so the agent may run the steps itself).**
-1. **Preflight.** Check the target before installing: Python 3.12, podman and the image `snakeoil-dev`, `bwrap`, disk space, and whether the pilot and the OMG files can be fetched or restored offline. There is no `deploy/preflight.sh` yet. Propose to maldun whether to write one from `~/.claude/skills/deploy-phase/assets/preflight.sh` now (a small task, not protected) or to record the checks by hand as earlier goals did; do what maldun decides.
-2. **Install from the tag, side by side.** Make a fresh clone of the tag in a scratch folder, e.g. `git clone --branch v0.2.1 https://github.com/maldun/SnakeOIL.git <scratch>/snakeoil-0.2.1`, not the working checkout. Then run the steps of "For deployment" there. Write down every manual step, and any that the scripts do not cover. Do not build or change anything in the clone.
-3. **Smoke tests in the clone:**
-   - all of `tests/smoke/` with the real pilot;
-   - all `.pyoil` files under `examples/`, the subfolders included (Commit step 7 did only the top level), each translated, and the results that should go through the pilot checked by it;
-   - the example of the README section "Declaring a member again", end to end with the pilot.
+**Validate, in this order.**
+1. Ask maldun first:
+   - **(a) Validation criterion.** Propose a VAL-007 for this goal. A suggestion: "A person can write a class of their own that declares an inherited value, part or port again, and the result says that the new one replaces the old one; a member that cannot replace it is refused with a reason". maldun decides. `test-spec.md` is not protected, but it is a plan document: it gets the row only with maldun's approval, with a sign line.
+   - **(b) Close now or wait.** Close the goal now without waiting for the tests, as before, or let maldun run them first.
+   - **(c) Where the tests run.** In a lasting install of `v0.2.1`, not under `/tmp`, e.g. a clone of the tag in maldun's home and the steps of the deployment record.
+2. Write `goals/G-REDEFINE/validation-tests.md` from the skill's template, following the G-IMPORT.PAIR pattern:
+   - goal, exit criterion, deployed version (`v0.2.1`, release, the record), user documentation, suggested testers (maldun; a Python programmer who has not written SysML), setup steps;
+   - realistic tasks, one row each, with criterion, expected result and an empty result column:
+     - OC-1: a class of their own that declares an attribute, a part and a port again; translate; the pilot accepts it;
+     - OC-2: a plain value in a general class, translated alone; a subclass in a second file states another value;
+     - OC-3: a formula or `= motor.speed` declared again is refused, and the general class still says the two are equal;
+     - OC-4: three mistakes on purpose, one at a time (another kind, a type not derived, a `Port[...]`), each corrected from the message alone;
+     - a model that worked before 0.2.0 and now needs a new member name (the changed output, KI-02);
+   - try things that are not listed. KI-01 is known: a tester who hits it reports it as KI-01, and it needs no new FB item;
+   - "Provisional requirements to settle (M37)": check with `grep -rn 'Provisional:' specs/snakeoil`;
+   - "Assumptions to check": as in the pattern.
 
-   A red result means stop and report: no fix inside Deploy.
-4. **Rollback.** Check out `v0.2.0` in the same clone (or a second one) and run the smoke tests once, so the path back is known. Record it.
-5. **Deployment record.**
-   - Write `specs/snakeoil/deployment/deployment-record-v0.2.1.md` from `~/.claude/skills/deploy-phase/assets/deployment-record.md`, with `Kind: release`, the tag, its commit `23467d0` and the date.
-   - Content: target and configuration, the exact versions in use (`requirements-dev.lock`, the pilot tag from the pins, the image digest), preflight and smoke results, rollback, and the known issues KI-01 to KI-04.
-   - Also: FB-04 delivered, no open deferral of this goal, and that this is no CI run.
-   - Sign-off elements as empty `Decided by:` / `Date:` label lines.
-6. **Records.**
-   - Set FB-04 to `Deployed` with the status tool (`requirement_set_status`). It is not a people gate; check that the tool accepts it.
-   - Set the Deploy row of `goals/G-REDEFINE/goal.md` to `done`, with the record. Validate stays open.
-   - Add a line to `deployment/current-state.md` that points to the release record. It stays a current-state record.
-7. Update this section of the handover with what was done (commits) and what maldun has to do: sign the record, and push. Commit by path, message ending with the Co-Authored-By line. Do not push. Then Validate follows (Opus, CLAUDE.md): suggested user tests for v0.2.1 and closing the goal.
+   maldun is still learning the pyoil syntax: give one worked example in the file before the tasks (memory note: show worked examples first). Do not write the testers' models for them.
+3. Try the tasks once yourself in the deployed clone, or in a lasting one if maldun made it. Record it as "tried by the agent, no validation result", as G-IMPORT.PAIR did. A surprise becomes a note to maldun, not a fix.
+4. Close the goal, if maldun chose so in 1(b):
+   - Validate row of `goal.md`: `done`, with "user tests suggested in `validation-tests.md`; closed at maldun's request (chat, date; recorded by the agent) without waiting for them. Not validated", and VAL-007 open if it exists;
+   - the goal's own Status stays as it is, and FB-04 stays `Deployed`: Validated is set by people only;
+   - CHANGELOG and README need no change;
+   - update `deployment/current-state.md` only if something about the deployment changed.
+5. Run `trace_check.py --spec-dir specs/snakeoil` and `goal_check.py` from the repo root. The baseline is 6 errors. The warnings are higher in the main checkout because of maldun's untracked files and the EFFECT documents.
+6. Commit by path; messages end with the Co-Authored-By line. Do not push. Update this section of the handover: what was done, what maldun signs, and what comes next. Next is a goal for KI-01 to KI-04, or the Implement of G-BEHAVIOR.EFFECT after its Plan.
 
 **Careful.**
-- maldun has uncommitted and untracked files in the main checkout (`input/Concept.md`, `input/snake_oil_corrected.*`, `specs/mia/`, `staging/poc/` and others): never add, commit or change them.
-- No `git stash`, no `git checkout` or `git switch` in the main checkout; checkouts happen only in the scratch clones.
-- The G-BEHAVIOR.EFFECT Plan session works in `.claude/worktrees/behavior-effect` at the same time. Look at `git log` before each commit; it does not touch `main` directly, but maldun may merge or fast-forward.
-- Scratch clones from earlier sessions may be removed: `/tmp/claude-1000/commit-redefine/clone`, `/tmp/claude-1000/current-redefine.k5POPZ`, `/tmp/claude-1000/verify-redefine-opus`.
+- maldun's uncommitted and untracked files in the main checkout (`input/Concept.md`, `input/snake_oil_corrected.*`, `specs/mia/`, `staging/poc/` and others): never add, commit or change them.
+- No `git stash`, no `git checkout` or `git switch` in the main checkout.
+- The EFFECT Plan session works in `.claude/worktrees/behavior-effect`; look at `git log` before each commit.
+- VAL-005 is postponed until maldun says so; do not ask for it.
+- Open for maldun from Deploy: shall a `deploy/preflight.sh` be written later? The scratch clones in `/tmp/claude-1000/deploy-redefine/` and the older ones (`commit-redefine/clone`, `current-redefine.k5POPZ`, `verify-redefine-opus`) may be removed once Validate no longer needs them.
 
 ## Start here for Plan of G-BEHAVIOR.EFFECT (2026-12-29, later): Explore is complete, Plan runs on Sonnet
 
