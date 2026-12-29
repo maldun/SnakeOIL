@@ -1361,5 +1361,5 @@ Every task: protected material is not touched; a finding gets a unit test first;
 - Attributes, constraints and flows inside a definition of a connection or interface.
 - Deeper paths as ends (`a.b.c`), as in VALUE.
 
-Approved by:
-Date:
+Approved by: Mal'Dun Finsterschreck
+Date: 2026-12-29

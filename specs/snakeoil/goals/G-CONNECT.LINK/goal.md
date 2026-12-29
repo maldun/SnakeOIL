@@ -5,7 +5,7 @@ Sign with: M-x requirement-agree-goal (agree the goal, point on its heading), M-
 - Kind: subgoal
 - Parent: G-CONNECT
 - Statement: A person states in the model that a value is passed from one part to another, or that two values are linked, also by a kind of link or of interface they defined themselves.
-- Exit criterion: OC-1 to OC-7 hold for variants 4 to 9 of the sketch; VAL-007 (proposed in Plan, 2026-12-28; for maldun to sign).
+- Exit criterion: OC-1 to OC-7 hold for variants 4 to 9 of the sketch; VAL-007 (proposed in Plan, 2026-12-28; accepted by Mal'Dun Finsterschreck on 2026-12-29).
 - Supervision: supervised
 - Accepted by:
 - Line of work: goal/connect.link
