@@ -110,7 +110,7 @@ Sign with: M-x requirement-agree-goal (agree the goal, point on its heading), M-
 | Phase | State | Record or reason |
 |---|---|---|
 | Explore | done | Scope given by G-CONNECT; sketch, variants 4 to 8; closed by maldun in the chat, 2026-12-25 |
-| Plan | in progress | Plan package drafted 2026-12-28: HR-022 to 029, requirements (groups 36 to 40 and the node groups of LINK), TC-CON-041 to 069, TR-CON-015 to 025 and the red tests staged in `staging/connect-link/`, A-99, `plan.md` T-95 to T-104; open items in `plan.md`, "Open before the plan gate" |
+| Plan | done | Plan package in `plan.md` (T-95 to T-104), HR-022 to 029 and the system requirements approved, A-99, binding map and waivers signed, red tests tagged `plan-baseline-connect-link` (2026-12-28/29); Plan closed by maldun in the chat, 2026-12-29 |
 | Implement | open |  |
 | Verify | open |  |
 | Commit | open |  |
