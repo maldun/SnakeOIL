@@ -90,6 +90,6 @@ Sign with: M-x requirement-agree-goal (agree the goal, point on its heading), M-
 | Plan | done | A-92 (signed by maldun 2026-12-27), A-94 and A-95 (signed 2026-12-28); goal agreed and items approved 2026-12-28 |
 | Implement | done | T-88 to T-91 done, `implementation-log.md` |
 | Verify | done | `verification-report-g-redefine.md`, six runs (F-1 to F-19); verdict "verified with accepted deviations", decided by maldun (`9e1d46f`); known issues KI-01 to KI-04 (`known-issues.md`) |
-| Commit | open | |
+| Commit | done | `merge-request-g-redefine.md`, signed by maldun; history kept; merged into `main` as `e6663dd` (2026-12-29). Merge gate passed on `a44958f` (local runs, not CI; `--allow-local`; approval by maldun) |
 | Deploy | open | |
 | Validate | open | |

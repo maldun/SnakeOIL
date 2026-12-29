@@ -4,7 +4,7 @@ Versions follow Semantic Versioning.
 
 ## [Unreleased]
 
-Requirements written in plain Python, values and ports connected in a part class, and models split into two files.
+Requirements written in plain Python, values and ports connected in a part class, models split into two files, and a member declared again written as a redefinition (G-REDEFINE, FB-04). Known issues of the last one: KI-01 to KI-04 in `specs/snakeoil/known-issues.md`; the major one, KI-01, is wrong output for two classes of the same name from two files below a class that renamed a member of one.
 
 ### Added: requirements in plain Python (G-BEHAVIOR.DEMAND)
 - Guide: writing requirements (`docs/requirements.md`).

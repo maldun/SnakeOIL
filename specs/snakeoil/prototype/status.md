@@ -2,7 +2,7 @@
 
 Single source for what the demonstrator can show. Updated with every task, plan amendment and merge.
 
-Demonstrator deployed at: specs/snakeoil/deployment/current-state.md · Last updated: T-95 (G-REDEFINE), 2026-12-29
+Demonstrator deployed at: specs/snakeoil/deployment/current-state.md · Last updated: merge of G-REDEFINE into `main` (`e6663dd`), 2026-12-29
 
 | Part / feature | Requirement IDs | State (mock / real / not yet / retired) | Made real by task | Commit | Date | Notes |
 |---|---|---|---|---|---|---|
