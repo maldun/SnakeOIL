@@ -143,5 +143,5 @@ Details and proposed fixes: `known-issues.md`.
    `CHANGELOG.md` with "[0.2.0] - <date>", set the date here, and commit.
 4. Tag (command above).
 
-Approved by:
-Date:
+Approved by: Mal'Dun Finsterschreck
+Date: 2026-12-29
