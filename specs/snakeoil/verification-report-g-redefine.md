@@ -21,7 +21,7 @@ Two low findings and one surviving planted fault (F-16, already open) stay besid
 
 Proposed by: Claude Opus, 2026-12-29.
 
-Approved by:
+Approved by: Mal'Dun Finsterschreck, 2026-12-29
 
 ### F-13 and F-14 against the code
 | # | Result | Evidence |
@@ -186,7 +186,7 @@ Clean clone of `6a8c886`. **Local run, no CI**, so this is no evidence for the m
 
 Proposed by: Claude Sonnet 5.5, 2026-12-29.
 
-Approved by:
+Approved by: Mal'Dun Finsterschreck, 2026-12-29
 
 ## Fourth run: `d6af08e` (T-94, A-98)
 **Date:** 2026-12-28   **Reviewer:** Claude Opus 5.6 (AI; a fresh session; did not write the code, did not see the implementation chat; worked from this report, A-98 and the code; the log entry of T-94 was read only after the own models had run). maldun (human, not yet).
@@ -203,7 +203,7 @@ Stage 0 fails on `d6af08e` (F-15, formatting of a protected file). It is correct
 
 Proposed by: Claude Opus 5.6, 2026-12-28.
 
-Approved by:
+Approved by: Mal'Dun Finsterschreck, 2026-12-29
 
 ### F-10 and F-11 against the code
 | # | Result | Evidence |
@@ -329,7 +329,7 @@ The code does what REQ-SWR-043 says, so the wording is the gap again. It needs o
 
 Proposed by: Claude Opus 5.6, 2026-12-28.
 
-Approved by:
+Approved by: Mal'Dun Finsterschreck, 2026-12-29
 
 ### F-7 and F-8 against the code
 | # | Result | Evidence |
@@ -442,7 +442,7 @@ If maldun accepts F-7 as a known limit (it is not a regression: `e2ca677` writes
 
 Proposed by: Claude Opus 5.5, 2026-12-28.
 
-Approved by:
+Approved by: Mal'Dun Finsterschreck, 2026-12-29
 
 ### F-1 to F-5 against the code
 | # | Result | Evidence (own models, translated with `77d5f13`, then the pinned pilot) |
@@ -537,7 +537,7 @@ If maldun prefers to accept F-1 as a known limit, the verdict would be "verified
 
 Proposed by: Claude Opus 5.6, 2026-12-28.
 
-Approved by:
+Approved by: Mal'Dun Finsterschreck, 2026-12-29
 
 ## Findings
 | # | Finding | Severity | Destination |
