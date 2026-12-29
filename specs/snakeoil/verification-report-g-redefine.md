@@ -7,6 +7,53 @@
 
 Sign with: M-x requirement-sign
 
+## Fifth run: `6a8c886` (T-95, A-99)
+**Date:** 2026-12-29   **Reviewer:** Claude Sonnet 5.5 (AI; a fresh session that did not write T-95 and did not see the implementation chat; the handover asked for an Opus session, so the reviewer's model differs from the plan). maldun (human, not yet).
+**Scope:** F-13 and F-14 only; `3b4fb2e..6a8c886`. F-6, F-9 and F-12 are not opened again. Checked in clean clones (`.venv` and `third_party` linked, own `src`).
+
+### Verdict of the fifth run
+**Proposed: verified (F-13 and F-14), with one low finding about the tests.** Every F-13 and F-14 shape I built gives the right member, and the pilot accepts it. No regression against `3b4fb2e`. One planted fault is caught by no test (F-16, a gap in the checks, not a defect of the code). The verdict is maldun's.
+
+### Findings
+#### F-16 (low): the class of a package-qualified mark is not tested
+The mutant `_class_of_mark` taking `names[0]` instead of `names[-2]` passes every unit, acceptance and pilot test (40 of the T-95 tests, large ones included). It changes the output: `Sport3(Car, Truck)` in the importing file marks an imported `Car` (written `cars::Car::engine`), and `Z(Sport3)` with `redefines(Truck.engine)` is then written `redefines cars::Truck::engine` instead of `engine`. The code is right today; add a test with a renaming class whose mark is written with a package.
+
+#### Notes (no finding)
+- `_hands_down` compares the renamed classes by name (`c.name not in renamed`). Two different classes named `Car` below one renaming class would be confused. I could not build a model where the output depends on it.
+- The log says two marks "in both orders" cannot be written. True for the order of the classes; the order of two marks in the body can be reversed (`a` for `Car.engine`, `b` for `Truck.engine`): both orders give the same text and the pilot accepts both. No test has it.
+- `X(Sport, Truck)` that declares `engine` is written `part :>> Car::engine, Truck::engine`; this is REQ-SWR-072 by design (the declaring class where the direct one renamed it), not F-13.
+
+### F-13 and F-14 against the code
+| # | Result | Evidence |
+|---|---|---|
+| F-13 | **fixed** | `Sport` renamed `Car.engine`, `Truck.engine` a part or an attribute; `X(Sport, Truck)`, `X(Truck, Sport)`, `X(Sport, Car)`, `X(Car, Sport)`, a mark on `Truck.engine` and a class in between; diamonds `Van(Car)`: `engine` stays plain, the pilot accepts |
+| F-14 | **fixed** | a member named `Car` in a general type or in the part itself, general types in both orders, three levels, a class in a second file with a member named like the package: `$::<package>::Car::engine` or `$::cars::Car::engine`, accepted; `X(Sport)` with a member `Sport` stays `Car::engine` |
+
+About 25 models of my own, each through the translator and the pilot (single files; models over two files were compared by text, the pilot check of a single file cannot resolve the import).
+
+### Planted faults of the fifth run
+Ten faults in `inheritance.py` and `names.py`, unit, translate and reference tests without the large ones (1000 to 1500 tests): 7 caught, M8 (`m.name != name` removed) is equivalent because `_declared` returns first, M1 above survives (F-16).
+
+### Protected material of the fifth run
+Changes since `3b4fb2e`: the three A-99 test files (byte for byte as `staging/a99`) and one `Applies to` line in `test-requirements.md` (adds TC-SWR-095). Nothing weakened or removed.
+
+### Existing models in the fifth run
+All 71 `.pyoil` files translated with the `src` of `3b4fb2e` and `6a8c886`: the 42 texts are identical; the logs differ only in the output path.
+
+### Automated checks of the fifth run
+Clean clone of `6a8c886`. **Local run, no CI**, so this is no evidence for the merge gate.
+
+| Check | Result |
+|---|---|
+| All stages (`run_stages.py --keep-going`) | **15 of 15 steps pass.** `accept` 1142, `unit` 1130, `integrate` 21; stage 4: `accept-pilot` 87, `integrate-pilot` 13, `smoke` 18, `unit-pilot` 2 |
+
+### Not checked in the fifth run
+`trace_check`, `goal_check`, `model_sync` and the other document checks; the A-35 mutant sets; models over two files through the pilot as a whole.
+
+Proposed by: Claude Sonnet 5.5, 2026-12-29.
+
+Approved by:
+
 ## Fourth run: `d6af08e` (T-94, A-98)
 **Date:** 2026-12-28   **Reviewer:** Claude Opus 5.6 (AI; a fresh session; did not write the code, did not see the implementation chat; worked from this report, A-98 and the code; the log entry of T-94 was read only after the own models had run). maldun (human, not yet).
 **Scope:** F-10 and F-11 only; `434df55..d6af08e`. F-7, F-8 and F-12 are not opened again. Checked in clean clones (`.venv` and `third_party` linked from the main checkout, each clone's own `src` in use).
