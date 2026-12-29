@@ -24,7 +24,7 @@ Needs `ruff` and `mypy`, in the repository's `.venv` or on the path.
 | `C-c C-d` | draw the part at point with its inner parts, ports and connections (`snakeoil-draw`) |
 | `C-c C-d` with a region | draw only the inner parts marked by the region ; with CUA mode hold Shift on both keys (`C-S-c C-S-d`), else a slow `C-c` copies the region and `C-d` deletes a character |
 
-In the picture: click two ports to connect them; click a line to jump to it or remove it; click a box's name to open it; `C-` wheel, `+`, `-`, `0` zoom; wheel, `S-` wheel and arrows scroll; `u` up, `c` connect by name, `g` draw again, `q` close.
+In the picture: click two ports to connect them; click a line to see its statement marked in the model (delete it there to remove the connection); click a box's name to open it; `C-` wheel, `+`, `-`, `0` zoom; wheel, `S-` wheel and arrows scroll; `u` up, `c` connect by name, `g` draw again, `q` close.
 
 Snippets (key then `TAB`): `Pre impso Part apart attri attrdef pdef Port Con Act Flow smach State Entry Exit Trans Trig Req reqdef`. The snippet keys are also offered first among the completions, so that a popup such as Corfu shows them. A key that is a word, or the start of one, begins with a capital, so that TAB after an ordinary word does not expand it.
 Tests: the command at the top of `tools/emacs/snakeoil-mode-tests.el`.
@@ -54,12 +54,12 @@ Tests: the command at the top of `tools/emacs/snakeoil-mode-tests.el`.
 | REQ-EMC-020 | If the reader reports problems with the model, then the picture shall list them below it. |
 | REQ-EMC-021 | When the person clicks one port and then another, the mode shall propose `NAME = connect(A.p, B.q)` and add that line to the class of the drawn part only after the person agrees; it shall save nothing. |
 | REQ-EMC-022 | If two clicked ports cannot be connected, then the mode shall say why and change nothing: the same part, two inputs or two outputs, different types, a port definition without its conjugate, or a connection that is already there. |
-| REQ-EMC-023 | When the person clicks a connection, the mode shall offer to show its line in the model buffer or to remove it. |
-| REQ-EMC-024 | A derived mode shall be able to refuse a new connection with a reason (`snakeoil-draw-connect-functions`), to refuse the removal of a connection with a reason (`snakeoil-draw-remove-functions`), and to give a part's box a color (`snakeoil-draw-part-color-function`). |
+| REQ-EMC-023 | When the person clicks a connection, the mode shall show the model buffer with the whole statement of the connection as the active region, without asking anything. |
+| REQ-EMC-024 | A derived mode shall be able to refuse a new connection with a reason (`snakeoil-draw-connect-functions`) and to give a part's box a color (`snakeoil-draw-part-color-function`). |
 | REQ-EMC-025 | Each connection shall end in an arrowhead at the port that receives: for `Port[Out, T]` to `Port[In, T]` at the input; for a port definition at the end its `Out` ports point to, at both ends if it has `Out` and `In` ports. |
 | REQ-EMC-026 | When `snakeoil-draw` is called with an active region, the mode shall draw only the inner parts whose lines lie in the region, with their ports and the connections between them, inside the innermost part that holds the region; redrawing shall keep that choice. |
 | REQ-EMC-027 | When the person clicks the name of a box whose part has inner parts, the mode shall draw that part; `u` shall draw the part around the drawn one. |
-| REQ-EMC-028 | When the person chooses to remove a connection, the mode shall remove its statement from the model only after the person agrees; it shall save nothing. |
+| REQ-EMC-028 | The mode shall not remove a connection itself: the person removes it by deleting the statement marked after REQ-EMC-023 (changed 2026-12-29: a question before jumping and removing slowed the work). |
 | REQ-EMC-029 | The person shall be able to zoom the picture about the point under the mouse (`C-` with the wheel, `+`, `-`, `0`) between a smallest and a largest size, its clickable areas following, and to scroll it with the wheel, `S-` with the wheel and the arrow keys; drawing again shall keep the size. |
 
 ## Design

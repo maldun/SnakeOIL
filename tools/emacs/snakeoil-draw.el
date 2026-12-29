@@ -13,11 +13,12 @@
 ;;
 ;; Click a port and then another: the mode checks that they fit, proposes
 ;; `NAME = connect(A.p, B.q)' and adds it to the class of the part after a yes.  Click a
-;; connection to see its line in the model or to remove it after a yes.  Nothing is saved.  Click
+;; connection: the model shows its statement marked, without a question; delete the marked text to
+;; remove it.  Nothing is saved.  Click
 ;; the name of a box to draw its inside.  C- with the wheel, + and - zoom about the mouse or the
 ;; middle, 0 goes back to the first size; the wheel, S- with the wheel and the arrows scroll.
-;; Keys: u goes up, g draws again, c connects by name, q closes.  A derived mode may refuse a connection (`snakeoil-draw-connect-functions') or its
-;; removal (`snakeoil-draw-remove-functions') and color the boxes
+;; Keys: u goes up, g draws again, c connects by name, q closes.  A derived mode may refuse a new
+;; connection (`snakeoil-draw-connect-functions') and color the boxes
 ;; (`snakeoil-draw-part-color-function').
 
 ;;; Code:
@@ -33,11 +34,6 @@
   "Functions that may refuse a new connection.
 Each is called with the two ports, such as \"Window.books\", and returns
 nil, or the reason why they must not be connected.")
-
-(defvar snakeoil-draw-remove-functions nil
-  "Functions that may refuse to remove a connection.
-Each is called with the name of the connection and returns nil, or the
-reason why it must not be removed.")
 
 (defvar snakeoil-draw-part-color-function nil
   "A function that gives the box of an inner part a color, or nil.
@@ -444,44 +440,22 @@ Without a mouse event it zooms about the middle of the view."
              (message "Added to the model, not saved: %s" text)
              nil))))
 
-(defun snakeoil-draw--jump (name)
-  "Show the line of the connection NAME in the model."
-  (let ((line (seq-find (lambda (l) (equal (plist-get l :name) name))
-                        (plist-get snakeoil-draw--data :lines))))
-    (pop-to-buffer snakeoil-draw--model)
-    (goto-char (point-min))
-    (forward-line (1- (plist-get line :line)))
-    (back-to-indentation)))
-
-(defun snakeoil-draw--remove (name)
-  "Remove the connection NAME from the model after a yes; return the reason if not."
-  (let* ((found (snakeoil-draw--run snakeoil-draw--model "remove"
-                                    (snakeoil-draw--file snakeoil-draw--model) name
-                                    "--line" (number-to-string snakeoil-draw--line)))
-         (reason (if (plist-get found :ok)
-                     (run-hook-with-args-until-success 'snakeoil-draw-remove-functions name)
-                   (plist-get found :reason))))
-    (cond (reason (message "Not removed: %s" reason) reason)
-          ((not (y-or-n-p (format "Remove `%s'? " (plist-get found :text)))) "not wanted")
-          (t (with-current-buffer snakeoil-draw--model
-               (save-excursion
-                 (save-restriction
-                   (widen)
-                   (goto-char (point-min))
-                   (forward-line (1- (plist-get found :first)))
-                   (delete-region (point) (progn (forward-line (1+ (- (plist-get found :last)
-                                                                      (plist-get found :first))))
-                                                 (point))))))
-             (snakeoil-draw--show)
-             (message "Removed from the model, not saved: %s" name)
-             nil))))
-
-(defun snakeoil-draw--line-clicked (name)
-  "Ask what to do with the connection NAME: jump to it or remove it."
-  (pcase (read-char-choice (format "%s: j jump to its line, r remove it, q nothing: " name)
-                           '(?j ?r ?q))
-    (?j (snakeoil-draw--jump name) nil)
-    (?r (snakeoil-draw--remove name))))
+(defun snakeoil-draw--mark (name)
+  "Show the connection NAME in the model, its whole statement marked.
+Nothing is asked: to remove the connection, the person deletes the marked text."
+  (let ((found (snakeoil-draw--run snakeoil-draw--model "remove"
+                                   (snakeoil-draw--file snakeoil-draw--model) name
+                                   "--line" (number-to-string snakeoil-draw--line))))
+    (if (not (plist-get found :ok))
+        (progn (message "%s" (plist-get found :reason)) (plist-get found :reason))
+      (pop-to-buffer snakeoil-draw--model)
+      (widen)
+      (goto-char (point-min))
+      (forward-line (plist-get found :last))
+      (push-mark (point) t t)
+      (forward-line (- (plist-get found :first) (plist-get found :last) 1))
+      (message "%s marked; delete the text to remove the connection" name)
+      nil)))
 
 (defun snakeoil-draw--redraw-at (line)
   "Draw the part at LINE of the model, with all its inner parts."
@@ -516,12 +490,12 @@ Without a mouse event it zooms about the middle of the view."
   "Act on a click on the area ID: a port, such as `port:Window.books',
 a box or a line.
 The second port clicked is connected with the first; returns the reason
-if they are not connected, or if a line is not removed or a box not opened."
+if they are not connected, or if a line is not found or a box not opened."
   (let* ((name (symbol-name id))
          (port (substring name (1+ (string-search ":" name)))))
     (cond
      ((string-prefix-p "line:" name)
-      (snakeoil-draw--line-clicked port))
+      (snakeoil-draw--mark port))
      ((string-prefix-p "box:" name)
       (snakeoil-draw--open port))
      ((not snakeoil-draw--selected)

@@ -381,13 +381,22 @@ class App(Part):
        (snakeoil-draw-click 'port:ReadingList.spare))
      (should (equal (with-current-buffer model (buffer-string)) before)))))
 
-(ert-deftest snakeoil-draw-shows-a-connection-in-the-model ()
+(ert-deftest snakeoil-draw-marks-a-clicked-connection-in-the-model ()
+  "REQ-EMC-023: no question; the statement is marked, and removing it is editing the text."
   (skip-unless (executable-find "node"))
   (snakeoil-tests-drawn
-   (cl-letf (((symbol-function 'read-char-choice) (lambda (&rest _) ?j)))
-     (snakeoil-draw-click 'line:show))
-   (should (eq (current-buffer) model))
-   (should (looking-at-p " *show = connect"))))
+   (let ((before (with-current-buffer model (buffer-string)))
+         (transient-mark-mode t))
+     (cl-letf (((symbol-function 'read-char-choice) (lambda (&rest _) (error "asked")))
+               ((symbol-function 'y-or-n-p) (lambda (&rest _) (error "asked"))))
+       (should-not (snakeoil-draw-click 'line:show)))
+     (should (eq (current-buffer) model))
+     (should (region-active-p))
+     (should (equal (buffer-substring (region-beginning) (region-end))
+                    "    show = connect(Window.books, ReadingList.window)\n"))
+     (should (= (point) (region-beginning)))
+     (should (equal (buffer-string) before))
+     (should-not (boundp 'snakeoil-draw-remove-functions)))))
 
 (ert-deftest snakeoil-draw-colors-the-parts-a-derived-mode-names ()
   (skip-unless (executable-find "node"))
@@ -507,24 +516,6 @@ class Outer(Part):
              (snakeoil-draw-again)
              (should (equal (plist-get snakeoil-draw--data :only) '("Window"))))
          (kill-buffer picture))))))
-
-(ert-deftest snakeoil-draw-removes-a-connection-after-a-yes ()
-  (skip-unless (executable-find "node"))
-  (snakeoil-tests-drawn
-   (let ((before (with-current-buffer model (buffer-string))))
-     (cl-letf (((symbol-function 'read-char-choice) (lambda (&rest _) ?r)))
-       ;; A derived mode may refuse, and the person may say no.
-       (let ((snakeoil-draw-remove-functions (list (lambda (_name) "the gate is closed"))))
-         (should (equal (snakeoil-draw-click 'line:show) "the gate is closed")))
-       (cl-letf (((symbol-function 'y-or-n-p) (lambda (&rest _) nil)))
-         (snakeoil-draw-click 'line:show))
-       (should (equal (with-current-buffer model (buffer-string)) before))
-       (cl-letf (((symbol-function 'y-or-n-p) (lambda (&rest _) t)))
-         (should-not (snakeoil-draw-click 'line:show))))
-     (with-current-buffer model
-       (should-not (string-search "show = connect" (buffer-string)))
-       (should (buffer-modified-p)))
-     (should-not (memq 'line:show (snakeoil-tests-map-ids))))))
 
 (ert-deftest snakeoil-draw-zooms-within-limits-and-keeps-the-clicks ()
   (skip-unless (executable-find "node"))
