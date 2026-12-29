@@ -2,7 +2,7 @@
 
 ## Start here for G-REDEFINE (2026-12-29): fifth Verify done, proposal verified (F-13, F-14 fixed); the verdict is maldun's
 
-**Where.** Worktree `.claude/worktrees/redefine`, branch `goal/redefine`, never pushed. Start the session inside the worktree. No `.venv` and no `third_party` here: link them from the main checkout for the stages (`ln -s ../../../.venv .venv; ln -s ../../../third_party third_party`) and remove the links afterwards.
+**Where.** Worktree `.claude/worktrees/redefine`, branch `goal/redefine`, pushed to `origin` up to `e513b87` (2026-12-29; maldun pushes). Start the session inside the worktree. No `.venv` and no `third_party` here: link them from the main checkout for the stages (`ln -s ../../../.venv .venv; ln -s ../../../third_party third_party`) and remove the links afterwards.
 
 **State.**
 - A-92 is signed and installed (`171b346`), with the test fix `c29a86a` (TC-STR-050 allows the `wrote` lines).
