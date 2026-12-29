@@ -101,5 +101,5 @@ Ready for validation: Yes. Validators: maldun. Exit criterion: OC-1 to OC-4 of `
 Not a demonstrator: no freeze. `release_check.py` and a runbook were not part of this run.
 
 ## Sign-off
-Decided by:
-Date:
+Decided by: Mal'Dun Finsterschreck
+Date: 2026-12-29
