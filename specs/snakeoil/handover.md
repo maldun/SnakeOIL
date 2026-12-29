@@ -1,55 +1,47 @@
 # Handover: SnakeOIL
 
-## Start here for the Validate of G-REDEFINE (2026-12-29, night): v0.2.1 is deployed, Validate runs on Opus
+## Start here for the Validate of G-REDEFINE (2026-12-29, night): user tests written, three questions open for maldun
 
-**Where.** The main checkout `/home/maldun/prog/Skills/SnakeOIL`, branch `main`. Validate runs on Opus (CLAUDE.md): `claude --model opus` in the main checkout. Skill: `validate-phase`. First message: "Validate of G-REDEFINE (skill validate-phase): read the first section of specs/snakeoil/handover.md."
+**Where.** The main checkout `/home/maldun/prog/Skills/SnakeOIL`, branch `main`. Validate runs on Opus (CLAUDE.md). Skill: `validate-phase`. First message: "Validate of G-REDEFINE (skill validate-phase): read the first section of specs/snakeoil/handover.md."
 
-**State.**
-- G-REDEFINE (FB-04, iteration goal): Explore to Deploy are done (`goals/G-REDEFINE/goal.md`, Phases table).
-- Released as `v0.2.1` (`23467d0`) and deployed on the development machine (`76b83cc`):
-  - the record `deployment/deployment-record-v0.2.1.md` is signed by maldun (`99ff4f8`);
-  - FB-04 is `Deployed`;
-  - 18 smoke tests with the real pilot passed, all 21 `.pyoil` files under `examples/` translate and the pilot accepts the results, and rollback to `v0.2.0` passed.
-- The deployment is a clone of the tag in `/tmp/claude-1000/deploy-redefine/snakeoil-0.2.1`. It does not survive a restart. The image tag `snakeoil-dev` has no version, so every checkout shares it.
-- Known issues KI-01 to KI-04 are in `known-issues.md`, accepted with the verification report. KI-01: two classes of the same name from two files, below a class that renamed a member of one, give wrong output with exit code 0.
-- User documentation: the README section "Declaring a member again". It has a table and rules, no full example; `docs/` has no guide for it.
-- **No validation criterion of this goal exists.** `test-spec.md` has VAL-001 to VAL-006, none for G-REDEFINE. The exit criterion is OC-1 to OC-4 of `goal.md`.
-- Earlier goals (G-BEHAVIOR.DEMAND, G-CONNECT.VALUE, G-IMPORT.PAIR) were closed at maldun's request without waiting for the user tests, and recorded as "not validated". Their `validation-tests.md` is the pattern; take `goals/G-IMPORT.PAIR/validation-tests.md`.
-- `main` was 5 commits ahead of `origin/main` when this was written (`7f9c1d4` to this handover). Check with `git log --oneline origin/main..main`.
+**Done (an agent in the background, 2026-12-29; it could not ask maldun).**
+- `goals/G-REDEFINE/validation-tests.md` is written (`467b1cd`; this handover in the next commit), from the template and the G-IMPORT.PAIR pattern:
+  - a worked example first (`Lamp` 60 W, `BrightLamp` 100 W, with the SysML and how to read it);
+  - five tests: 1 value, part and port declared again (OC-1); 2 a plain value, a subclass in a second file (OC-2); 3 a formula and `= motor.speed` declared again are refused (OC-3); 4 three mistakes on purpose (OC-4); 5 a model from before `v0.2.0` that now needs a new name (OC-4);
+  - the proposed VAL-007, marked as a proposal; no provisional requirement; ASM-001; FB-04 for re-validation; KI-01 and KI-02 as known issues.
+- The agent tried tests 1 to 5 once in `/tmp/claude-1000/deploy-redefine/snakeoil-0.2.1`, with its own models in `/tmp/claude-1000/validate-redefine/`. All five gave the expected result; recorded as "tried by the agent, no validation result". The same models with `v0.1.0` gave the old warnings "Duplicate of inherited member name".
+- Notes for maldun in the file (surprises, not fixed):
+  - N-1: a plain formula `area: attribute[float] = width * length` stops with "unsupported default value of 'area'", without a hint at `Expression(lambda g: ...)`;
+  - N-2: the message for a `Port[...]` declared again does not say "type it by a `PortDef`";
+  - N-3: the message for a class not derived from the old one does not say what to do.
+  Each may become an FB item if maldun or a tester finds the message not enough (test 4).
+- Checks from the repo root: `trace_check.py --spec-dir specs/snakeoil`: 6 errors (the baseline, `test_overlay_round05/06.py`), 116 warnings. `goal_check.py --spec-dir specs/snakeoil`: 3654 errors and 31 warnings, the same counts per rule as on `f182aa9` (checked on a copy of HEAD); none is new.
+- Not changed: `test-spec.md`, `goal.md` (Validate row stays `open`), FB-04 (`Deployed`), CHANGELOG, README, `deployment/current-state.md`.
 
-**Validate, in this order.**
-1. Ask maldun first:
-   - **(a) Validation criterion.** Propose a VAL-007 for this goal. A suggestion: "A person can write a class of their own that declares an inherited value, part or port again, and the result says that the new one replaces the old one; a member that cannot replace it is refused with a reason". maldun decides. `test-spec.md` is not protected, but it is a plan document: it gets the row only with maldun's approval, with a sign line.
-   - **(b) Close now or wait.** Close the goal now without waiting for the tests, as before, or let maldun run them first.
-   - **(c) Where the tests run.** In a lasting install of `v0.2.1`, not under `/tmp`, e.g. a clone of the tag in maldun's home and the steps of the deployment record.
-2. Write `goals/G-REDEFINE/validation-tests.md` from the skill's template, following the G-IMPORT.PAIR pattern:
-   - goal, exit criterion, deployed version (`v0.2.1`, release, the record), user documentation, suggested testers (maldun; a Python programmer who has not written SysML), setup steps;
-   - realistic tasks, one row each, with criterion, expected result and an empty result column:
-     - OC-1: a class of their own that declares an attribute, a part and a port again; translate; the pilot accepts it;
-     - OC-2: a plain value in a general class, translated alone; a subclass in a second file states another value;
-     - OC-3: a formula or `= motor.speed` declared again is refused, and the general class still says the two are equal;
-     - OC-4: three mistakes on purpose, one at a time (another kind, a type not derived, a `Port[...]`), each corrected from the message alone;
-     - a model that worked before 0.2.0 and now needs a new member name (the changed output, KI-02);
-   - try things that are not listed. KI-01 is known: a tester who hits it reports it as KI-01, and it needs no new FB item;
-   - "Provisional requirements to settle (M37)": check with `grep -rn 'Provisional:' specs/snakeoil`;
-   - "Assumptions to check": as in the pattern.
+**Open for maldun (not decided by the agent).**
+- **(a) VAL-007.** The wording is in `validation-tests.md`, section "Proposed VAL-007". Shall it go into `test-spec.md` (with a sign line)? Until then the tests refer to OC-1 to OC-4.
+- **(b) Close now or wait.** Close the goal now without waiting for the tests, as for the earlier goals, or run them first.
+- **(c) Where the tests run.** The agent's clone is under `/tmp` and is gone after a restart. Suggestion: a clone of the tag `v0.2.1` in maldun's home, with the steps of the deployment record.
 
-   maldun is still learning the pyoil syntax: give one worked example in the file before the tasks (memory note: show worked examples first). Do not write the testers' models for them.
-3. Try the tasks once yourself in the deployed clone, or in a lasting one if maldun made it. Record it as "tried by the agent, no validation result", as G-IMPORT.PAIR did. A surprise becomes a note to maldun, not a fix.
-4. Close the goal, if maldun chose so in 1(b):
-   - Validate row of `goal.md`: `done`, with "user tests suggested in `validation-tests.md`; closed at maldun's request (chat, date; recorded by the agent) without waiting for them. Not validated", and VAL-007 open if it exists;
-   - the goal's own Status stays as it is, and FB-04 stays `Deployed`: Validated is set by people only;
-   - CHANGELOG and README need no change;
-   - update `deployment/current-state.md` only if something about the deployment changed.
-5. Run `trace_check.py --spec-dir specs/snakeoil` and `goal_check.py` from the repo root. The baseline is 6 errors. The warnings are higher in the main checkout because of maldun's untracked files and the EFFECT documents.
-6. Commit by path; messages end with the Co-Authored-By line. Do not push. Update this section of the handover: what was done, what maldun signs, and what comes next. Next is a goal for KI-01 to KI-04, or the Implement of G-BEHAVIOR.EFFECT after its Plan.
+**Ready row for closing** (only if maldun says yes to (b); replace the Validate row of `goals/G-REDEFINE/goal.md`, with the date and, if VAL-007 was added, "VAL-007 open" instead of "no VAL criterion"):
+
+```
+| Validate | done | user tests suggested in `validation-tests.md`; closed at maldun's request (chat, <date>; recorded by the agent) without waiting for them. Not validated; no VAL criterion of this goal in `test-spec.md` (VAL-007 proposed) |
+```
+
+The goal's own Status stays as it is, and FB-04 stays `Deployed`: Validated is set by people only.
+
+**Next.**
+1. maldun answers (a), (b), (c); a session records the answers (the row above, the VAL-007 row with a sign line if wanted).
+2. Then a goal for KI-01 to KI-04 (proposal: `G-KNOWN-ISSUES`), or the Implement of G-BEHAVIOR.EFFECT after its Plan.
 
 **Careful.**
 - maldun's uncommitted and untracked files in the main checkout (`input/Concept.md`, `input/snake_oil_corrected.*`, `specs/mia/`, `staging/poc/` and others): never add, commit or change them.
 - No `git stash`, no `git checkout` or `git switch` in the main checkout.
 - The EFFECT Plan session works in `.claude/worktrees/behavior-effect`; look at `git log` before each commit.
 - VAL-005 is postponed until maldun says so; do not ask for it.
-- Open for maldun from Deploy: shall a `deploy/preflight.sh` be written later? The scratch clones in `/tmp/claude-1000/deploy-redefine/` and the older ones (`commit-redefine/clone`, `current-redefine.k5POPZ`, `verify-redefine-opus`) may be removed once Validate no longer needs them.
+- Open for maldun from Deploy: shall a `deploy/preflight.sh` be written later? The scratch clones in `/tmp/claude-1000/deploy-redefine/` and the older ones (`commit-redefine/clone`, `current-redefine.k5POPZ`, `verify-redefine-opus`) may be removed once Validate no longer needs them; the agent's trial models are in `/tmp/claude-1000/validate-redefine/`.
+- `main` is ahead of `origin/main` (nothing pushed); check with `git log --oneline origin/main..main`.
 
 ## Start here for Plan of G-BEHAVIOR.EFFECT (2026-12-29, later): Explore is complete, Plan runs on Sonnet
 
