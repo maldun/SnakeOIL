@@ -49,6 +49,7 @@
 | 40 | Calls between steps | How a step calls another, in which place and order, and what stops the run. Suggestion: discuss 016, 017 and 018 – 018 is not yet tried with the pilot; accept the rest | REQ-EFF-016, REQ-EFF-017, REQ-EFF-018, REQ-EFF-019, REQ-EFF-020, REQ-EFF-021, REQ-EFF-022 |
 | 41 | Fixed choice | How an `Enum` is written with its values, which kinds are accepted, and what stops the run. Suggestion: discuss 023, 024 and 029 – users see the values and the refusals; accept the rest | REQ-EFF-023, REQ-EFF-024, REQ-EFF-025, REQ-EFF-026, REQ-EFF-027, REQ-EFF-028, REQ-EFF-029, REQ-EFF-030, REQ-EFF-031, REQ-EFF-032 |
 | 42 | Calculated values | How a getter is written, what it may contain, and what stops the run. Suggestion: discuss 033 and 037 – users see the formula, and an assignment to it is refused; accept the rest | REQ-EFF-033, REQ-EFF-034, REQ-EFF-035, REQ-EFF-036, REQ-EFF-037, REQ-EFF-038 |
+| 43 | Allowed forms and errors | Which functions are read, what a step may contain, and what stops the run. Suggestion: discuss 040, 043 and 045 – they are the messages the author sees; accept the rest | REQ-EFF-039, REQ-EFF-040, REQ-EFF-041, REQ-EFF-042, REQ-EFF-043, REQ-EFF-044, REQ-EFF-045, REQ-EFF-046 |
 
 ## Requirements
 
@@ -3789,6 +3790,126 @@
 - Acceptance criterion: the scenario of the check passes with the stated values
 - Frozen: G-BEHAVIOR
 - Verified by: TC-EFF-038
+- Binding: fixed
+- Status: Draft
+- History: 2026-12-29 drafted in Plan of G-BEHAVIOR.EFFECT
+
+### REQ-EFF-039 – The marks of a function
+- Level: top   Subject: SnakeOILSystem
+- Group: Allowed forms and errors
+- Text: The SnakeOILSystem shall read a function in the body of a part, a state or a machine only if it carries one of the marks `@effect`, `@property`, `@port`, `@assert_constraint`, `@transition`, `@on_entry` or `@on_exit`.
+- Rationale: E-19, HR-034. `@effect` and `@property` are new in a part; the others are read today.
+- Parent: HR-034
+- Priority: Must
+- Verification method: Test
+- Acceptance criterion: the scenario of the check passes with the stated values
+- Frozen: G-BEHAVIOR
+- Verified by: TC-EFF-039
+- Binding: fixed
+- Status: Draft
+- History: 2026-12-29 drafted in Plan of G-BEHAVIOR.EFFECT
+
+### REQ-EFF-040 – A function without a mark
+- Level: top   Subject: SnakeOILSystem
+- Group: Allowed forms and errors
+- Text: If a function in the body of a part, a state or a machine has none of these marks, then the SnakeOILSystem shall stop with a message that names file, line and function, and write no output.
+- Rationale: E-19, NFR-3: also if the function changes nothing. EO-5: this is an error today, with another text (`unsupported construct in part`).
+- Parent: HR-034, HR-036
+- Priority: Must
+- Verification method: Test
+- Acceptance criterion: the scenario of the check passes with the stated values
+- Frozen: G-BEHAVIOR
+- Verified by: TC-EFF-040
+- Binding: fixed
+- Status: Draft
+- History: 2026-12-29 drafted in Plan of G-BEHAVIOR.EFFECT
+
+### REQ-EFF-041 – Changes that a step may make
+- Level: top   Subject: SnakeOILSystem
+- Group: Allowed forms and errors
+- Text: The SnakeOILSystem shall accept in a step an assignment to a value of the part, of the machine or of a part reached through them, and `+=`, `-=` and `*=` on numbers.
+- Rationale: E-20.
+- Parent: HR-034
+- Priority: Must
+- Verification method: Test
+- Acceptance criterion: the scenario of the check passes with the stated values
+- Frozen: G-BEHAVIOR
+- Verified by: TC-EFF-041
+- Binding: fixed
+- Status: Draft
+- History: 2026-12-29 drafted in Plan of G-BEHAVIOR.EFFECT
+
+### REQ-EFF-042 – Other forms that a step may use
+- Level: top   Subject: SnakeOILSystem
+- Group: Allowed forms and errors
+- Text: The SnakeOILSystem shall accept in a step `if`, `elif` and `else`, an `assert` at the start, a call of an `@effect` step, a docstring and `pass`.
+- Rationale: E-20. The call is REQ-EFF-016, the `assert` REQ-EFF-009.
+- Parent: HR-034
+- Priority: Must
+- Verification method: Test
+- Acceptance criterion: the scenario of the check passes with the stated values
+- Frozen: G-BEHAVIOR
+- Verified by: TC-EFF-042
+- Binding: fixed
+- Status: Draft
+- History: 2026-12-29 drafted in Plan of G-BEHAVIOR.EFFECT
+
+### REQ-EFF-043 – A form that a step may not use
+- Level: top   Subject: SnakeOILSystem
+- Group: Allowed forms and errors
+- Text: If a step uses any other form, then the SnakeOILSystem shall stop with a message that names file, line and the form, and write no output.
+- Rationale: E-20, OC-3. Examples: `for`, `while`, a local variable, `try`, `with`, a returned value, `del`, `lambda`, a comprehension, an assignment to a parameter. The message names the goal that is to take it (LIST, UNSAFE, overlay).
+- Parent: HR-034, HR-036
+- Priority: Must
+- Verification method: Test
+- Acceptance criterion: the scenario of the check passes with the stated values
+- Frozen: G-BEHAVIOR
+- Verified by: TC-EFF-043
+- Binding: fixed
+- Status: Draft
+- History: 2026-12-29 drafted in Plan of G-BEHAVIOR.EFFECT
+
+### REQ-EFF-044 – The kind of an assigned value
+- Level: top   Subject: SnakeOILSystem
+- Group: Allowed forms and errors
+- Text: The SnakeOILSystem shall accept an assignment only if the value has the kind of its target.
+- Rationale: E-21. The kinds: a member only to its fixed choice, a whole number to a whole or a decimal number, `None` to a part that may be missing, a part to a member of its type. The translator checks it itself and does not rely on mypy, which stays recommended.
+- Parent: HR-034
+- Priority: Must
+- Verification method: Test
+- Acceptance criterion: the scenario of the check passes with the stated values
+- Frozen: G-BEHAVIOR
+- Verified by: TC-EFF-044
+- Binding: fixed
+- Status: Draft
+- History: 2026-12-29 drafted in Plan of G-BEHAVIOR.EFFECT
+
+### REQ-EFF-045 – A value of the wrong kind
+- Level: top   Subject: SnakeOILSystem
+- Group: Allowed forms and errors
+- Text: If a step assigns a value of the wrong kind, then the SnakeOILSystem shall stop with a message that names file, line, the value and the kind that is needed, and write no output.
+- Rationale: E-21, OC-3. Round 09: the pilot accepts `assign status := 42;`.
+- Parent: HR-034, HR-036
+- Priority: Must
+- Verification method: Test
+- Acceptance criterion: the scenario of the check passes with the stated values
+- Frozen: G-BEHAVIOR
+- Verified by: TC-EFF-045
+- Binding: fixed
+- Status: Draft
+- History: 2026-12-29 drafted in Plan of G-BEHAVIOR.EFFECT
+
+### REQ-EFF-046 – A fixed choice as parameter
+- Level: top   Subject: SnakeOILSystem
+- Group: Allowed forms and errors
+- Text: When a parameter of a step has a fixed choice as its type, the SnakeOILSystem shall write it as `in <parameter> : <Name>`.
+- Rationale: E-16.
+- Parent: HR-033, HR-031
+- Priority: Must
+- Verification method: Test
+- Acceptance criterion: the scenario of the check passes with the stated values
+- Frozen: G-BEHAVIOR
+- Verified by: TC-EFF-046
 - Binding: fixed
 - Status: Draft
 - History: 2026-12-29 drafted in Plan of G-BEHAVIOR.EFFECT
