@@ -3,11 +3,90 @@
 SnakeOIL is an agent friendly meta language based on SysML v2 and Python. You write a model in a
 Python dialect (files ending in `.pyoil`), and SnakeOIL translates it into SysML v2 textual notation.
 
+## Motivation
+
+The idea was inspired by the following comic:
+
+[![CommitStrip: A very comprehensive and precise spec](https://www.commitstrip.com/wp-content/uploads/2016/08/Strip-Les-specs-cest-du-code-650-finalenglish.jpg)](https://www.commitstrip.com/en/2016/08/25/a-very-comprehensive-and-precise-spec/)
+
+*[A very comprehensive and precise spec](https://www.commitstrip.com/en/2016/08/25/a-very-comprehensive-and-precise-spec/), © CommitStrip*
+
+A prompt in natural language is a rather vague way to communicate ideas. A more solid way would be a
+form of code that describes the intent and the outcome of the desired system, lets the AI help with
+fleshing everything out, and ultimately yields a precise specification. I originally wanted to do it
+with SysML v2 because it already had a lot going for it. However, the languages of the OMG are often
+designed with machine readability in mind, for use with tools. Furthermore, being used to Python and
+YAML, where indentation replaced curly braces as the way of describing code logic, I also didn't like
+the C-like brace syntax anymore.
+
+Nevertheless, now with AI tools making coding easy, I started to write my own Python dialect to write
+SysML more easily. At some point I realized I could actually do more than just provide a translation
+layer for the already rich SysML v2 standard, and actually put my own take on the emerging paradigm of
+spec-driven development in the new AI age. Working with coding assistance for some time now has
+convinced me that, whatever comes next, coding has definitely changed. Yet, I didn't want to forfeit
+coding, as it is simply the more efficient way to describe what I actually want. Some tinkering around
+with the first prototype also showed me that it helped me to better formulate the ideas I want to
+describe to a coding assistant, instead of letting the machine take care of every aspect and make
+decisions I regret in hindsight.
+
+On the other hand, I felt that we have now moved one abstraction layer higher, as classical coding did
+when transitioning from low-level to high-level languages. However, AI agents don't work like
+compilers. They are very smart but not deterministic, and the outcome can change drastically depending
+on the model. Thus, it became even more important to describe what a system should ultimately look and
+work like, but in a more abstract way, to delegate the coding work.
+
+This also motivated the verification guidance that is baked into the language, like theorem proving and
+checking of requirements. Yet, it is also not baked too deeply into the language. This should be a
+standard that goes in line with SysML v2, not a ready-to-use solution off the shelf. I may include some
+basic skills and coding assistance based on open models and open tools as a proof of concept, and for
+users to develop their own processes and criteria suitable for their work. Hence, this standard is
+mostly technologically neutral.
+
+This brings me to yet another hidden motivation: I learned that smaller models can perform well if
+instructions are clear and self-verification is possible. The standard should reflect this as well. It
+is yet to be shown, but my hope is also to enable coders who rely on open models to gain better
+performance out of this.
+
+I hope that this small project will give an idea of what programming could look like in the future.
+
+## Vision
+
+SnakeOIL is meant to become the layer between an idea and the code that an agent writes. You state
+what the system is, what it does and what must hold. Tools check that statement before any code
+exists, and a coding agent builds the program from it, in whatever programming language fits.
+
+```text
+idea ──> model (.pyoil) ──> checks ──> SysML v2 ──> coding agent ──> program
+```
+
+| Aim | State |
+|---|---|
+| **Describe**: parts, requirements and state machines in Python syntax, translated into standard SysML v2 | works |
+| **Connect**: say which values are equal, related, passed on or only linked | partly works |
+| **Behave**: say what a step changes, which events occur and how time passes | first part built, not released |
+| **Reuse**: split a model into files and packages, later draw proven parts from a library | two files in one folder work, packages are being explored |
+| **Generate**: build repetitive models with ordinary Python, also from data files | prototype |
+| **Check**: find contradictions between requirements, prove properties of state machines and algorithms | first experiments |
+| **Build**: agents build the same program from the model alone, without further questions | not started |
+
+The whole idea stands or falls with the last row, and it is not shown yet. Planned experiments test
+it: two agents that know nothing of each other build one model, weak models build from a SnakeOIL model
+and from an ordinary prompt in a blind comparison, and one game is built with and without SnakeOIL
+while the time is measured.
+
+SnakeOIL prescribes no workflow and no AI model. It stays a language, and what you build around it is
+yours.
+
+**[The roadmap](docs/roadmap.md)** shows what is coming, with previews of the planned syntax.
+
+## How it works
+
 A model file is valid Python, so editors, `ruff` and `mypy` understand it. The translator reads the
 file **without executing it**. A construct it has no place for is reported as an error with file,
 line and column, not left out of the result.
 
-**Status:** version 0.2.1. The language still changes.
+**Status:** version 0.2.1, an early version. The language still changes. Everything from here on
+works today unless it says otherwise; what is planned is in [the roadmap](docs/roadmap.md).
 
 ## An example
 
@@ -82,8 +161,8 @@ versions:
 | Packages | library imports, public imports, aliases, comments, visibility | `corpus_packages.pyoil`, `corpus_comments.pyoil` |
 
 Not covered yet: actions with bodies, `do`, accept triggers, composite and parallel states, and
-formal checks. Where the dialect is written differently from the OMG SysML v2 examples is listed in
-[docs/deviations.md](docs/deviations.md).
+formal checks. [The roadmap](docs/roadmap.md) shows what is planned. Where the dialect is written
+differently from the OMG SysML v2 examples is listed in [docs/deviations.md](docs/deviations.md).
 
 ## Checking the result
 
@@ -176,6 +255,9 @@ member replaces the old one, and the SysML text says so:
 
 * [Writing requirements](docs/requirements.md)
 * [Splitting a model into files](docs/imports.md)
+* [Differences from the OMG examples](docs/deviations.md)
+* [Roadmap: what is planned, with previews](docs/roadmap.md)
+* [How AI was used](docs/ai-use.md)
 
 ## License
 
