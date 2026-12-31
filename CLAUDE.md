@@ -41,6 +41,10 @@ that maldun runs from the repository root. Approved, Verified and Validated are 
   for a piece of work gets that model; the session's own model is switched by maldun with `/model`, so
   say so when a change of work needs it.
 - Test first: a bug gets a failing regression test in `tests/unit/` before the fix.
+- Commit phase of every goal: update `docs/roadmap.md` (the state of the step, its preview, the date
+  at the top) and the table "Vision" in `README.md`, so that both match what is on `main`. Add new
+  sources (tools, papers, standards) to `docs/bibliography.md`, and say whether they were used, tried or
+  only read about.
 - Commit by path, never `git commit -am`; commit messages end with the Co-Authored-By line.
 - No `git stash` or `git checkout` in the working tree.
 - Worktrees go under `.claude/worktrees/<name>` (ignored by git), never beside the project folder
