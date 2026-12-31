@@ -38,6 +38,12 @@ without an AI model, and ends within a time limit; "undecided" is an answer of i
 only the form; contradictions and state machines are checked by the skills `snakeoil-verification` and `snakeoil-state-machines`.
 For G-CHECK this would make OC-1 and OC-2 stage 1, and OC-3 stage 2.
 
+**z3 is an optional dependency (maldun, 2026-12-31).** Reasons: it would be the first dependency of the translator; it is 18 to 51 MB
+to download (`z3-solver` 5.5.0.0, MIT, no further packages). Proposed by the agent for the Plan of G-CHECK: an extra such as
+`snakeoil[check]`; without it the translation works and says that contradictions and state machines were not checked; the version is
+pinned, and z3's step count (`rlimit`) is limited instead of the seconds, so that the answer does not depend on the computer. Open:
+whether a missing check is only a notice or stops the run.
+
 ## Remarks
 1. NEWTON already refuses a proof made for an earlier version of the formula (OC-3). New here: "undecided" as an answer
    of its own, and staleness by the part of the model that the proof read, so that an unrelated change keeps the proof.
