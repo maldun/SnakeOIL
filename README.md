@@ -33,7 +33,7 @@ On the other hand, I felt that we have now moved one abstraction layer higher, a
 when transitioning from low-level to high-level languages. However, AI agents don't work like
 compilers. They are very smart but not deterministic, and the outcome can change drastically depending
 on the model. Thus, it became even more important to describe what a system should ultimately look and
-work like, but in a more abstract way, to delegate the coding work.
+work like, but in a more abstract way, to relegate the coding work.
 
 This also motivated the verification guidance that is baked into the language, like theorem proving and
 checking of requirements. Yet, it is also not baked too deeply into the language. This should be a
@@ -44,7 +44,7 @@ mostly technologically neutral.
 
 This brings me to yet another hidden motivation: I learned that smaller models can perform well if
 instructions are clear and self-verification is possible. The standard should reflect this as well. It
-is yet to be shown, but my hope is also to enable coders who rely on open models to gain better
+is yet to be shown, but my hope is also to enable coding agents based on open models to gain better
 performance out of this.
 
 I hope that this small project will give an idea of what programming could look like in the future.
