@@ -1,0 +1,172 @@
+# Related work: what exists and how SnakeOIL compares
+
+Searched on 2026-12-31. The question: **is there already a project with the same approach as SnakeOIL?**
+
+## Result
+
+**No project was found that combines all of these:** a model written in ordinary Python syntax and read
+without running it, with structure, requirements and behavior in one place, translated into standard
+SysML v2, and meant as the input from which a coding agent builds the program in any language.
+
+**The single ideas are not new.** Each one has predecessors, and some are ahead of SnakeOIL today:
+
+| Idea | Who had it before |
+|---|---|
+| A specification language, instead of prose, as the input for coding agents | Allium, Quint, Kiro (with structured prose) |
+| SysML v2 models as the source for coding agents | Proposed by Resing (December 2025) [1] and Rosenberg et al. (June 2026) [2] |
+| Python syntax for a specification | FizzBee (Python-like), UFL and Devito (for equations) |
+| Python code that produces SysML v2 | sysml2py, sysmlpy, sysml2kit |
+| Contradictions between requirements found by a solver | Sysprose, OpenSysML, SysMD, Kiro |
+| Another notation for an existing modelling standard, for people and agents | tok, for BPMN and DMN (November 2026) [3] |
+| Weaker models gain most from a structured specification | Measured by Canedo (August 2026) [4] |
+
+What SnakeOIL can claim is the **combination**, and the choice of ordinary Python as the notation for it.
+The first commit of SnakeOIL is from 2026-11-16.
+
+## Comparison
+
+"Yes" means that the project's own documentation describes it. "Partly" is explained below the table. "–"
+means that it was not found there, which does not prove that it is missing. For SnakeOIL only what
+version 0.2.1 can do counts; plans are marked as planned.
+
+| Project | Ordinary Python syntax, read without running it | Structure, requirements and behavior in one model | SysML v2 | Checks what the model says | Numerics | Input for coding agents |
+|---|---|---|---|---|---|---|
+| **SnakeOIL 0.2.1** | **yes** | **yes** | **writes it** | planned (experiments) | planned (experiments) | intended, not shown yet |
+| *SysML v2 tools* | | | | | | |
+| Sysprose [5] | – | yes | is its language | yes (z3, state machines) | – | partly |
+| OpenSysML [6] | – | yes | is its language | yes (SMT solver) | – | partly |
+| SysMD [7] | – | partly | is its language | yes (constraint solver) | – | – |
+| SysMLv2Assure [8] | – | yes | is its language | yes (Isabelle) | – | – |
+| INSPECTA / HAMR [9] | – | yes | reads it | yes (contracts, proofs of Rust code) | – | – |
+| ArcLang [10] | – | yes | writes it | partly | – | partly |
+| sysml2py, sysmlpy, sysml2kit [11] | partly | yes | writes it | partly | – | – |
+| *Specifications for agents* | | | | | | |
+| Allium [12] | – | partly | – | partly | – | yes |
+| Quint [13] | – | behavior only | – | yes (model checker) | – | yes |
+| FizzBee [14] | partly | behavior only | – | yes (model checker) | – | partly |
+| Kiro [15] | – | partly | – | yes (solver) | – | yes |
+| CodeLogician, SpecLogician [16] | – | partly | partly | yes (ImandraX) | – | yes |
+| Intent [17] | – | – | – | yes (contracts, z3) | – | partly |
+| Pythoness [18] | partly | – | – | – | – | yes |
+| *Numerics* | | | | | | |
+| UFL, Devito [19] | partly | – | – | – | equations, code is generated | – |
+| spec.md with a Judge Agent [20] | – | – | – | yes (well-posedness) | convergence and error, automatic | yes |
+| Verified groundwater solvers [21] | – | – | – | – | order of convergence is tested | yes |
+| FPTaylor [22], FloatLib [23] | – | – | – | – | bounds and proofs for rounding | – |
+
+### Notes on "partly"
+
+- **Python syntax:** sysml2py, sysmlpy and sysml2kit, UFL, Devito and Pythoness are libraries: a Python
+  program has to *run* to give a model or code. FizzBee has a language of its own that looks like Python.
+- **One model:** Allium describes entities, rules and contracts, but no architecture of parts and ports.
+  Kiro keeps requirements and design in separate documents. SysMD's documentation names requirements,
+  constraints and calculations. SpecLogician builds state machines from requirements.
+- **SysML v2:** Imandra has a converter from SysML v2 into its own language [24].
+- **Checks:** ArcLang checks structure, units and traces. Allium's tool checks the structure of rules
+  and life cycles; finding contradictions is partly left to the language model. sysmlpy simulates state
+  machines.
+- **Input for agents:** Sysprose, OpenSysML and ArcLang let agents write, check or query *models*. Building
+  a program from the model is not described as their purpose. FizzBee offers skills for agents and
+  tests an implementation against the model. In Intent the agent writes the program itself.
+
+## The closest projects
+
+- **Sysprose** is the closest in content. It works on SysML v2 text, decides with z3 whether requirements
+  contradict each other, walks through state machines, and even marks statements as guidance for an agent
+  (`#prompt`). In checking models it is well ahead of SnakeOIL. The differences: people write SysML v2
+  itself, not Python, and the goal is a modelling tool, not a language to replace prompts.
+- **Allium** is the closest in intent: "the behavioural model is the primary artefact; the code that
+  implements it is secondary". The differences: the language model writes the specification, and people
+  review it; it has a syntax of its own, no compiler, no architecture and no link to SysML.
+- **Quint and FizzBee** are the closest for behavior, with mature model checkers. They describe how a
+  system behaves, not what it consists of.
+- **sysml2py, sysmlpy and sysml2kit** are the closest in technology. They build SysML v2 with Python calls;
+  the model is the result of a program, not the text that a person reads and reviews.
+
+## Numerics
+
+SysML v2 tools and specification languages for agents say little about numbers: whether a method
+converges, how fast, and what rounding does to the result. No project in the first two groups was
+found to cover it. Specialised work exists, and part of it is close to what SnakeOIL plans:
+
+- **Convergence as an automatic check for agents exists.** Yang [20] describes a structured, solver
+  independent specification (`spec.md`), and an agent that checks well-posedness, convergence and error. Guo
+  et al. [21] run each generated solver on two grids and test the order of convergence.
+- **Proofs about rounding exist** as libraries and tools: FPTaylor [22], FloatLib [23], and Flocq (see the
+  [bibliography](bibliography.md)).
+- **Proofs of whole methods are rare.** Boldo et al. proved one solver for the wave equation from the
+  equation to the program (see the bibliography).
+- **Passing accuracy tests is not enough.** Fountoulakis et al. [25] audited five AI-written QR kernels that
+  had passed a competition's accuracy tests. Each failed at least once on new inputs.
+
+What was not found is the link: a claim such as "this method converges with order 2" that stands in the
+*same model* as the architecture and the requirements, traced to the requirement it serves, with a proof or
+a test as its evidence. This is what [G-CHECK.NEWTON](../specs/snakeoil/goals/G-CHECK.NEWTON/goal.md) tries on
+the square root by Newton's method. It is an experiment, not a feature: its claims were proved for exact
+numbers, and rounding is only tried out.
+
+## How the search was done
+
+- About twenty web searches: Python and SysML v2, other notations for SysML v2, specifications for agents,
+  spec-driven development, model-driven engineering with language models, formal checks of SysML v2, and
+  numerics. In addition nine searches on GitHub, and two lists: *awesome-sysml* [26], and *agentlanguages.dev*
+  [27] with 85 languages, of which only the first part was read.
+- The entries rest on the projects' own documentation, on abstracts, and for SysMLv2Assure, INSPECTA,
+  SpecLogician and UFL partly on search summaries. **No project was installed or tried, and the papers were
+  not read in full.**
+- Not covered: closed commercial tools in depth, patents, and work that is not in English.
+- The field moves fast; OpenSysML, for example, was published on GitHub in August 2026. The table is a
+  snapshot, and a missing project is a reason to correct it.
+
+The search was done with an AI assistant (Claude). It is evidence of a careful look, not proof that nothing
+comparable exists.
+
+## Sources
+
+1. G. Resing, *Unlocking the V-Model: A Blueprint for Agentic Automotive Development*, 8 December 2025.
+   <https://www.code-to-road.eu/blog/agentic-automotive-dev>
+2. D. Rosenberg, B. Moberley, R. Hefner, *Extending AI-Assisted MBSE for Agentic Software Synthesis*, 10 June
+   2026. <https://www.parallelagile.com/papers/ai-assisted-mbse-agentic-software-synthesis.html>
+3. M. Deja, *tok: a textual concrete syntax of BPMN and DMN for humans and AI agents*, 2026.
+   <https://arxiv.org/abs/2611.07945>
+4. A. Canedo, *Architecture as Capability Equalizer for Coding Agents*, 2026.
+   <https://arxiv.org/abs/2608.21747>
+5. *Sysprose*. <https://github.com/cosmindxu/sysprose>
+6. *OpenSysML*. <https://github.com/Open-MBEE/OpenSysML>
+7. *SysMD Notebook*. <https://github.com/tukcps/SysMD>
+8. *SysMLv2Assure* (MontiCore, RWTH Aachen). <https://monticore.github.io/sysmlv2/>
+9. *Model-based Development for seL4 Microkit/Rust with Integrated Formal Methods using HAMR*.
+   <https://sos-vo.org/node/109659>
+10. *ArcLang*. <https://github.com/Mbaroudi/arclang>
+11. *sysml2py* <https://github.com/Westfall-io/sysml2py>, *sysmlpy* <https://github.com/mycr0ft/sysmlpy>,
+    *sysml2kit* <https://github.com/jman4162/sysml2kit>
+12. *Allium*, JUXT. <https://github.com/juxt/allium>
+13. *Quint*. <https://github.com/quint-co/quint>; G. Moreira, *Reliable Software in the LLM Era*, 2025.
+    <https://quint.sh/posts/llm_era>
+14. *FizzBee*. <https://github.com/fizzbee-io/fizzbee>
+15. *Requirements analysis: catching requirement bugs before they become code*, Kiro.
+    <https://kiro.dev/blog/deep-spec-analysis/>
+16. H. Lin et al., *Imandra CodeLogician: Neuro-Symbolic Reasoning for Precise Analysis of Software Logic*,
+    2026. <https://arxiv.org/abs/2601.11840>; *SpecLogician*.
+    <https://docs.imandra.ai/universe/spec_logician/introduction/>
+17. *Intent*. <https://github.com/lhaig/intent>
+18. K. H. Levin et al., *Effective LLM-Driven Code Generation with Pythoness*, 2025.
+    <https://arxiv.org/abs/2501.02138>
+19. M. S. Alnæs et al., "Unified Form Language", *ACM Transactions on Mathematical Software*, 2014.
+    <https://doi.org/10.1145/2566630>; M. Lange et al., *Devito: Towards a generic Finite Difference DSL using
+    Symbolic Python*, 2016. <https://arxiv.org/abs/1609.03361>
+20. C. Yang, *A Judge Agent Closes the Reliability Gap in AI-Generated Scientific Simulation*, 2026.
+    <https://arxiv.org/abs/2603.25780>
+21. B. Guo et al., *Verified Numerics from Natural Language: Teaching a Small Language Model to Write
+    Groundwater-Flow Solvers*, 2026. <https://arxiv.org/abs/2612.01303>
+22. A. Solovyev et al., "Rigorous Estimation of Floating-Point Round-Off Errors with Symbolic Taylor
+    Expansions", *ACM Transactions on Programming Languages and Systems*, 2018.
+    <https://doi.org/10.1145/3230733>
+23. R. J. George et al., *FloatLib: Verified Floating-Point Arithmetic and Numerical Computation in Lean*,
+    2026. <https://arxiv.org/abs/2609.19352>
+24. V. Molnár et al., "Towards the Formal Verification of SysML v2 Models", *MODELS Companion*, 2024.
+    <https://doi.org/10.1145/3652620.3687820>
+25. K. Fountoulakis et al., *Trustworthy Numerical Software in the Age of AI: What Would Turing Do?*, 2026.
+    <https://arxiv.org/abs/2611.21570>
+26. *Awesome SysML v2*. <https://github.com/mycr0ft/awesome-sysml>
+27. *agentlanguages.dev*. <https://agentlanguages.dev/>

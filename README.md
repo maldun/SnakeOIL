@@ -258,6 +258,7 @@ member replaces the old one, and the SysML text says so:
 * [Differences from the OMG examples](docs/deviations.md)
 * [Roadmap: what is planned, with previews](docs/roadmap.md)
 * [How AI was used](docs/ai-use.md)
+* [Related work: a comparison](docs/related-work.md)
 * [Bibliography](docs/bibliography.md)
 
 ## License
@@ -280,7 +281,7 @@ script, are not part of this repository and stay under their own license (EPL-2.
 As you can guess, this project is written with AI assistance. However, the concept is my own original
 idea, and we should not stop thinking for ourselves. (If there is already work with the same approach,
 it was unknown to me. At least in my research, at the time of writing, I found no fully comparable
-project.) The easier things become, the more important it is to come up with new ways of doing
+project; see the [comparison](docs/related-work.md).) The easier things become, the more important it is to come up with new ways of doing
 things. I included a detailed history of what was decided and when. The copyright status of AI-assisted
 work is not fully settled. As far as I understand European copyright, it protects a person's own
 intellectual creation, not ideas as such. The history therefore documents my part in the creation

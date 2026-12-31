@@ -86,6 +86,8 @@ Open models that were tried as writers of proofs:
 These were found while looking for related work or options. The recent preprints were **found by title
 and summary, not read in full**; nothing in SnakeOIL depends on them.
 
+Projects with similar aims, and the sources about them, are in [Related work](related-work.md).
+
 Related projects:
 
 - *sysml2kit*, Python tooling for SysML v2. <https://github.com/jman4162/sysml2kit>
