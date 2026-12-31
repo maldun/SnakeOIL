@@ -279,15 +279,17 @@ script, are not part of this repository and stay under their own license (EPL-2.
 
 As you can guess, this project is written with AI assistance. However, the concept is my own original
 idea, and we should not stop thinking for ourselves. (If there is already work with the same approach,
-it was unknown to me. At least my research showed me that, at the time of writing, no fully comparable
-project exists.) The easier things become, the more important it is to come up with new ways of doing
-things. I included a detailed history of what was decided and when. AI work is hard to copyright, but
-if my knowledge of European copyright serves me right, one has to prove that the ideas are one's own
-and that involvement in the creation process can be shown.
+it was unknown to me. At least in my research, at the time of writing, I found no fully comparable
+project.) The easier things become, the more important it is to come up with new ways of doing
+things. I included a detailed history of what was decided and when. The copyright status of AI-assisted
+work is not fully settled. As far as I understand European copyright, it protects a person's own
+intellectual creation, not ideas as such. The history therefore documents my part in the creation
+process.
 
 However, we all stand on the shoulders of giants. Hence, I will try to include the sources of the work
 I build on (see the [bibliography](docs/bibliography.md)). AI is trained on a lot of existing work, so
-the natural thing is to ask it to make notes of where concepts and ideas originally come from.
+the natural thing is to ask it to make notes of where concepts and ideas originally come from, and to
+check them.
 
 I also make this language standard free as a learning experience and for teaching purposes. I
 personally think that, since AI was largely built on other people's work, its output should be open, to
