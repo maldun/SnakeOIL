@@ -17,6 +17,8 @@ SysML v2, and meant as the input from which a coding agent builds the program in
 | Python syntax for a specification | FizzBee (Python-like), UFL and Devito (for equations) |
 | Python code that produces SysML v2 | sysml2py, sysmlpy, sysml2kit |
 | Contradictions between requirements found by a solver | Sysprose, OpenSysML, SysMD, Kiro |
+| A co-simulation set up from a SysML v2 model | Zimmermann et al. (2024 and 2026) [28][29], Rosenlund et al. (October 2026) [30] |
+| Requirements in a textual model checked by running a simulation | ArcLang, with OpenModelica |
 | Another notation for an existing modelling standard, for people and agents | tok, for BPMN and DMN (November 2026) [3] |
 | Weaker models gain most from a structured specification | Measured by Canedo (August 2026) [4] |
 
@@ -38,7 +40,7 @@ version 0.2.1 can do counts; plans are marked as planned.
 | SysMD [7] | – | partly | is its language | yes (constraint solver) | – | – |
 | SysMLv2Assure [8] | – | yes | is its language | yes (Isabelle) | – | – |
 | INSPECTA / HAMR [9] | – | yes | reads it | yes (contracts, proofs of Rust code) | – | – |
-| ArcLang [10] | – | yes | writes it | partly | – | partly |
+| ArcLang [10] | – | yes | writes it | partly | requirements are checked by simulation (Modelica) | partly |
 | sysml2py, sysmlpy, sysml2kit [11] | partly | yes | writes it | partly | – | – |
 | *Specifications for agents* | | | | | | |
 | Allium [12] | – | partly | – | partly | – | yes |
@@ -54,9 +56,14 @@ version 0.2.1 can do counts; plans are marked as planned.
 | Verified groundwater solvers [21] | – | – | – | – | order of convergence is tested | yes |
 | FPTaylor [22], FloatLib [23] | – | – | – | – | bounds and proofs for rounding | – |
 
+| *Co-simulation* | | | | | | |
+| SysML v2 to FMI [28][29][30] | – | architecture | reads it | – | sets up and runs the co-simulation | – |
+| mosaik [31] | partly | – | – | – | runs the co-simulation | – |
+| Scenario verification [32] | – | – | – | yes (the algorithm that couples the simulators) | – | – |
+
 ### Notes on "partly"
 
-- **Python syntax:** sysml2py, sysmlpy and sysml2kit, UFL, Devito and Pythoness are libraries: a Python
+- **Python syntax:** sysml2py, sysmlpy and sysml2kit, UFL, Devito, mosaik and Pythoness are libraries: a Python
   program has to *run* to give a model or code. FizzBee has a language of its own that looks like Python.
 - **One model:** Allium describes entities, rules and contracts, but no architecture of parts and ports.
   Kiro keeps requirements and design in separate documents. SysMD's documentation names requirements,
@@ -80,14 +87,18 @@ version 0.2.1 can do counts; plans are marked as planned.
   review it; it has a syntax of its own, no compiler, no architecture and no link to SysML.
 - **Quint and FizzBee** are the closest for behavior, with mature model checkers. They describe how a
   system behaves, not what it consists of.
+- **ArcLang** is the closest for simulation. It is a textual language for the Arcadia method with a strict
+  compiler. It writes SysML v2, Modelica and FMI interface descriptions, and a test case in the model can run
+  a simulation whose verdict counts for the requirement. The differences: a syntax of its own instead of
+  Python, a fixed method, and agents that edit the model instead of building a program from it.
 - **sysml2py, sysmlpy and sysml2kit** are the closest in technology. They build SysML v2 with Python calls;
   the model is the result of a program, not the text that a person reads and reviews.
 
 ## Numerics
 
-SysML v2 tools and specification languages for agents say little about numbers: whether a method
-converges, how fast, and what rounding does to the result. No project in the first two groups was
-found to cover it. Specialised work exists, and part of it is close to what SnakeOIL plans:
+Most SysML v2 tools and specification languages for agents say little about numbers: whether a method
+converges, how fast, and what rounding does to the result. ArcLang comes closest, by checking requirements
+with a simulation. Specialised work exists, and part of it is close to what SnakeOIL plans:
 
 - **Convergence as an automatic check for agents exists.** Yang [20] describes a structured, solver
   independent specification (`spec.md`), and an agent that checks well-posedness, convergence and error. Guo
@@ -99,19 +110,47 @@ found to cover it. Specialised work exists, and part of it is close to what Snak
 - **Passing accuracy tests is not enough.** Fountoulakis et al. [25] audited five AI-written QR kernels that
   had passed a competition's accuracy tests. Each failed at least once on new inputs.
 
-What was not found is the link: a claim such as "this method converges with order 2" that stands in the
-*same model* as the architecture and the requirements, traced to the requirement it serves, with a proof or
-a test as its evidence. This is what [G-CHECK.NEWTON](../specs/snakeoil/goals/G-CHECK.NEWTON/goal.md) tries on
+A link from a requirement to the *result of a simulation* exists in ArcLang. What was not found is the same
+for the *method behind the result*: a claim such as "this method converges with order 2" that stands in the
+model next to the architecture and the requirements, traced to the requirement it serves, with a proof or a
+test as its evidence. This is what [G-CHECK.NEWTON](../specs/snakeoil/goals/G-CHECK.NEWTON/goal.md) tries on
 the square root by Newton's method. It is an experiment, not a feature: its claims were proved for exact
 numbers, and rounding is only tried out.
 
+## Co-simulation
+
+In a co-simulation several simulators, each with its own model and method, run together and exchange values
+at fixed or changing times. The common standard for the parts is FMI [33]. Simulations and co-simulations are a main
+driver of SnakeOIL's design, so this field matters most for the comparison. It is well covered:
+
+- **From SysML v2 to a co-simulation:** Zimmermann et al. generate the network of simulators from a SysML v2
+  architecture (2024) [28], and connect models with a knowledge graph (2026) [29]. Rosenlund et al. use SysML v2
+  as the driver, with open standards (2026) [30].
+- **Scenarios in Python:** mosaik [31] connects simulators in Python and runs them.
+- **The coupling itself can be proved:** Hansen et al. [32] verify the algorithms that decide in which order
+  the simulators step and exchange values, also with algebraic loops and changing step sizes. Gomes et al. [34]
+  give an overview of the field and name stability and accuracy as open research needs.
+- **Agents and simulation models:** Wang [35] finds that a Modelica model may compile and run and still violate its
+  physics or its requirements. Frochte et al. [36] show that a description and data often leave several models
+  possible. Both are arguments for a precise model as the input.
+
+**Where SnakeOIL stands:** it has nothing for co-simulation yet, neither in version 0.2.1 nor as a goal. Its parts,
+ports and connections can describe which simulators there are and how they are connected; step sizes, the
+order of the exchange and errors of the coupling have no form in the language.
+
+**What was not found:** a readable model that states the simulators, the requirements *and* what the coupling must
+guarantee (order of the exchange, step size, error), as the input from which an agent builds the co-simulation
+and against which the result is checked. The parts exist separately in the work above. This is a possible place
+for SnakeOIL, not an achievement of it.
+
 ## How the search was done
 
-- About twenty web searches: Python and SysML v2, other notations for SysML v2, specifications for agents,
-  spec-driven development, model-driven engineering with language models, formal checks of SysML v2, and
-  numerics. In addition nine searches on GitHub, and two lists: *awesome-sysml* [26], and *agentlanguages.dev*
+- About thirty web searches: Python and SysML v2, other notations for SysML v2, specifications for agents,
+  spec-driven development, model-driven engineering with language models, formal checks of SysML v2,
+  numerics and co-simulation. In addition nine searches on GitHub, and two lists: *awesome-sysml* [26], and *agentlanguages.dev*
   [27] with 85 languages, of which only the first part was read.
-- The entries rest on the projects' own documentation, on abstracts, and for SysMLv2Assure, INSPECTA,
+- The entries rest on the projects' own documentation, on abstracts, and for the papers on SysML v2 and
+  co-simulation, the verification of scenarios, SysMLv2Assure, INSPECTA,
   SpecLogician and UFL partly on search summaries. **No project was installed or tried, and the papers were
   not read in full.**
 - Not covered: closed commercial tools in depth, patents, and work that is not in English.
@@ -170,3 +209,22 @@ comparable exists.
     <https://arxiv.org/abs/2611.21570>
 26. *Awesome SysML v2*. <https://github.com/mycr0ft/awesome-sysml>
 27. *agentlanguages.dev*. <https://agentlanguages.dev/>
+28. T. Zimmermann, M. Manoury, K. Lindow, "SysML v2 for Automated Co-simulation from Systems Architecture
+    Models", *Conference on Systems Engineering Research*, 2024.
+    <https://doi.org/10.1007/978-3-031-62554-1_4>
+29. T. Zimmermann, J. Cederbladh, E. Konietzko, P. Lünnemann, "Bridging conceptual models and numerical domains:
+    a semantic integration approach for federated co-simulation in MBSE", *Software and Systems Modeling*, 2026.
+    <https://doi.org/10.1007/s10270-026-01396-4>
+30. E. Rosenlund, J. Cederbladh, J. Naeser, R. Hällqvist, "Exemplifying SysML V2 as a Driver for Co-Simulation
+    Using Open Standards", *INCOSE EMEASEC 2026*. <https://doi.org/10.65351/emeasec26.015>
+31. *mosaik*. <https://mosaik.readthedocs.io/en/latest/overview.html>
+32. S. Hansen et al., "Verification and synthesis of co-simulation algorithms subject to algebraic loops and
+    adaptive steps", *International Journal on Software Tools for Technology Transfer*, 2022.
+    <https://doi.org/10.1007/s10009-022-00686-8>
+33. *Functional Mock-up Interface (FMI)*. <https://fmi-standard.org/>
+34. C. Gomes, C. Thule, D. Broman, P. G. Larsen, H. Vangheluwe, *Co-simulation: State of the art*, 2017.
+    <https://arxiv.org/abs/1702.00686>
+35. Z. Wang, *Beyond Executable Models: The Pufibara Agent Harness and the Modelica Agent Workflow Benchmark for
+    Physical System Modeling*, 2026. <https://arxiv.org/abs/2608.23653>
+36. J. Frochte et al., *LLM Agents as Suppliers of Physical System Models: Calibration and Acceptance in
+    Modelica*, 2026. <https://arxiv.org/abs/2610.25019>
