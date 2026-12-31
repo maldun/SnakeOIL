@@ -94,6 +94,37 @@ version 0.2.1 can do counts; plans are marked as planned.
 - **sysml2py, sysmlpy and sysml2kit** are the closest in technology. They build SysML v2 with Python calls;
   the model is the result of a program, not the text that a person reads and reviews.
 
+## Established formal methods
+
+The table above holds the projects that aim at agents, SysML v2 or numerics. Behind them stand older and more
+mature methods. Each is strong in one layer; none was found that joins the layers in one model for agents.
+
+| Layer | Tools and methods |
+|---|---|
+| The model becomes the program | Event-B and the B method (code by proven refinement steps), SCADE (certified code from models), VDM with Overture [37] |
+| Architecture and its argument | AADL with AGREE [38] (contracts between components) and Resolute [39] (assurance cases); assurance cases for scientific software [40] |
+| Requirements | FRET of NASA [41]: structured requirements are turned into logic |
+| State machines and protocols | TLA+, Quint, P [42], Alloy [43] |
+| State machines with continuous behavior | KeYmaera X [44]: proofs for hybrid systems |
+| Algorithms and code | Dafny [45], Lean, F*, Why3, Frama-C [46] |
+| Rounding | Gappa [47], Daisy [48], FPTaylor [22] |
+| Simulation in practice | the method of manufactured solutions, the observed order of convergence, and the standards ASME V&V 10, 20 and 40 and NASA-STD-7009 |
+
+KeYmaera X deserves attention for simulation: it proves properties of a state machine *together with*
+differential equations. SnakeOIL has no form for continuous behavior.
+
+Processes and verified code with agents:
+
+- **GitHub Spec Kit** [49] **and OpenSpec** [50] organise the work from a specification to the code. The
+  specification is prose, without a formal or numerical layer.
+- **SDAD** [51] describes a process: intent, a machine-readable specification, implementation and independent
+  verification by agents, and the approval by a person. This is close to how SnakeOIL itself is developed, but it
+  is a process, not a language.
+- **Forge** [52] checks the *code*: an AI writes Java from a prompt, formal models are extracted from it and
+  verified, and each failure goes back to the AI. SnakeOIL starts at the other end, with the model.
+- **Verified code generation** (VERINA and others, see the [bibliography](bibliography.md)): language models
+  write code together with its specification and proof, tied to one proof language such as Lean or Dafny.
+
 ## Numerics
 
 Most SysML v2 tools and specification languages for agents say little about numbers: whether a method
@@ -153,6 +184,9 @@ for SnakeOIL, not an achievement of it.
   co-simulation, the verification of scenarios, SysMLv2Assure, INSPECTA,
   SpecLogician and UFL partly on search summaries. **No project was installed or tried, and the papers were
   not read in full.**
+- The section on established formal methods was taken over from an earlier note of 2026-12-29 and rests
+  partly on general knowledge. The entries with a source number were looked up again; Event-B, SCADE, TLA+, F*,
+  Why3 and the standards were not.
 - Not covered: closed commercial tools in depth, patents, and work that is not in English.
 - The field moves fast; OpenSysML, for example, was published on GitHub in August 2026. The table is a
   snapshot, and a missing project is a reason to correct it.
@@ -228,3 +262,22 @@ comparable exists.
     Physical System Modeling*, 2026. <https://arxiv.org/abs/2608.23653>
 36. J. Frochte et al., *LLM Agents as Suppliers of Physical System Models: Calibration and Acceptance in
     Modelica*, 2026. <https://arxiv.org/abs/2610.25019>
+37. *Overture Tool* (VDM). <https://www.overturetool.org/>
+38. *AGREE*, the Assume Guarantee Reasoning Environment. <https://loonwerks.com/tools/agree.html>
+39. *Resolute*. <https://loonwerks.com/tools/resolute.html>
+40. S. Smith, M. Sayari Nejad, A. Wassyng, *Building Confidence in Scientific Computing Software Via Assurance
+    Cases*, 2019. <https://arxiv.org/abs/1912.13308>
+41. *FRET*, NASA. <https://github.com/NASA-SW-VnV/fret>
+42. *P*. <https://p-org.github.io/P/>
+43. *Alloy*. <https://alloytools.org/>
+44. *KeYmaera X*. <https://keymaerax.org/>
+45. *Dafny*. <https://dafny.org/>
+46. *Frama-C*. <https://frama-c.com/>
+47. *Gappa*. <https://gappa.gitlabpages.inria.fr/>
+48. *Daisy*. <https://github.com/malyzajko/daisy>
+49. *Spec Kit*, GitHub. <https://github.com/github/spec-kit>
+50. *OpenSpec*. <https://github.com/Fission-AI/OpenSpec>
+51. V. H. Nguyen, T. Nguyen, *SDAD: Spec-Driven Agentic Development for the AI-Native SDLC*, 2026.
+    <https://arxiv.org/abs/2608.20341>
+52. R. Wei et al., *Formal-Method-Guided Vibe Coding: Closing the Verification Loop on AI-Generated Safety-Critical
+    Software Through Model-Driven Engineering*, 2026. <https://arxiv.org/abs/2606.22413>

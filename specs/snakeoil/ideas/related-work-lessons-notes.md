@@ -33,6 +33,18 @@ are the sources in `docs/related-work.md`.
    This supports the hope for smaller models in the motivation, but it did not test SnakeOIL. A third way (the same
    content as structured prose) would show whether SnakeOIL or structure alone makes the difference.
 
+## Candidates for layers of the language
+Taken over on 2026-12-31 from `docs/positioning.md` (branch `goal/connect.link`), which is now part of `docs/related-work.md`:
+- **Assurance cases** (Resolute [39]): a form in which the evidence of a requirement argues its claim.
+- **Convergence checks with manufactured solutions:** a kind of check with an expected order and a tolerance, traced to a
+  numerical requirement (compare idea 4).
+- **Refinement in the style of Event-B:** a model is refined towards code, with a proof obligation per step.
+- **Bounds on rounding errors** for the formulas of a model (Daisy [48], FPTaylor [22]): an analysis of `Expression` and of
+  the bodies of constraints.
+
+Open question from the same note, for an Explore: does "independent of the programming language" mean that SnakeOIL generates
+implementations, or only that agents use it as their specification? The README of 2026-12-31 describes the second.
+
 ## Not to copy (view of the agent)
 In Allium the language model writes the specification and people review it. SnakeOIL is meant to be written by the person,
 because writing it helps to think (motivation in `README.md`).
