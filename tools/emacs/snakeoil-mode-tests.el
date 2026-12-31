@@ -166,6 +166,57 @@ def quiet(c: Clock) -> bool:
    (should (equal (snakeoil-suggest-tool-answers file)
                   "Clock.Bell: accepted\nRings: rejected - no\nquiet: accepted"))))
 
+;;;; Long suggestions (REQ-EMC-030)
+
+(defconst snakeoil-tests-long
+  (mapconcat (lambda (n) (format "class P%d(so.Part): ..." n)) (number-sequence 1 60) "\n"))
+
+(defun snakeoil-tests-shown ()
+  "What is displayed below the item of the only suggestion."
+  (overlay-get (snakeoil-suggestion-overlay (car snakeoil-suggest--all)) 'after-string))
+
+(ert-deftest snakeoil-suggest-long-text-has-a-window-that-scrolls ()
+  (snakeoil-tests-with
+   (snakeoil-suggest-tool-suggest file "(file)" "after" snakeoil-tests-long "long")
+   ;; Below the item only the beginning, and how to see the rest.
+   (should (string-search "class P1(" (snakeoil-tests-shown)))
+   (should-not (string-search "class P60(" (snakeoil-tests-shown)))
+   (should (string-search "C-c C-l" (snakeoil-tests-shown)))
+   (let ((view (snakeoil-suggest--view-of (car snakeoil-suggest--all))))
+     (should (get-buffer-window view t))
+     (with-current-buffer view
+       ;; Real text, so point reaches the last line.
+       (goto-char (point-max))
+       (should (search-backward "class P60(" nil t))
+       (should buffer-read-only)
+       (should (eq (key-binding (kbd "C-c C-a")) 'snakeoil-suggest-view-accept))
+       (should (eq (key-binding (kbd "C-c C-k")) 'snakeoil-suggest-view-reject))
+       (snakeoil-suggest-view-accept))
+     (should-not (buffer-live-p view)))
+   (should (string-search "class P60(" (buffer-string)))
+   (should (equal (snakeoil-suggest-tool-answers file) "(file): accepted"))))
+
+(ert-deftest snakeoil-suggest-short-text-stays-below-its-item ()
+  (snakeoil-tests-with
+   (snakeoil-suggest-tool-suggest file "Rings" "replace" "class Rings: ..." "short")
+   (should (string-search "class Rings: ..." (snakeoil-tests-shown)))
+   (should-not (snakeoil-suggest--view-of (car snakeoil-suggest--all)))
+   ;; It can be opened all the same.
+   (snakeoil-suggest-view)
+   (should (snakeoil-suggest--view-of (car snakeoil-suggest--all)))))
+
+(ert-deftest snakeoil-suggest-the-view-answers-its-own-suggestion ()
+  (snakeoil-tests-with
+   (snakeoil-suggest-tool-suggest file "Clock.Bell" "after" snakeoil-tests-long "long")
+   (let ((view (snakeoil-suggest--view-of (car snakeoil-suggest--all))))
+     (snakeoil-suggest-tool-suggest file "Rings" "replace" "class Rings: ..." "short")
+     ;; Point is at the other one.
+     (snakeoil-item-show (snakeoil-item-find "Rings"))
+     (with-current-buffer view (snakeoil-suggest-view-reject "too long"))
+     (should-not (buffer-live-p view)))
+   (should (equal (snakeoil-suggest-tool-answers file) "Clock.Bell: rejected - too long\nRings: pending"))
+   (should (= (length (snakeoil-suggest--pending)) 1))))
+
 ;;;; Derived modes
 
 (define-derived-mode snakeoil-tests-derived-mode snakeoil-mode "Derived")

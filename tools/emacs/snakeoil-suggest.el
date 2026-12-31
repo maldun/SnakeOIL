@@ -6,6 +6,8 @@
 
 ;; An agent shows a text below the item it belongs to.  Only the person accepts it, and
 ;; nothing is saved for them.  C-c C-a accepts (while one is pending), C-c C-k rejects with a reason.
+;; A long text is shown there only in part, because point cannot move into it; the whole of it opens
+;; in a window of its own, where it scrolls and the same keys answer.  C-c C-l opens it again.
 ;;
 ;; M-x snakeoil-enable-claude-tools offers the tools to Claude.  It needs claude-code-ide,
 ;; which is optional: without it everything else of the mode works.
@@ -21,6 +23,11 @@
 (defface snakeoil-suggestion-reason '((t :inherit font-lock-comment-face :weight bold))
   "Face of the reason and the keys of a suggestion."
   :group 'python)
+
+(defcustom snakeoil-suggest-lines 12
+  "The most lines of a suggestion shown below its item.
+A longer one is opened in a window of its own, where it can be scrolled."
+  :type 'integer :group 'python)
 
 (cl-defstruct snakeoil-suggestion
   item how text reason original overlay (state "pending") (comment ""))
@@ -54,6 +61,22 @@
         (lambda (a b) (< (overlay-start (snakeoil-suggestion-overlay a))
                          (overlay-start (snakeoil-suggestion-overlay b))))))
 
+(defun snakeoil-suggest--head (how reason)
+  "The line above a suggestion: HOW it is meant, its REASON and the keys."
+  (format "── %s: %s   [C-c C-a accept, C-c C-k reject]\n"
+          (if (equal how "replace") "Instead" "New, after this") reason))
+
+(defun snakeoil-suggest--beginning (text)
+  "TEXT as it is shown below its item: at most `snakeoil-suggest-lines' lines."
+  (let* ((lines (split-string text "\n"))
+         (more (- (length lines) snakeoil-suggest-lines)))
+    (if (<= more 0)
+        (propertize text 'face 'snakeoil-suggestion-face)
+      (concat (propertize (string-join (seq-take lines snakeoil-suggest-lines) "\n")
+                          'face 'snakeoil-suggestion-face)
+              (propertize (format "\n── %d more lines: C-c C-l shows all of it" more)
+                          'face 'snakeoil-suggestion-reason)))))
+
 (defun snakeoil-suggest (name how text reason)
   "Show TEXT below the item NAME with REASON; HOW is \"replace\" or \"after\"."
   (unless (member how '("replace" "after")) (user-error "How must be replace or after"))
@@ -68,17 +91,16 @@
            (overlay (make-overlay beg end nil nil nil)))
       (overlay-put overlay 'after-string
                    (concat "\n"
-                           (propertize (format "── %s: %s   [C-c C-a accept, C-c C-k reject]\n"
-                                               (if (equal how "replace") "Instead" "New, after this")
-                                               reason)
-                                       'face 'snakeoil-suggestion-reason)
-                           (propertize new 'face 'snakeoil-suggestion-face) "\n"))
+                           (propertize (snakeoil-suggest--head how reason) 'face 'snakeoil-suggestion-reason)
+                           (snakeoil-suggest--beginning new) "\n"))
       (push (make-snakeoil-suggestion
              :item (snakeoil-item-name item) :how how :text new :reason reason
              :original (buffer-substring-no-properties beg end) :overlay overlay)
             snakeoil-suggest--all)
       (snakeoil-item-show item)
-      (when file-p (goto-char (point-max))))))
+      (when file-p (goto-char (point-max)))
+      (when (> (length (split-string new "\n")) snakeoil-suggest-lines)
+        (snakeoil-suggest-view (car snakeoil-suggest--all))))))
 
 (defun snakeoil-suggest--at-point ()
   "The pending suggestion at point, or the only one there is."
@@ -118,14 +140,17 @@ Return it, or nil if there is none."
 
 (defun snakeoil-suggest--close (suggestion state comment)
   "Give SUGGESTION its STATE and COMMENT and take it off the screen."
+  (when-let* ((view (snakeoil-suggest--view-of suggestion)))
+    (dolist (window (get-buffer-window-list view nil t)) (quit-window nil window))
+    (kill-buffer view))
   (setf (snakeoil-suggestion-state suggestion) state
         (snakeoil-suggestion-comment suggestion) comment)
   (delete-overlay (snakeoil-suggestion-overlay suggestion)))
 
-(defun snakeoil-suggest-accept ()
-  "Put the suggestion at point into the buffer; the file is not saved."
+(defun snakeoil-suggest-accept (&optional suggestion)
+  "Put SUGGESTION, or the one at point, into the buffer; the file is not saved."
   (interactive)
-  (let* ((suggestion (snakeoil-suggest--at-point))
+  (let* ((suggestion (or suggestion (snakeoil-suggest--at-point)))
          (overlay (snakeoil-suggestion-overlay suggestion))
          (beg (overlay-start overlay)) (end (overlay-end overlay))
          (text (snakeoil-suggestion-text suggestion))
@@ -145,11 +170,71 @@ Return it, or nil if there is none."
     (snakeoil-suggest--close suggestion "accepted" "")
     (snakeoil-suggest--answered "Accepted, not saved yet")))
 
-(defun snakeoil-suggest-reject (comment)
-  "Reject the suggestion at point; COMMENT tells the agent why."
+(defun snakeoil-suggest-reject (comment &optional suggestion)
+  "Reject SUGGESTION, or the one at point; COMMENT tells the agent why."
   (interactive (progn (snakeoil-suggest--at-point) (list (read-string "Why (may be empty): "))))
-  (snakeoil-suggest--close (snakeoil-suggest--at-point) "rejected" comment)
+  (snakeoil-suggest--close (or suggestion (snakeoil-suggest--at-point)) "rejected" comment)
   (snakeoil-suggest--answered "Rejected"))
+
+;;;; The whole text in a window of its own (REQ-EMC-030)
+
+(defvar-local snakeoil-suggest--viewed nil
+  "In a view: the suggestion and the buffer of its model, as (SUGGESTION . BUFFER).")
+
+(defun snakeoil-suggest--view-of (suggestion)
+  "The buffer that shows all of SUGGESTION, or nil."
+  (seq-find (lambda (buffer)
+              (eq suggestion (car (buffer-local-value 'snakeoil-suggest--viewed buffer))))
+            (buffer-list)))
+
+(defvar snakeoil-suggest-view-mode-map (make-sparse-keymap) "Keys of a view.")
+(define-key snakeoil-suggest-view-mode-map (kbd "C-c C-a") #'snakeoil-suggest-view-accept)
+(define-key snakeoil-suggest-view-mode-map (kbd "C-c C-k") #'snakeoil-suggest-view-reject)
+(define-key snakeoil-suggest-view-mode-map (kbd "q") #'quit-window)
+
+(define-minor-mode snakeoil-suggest-view-mode
+  "Shows the whole text of a suggestion, to read and to answer."
+  :lighter " Suggestion")
+
+(defun snakeoil-suggest-view (&optional suggestion)
+  "Show all of SUGGESTION, or of the one at point, in a window that scrolls."
+  (interactive)
+  (let* ((suggestion (or suggestion (snakeoil-suggest--at-point)))
+         (model (current-buffer))
+         (view (or (snakeoil-suggest--view-of suggestion)
+                   (generate-new-buffer (format "*Suggestion: %s*" (snakeoil-suggestion-item suggestion))))))
+    (with-current-buffer view
+      (unless snakeoil-suggest--viewed
+        (insert (snakeoil-suggestion-text suggestion) "\n")
+        ;; The colors of the language, without what hooks add for real files.
+        (delay-mode-hooks (python-mode))
+        (setq snakeoil-suggest--viewed (cons suggestion model)
+              header-line-format (concat " " (string-trim (snakeoil-suggest--head
+                                                           (snakeoil-suggestion-how suggestion)
+                                                           (snakeoil-suggestion-reason suggestion)))))
+        (snakeoil-suggest-view-mode 1)
+        (set-buffer-modified-p nil)
+        (setq buffer-read-only t)
+        (goto-char (point-min))))
+    (display-buffer view '((display-buffer-reuse-window display-buffer-pop-up-window
+                                                        display-buffer-use-some-window)
+                           (inhibit-same-window . t)))))
+
+(defun snakeoil-suggest--in-model (answer)
+  "Call ANSWER with the suggestion of this view, in the buffer of its model."
+  (let ((suggestion (car snakeoil-suggest--viewed)) (model (cdr snakeoil-suggest--viewed)))
+    (unless (buffer-live-p model) (user-error "The model of this suggestion is closed"))
+    (with-current-buffer model (funcall answer suggestion))))
+
+(defun snakeoil-suggest-view-accept ()
+  "Accept the suggestion of this view; the file is not saved."
+  (interactive)
+  (snakeoil-suggest--in-model #'snakeoil-suggest-accept))
+
+(defun snakeoil-suggest-view-reject (comment)
+  "Reject the suggestion of this view; COMMENT tells the agent why."
+  (interactive "sWhy (may be empty): ")
+  (snakeoil-suggest--in-model (lambda (suggestion) (snakeoil-suggest-reject comment suggestion))))
 
 ;;;; Tools for the agent
 
@@ -262,10 +347,14 @@ This needs the optional package claude-code-ide."
             '(menu-item "" snakeoil-suggest-accept
                         :filter (lambda (command) (and (snakeoil-suggest--pending) command))))
 (define-key snakeoil-suggest-mode-map (kbd "C-c C-k") #'snakeoil-suggest-reject)
+(define-key snakeoil-suggest-mode-map (kbd "C-c C-l")
+            '(menu-item "" snakeoil-suggest-view
+                        :filter (lambda (command) (and (snakeoil-suggest--pending) command))))
 
 (easy-menu-define snakeoil-suggest-menu snakeoil-suggest-mode-map
   "Menu of `snakeoil-suggest-mode'."
   '("Suggestions"
+    ["Show all of the suggestion" snakeoil-suggest-view :active (snakeoil-suggest--pending)]
     ["Accept suggestion" snakeoil-suggest-accept :active (snakeoil-suggest--pending)]
     ["Reject suggestion..." snakeoil-suggest-reject :active (snakeoil-suggest--pending)]))
 
