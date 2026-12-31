@@ -186,6 +186,9 @@ separate question. The full sketch is in
 [newton_method.pyoil](../specs/snakeoil/prototype/newton/newton_method.pyoil). A claim without a valid
 proof must never look proved.
 
+A theorem is part of the language because it specifies *what* to prove. Newton's method is a basic example of
+this. Which guarantees a project needs, and how they are checked, is left to skills outside the language.
+
 Goal: [G-CHECK](../specs/snakeoil/goals/G-CHECK/goal.md)
 
 ## Agents: does it work? (proposed)

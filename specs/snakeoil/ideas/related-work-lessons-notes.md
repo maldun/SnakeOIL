@@ -20,7 +20,14 @@ Guarantees are not directly part of the language, because what to guarantee depe
 another repository; the core is independent of them. Said about co-simulation. The agent's reading for this note: the core lets
 the author *state* a requirement and carries it into the result; *which* guarantees are needed and *how* they are checked is a
 matter of skills. So ideas 4, K2, K4 and K5 and most of the "candidates for layers" below are input for skills first, and for the
-language only where a form is missing to state something. Open: what this means for G-CHECK and for `@theorem`.
+language only where a form is missing to state something.
+
+Made precise by maldun on the same day:
+- **A theorem is part of the language.** The language is there to specify things, and a theorem specifies *what* to prove.
+- **Simple basic examples are fine within the language, as examples,** like the one with Newton's method.
+
+Still open, for the Plan of G-CHECK.NEWTON: whether the verifier for claims (the part that runs the prover, see its `goal.md`)
+is in the core, comes with the example, or belongs to a skill.
 
 ## Remarks
 1. NEWTON already refuses a proof made for an earlier version of the formula (OC-3). New here: "undecided" as an answer
