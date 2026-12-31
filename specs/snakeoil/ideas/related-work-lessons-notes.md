@@ -26,8 +26,17 @@ Made precise by maldun on the same day:
 - **A theorem is part of the language.** The language is there to specify things, and a theorem specifies *what* to prove.
 - **Simple basic examples are fine within the language, as examples,** like the one with Newton's method.
 
-Still open, for the Plan of G-CHECK.NEWTON: whether the verifier for claims (the part that runs the prover, see its `goal.md`)
-is in the core, comes with the example, or belongs to a skill.
+- **Two stages of verification** ("build integrity in", a pillar of Lean Development). Stage 1 is cheap and happens at the
+  translation: what can be read from the language and checked with tools, such as requirements and state machines. Stage 2 needs
+  a model, other tools or more effort (which requirements are needed, theorem proving, generating verified code) and is solved by
+  specific tools; the language only provides what a user needs for it.
+- **More complex examples ship side by side with what they need:** Newton, and maybe later MINISIM. So the verifier for claims of
+  G-CHECK.NEWTON comes with the example and is not in the core (the agent's reading; `goal.md` is not changed).
+
+Added by the agent, accepted by maldun: a check is stage 1 if it needs only the model file, gives the same answer every time
+without an AI model, and ends within a time limit; "undecided" is an answer of its own. Today (2026-12-31) the translator checks
+only the form; contradictions and state machines are checked by the skills `snakeoil-verification` and `snakeoil-state-machines`.
+For G-CHECK this would make OC-1 and OC-2 stage 1, and OC-3 stage 2.
 
 ## Remarks
 1. NEWTON already refuses a proof made for an earlier version of the formula (OC-3). New here: "undecided" as an answer

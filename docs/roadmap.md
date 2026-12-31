@@ -154,7 +154,23 @@ Goal: [G-OVERLAY](../specs/snakeoil/goals/G-OVERLAY/goal.md)
 
 ## Formal checks: evidence before code
 
-Today the translator checks the form of a model. The plan is to check its content as well:
+"Build integrity in" is a pillar of Lean Development. The checks are therefore planned in two stages:
+
+1. **With the translation:** checks that are cheap. They need only the model, give the same answer every time
+   without an AI model, and finish within a time limit. If the time is not enough, the answer is "undecided",
+   which must never look like "passed".
+2. **With specific tools:** everything that needs an AI model, a prover or other tools, such as finding out which
+   requirements are missing, proving theorems, or generating verified code. The language only provides the forms
+   that a user needs for this.
+
+| Check | Stage | Today |
+|---|---|---|
+| Form of the model, such as exactly one initial state | 1 | in the translator |
+| Contradictions between requirements | 1 | in a skill outside this repository |
+| Rules of a state machine, for every order of events | 1 | in a skill outside this repository |
+| Proofs of theorems | 2 | experiments |
+
+The plan is to check more of the content:
 
 - **Requirements** (proposed): two requirements that contradict each other are both named.
 - **State machines** (proposed): each rule is proved, or you get an example of how it is broken.
@@ -187,7 +203,9 @@ separate question. The full sketch is in
 proof must never look proved.
 
 A theorem is part of the language because it specifies *what* to prove. Newton's method is a basic example of
-this. Which guarantees a project needs, and how they are checked, is left to skills outside the language.
+this. Which guarantees a project needs, and how they are checked in stage 2, is left to skills outside the
+language. More complex examples ship side by side with what they need for their check: Newton's method, and
+maybe later a small simulation.
 
 Goal: [G-CHECK](../specs/snakeoil/goals/G-CHECK/goal.md)
 
