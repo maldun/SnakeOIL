@@ -33,6 +33,7 @@ what each step has to achieve.
 | | Contradictions between requirements, properties of state machines | proposed |
 | Agents | Programs built from the model alone | proposed |
 | Later | From SysML v2 back to `.pyoil`, a library of parts, a graphical editor | proposed |
+| | Co-simulation | idea, no goal yet |
 
 ## Behavior: what a system does
 
@@ -210,6 +211,10 @@ tools, may follow as a proof of concept. They will be examples; SnakeOIL prescri
 - **The way back**: SysML v2 text is translated into `.pyoil`.
 - **A graphical editor**: models are sketched as a picture. The Emacs mode under development already
   draws parts and connects their ports by mouse.
+- **Co-simulation** (an idea, no goal yet): several simulators run together and exchange values. Parts, ports
+  and connections can already describe which simulators there are and how they are connected. Missing are
+  forms for what the coupling must guarantee: the order of the exchange, the step size and the error. What
+  exists elsewhere is in [Related work](related-work.md#co-simulation).
 - **An installable release**: today the translator runs from the source folder.
 
 ## Known limits of version 0.2.1
