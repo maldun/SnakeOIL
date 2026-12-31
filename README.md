@@ -42,10 +42,19 @@ basic skills and coding assistance based on open models and open tools as a proo
 users to develop their own processes and criteria suitable for their work. Hence, this standard is
 mostly technologically neutral.
 
+Since my background is technomathematics (a fancy term for a combination of mathematics, engineering,
+software development and optimization), simulations and co-simulations are a main driver of the design.
+Hence, a lot of thought went into the mathematical correctness of the algorithms and other aspects that
+go beyond classical software development.
+
 This brings me to yet another hidden motivation: I learned that smaller models can perform well if
 instructions are clear and self-verification is possible. The standard should reflect this as well. It
 is yet to be shown, but my hope is also to enable coding agents based on open models to gain better
 performance out of this.
+
+The most important motivation, however, is a tool that is a joy to work with. A lot of my design
+decisions come down to me trying to actually work with it, adjusting it to what feels right, and making
+the workflow actually flow.
 
 I hope that this small project will give an idea of what programming could look like in the future.
 
