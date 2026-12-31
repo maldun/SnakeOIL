@@ -165,14 +165,14 @@ driver of SnakeOIL's design, so this field matters most for the comparison. It i
   physics or its requirements. Frochte et al. [36] show that a description and data often leave several models
   possible. Both are arguments for a precise model as the input.
 
-**Where SnakeOIL stands:** it has nothing for co-simulation yet, neither in version 0.2.1 nor as a goal. Its parts,
-ports and connections can describe which simulators there are and how they are connected; step sizes, the
-order of the exchange and errors of the coupling have no form in the language.
+**Where SnakeOIL stands:** it has nothing specific for co-simulation yet. A co-simulation is a system, so parts,
+directed attributes and flows (planned) can describe it, and an SSP file could be generated from the model. That
+step is not new, see [30].
 
-**What was not found:** a readable model that states the simulators, the requirements *and* what the coupling must
-guarantee (order of the exchange, step size, error), as the input from which an agent builds the co-simulation
-and against which the result is checked. The parts exist separately in the work above. This is a possible place
-for SnakeOIL, not an achievement of it.
+**What was not found:** a readable model that states the simulators *and* the requirements on the coupling (order of
+the exchange, step size, error), as the input from which an agent builds the co-simulation. In SnakeOIL such
+requirements would be written like any others. Which ones are needed and how they are checked depends on the user, so
+that is left to skills outside the language.
 
 ## How the search was done
 

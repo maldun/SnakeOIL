@@ -15,6 +15,13 @@ are the sources in `docs/related-work.md`.
 | 6 | **Gaps are found**, not only contradictions: inputs for which no rule says what happens | Kiro [15] | G-CHECK, later G-BEHAVIOR.EVENT |
 | 7 | The experiment "model or prompt" also **compares formats** | Canedo [4] | G-BEHAVIOR.SELF |
 
+## Border between the language and skills (maldun, 2026-12-31)
+Guarantees are not directly part of the language, because what to guarantee depends on the user. They belong to skills, in
+another repository; the core is independent of them. Said about co-simulation. The agent's reading for this note: the core lets
+the author *state* a requirement and carries it into the result; *which* guarantees are needed and *how* they are checked is a
+matter of skills. So ideas 4, K2, K4 and K5 and most of the "candidates for layers" below are input for skills first, and for the
+language only where a form is missing to state something. Open: what this means for G-CHECK and for `@theorem`.
+
 ## Remarks
 1. NEWTON already refuses a proof made for an earlier version of the formula (OC-3). New here: "undecided" as an answer
    of its own, and staleness by the part of the model that the proof read, so that an unrelated change keeps the proof.

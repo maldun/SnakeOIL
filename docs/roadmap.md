@@ -211,10 +211,13 @@ tools, may follow as a proof of concept. They will be examples; SnakeOIL prescri
 - **The way back**: SysML v2 text is translated into `.pyoil`.
 - **A graphical editor**: models are sketched as a picture. The Emacs mode under development already
   draws parts and connects their ports by mouse.
-- **Co-simulation** (an idea, no goal yet): several simulators run together and exchange values. Parts, ports
-  and connections can already describe which simulators there are and how they are connected. Missing are
-  forms for what the coupling must guarantee: the order of the exchange, the step size and the error. What
-  exists elsewhere is in [Related work](related-work.md#co-simulation).
+- **Co-simulation** (an idea, no goal yet): a co-simulation is a system, so a model can describe it: simulators
+  are parts, their inputs and outputs are directed attributes, and the exchange of values is a flow. An SSP file
+  could be generated from such a model and run in an existing tool. This needs the flows of
+  [G-CONNECT](../specs/snakeoil/goals/G-CONNECT/goal.md) first. What a co-simulation must *guarantee* (step size, order of
+  the exchange, error) depends on the user: it can be stated as a requirement like any other, and how it is
+  checked belongs to skills outside this repository, not to the language. What exists elsewhere is in
+  [Related work](related-work.md#co-simulation).
 - **An installable release**: today the translator runs from the source folder.
 
 ## Known limits of version 0.2.1
