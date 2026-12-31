@@ -45,6 +45,41 @@ Taken over on 2026-12-31 from `docs/positioning.md` (branch `goal/connect.link`)
 Open question from the same note, for an Explore: does "independent of the programming language" mean that SnakeOIL generates
 implementations, or only that agents use it as their specification? The README of 2026-12-31 describes the second.
 
+## KeYmaera X: control and physics in one model
+2026-12-31, from a question of maldun. **From general knowledge of the agent**, only the homepage was looked at ([44] in
+`docs/related-work.md`): check the details before planning with them. In the order of value the agent sees.
+
+| # | Idea | Goal it could belong to |
+|---|---|---|
+| K1 | **Left open on purpose:** a value may be anything within limits; what is proved holds for every choice within them | G-BEHAVIOR ("marked as open"), G-CHECK |
+| K2 | **Control and physics take turns, with a maximum time T** between two decisions; the proof shows which T is safe | none yet; co-simulation (`docs/roadmap.md`, "Later") |
+| K3 | **Continuous behavior inside a state:** differential equations, and a condition that holds while the system stays there | none yet |
+| K4 | **Proof without solving:** an invariant (such as "the energy never grows") is shown from the equation itself | G-CHECK, a goal for numerics |
+| K5 | **Monitors from the proof** (ModelPlex): a check derived from the model notices when the real system leaves it | G-BEHAVIOR.RUNS, G-SNAKE |
+
+- K1: the agent that builds the program chooses within the limits, and the proof stays valid. Compare the tolerances as
+  inequalities in `user-interface-notes.md`.
+- K2: the step between two exchanges of a co-simulation plays a similar role to T. A possible start for stating what a
+  coupling must guarantee.
+- K3: invented syntax, not tried and not checked with mypy:
+  ```python
+  class Heating(State):
+      def flow(self, r: Room) -> None:
+          der(r.temp) == r.power - r.loss * (r.temp - r.outside)
+
+      def stays_while(self, r: Room) -> bool:
+          return r.temp <= 22.0
+  ```
+  Look first at the folder "State Space Representation" of the OMG examples (`research.md`): SysML v2 may have a counterpart.
+- K4: the same invariant can be a test for the numerical solution. The proof is about the exact solution; a numerical
+  method may break the invariant, and this is what the test would show.
+
+**What it does not solve:** it calculates with exact real numbers, so discretization and rounding stay open; ordinary
+differential equations only, no partial ones; larger proofs need work by hand and can get very slow.
+
+**View of the agent:** learn from the concepts, do not rebuild the prover. K1 and K2 need the least (ranges instead of fixed
+values, a maximum step as a requirement). An export of small models to KeYmaera X could be tried like z3 and Lean before.
+
 ## Not to copy (view of the agent)
 In Allium the language model writes the specification and people review it. SnakeOIL is meant to be written by the person,
 because writing it helps to think (motivation in `README.md`).
