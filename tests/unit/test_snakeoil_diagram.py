@@ -175,6 +175,30 @@ def test_a_connection_that_fits_is_proposed_below_the_others() -> None:
     )  # the end of the class
 
 
+def test_a_connection_is_proposed_below_both_of_its_parts() -> None:
+    # A connection above the class of one end is refused by SnakeOIL (REQ-SRD-020):
+    # the new line goes below the last connection and below both classes.
+    printer = '''
+    class Printer(Part):
+        """Prints them."""
+
+        paper: Conjugate[Titles]
+'''
+    text = LIST.replace(
+        '    """The application."""\n', '    """The application."""\n' + printer
+    )
+    found = diagram.check(text, "list.pyoil", "Printer.paper", "Window.more")
+    assert found["ok"], found["reason"]
+    assert found["after"] == line_of(
+        text, "    show = connect(Window.books, ReadingList.window)"
+    )
+    # Printer below the connection: the new line goes below Printer.
+    text = LIST + printer
+    found = diagram.check(text, "list.pyoil", "Printer.paper", "Window.more")
+    assert found["ok"], found["reason"]
+    assert found["after"] == line_of(text, "        paper: Conjugate[Titles]")
+
+
 @pytest.mark.parametrize(
     ("text", "first", "second", "reason"),
     [

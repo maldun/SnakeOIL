@@ -489,12 +489,22 @@ def class_of(text: str, part: Holder) -> ast.ClassDef:
     )
 
 
-def insertion(text: str, part: Holder) -> tuple[int, str]:
-    """The line after which a new connection belongs, and its indentation."""
+def insertion(text: str, part: Holder, ends: tuple[End, End]) -> tuple[int, str]:
+    """The line after which a new connection belongs, and its indentation.
+
+    Below the last connection, and below the statements that declare both ends:
+    SnakeOIL refuses an end that is declared after the connection (REQ-SRD-020).
+    """
     node = class_of(text, part)
     lines = {m.line for m in part.members if isinstance(m, Interface)}
-    last = [s.end_lineno or s.lineno for s in node.body if s.lineno in lines]
-    return (last[-1] if last else node.end_lineno or node.lineno), " " * (
+    wanted = {end.line for end in ends}
+    last = [
+        s.end_lineno or s.lineno
+        for s in node.body
+        if s.lineno in lines
+        or any(s.lineno <= line <= (s.end_lineno or s.lineno) for line in wanted)
+    ]
+    return (max(last) if lines else node.end_lineno or node.lineno), " " * (
         node.col_offset + 4
     )
 
@@ -509,7 +519,7 @@ def find(inners: list[Inner], wanted: str) -> End | None:
 
 def proposal(text: str, file: str, part: Holder, sender: End, receiver: End) -> Json:
     name = free_name(f"{sender.name}_to_{receiver.name}", text)
-    after, indent = insertion(text, part)
+    after, indent = insertion(text, part, (sender, receiver))
     added = f"{indent}{name} = connect({sender.id}, {receiver.id})"
     lines = text.splitlines()
     _, before = read(text, file)
